@@ -38,7 +38,7 @@ from native_symbolic import SYS_MODE2_HALTING
 from train_halting import load_tiny_smoke_model, resolve_halting_tokens
 from train_native_rlvr import is_degenerate, load_native_model, prompt_string
 
-from stopper_lab.blind_trace_audit import audit_symbolic_draft_blind
+from stopper_lab.blind_code_audit import audit_super_draft_blind
 from stopper_lab.listwise_reranker import GroupConsensusSelector, ListwiseRerankerEnsemble
 from stopper_lab.run_post_phase2_enhancements import PromptXAttnEnsemble
 from stopper_lab.stopper_v2 import InlineBatchedExtractor
@@ -80,6 +80,10 @@ def resolve_best_adapter(explicit: str | None = None) -> str:
     if explicit:
         return explicit
     candidates = [
+        os.path.join(ROOT, "adapters", "native_mg_halt_v4_super", "final"),
+        os.path.join(ROOT, "adapters", "native_mg_halt_v4_super", "round3"),
+        os.path.join(ROOT, "adapters", "native_mg_halt_v4_super", "round2"),
+        os.path.join(ROOT, "adapters", "native_mg_halt_v4_super", "round1"),
         os.path.join(ROOT, "adapters", "native_mg_halt_v3", "final"),
         os.path.join(ROOT, "adapters", "native_mg_halt_v3", "round3"),
         os.path.join(ROOT, "adapters", "native_mg_halt_v3", "round2"),
@@ -98,38 +102,54 @@ def resolve_best_stoppers(
     step_ckpt: str | None = None,
     px_ckpt: str | None = None,
     listwise_ckpt: str | None = None,
+    auto_listwise: bool = False,
 ) -> dict[str, Any]:
-    """Auto-resolve Stopper v3 ALU checkpoints if present, else fall back to Stopper v2."""
+    """Auto-resolve Stopper v4 Super -> v3 ALU -> v2 checkpoints cleanly."""
+    v4_dir = os.path.join(ROOT, "stopper_lab", "outputs", "v4_super")
     v3_dir = os.path.join(ROOT, "stopper_lab", "outputs", "v3_alu")
     v2_dir = os.path.join(ROOT, "stopper_lab", "outputs", "v2")
-    v35_dir = os.path.join(ROOT, "stopper_lab", "outputs", "v35_listwise")
 
     if step_ckpt is None:
-        for p in (os.path.join(v3_dir, "stopper_v3_step_ensemble.pt"), os.path.join(v2_dir, "stopper_v2_ensemble.pt")):
+        for p in (
+            os.path.join(v4_dir, "stopper_v4_step_ensemble.pt"),
+            os.path.join(v3_dir, "stopper_v3_step_ensemble.pt"),
+            os.path.join(v2_dir, "stopper_v2_ensemble.pt"),
+        ):
             if os.path.exists(p):
                 step_ckpt = p
                 break
     if px_ckpt is None:
-        for p in (os.path.join(v3_dir, "stopper_v3_prompt_xattn.pt"), os.path.join(v2_dir, "stopper_v2_prompt_xattn.pt")):
+        for p in (
+            os.path.join(v4_dir, "stopper_v4_prompt_xattn.pt"),
+            os.path.join(v3_dir, "stopper_v3_prompt_xattn.pt"),
+            os.path.join(v2_dir, "stopper_v2_prompt_xattn.pt"),
+        ):
             if os.path.exists(p):
                 px_ckpt = p
                 break
-    if listwise_ckpt is None:
-        # Opt-in only: empirically on v2 cal (n=47), Hybrid6 (0.8912 AUROC / 0.7097 Pair)
-        # outperformed from-scratch 1.06M Listwise (0.8376 / 0.6613). Pass --listwise-ckpt
-        # explicitly once a larger dataset or frozen-backbone late head wins on cal!
-        listwise_ckpt = None
+    if listwise_ckpt is None and auto_listwise:
+        for p in (
+            os.path.join(v4_dir, "listwise", "stopper_v4_listwise_ensemble.pt"),
+            os.path.join(v3_dir, "listwise", "stopper_v35_listwise_ensemble.pt"),
+        ):
+            if os.path.exists(p):
+                listwise_ckpt = p
+                break
 
     alpha_px = 0.50
     tau_stop = 0.80
-    meta_v3 = os.path.join(v3_dir, "stopper_v3_hybrid_meta.json")
-    if step_ckpt and "v3_alu" in step_ckpt and os.path.exists(meta_v3):
-        try:
-            meta = json.load(open(meta_v3, encoding="utf-8"))
-            alpha_px = float(meta.get("alpha_px", alpha_px))
-            tau_stop = float(meta.get("tau_stop_hyb", tau_stop))
-        except Exception:
-            pass
+    for tag, meta_p in (
+        ("v4_super", os.path.join(v4_dir, "stopper_v4_hybrid_meta.json")),
+        ("v3_alu", os.path.join(v3_dir, "stopper_v3_hybrid_meta.json")),
+    ):
+        if step_ckpt and tag in step_ckpt and os.path.exists(meta_p):
+            try:
+                meta = json.load(open(meta_p, encoding="utf-8"))
+                alpha_px = float(meta.get("alpha_px", alpha_px))
+                tau_stop = float(meta.get("tau_stop_hyb", tau_stop))
+            except Exception:
+                pass
+            break
 
     return {
         "step_ckpt": step_ckpt,
@@ -173,6 +193,8 @@ class LogiDenseEngine:
         self.cfg = cfg
         if cfg.offline:
             os.environ["HF_HUB_OFFLINE"] = "1"
+        os.environ.setdefault("HF_DEACTIVATE_ASYNC_LOAD", "1")
+        os.environ.setdefault("HALTING_GC_REENTRANT", "1")
         if cfg.cpu_only or cfg.tiny_smoke:
             os.environ["CUDA_VISIBLE_DEVICES"] = ""
 
@@ -189,15 +211,20 @@ class LogiDenseEngine:
             self.tau_stop = 0.80 if cfg.tau_stop is None else cfg.tau_stop
         else:
             self.resolved_adapter = resolve_best_adapter(cfg.adapter_dir)
+            tm = "all-linear" if ("3.5" in cfg.base_model or "3_5" in cfg.base_model) else None
             self.model, self.tok = load_native_model(
                 cfg.base_model,
                 adapter_dir=self.resolved_adapter,
                 lora_r=16,
                 load_in_4bit=cfg.load_in_4bit,
+                target_modules=tm,
             )
             self.device = next(self.model.parameters()).device
             st_info = resolve_best_stoppers(
-                cfg.step_stopper_ckpt, cfg.px_stopper_ckpt, cfg.listwise_stopper_ckpt
+                cfg.step_stopper_ckpt,
+                cfg.px_stopper_ckpt,
+                cfg.listwise_stopper_ckpt,
+                auto_listwise=bool(cfg.alpha_listwise > 0.0),
             )
             self.alpha_px = float(st_info["alpha_px"] if cfg.alpha_px is None else cfg.alpha_px)
             self.tau_stop = float(st_info["tau_stop"] if cfg.tau_stop is None else cfg.tau_stop)
@@ -323,7 +350,7 @@ class LogiDenseEngine:
                     degen = bool(is_degenerate(r["raw_text"]))
                     sc = self._score_single(r["feats"], fams[idx], r["h1_q_t"], degen)
                     disp_ans, ans_key = extract_canonical_answer(r["clean_draft"])
-                    aud = audit_symbolic_draft_blind(r["clean_draft"]) if self.cfg.use_blind_audit else {"n_violations": 0, "hard_fail": 0, "soft_violations": 0, "violations": []}
+                    aud = audit_super_draft_blind(r["clean_draft"], mode="mode2") if self.cfg.use_blind_audit else {"n_violations": 0, "hard_fail": 0, "soft_violations": 0, "violations": []}
                     assert r1_items[idx] is not None
                     r1_items[idx]["candidates"].append({
                         "k": k,
@@ -451,6 +478,8 @@ def main() -> None:
     ap.add_argument("--prompt", default=None)
     ap.add_argument("--adapter", default=None)
     ap.add_argument("--K", type=int, default=4)
+    ap.add_argument("--listwise-ckpt", default=None)
+    ap.add_argument("--alpha-listwise", type=float, default=0.0)
     ap.add_argument("--no-alu", action="store_true")
     ap.add_argument("--tiny-smoke", action="store_true")
     ap.add_argument("--offline-rescore", default=None, help="Path to eval_items JSON to rescore with GroupConsensusSelector on CPU")
@@ -462,6 +491,8 @@ def main() -> None:
 
     cfg = LogiDenseConfig(
         adapter_dir=args.adapter,
+        listwise_stopper_ckpt=args.listwise_ckpt,
+        alpha_listwise=args.alpha_listwise,
         K=2 if args.tiny_smoke else args.K,
         use_alu=not args.no_alu,
         max_new_tokens=32 if args.tiny_smoke else 384,
