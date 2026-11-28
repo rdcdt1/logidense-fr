@@ -18,9 +18,10 @@ stopper_lab/outputs/_smoke_*/
 !stopper_lab/outputs/v3_alu/stopper_v3_step_ensemble.pt
 !stopper_lab/outputs/v3_alu/stopper_v3_prompt_xattn.pt
 
-# Heavy raw dataset dumps (keep core rlvr_tasks_halting.jsonl & meta_tokens configs)
+# Heavy raw dataset dumps (keep core rlvr_tasks_halting.jsonl, frontier_v2_hard.jsonl & meta_tokens configs)
 data/*
 !data/rlvr_tasks_halting.jsonl
+!data/frontier_v2_hard.jsonl
 !data/meta_tokens.json
 !data/meta_tokens_v2.json
 
