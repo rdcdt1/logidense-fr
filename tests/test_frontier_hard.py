@@ -13,8 +13,10 @@ os.environ["CUDA_VISIBLE_DEVICES"] = ""
 os.environ["HF_HUB_OFFLINE"] = "1"
 
 import build_frontier_v2_tasks as bf
+import build_rlvr_v4_frontier_dataset as bv4
 import eval_frontier_hard as ef
 from symbolic_alu import check_alu_trigger
+from verify_frontier_v2 import score_frontier_v2_native
 
 
 def test_frontier_v2_dataset_integrity_and_grading() -> None:
@@ -106,8 +108,43 @@ def test_all_six_offline_suite_loaders() -> None:
     print(f"[PASS] test_all_six_offline_suite_loaders ({counts})")
 
 
+def test_verify_frontier_v2_and_rlvr_v4_dataset() -> None:
+    v4_path = os.path.join(ROOT, "data", "rlvr_v4_frontier_tasks.jsonl")
+    assert os.path.exists(v4_path), f"Missing {v4_path}"
+    rows = [json.loads(l) for l in open(v4_path, encoding="utf-8")]
+    splits = {}
+    for r in rows:
+        splits[r["split"]] = splits.get(r["split"], 0) + 1
+    assert splits == {"coldstart": 250, "rlvr_train": 1950, "rlvr_val": 250}, f"Unexpected splits: {splits}"
+
+    # Verify zero prompt overlap across splits
+    cs_p = {r["prompt"].strip() for r in rows if r["split"] == "coldstart"}
+    tr_p = {r["prompt"].strip() for r in rows if r["split"] == "rlvr_train"}
+    va_p = {r["prompt"].strip() for r in rows if r["split"] == "rlvr_val"}
+    assert len(cs_p & va_p) == 0 and len(tr_p & va_p) == 0 and len(cs_p & tr_p) == 0
+
+    # Positive + anti-hacking negative verification across all 5 frontier_v2 subfamilies
+    val_rows = [r for r in rows if r["split"] == "rlvr_val"]
+    seen = set()
+    for r in val_rows:
+        sf = r["subfamily"]
+        sc_gold = score_frontier_v2_native(r["prompt"], r["gold_trace_1r"], r)
+        assert sc_gold["ans_correct"] and sc_gold["process_valid"] and sc_gold["reward"] >= 0.90, f"{r['id']}: {sc_gold}"
+        if sf not in seen:
+            seen.add(sf)
+            # Degenerate repetition must be strongly penalized
+            sc_deg = score_frontier_v2_native(r["prompt"], ("foo bar baz qux " * 10) + f"\n=> ANS: {r['gold']}", r)
+            assert not sc_deg["ans_correct"] and sc_deg["reward"] <= 0.0, f"Degen not penalized: {sc_deg}"
+            # Bare answer without symbolic process must NOT get process_valid=True
+            sc_bare = score_frontier_v2_native(r["prompt"], f"=> ANS: {r['gold']}", r)
+            assert sc_bare["ans_correct"] and not sc_bare["process_valid"] and sc_bare["reward"] < 0.60, f"Bare bypass: {sc_bare}"
+    assert len(seen) == 5
+    print(f"[PASS] test_verify_frontier_v2_and_rlvr_v4_dataset ({len(rows)} tasks, splits={splits}, anti-hack verified)")
+
+
 if __name__ == "__main__":
     test_frontier_v2_dataset_integrity_and_grading()
     test_physics_scalar_parser_and_grader()
     test_all_six_offline_suite_loaders()
+    test_verify_frontier_v2_and_rlvr_v4_dataset()
     print("[ALL FRONTIER-HARD CPU UNIT TESTS PASSED]")

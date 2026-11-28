@@ -473,12 +473,17 @@ def main() -> None:
     ap.add_argument("--disable-thinking", action="store_true", help="Pass enable_thinking=False (for Qwen3.5-4B)")
     ap.add_argument("--out-dir", default=os.path.join(ROOT, "results", "frontier_hard"))
     ap.add_argument("--label", default="eval_run")
+    ap.add_argument("--resume", action="store_true", help="Reuse already-completed suites in existing summary JSON")
     ap.add_argument("--tiny-smoke", action="store_true")
     args = ap.parse_args()
 
     os.environ["HF_HUB_OFFLINE"] = "1"
+    os.environ["HALTING_GC_REENTRANT"] = "1"
     os.makedirs(args.out_dir, exist_ok=True)
     suites = [s.strip() for s in args.suites.split(",") if s.strip()]
+
+    out_json = os.path.join(args.out_dir, f"{args.label}_summary.json")
+    out_md = os.path.join(args.out_dir, f"{args.label}_REPORT.md")
 
     if args.tiny_smoke:
         os.environ["CUDA_VISIBLE_DEVICES"] = ""
@@ -491,14 +496,20 @@ def main() -> None:
         step_ens = px_ens = None
         alpha_px = 0.5
     else:
-        model, tok = load_native_model(args.base_model, adapter_dir=args.adapter, lora_r=16, load_in_4bit=True)
+        tm = "all-linear" if ("3.5" in args.base_model or "3_5" in args.base_model) else None
+        model, tok = load_native_model(
+            args.base_model, adapter_dir=args.adapter, lora_r=16, load_in_4bit=True, target_modules=tm
+        )
         dev = next(model.parameters()).device
         st_p = os.path.join(args.stopper_dir, "stopper_v3_step_ensemble.pt")
         px_p = os.path.join(args.stopper_dir, "stopper_v3_prompt_xattn.pt")
         meta_p = os.path.join(args.stopper_dir, "stopper_v3_hybrid_meta.json")
-        step_ens = StopperV2Ensemble(st_p, dev) if (args.stopper_dir and os.path.exists(st_p)) else None
-        px_ens = PromptXAttnEnsemble(px_p, dev) if (args.stopper_dir and os.path.exists(px_p)) else None
-        alpha_px = float(json.load(open(meta_p, encoding="utf-8")).get("alpha_px", 0.5)) if os.path.exists(meta_p) else 0.5
+        # Stopper v3 was trained on Qwen3-4B (d=2560); only attach when hidden dims match!
+        hdim = int(getattr(getattr(model, "config", None), "hidden_size", 0) or getattr(getattr(getattr(model, "config", None), "text_config", None), "hidden_size", 0))
+        attach_stopper = bool(args.stopper_dir and hdim == 2560 and "3.5" not in args.base_model)
+        step_ens = StopperV2Ensemble(st_p, dev) if (attach_stopper and os.path.exists(st_p)) else None
+        px_ens = PromptXAttnEnsemble(px_p, dev) if (attach_stopper and os.path.exists(px_p)) else None
+        alpha_px = float(json.load(open(meta_p, encoding="utf-8")).get("alpha_px", 0.5)) if (attach_stopper and os.path.exists(meta_p)) else 0.5
 
     model.eval()
     htoks = resolve_halting_tokens(tok)
@@ -513,8 +524,39 @@ def main() -> None:
         "disable_thinking": args.disable_thinking,
         "suites": {},
     }
+    if args.resume and os.path.exists(out_json):
+        prev = json.load(open(out_json, encoding="utf-8"))
+        results["suites"].update(prev.get("suites", {}))
+        print(f"[frontier-eval] Resuming with {len(results['suites'])} completed suites: {list(results['suites'].keys())}", flush=True)
+
+    def _flush_reports() -> None:
+        with open(out_json, "w", encoding="utf-8") as f:
+            json.dump(results, f, indent=2)
+        lines = [
+            f"# Frontier-Hard Benchmark Report: `{args.label}`",
+            "",
+            f"- **Model:** `{results['base_model']}` | **Adapter:** `{args.adapter}` | **K:** `{args.K}` | **ALU v2:** `{args.use_alu}`",
+            "",
+            "| Suite | n | pass@1 | `wMV2@K` (Hyb) | `wMV2@K` (PX) | Oracle@K | Hyb AUROC | PX AUROC | ALU Hits | Min |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+        for sname, r in results["suites"].items():
+            lines.append(
+                f"| `{sname}` | {r['n']} | **{100*r['pass1']:.1f}%** | **{100*r['hyb_wmv2']:.1f}%** | "
+                f"{100*r['px_wmv2']:.1f}% | {100*r['oracle']:.1f}% | {r['auroc_hyb']} | {r['auroc_px']} | "
+                f"{r['alu_hits_total']} | {r['elapsed_min']} |"
+            )
+        if "frontier_v2" in results["suites"]:
+            lines.extend(["", "## Frontier-Hard v2 Per-Subfamily Breakdown", "", "| Subfamily | n | pass@1 | wMV2@K | Oracle@K |", "|---|---:|---:|---:|---:|"])
+            for sf, d in results["suites"]["frontier_v2"]["by_subfamily"].items():
+                lines.append(f"| `{sf}` | {d['n']} | **{100*d['pass1']:.1f}%** | **{100*d['hyb_wmv2']:.1f}%** | {100*d['oracle']:.1f}% |")
+        with open(out_md, "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
 
     for suite in suites:
+        if args.resume and suite in results["suites"]:
+            print(f"[frontier-eval] Skipping completed suite: {suite}", flush=True)
+            continue
         items = load_suite_items(suite, limit=args.n, seed=args.seed)
         rep = evaluate_suite(
             suite=suite, items=items, tok=tok, htoks=htoks, inl_ext=inl_ext,
@@ -524,34 +566,10 @@ def main() -> None:
             disable_thinking=args.disable_thinking,
         )
         results["suites"][suite] = rep
+        _flush_reports()
         print(f"[frontier-eval] {suite:16s}: {json.dumps({k: v for k, v in rep.items() if k != 'by_subfamily'})}", flush=True)
 
-    out_json = os.path.join(args.out_dir, f"{args.label}_summary.json")
-    out_md = os.path.join(args.out_dir, f"{args.label}_REPORT.md")
-    with open(out_json, "w", encoding="utf-8") as f:
-        json.dump(results, f, indent=2)
-
-    lines = [
-        f"# Frontier-Hard Benchmark Report: `{args.label}`",
-        "",
-        f"- **Model:** `{results['base_model']}` | **Adapter:** `{args.adapter}` | **K:** `{args.K}` | **ALU v2:** `{args.use_alu}`",
-        "",
-        "| Suite | n | pass@1 | `wMV2@K` (Hyb) | `wMV2@K` (PX) | Oracle@K | Hyb AUROC | PX AUROC | ALU Hits | Min |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
-    ]
-    for sname, r in results["suites"].items():
-        lines.append(
-            f"| `{sname}` | {r['n']} | **{100*r['pass1']:.1f}%** | **{100*r['hyb_wmv2']:.1f}%** | "
-            f"{100*r['px_wmv2']:.1f}% | {100*r['oracle']:.1f}% | {r['auroc_hyb']} | {r['auroc_px']} | "
-            f"{r['alu_hits_total']} | {r['elapsed_min']} |"
-        )
-    if "frontier_v2" in results["suites"]:
-        lines.extend(["", "## Frontier-Hard v2 Per-Subfamily Breakdown", "", "| Subfamily | n | pass@1 | wMV2@K | Oracle@K |", "|---|---:|---:|---:|---:|"])
-        for sf, d in results["suites"]["frontier_v2"]["by_subfamily"].items():
-            lines.append(f"| `{sf}` | {d['n']} | **{100*d['pass1']:.1f}%** | **{100*d['hyb_wmv2']:.1f}%** | {100*d['oracle']:.1f}% |")
-
-    with open(out_md, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
+    _flush_reports()
     print(f"[frontier-eval] Saved {out_md} and {out_json}")
 
 
