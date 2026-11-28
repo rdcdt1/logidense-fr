@@ -1,0 +1,7 @@
+bbh: base 60% -> frontier 32.0% (16/50)
+mmlu_pro: base 44% -> frontier 24.0% (12/50)
+math_bench: base 52% -> frontier 2.0% (1/50)
+code_creation: base 60% -> frontier 4.0% (2/50)
+arc: base 82% -> frontier 68.0% (34/50)
+disjunctive: base 100% -> frontier 66.0% (33/50)
+Big-5 overall: base 59.6% -> frontier 26.0% (65/250)

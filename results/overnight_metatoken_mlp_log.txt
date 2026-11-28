@@ -1,0 +1,7 @@
+[2026-11-19 03:43:08] mlp orchestrator started; waiting for training adapter
+[2026-11-19 06:05:08] adapter saved; waiting 30s for GPU release
+[2026-11-19 06:05:38] running bleed/skill eval (MLP-only LoRA variant)
+[2026-11-19 07:15:15] eval exit=0
+[2026-11-19 07:15:15] BLEED BBH cot: 42.0% (21/50)  [base 60%]
+[2026-11-19 07:15:15] SKILL meta-token logic: 100.0% (50/50)
+[2026-11-19 07:15:15] mlp orchestrator done

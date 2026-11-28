@@ -1,0 +1,197 @@
+[2026-11-16 00:21:18] overnight orchestrator started
+[2026-11-16 00:31:19] waiting for PID 25252; adapter records 632/750
+[2026-11-16 00:42:10] overnight orchestrator started
+[2026-11-16 00:52:10] waiting for PID 25252; adapter records 704/750
+[2026-11-16 01:02:10] waiting for PID 25252; adapter records 742/750
+[2026-11-16 01:03:10] PID 25252 exited; adapter records 750/750
+CHECKPOINT
+Traceback (most recent call last):
+  File "C:\Users\Iphone\logidense-fr\analyze_big_paired.py", line 216, in <module>
+    main()
+  File "C:\Users\Iphone\logidense-fr\analyze_big_paired.py", line 208, in main
+    print(summary_line(cp))
+  File "C:\Users\Iphone\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 13: character maps to <undefined>
+[2026-11-16 01:03:12] analysis checkpoint FAILED: line 216, in <module>
+    main()
+  File "C:\Users\Iphone\logidense-fr\analyze_big_paired.py", line 208, in main
+    print(summary_line(cp))
+  File "C:\Users\Iphone\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 13: character maps to <undefined>
+
+[2026-11-16 01:03:12] checkpoint analysis failed; continuing to scale-up anyway
+[2026-11-16 01:03:12] launch adapter scale-up: limit=450 out=results/adapter_big_cot.jsonl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:01<07:09,  1.08s/it]Loading weights:   1%|          | 3/398 [00:01<02:29,  2.65it/s]Loading weights:   1%|1         | 5/398 [00:01<01:27,  4.50it/s]Loading weights:   4%|3         | 14/398 [00:01<00:24, 15.96it/s]Loading weights:   5%|4         | 18/398 [00:01<00:19, 19.19it/s]Loading weights:   6%|6         | 25/398 [00:01<00:13, 26.75it/s]Loading weights:   7%|7         | 29/398 [00:02<00:13, 27.63it/s]Loading weights:   9%|9         | 36/398 [00:02<00:10, 33.95it/s]Loading weights:  10%|#         | 41/398 [00:02<00:10, 35.24it/s]Loading weights:  12%|#1        | 47/398 [00:02<00:08, 39.01it/s]Loading weights:  13%|#3        | 52/398 [00:02<00:08, 38.71it/s]Loading weights:  15%|#4        | 58/398 [00:02<00:08, 42.13it/s]Loading weights:  16%|#5        | 63/398 [00:02<00:08, 41.43it/s]Loading weights:  17%|#7        | 69/398 [00:02<00:07, 43.51it/s]Loading weights:  19%|#8        | 74/398 [00:03<00:07, 42.16it/s]Loading weights:  20%|##        | 80/398 [00:03<00:07, 44.13it/s]Loading weights:  21%|##1       | 85/398 [00:03<00:07, 42.14it/s]Loading weights:  23%|##2       | 91/398 [00:03<00:06, 44.52it/s]Loading weights:  24%|##4       | 96/398 [00:03<00:07, 41.12it/s]Loading weights:  26%|##5       | 102/398 [00:03<00:06, 43.15it/s]Loading weights:  27%|##6       | 107/398 [00:03<00:07, 41.03it/s]Loading weights:  28%|##8       | 113/398 [00:03<00:06, 43.49it/s]Loading weights:  30%|##9       | 118/398 [00:04<00:06, 42.64it/s]Loading weights:  31%|###1      | 124/398 [00:04<00:06, 44.89it/s]Loading weights:  32%|###2      | 129/398 [00:04<00:06, 44.35it/s]Loading weights:  34%|###3      | 135/398 [00:04<00:05, 46.68it/s]Loading weights:  35%|###5      | 140/398 [00:04<00:05, 44.53it/s]Loading weights:  37%|###6      | 146/398 [00:04<00:05, 46.47it/s]Loading weights:  38%|###7      | 151/398 [00:04<00:05, 45.32it/s]Loading weights:  39%|###9      | 157/398 [00:04<00:05, 47.40it/s]Loading weights:  41%|####      | 162/398 [00:05<00:05, 44.97it/s]Loading weights:  42%|####2     | 168/398 [00:05<00:05, 45.02it/s]Loading weights:  43%|####3     | 173/398 [00:05<00:05, 43.04it/s]Loading weights:  45%|####4     | 179/398 [00:05<00:05, 43.58it/s]Loading weights:  46%|####6     | 184/398 [00:05<00:05, 41.51it/s]Loading weights:  47%|####7     | 189/398 [00:05<00:05, 35.56it/s]Loading weights:  48%|####8     | 193/398 [00:06<00:12, 16.53it/s]Loading weights:  49%|####9     | 196/398 [00:06<00:11, 17.98it/s]Loading weights:  51%|#####     | 201/398 [00:06<00:08, 22.77it/s]Loading weights:  52%|#####1    | 205/398 [00:06<00:07, 24.76it/s]Loading weights:  53%|#####3    | 212/398 [00:06<00:05, 31.49it/s]Loading weights:  54%|#####4    | 216/398 [00:07<00:08, 21.46it/s]Loading weights:  56%|#####6    | 223/398 [00:07<00:06, 26.79it/s]Loading weights:  57%|#####7    | 227/398 [00:07<00:06, 27.38it/s]Loading weights:  59%|#####8    | 234/398 [00:07<00:04, 33.10it/s]Loading weights:  60%|#####9    | 238/398 [00:07<00:04, 32.04it/s]Loading weights:  61%|######1   | 243/398 [00:07<00:04, 35.26it/s]Loading weights:  62%|######2   | 247/398 [00:08<00:05, 29.09it/s]Loading weights:  64%|######4   | 256/398 [00:08<00:03, 37.98it/s]Loading weights:  66%|######5   | 261/398 [00:08<00:03, 36.03it/s]Loading weights:  67%|######7   | 267/398 [00:08<00:03, 36.78it/s]Loading weights:  68%|######8   | 271/398 [00:08<00:03, 31.98it/s]Loading weights:  70%|######9   | 278/398 [00:08<00:03, 35.75it/s]Loading weights:  71%|#######   | 282/398 [00:09<00:03, 32.96it/s]Loading weights:  73%|#######2  | 289/398 [00:09<00:02, 36.55it/s]Loading weights:  74%|#######3  | 293/398 [00:09<00:03, 33.41it/s]Loading weights:  75%|#######5  | 300/398 [00:09<00:02, 36.35it/s]Loading weights:  76%|#######6  | 304/398 [00:09<00:02, 33.56it/s]Loading weights:  78%|#######8  | 311/398 [00:09<00:02, 37.59it/s]Loading weights:  79%|#######9  | 315/398 [00:09<00:02, 34.96it/s]Loading weights:  81%|########  | 322/398 [00:10<00:02, 36.27it/s]Loading weights:  82%|########1 | 326/398 [00:10<00:02, 33.82it/s]Loading weights:  84%|########3 | 333/398 [00:10<00:01, 37.60it/s]Loading weights:  85%|########4 | 337/398 [00:10<00:01, 34.86it/s]Loading weights:  86%|########6 | 344/398 [00:10<00:01, 38.87it/s]Loading weights:  87%|########7 | 348/398 [00:10<00:01, 35.40it/s]Loading weights:  89%|########9 | 355/398 [00:11<00:01, 38.89it/s]Loading weights:  90%|######### | 359/398 [00:11<00:01, 36.02it/s]Loading weights:  92%|#########1| 366/398 [00:11<00:00, 38.68it/s]Loading weights:  93%|#########2| 370/398 [00:11<00:00, 35.05it/s]Loading weights:  95%|#########4| 377/398 [00:11<00:00, 37.38it/s]Loading weights:  96%|#########5| 381/398 [00:11<00:00, 33.50it/s]Loading weights:  97%|#########7| 388/398 [00:11<00:00, 36.82it/s]Loading weights:  98%|#########8| 392/398 [00:12<00:00, 33.57it/s]Loading weights: 100%|##########| 398/398 [00:12<00:00, 32.68it/s]
+loaded 1764 items; modes=['cot']; difficulty=standard
+resume: 750 records already done
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[2026-11-16 08:19:56] overnight orchestrator started
+[2026-11-16 08:19:56] PID 25252 exited; adapter records 750/750
+[2026-11-16 08:19:56] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 08:21:56] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 08:23:57] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 08:25:57] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 08:27:57] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 08:29:57] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 08:31:57] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 08:33:57] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 08:35:57] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 08:37:57] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 08:39:57] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 08:41:57] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 08:43:57] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 08:45:57] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 08:47:57] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 08:49:57] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 08:51:57] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 08:53:57] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 08:55:57] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 08:57:57] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 08:59:58] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 09:01:58] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 09:03:58] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 09:05:58] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 09:07:58] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 09:09:58] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 09:11:58] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 09:13:58] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 09:15:58] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 09:17:58] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 09:19:58] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 09:21:58] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 09:23:58] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 09:25:58] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 09:27:58] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 09:29:58] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 09:31:58] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 09:33:59] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 09:35:59] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 09:37:59] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 09:39:59] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 09:41:59] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 09:43:59] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 09:45:59] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 09:47:59] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 09:49:59] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 09:51:59] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 09:53:59] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 09:55:59] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 09:57:59] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 09:59:59] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 10:01:59] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 10:03:59] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 10:05:59] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 10:07:59] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 10:10:00] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 10:12:00] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 10:14:00] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 10:16:00] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 10:18:00] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 10:20:00] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 10:22:00] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 10:24:00] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 10:26:00] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 10:28:00] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 10:30:00] GPU busy (VRAM 7419 MiB still occupied); waiting 120s
+[2026-11-16 10:32:00] GPU busy (VRAM 7416 MiB still occupied); waiting 120s
+[2026-11-16 10:34:00] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 10:36:00] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 10:38:00] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 10:40:00] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 10:42:00] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 10:44:00] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 10:46:01] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 10:48:01] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 10:50:01] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 10:52:01] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 10:54:01] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 10:56:01] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 10:58:01] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 11:00:01] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 11:02:01] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 11:04:01] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 11:06:01] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 11:08:01] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 11:10:01] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 11:12:01] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 11:14:01] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 11:16:02] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 11:18:02] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 11:20:02] GPU busy (VRAM 7414 MiB still occupied); waiting 120s
+[2026-11-16 11:22:02] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 11:24:02] GPU busy (VRAM 7415 MiB still occupied); waiting 120s
+[2026-11-16 11:26:02] GPU busy (VRAM 7417 MiB still occupied); waiting 120s
+[2026-11-16 11:28:02] GPU busy (VRAM 7417 MiB still occupied); waiting 120s
+[2026-11-16 11:30:02] GPU busy (VRAM 7417 MiB still occupied); waiting 120s
+[2026-11-16 11:32:02] GPU busy (VRAM 7417 MiB still occupied); waiting 120s
+[2026-11-16 11:34:02] GPU busy (VRAM 5025 MiB still occupied); waiting 120s
+[2026-11-16 11:36:02] GPU busy (VRAM 5539 MiB still occupied); waiting 120s
+[2026-11-16 11:38:02] GPU busy (VRAM 5539 MiB still occupied); waiting 120s
+[2026-11-16 11:40:02] GPU busy (VRAM 5539 MiB still occupied); waiting 120s
+[2026-11-16 11:42:02] GPU busy (VRAM 5987 MiB still occupied); waiting 120s
+[2026-11-16 11:44:02] GPU busy (VRAM 5987 MiB still occupied); waiting 120s
+[2026-11-16 11:46:02] GPU busy (VRAM 5987 MiB still occupied); waiting 120s
+[2026-11-16 11:48:03] GPU busy (VRAM 5987 MiB still occupied); waiting 120s
+[2026-11-16 11:50:03] GPU busy (VRAM 5987 MiB still occupied); waiting 120s
+[2026-11-16 11:52:03] GPU busy (VRAM 5987 MiB still occupied); waiting 120s
+[2026-11-16 11:54:03] GPU busy (VRAM 5987 MiB still occupied); waiting 120s
+[2026-11-16 11:56:03] GPU busy (VRAM 5987 MiB still occupied); waiting 120s
+[2026-11-16 11:58:03] GPU busy (VRAM 5987 MiB still occupied); waiting 120s
+[2026-11-16 12:00:03] GPU busy (VRAM 5987 MiB still occupied); waiting 120s
+[2026-11-16 12:02:03] GPU busy (VRAM 5987 MiB still occupied); waiting 120s
+[2026-11-16 12:04:03] GPU busy (VRAM 5987 MiB still occupied); waiting 120s
+[2026-11-16 12:06:03] GPU busy (VRAM 5987 MiB still occupied); waiting 120s
+[2026-11-16 12:08:03] GPU busy (VRAM 5987 MiB still occupied); waiting 120s
+[2026-11-16 12:10:03] GPU busy (VRAM 5987 MiB still occupied); waiting 120s
+[2026-11-16 12:12:03] GPU busy (VRAM 5987 MiB still occupied); waiting 120s
+[2026-11-16 12:14:03] GPU busy (VRAM 5987 MiB still occupied); waiting 120s
+[2026-11-16 12:16:03] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:18:03] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:20:03] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:22:04] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:24:04] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:26:04] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:28:04] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:30:04] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:32:04] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:34:04] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:36:04] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:38:04] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:40:04] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:42:04] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:44:04] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:46:04] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:48:04] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:50:04] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:52:05] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:54:05] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:56:05] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 12:58:05] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:00:05] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:02:05] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:04:05] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:06:05] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:08:05] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:10:05] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:12:05] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:14:05] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:16:05] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:18:05] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:20:05] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:22:05] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:24:05] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:26:06] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:28:06] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:30:06] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:32:06] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:34:06] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:36:06] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:38:06] GPU busy (VRAM 7892 MiB still occupied); waiting 120s
+[2026-11-16 13:40:06] GPU busy (VRAM 4557 MiB still occupied); waiting 120s
+[2026-11-16 13:42:06] GPU busy (VRAM 4561 MiB still occupied); waiting 120s

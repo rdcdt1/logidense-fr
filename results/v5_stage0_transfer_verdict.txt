@@ -1,0 +1,4 @@
+bbh: base 76.0% (38/50) -> v5_stage0 28.0% (14/50)  delta -48.0pp  [1186s]
+math_bench: base 30.0% (15/50) -> v5_stage0 12.0% (6/50)  delta -18.0pp  [1005s]
+disjunctive: base 100.0% (50/50) -> v5_stage0 22.0% (11/50)  delta -78.0pp  [1225s]
+Big-5 overall: base 53.0% -> v5_stage0 20.0%  delta -33.0pp (20/100)

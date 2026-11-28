@@ -1,0 +1,5 @@
+LOOP PROBE _probe_smoke (n=3, T_max=2, 81s)
+  arithmetic  n= 1  pass@1   0.0%  loop@2   0.0%  delta  +0.0pp  avg_passes 2.00  spam_abort 0
+  graph       n= 1  pass@1 100.0%  loop@2 100.0%  delta  +0.0pp  avg_passes 1.00  spam_abort 0
+  logic       n= 1  pass@1 100.0%  loop@2 100.0%  delta  +0.0pp  avg_passes 1.00  spam_abort 0
+  OVERALL     n=3  pass@1 66.7%  loop@2 66.7%  delta +0.0pp

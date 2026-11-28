@@ -1,0 +1,478 @@
+"""Unified LogiDense-FR Production Inference Engine (`logidense_infer.py`).
+
+Single clean entrypoint wiring the full verified LogiDense-FR reasoning stack:
+  1. Mode-Gated Symbolic Thinker (`Qwen3-4B` v2/v3 or future `Qwen3.5-4B` LoRA adapter)
+  2. Native Symbolic ALU Co-Processor (`symbolic_alu.py`, zero Z3, zero gold, zero prompt access)
+  3. Inline-KV Feature Extractor (`InlineBatchedExtractor(..., use_alu=...)`, 15.2x faster, zero extra forward)
+  4. Dual-Ensemble Stopper (`StepTx` + `PromptXAttn` Hybrid6 `no-q`) + optional `NeuralListwiseStopper` (v3.5)
+  5. Blind Symbolic Trace Auditor (`audit_symbolic_draft_blind`, 0.00% FPR on valid traces, <0.2 ms)
+  6. Adaptive `GroupConsensusSelector` (blind-audit gated early stopping + greedy-prior `wMV2@4`)
+
+Auto-resolves the strongest available checkpoints (`v3_alu` -> `v2`), supports batch
+and single-prompt inference, and runs offline (`HF_HUB_OFFLINE=1`).
+
+Usage:
+  python -u logidense_infer.py --tiny-smoke
+  python -u logidense_infer.py --prompt "Start with 18, multiply by 7, add 25. What is the final value?"
+  python -u logidense_infer.py --eval-items-json results/alu_ablation/alu_eval_items.json --offline-rescore
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import dataclasses
+import json
+import os
+import re
+import sys
+import time
+from typing import Any
+
+import torch
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+from native_symbolic import SYS_MODE2_HALTING
+from train_halting import load_tiny_smoke_model, resolve_halting_tokens
+from train_native_rlvr import is_degenerate, load_native_model, prompt_string
+
+from stopper_lab.blind_trace_audit import audit_symbolic_draft_blind
+from stopper_lab.listwise_reranker import GroupConsensusSelector, ListwiseRerankerEnsemble
+from stopper_lab.run_post_phase2_enhancements import PromptXAttnEnsemble
+from stopper_lab.stopper_v2 import InlineBatchedExtractor
+from stopper_lab.train_stopper_v2 import StopperV2Ensemble
+
+_ANS_RE = re.compile(r"(?:=>\s*)?ANS:\s*([^\r\n]+)")
+_CHOICE_RE = re.compile(r"\(([A-F])\)")
+
+
+def extract_canonical_answer(text: str) -> tuple[str, str]:
+    """Extract `(display_answer, canonical_ans_key)` purely from draft text (zero gold!)."""
+    raw = text or ""
+    ans = ""
+    for ln in reversed(raw.splitlines()):
+        m = _ANS_RE.search(ln)
+        if m:
+            ans = m.group(1).strip()
+            ans = re.sub(r"\s+(?:QED|FINAL)\b.*$", "", ans).strip()
+            break
+    if not ans:
+        return "", ""
+
+    # Normalize canonical key for consensus clustering
+    mc = _CHOICE_RE.search(ans)
+    if mc:
+        return ans, f"({mc.group(1)})"
+    up = ans.upper().strip()
+    if up in ("TRUE", "YES"):
+        return ans, "TRUE"
+    if up in ("FALSE", "NO"):
+        return ans, "FALSE"
+    m_num = re.fullmatch(r"-?\d+(?:\.\d+)?", ans.strip())
+    if m_num:
+        return ans, ans.strip()
+    return ans, re.sub(r"\s+", " ", ans.strip()).lower()
+
+
+def resolve_best_adapter(explicit: str | None = None) -> str:
+    if explicit:
+        return explicit
+    candidates = [
+        os.path.join(ROOT, "adapters", "native_mg_halt_v3", "final"),
+        os.path.join(ROOT, "adapters", "native_mg_halt_v3", "round3"),
+        os.path.join(ROOT, "adapters", "native_mg_halt_v3", "round2"),
+        os.path.join(ROOT, "adapters", "native_mg_halt_v3", "round1"),
+        os.path.join(ROOT, "adapters", "native_mg_halt_v2", "round2"),
+        os.path.join(ROOT, "adapters", "native_mg_halt_v2", "final"),
+        os.path.join(ROOT, "adapters", "native_mg_halt_local_v1", "final"),
+    ]
+    for c in candidates:
+        if os.path.exists(os.path.join(c, "adapter_config.json")):
+            return c
+    raise FileNotFoundError("No valid Thinker LoRA adapter found under adapters/")
+
+
+def resolve_best_stoppers(
+    step_ckpt: str | None = None,
+    px_ckpt: str | None = None,
+    listwise_ckpt: str | None = None,
+) -> dict[str, Any]:
+    """Auto-resolve Stopper v3 ALU checkpoints if present, else fall back to Stopper v2."""
+    v3_dir = os.path.join(ROOT, "stopper_lab", "outputs", "v3_alu")
+    v2_dir = os.path.join(ROOT, "stopper_lab", "outputs", "v2")
+    v35_dir = os.path.join(ROOT, "stopper_lab", "outputs", "v35_listwise")
+
+    if step_ckpt is None:
+        for p in (os.path.join(v3_dir, "stopper_v3_step_ensemble.pt"), os.path.join(v2_dir, "stopper_v2_ensemble.pt")):
+            if os.path.exists(p):
+                step_ckpt = p
+                break
+    if px_ckpt is None:
+        for p in (os.path.join(v3_dir, "stopper_v3_prompt_xattn.pt"), os.path.join(v2_dir, "stopper_v2_prompt_xattn.pt")):
+            if os.path.exists(p):
+                px_ckpt = p
+                break
+    if listwise_ckpt is None:
+        # Opt-in only: empirically on v2 cal (n=47), Hybrid6 (0.8912 AUROC / 0.7097 Pair)
+        # outperformed from-scratch 1.06M Listwise (0.8376 / 0.6613). Pass --listwise-ckpt
+        # explicitly once a larger dataset or frozen-backbone late head wins on cal!
+        listwise_ckpt = None
+
+    alpha_px = 0.50
+    tau_stop = 0.80
+    meta_v3 = os.path.join(v3_dir, "stopper_v3_hybrid_meta.json")
+    if step_ckpt and "v3_alu" in step_ckpt and os.path.exists(meta_v3):
+        try:
+            meta = json.load(open(meta_v3, encoding="utf-8"))
+            alpha_px = float(meta.get("alpha_px", alpha_px))
+            tau_stop = float(meta.get("tau_stop_hyb", tau_stop))
+        except Exception:
+            pass
+
+    return {
+        "step_ckpt": step_ckpt,
+        "px_ckpt": px_ckpt,
+        "listwise_ckpt": listwise_ckpt,
+        "alpha_px": alpha_px,
+        "tau_stop": tau_stop,
+    }
+
+
+@dataclasses.dataclass
+class LogiDenseConfig:
+    base_model: str = "Qwen/Qwen3-4B-Instruct-2507"
+    adapter_dir: str | None = None
+    step_stopper_ckpt: str | None = None
+    px_stopper_ckpt: str | None = None
+    listwise_stopper_ckpt: str | None = None
+    K: int = 4
+    temp: float = 0.60
+    tau_stop: float | None = None
+    alpha_px: float | None = None
+    alpha_listwise: float = 0.0
+    gamma: float = 2.0
+    greedy_prior: float = 1.0
+    soft_viol_decay: float = 0.55
+    use_alu: bool = True
+    use_blind_audit: bool = True
+    use_graph_min_tiebreak: bool = True
+    max_new_tokens: int = 384
+    rollout_bs: int = 8
+    load_in_4bit: bool = True
+    offline: bool = True
+    tiny_smoke: bool = False
+    cpu_only: bool = False
+
+
+class LogiDenseEngine:
+    """End-to-end Mode-Gated Symbolic Thinker + Native ALU + Inline Stopper + Adaptive wMV2."""
+
+    def __init__(self, cfg: LogiDenseConfig):
+        self.cfg = cfg
+        if cfg.offline:
+            os.environ["HF_HUB_OFFLINE"] = "1"
+        if cfg.cpu_only or cfg.tiny_smoke:
+            os.environ["CUDA_VISIBLE_DEVICES"] = ""
+
+        if cfg.tiny_smoke:
+            self.device = torch.device("cpu")
+            self.model, self.tok = load_tiny_smoke_model(
+                os.path.join(ROOT, "adapters", "native_mg_v2_final"), lora_r=4
+            )
+            self.resolved_adapter = "tiny_smoke"
+            self.step_ens = None
+            self.px_ens = None
+            self.lw_ens = None
+            self.alpha_px = 0.50 if cfg.alpha_px is None else cfg.alpha_px
+            self.tau_stop = 0.80 if cfg.tau_stop is None else cfg.tau_stop
+        else:
+            self.resolved_adapter = resolve_best_adapter(cfg.adapter_dir)
+            self.model, self.tok = load_native_model(
+                cfg.base_model,
+                adapter_dir=self.resolved_adapter,
+                lora_r=16,
+                load_in_4bit=cfg.load_in_4bit,
+            )
+            self.device = next(self.model.parameters()).device
+            st_info = resolve_best_stoppers(
+                cfg.step_stopper_ckpt, cfg.px_stopper_ckpt, cfg.listwise_stopper_ckpt
+            )
+            self.alpha_px = float(st_info["alpha_px"] if cfg.alpha_px is None else cfg.alpha_px)
+            self.tau_stop = float(st_info["tau_stop"] if cfg.tau_stop is None else cfg.tau_stop)
+            self.step_ens = StopperV2Ensemble(st_info["step_ckpt"], device=self.device) if st_info["step_ckpt"] else None
+            self.px_ens = PromptXAttnEnsemble(st_info["px_ckpt"], device=self.device) if st_info["px_ckpt"] else None
+            self.lw_ens = (
+                ListwiseRerankerEnsemble(st_info["listwise_ckpt"], device=self.device)
+                if st_info["listwise_ckpt"]
+                else None
+            )
+
+        self.model.eval()
+        self.htoks = resolve_halting_tokens(self.tok)
+        self.extractor = InlineBatchedExtractor(self.model, self.tok)
+        self.selector = GroupConsensusSelector(
+            tau_stop=self.tau_stop,
+            gamma=cfg.gamma,
+            greedy_prior=cfg.greedy_prior,
+            soft_viol_decay=cfg.soft_viol_decay,
+            use_blind_audit=cfg.use_blind_audit,
+            use_graph_min_tiebreak=cfg.use_graph_min_tiebreak,
+        )
+
+    def _format_prompt(self, user_prompt: str) -> str:
+        msgs = [
+            {"role": "system", "content": SYS_MODE2_HALTING},
+            {"role": "user", "content": user_prompt},
+        ]
+        return prompt_string(self.tok, msgs)
+
+    def _score_single(self, feats: dict[str, Any], family: str, h1_q: float, degen: bool) -> dict[str, float]:
+        if degen:
+            return {"p_step_noq": 0.0, "p_px_noq": 0.0, "p_hyb_noq": 0.0}
+        if self.step_ens is None and self.px_ens is None:
+            return {"p_step_noq": 0.5, "p_px_noq": 0.5, "p_hyb_noq": 0.5}
+        s = self.step_ens.score_feats(feats, family, h1_q, feats["prompt_h"])["p_ans_noq"] if self.step_ens else 0.5
+        p = self.px_ens.score_feats(feats, family, h1_q)["p_ans_noq"] if self.px_ens else s
+        h = self.alpha_px * p + (1.0 - self.alpha_px) * s
+        return {
+            "p_step_noq": round(float(s), 5),
+            "p_px_noq": round(float(p), 5),
+            "p_hyb_noq": round(float(h), 5),
+        }
+
+    @torch.no_grad()
+    def solve_batch(
+        self,
+        prompts: list[str],
+        families: list[str] | None = None,
+        caps: list[int] | None = None,
+    ) -> list[dict[str, Any]]:
+        """Solve a batch of reasoning prompts with Adaptive Inline-KV + ALU + Stopper + wMV2."""
+        t0 = time.time()
+        n = len(prompts)
+        if n == 0:
+            return []
+        fams = families if families is not None else ["other"] * n
+        cap_list = caps if caps is not None else [self.cfg.max_new_tokens] * n
+        p_strs = [self._format_prompt(p) for p in prompts]
+
+        # ---- Pass 1: Greedy R1 (Inline-KV + Native Symbolic ALU) ----
+        bs = max(1, self.cfg.rollout_bs)
+        order = sorted(range(n), key=lambda i: len(p_strs[i]))
+        r1_items: list[dict[str, Any] | None] = [None] * n
+        cached_ph: list[torch.Tensor | None] = [None] * n
+        cand_feats: list[list[dict[str, Any]]] = [[] for _ in range(n)]
+        cand_alu_hits: list[list[int]] = [[] for _ in range(n)]
+        retry_jobs: list[tuple[int, int]] = []
+
+        for bi in range(0, n, bs):
+            idxs = order[bi : bi + bs]
+            res_b = self.extractor.generate_fresh_batch_with_features(
+                [p_strs[i] for i in idxs],
+                [prompts[i] for i in idxs],
+                [cap_list[i] for i in idxs],
+                self.htoks,
+                temp=0.0,
+                use_alu=self.cfg.use_alu,
+            )
+            for idx, r in zip(idxs, res_b):
+                cached_ph[idx] = r["feats"]["prompt_h"]
+                degen = bool(is_degenerate(r["raw_text"]))
+                sc = self._score_single(r["feats"], fams[idx], r["h1_q_t"], degen)
+                disp_ans, ans_key = extract_canonical_answer(r["clean_draft"])
+                early_stop, aud = self.selector.should_early_stop(sc["p_hyb_noq"], r["clean_draft"])
+                cand0 = {
+                    "k": 1,
+                    **sc,
+                    "p_final": sc["p_hyb_noq"],
+                    "h1_q": round(float(r["h1_q_t"]), 5),
+                    "alu_hits": int(r.get("alu_hits", 0)),
+                    "n_gen_toks": int(r["n_gen_toks"]),
+                    "answer": disp_ans,
+                    "ans_key": ans_key,
+                    "clean_draft": r["clean_draft"],
+                    "raw_text": r["raw_text"],
+                    "audit": aud,
+                }
+                r1_items[idx] = {
+                    "early_stopped": bool(early_stop or self.cfg.K <= 1),
+                    "candidates": [cand0],
+                }
+                cand_feats[idx].append(r["feats"])
+                cand_alu_hits[idx].append(int(r.get("alu_hits", 0)))
+                if (not early_stop) and self.cfg.K > 1:
+                    for k in range(2, self.cfg.K + 1):
+                        retry_jobs.append((idx, k))
+
+        # ---- Pass 2: K-1 Fresh-KV Samples ONLY for non-halted prompts ----
+        if retry_jobs:
+            for bi in range(0, len(retry_jobs), bs):
+                chunk = retry_jobs[bi : bi + bs]
+                res_b = self.extractor.generate_fresh_batch_with_features(
+                    [p_strs[i] for i, _ in chunk],
+                    [prompts[i] for i, _ in chunk],
+                    [cap_list[i] for i, _ in chunk],
+                    self.htoks,
+                    temp=self.cfg.temp,
+                    cached_prompt_h=[cached_ph[i] for i, _ in chunk],
+                    use_alu=self.cfg.use_alu,
+                )
+                for (idx, k), r in zip(chunk, res_b):
+                    degen = bool(is_degenerate(r["raw_text"]))
+                    sc = self._score_single(r["feats"], fams[idx], r["h1_q_t"], degen)
+                    disp_ans, ans_key = extract_canonical_answer(r["clean_draft"])
+                    aud = audit_symbolic_draft_blind(r["clean_draft"]) if self.cfg.use_blind_audit else {"n_violations": 0, "hard_fail": 0, "soft_violations": 0, "violations": []}
+                    assert r1_items[idx] is not None
+                    r1_items[idx]["candidates"].append({
+                        "k": k,
+                        **sc,
+                        "p_final": sc["p_hyb_noq"],
+                        "h1_q": round(float(r["h1_q_t"]), 5),
+                        "alu_hits": int(r.get("alu_hits", 0)),
+                        "n_gen_toks": int(r["n_gen_toks"]),
+                        "answer": disp_ans,
+                        "ans_key": ans_key,
+                        "clean_draft": r["clean_draft"],
+                        "raw_text": r["raw_text"],
+                        "audit": aud,
+                    })
+                    cand_feats[idx].append(r["feats"])
+                    cand_alu_hits[idx].append(int(r.get("alu_hits", 0)))
+
+        # ---- Pass 3: Optional Listwise Cross-Candidate Reranking + GroupConsensusSelector ----
+        total_ms = 1000.0 * (time.time() - t0)
+        outputs: list[dict[str, Any]] = []
+        for idx in range(n):
+            item = r1_items[idx]
+            assert item is not None
+            cands = item["candidates"]
+            if self.lw_ens is not None and len(cands) > 1:
+                lw_scores = self.lw_ens.score_candidate_group(cand_feats[idx], cand_alu_hits[idx])
+                a_lw = float(self.cfg.alpha_listwise)
+                for c, lws in zip(cands, lw_scores):
+                    c["p_lw_ans"] = lws["p_lw_ans"]
+                    c["p_final"] = round((1.0 - a_lw) * float(c["p_hyb_noq"]) + a_lw * float(lws["p_lw_ans"]), 5)
+
+            chosen, sel_meta = self.selector.select(cands, score_key="p_final")
+            outputs.append({
+                "answer": chosen["answer"],
+                "ans_key": chosen["ans_key"],
+                "clean_draft": chosen["clean_draft"],
+                "raw_text": chosen["raw_text"],
+                "confidence": chosen["p_final"],
+                "early_stopped": item["early_stopped"],
+                "n_drafts_used": len(cands),
+                "total_alu_hits": sum(int(c["alu_hits"]) for c in cands),
+                "audit": chosen["audit"],
+                "selection_meta": sel_meta,
+                "candidates": [
+                    {k: v for k, v in c.items() if k not in ("raw_text",)}
+                    for c in cands
+                ],
+                "avg_latency_ms": round(total_ms / n, 1),
+            })
+        return outputs
+
+    def solve(self, prompt: str, family: str = "other", max_new_tokens: int | None = None) -> dict[str, Any]:
+        caps = [max_new_tokens] if max_new_tokens is not None else None
+        return self.solve_batch([prompt], families=[family], caps=caps)[0]
+
+
+def offline_rescore_eval_items(path: str) -> dict[str, Any]:
+    """Evaluate `GroupConsensusSelector` offline on any saved `eval_items*.json` (CPU, 0 GPU)."""
+    items = json.load(open(path, encoding="utf-8"))
+    selector = GroupConsensusSelector()
+    slices = {
+        "disjoint_140": [x for x in items if not x.get("in_stopper_v1_val", False)],
+        "disjoint_he_80": [
+            x for x in items if (not x.get("in_stopper_v1_val", False)) and x.get("difficulty") in ("hard", "extreme")
+        ],
+        "full_200": items,
+    }
+    report: dict[str, Any] = {}
+    for sname, sub in slices.items():
+        if not sub:
+            continue
+        p1 = base_ok = v35_ok = base_c2w = v35_c2w = v35_val = orc = 0
+        rescued_early_stops = 0
+        for it in sub:
+            cands = it["candidates"]
+            c0 = cands[0]
+            b0 = bool(c0["grade"]["ans_correct"])
+            p1 += int(b0)
+            orc += int(any(bool(c["grade"]["ans_correct"]) for c in cands))
+            # Baseline wMV2 (auto-detect v3 `p_hyb3` -> v2 `p_hyb_noq` -> `p_ans_v2_noq`)
+            score_k = "p_hyb3" if "p_hyb3" in c0 else ("p_hyb_noq" if "p_hyb_noq" in c0 else "p_ans_v2_noq")
+            # Check if blind audit would have prevented a false early stop (only when clean_draft is recorded!)
+            if len(cands) == 1 and not b0 and c0.get("clean_draft"):
+                es, _ = selector.should_early_stop(float(c0.get(score_k, 0.5)), c0["clean_draft"])
+                if not es:
+                    rescued_early_stops += 1
+            by_k: dict[str, float] = collections.defaultdict(float)
+            for c in cands:
+                ak = c["grade"]["ans_key"]
+                if ak:
+                    by_k[ak] += max(1e-4, float(c.get(score_k, 0.5))) ** 2.0
+            if by_k:
+                bk = max(by_k.items(), key=lambda kv: kv[1])[0]
+                ch_b = max([c for c in cands if c["grade"]["ans_key"] == bk], key=lambda x: float(x.get(score_k, 0.5)))
+            else:
+                ch_b = c0
+            bb = bool(ch_b["grade"]["ans_correct"])
+            base_ok += int(bb)
+            base_c2w += int(b0 and not bb)
+
+            ch_v, _ = selector.select(cands, score_key=score_k)
+            bv = bool(ch_v["grade"]["ans_correct"])
+            v35_ok += int(bv)
+            v35_val += int(bool(ch_v["grade"]["process_valid"]))
+            v35_c2w += int(b0 and not bv)
+
+        n = len(sub)
+        report[sname] = {
+            "n": n,
+            "pass1": round(p1 / n, 4),
+            "base_wmv2": round(base_ok / n, 4),
+            "v35_selector": round(v35_ok / n, 4),
+            "v35_valid": round(v35_val / n, 4),
+            "oracle": round(orc / n, 4),
+            "base_c2w": base_c2w,
+            "v35_c2w": v35_c2w,
+            "false_early_stops_vetoed_by_audit": rescued_early_stops,
+        }
+    print(json.dumps(report, indent=2))
+    return report
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Unified LogiDense-FR Inference Engine")
+    ap.add_argument("--prompt", default=None)
+    ap.add_argument("--adapter", default=None)
+    ap.add_argument("--K", type=int, default=4)
+    ap.add_argument("--no-alu", action="store_true")
+    ap.add_argument("--tiny-smoke", action="store_true")
+    ap.add_argument("--offline-rescore", default=None, help="Path to eval_items JSON to rescore with GroupConsensusSelector on CPU")
+    args = ap.parse_args()
+
+    if args.offline_rescore:
+        offline_rescore_eval_items(args.offline_rescore)
+        return
+
+    cfg = LogiDenseConfig(
+        adapter_dir=args.adapter,
+        K=2 if args.tiny_smoke else args.K,
+        use_alu=not args.no_alu,
+        max_new_tokens=32 if args.tiny_smoke else 384,
+        tiny_smoke=args.tiny_smoke,
+        cpu_only=args.tiny_smoke,
+    )
+    engine = LogiDenseEngine(cfg)
+    prompt = args.prompt or "Start with 18, multiply by 7, then add 25. What is the final value?"
+    res = engine.solve(prompt)
+    print(json.dumps({k: v for k, v in res.items() if k != "raw_text"}, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

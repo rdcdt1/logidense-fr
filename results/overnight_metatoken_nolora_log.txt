@@ -1,0 +1,7 @@
+[2026-11-19 01:42:13] nolora orchestrator started; waiting for training adapter
+[2026-11-19 03:13:13] adapter saved; waiting 30s for GPU release
+[2026-11-19 03:13:43] running bleed/skill eval (zero-LoRA variant)
+[2026-11-19 03:40:55] eval exit=0
+[2026-11-19 03:40:55] BLEED BBH cot: 62.0% (31/50)  [base 60%]
+[2026-11-19 03:40:55] SKILL meta-token logic: 0.0% (0/50)
+[2026-11-19 03:40:55] nolora orchestrator done

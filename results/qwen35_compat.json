@@ -1,0 +1,125 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "checks": {
+    "load_4bit_lora": {
+      "ok": true,
+      "model_type": "qwen3_5_text",
+      "base_class": "Qwen3_5ForCausalLM",
+      "has_model_layers": true,
+      "has_language_model": false,
+      "hidden_size": 2560,
+      "num_hidden_layers": 32,
+      "vocab_size": 248077,
+      "layer_types_summary": {
+        "full_attention": 8,
+        "linear_attention": 24
+      },
+      "trainable_params_m": 32.46,
+      "vram": {
+        "alloc_mib": 3099.4,
+        "reserved_mib": 3228.0,
+        "peak_mib": 3099.6
+      }
+    },
+    "resolve_halting_tokens": {
+      "ok": true,
+      "htoks": {
+        "final_sp": 64697,
+        "final_raw": 95429,
+        "true_sp": 7957,
+        "contra_0": 11237,
+        "contra_ids": [
+          11237,
+          32,
+          25
+        ],
+        "check_ids": [
+          33371,
+          25
+        ],
+        "check_last": 25,
+        "step_ids": [
+          48694,
+          25
+        ],
+        "nl_ids": [
+          198
+        ],
+        "eos": 248046,
+        "pad": 248044
+      }
+    },
+    "hooks_and_native_cache": {
+      "ok": true,
+      "tap_layers": [
+        15,
+        20,
+        26,
+        31
+      ],
+      "hook_shapes": {
+        "L15": [
+          1,
+          141,
+          2560
+        ],
+        "L20": [
+          1,
+          141,
+          2560
+        ],
+        "L26": [
+          1,
+          141,
+          2560
+        ],
+        "L31": [
+          1,
+          141,
+          2560
+        ],
+        "norm": [
+          1,
+          141,
+          2560
+        ]
+      },
+      "native_cache_class": "Qwen3_5DynamicCache",
+      "native_cache_has_batch_select_indices": false,
+      "native_cache_has_crop": false,
+      "lm_attr_path": "base.model",
+      "vram": {
+        "alloc_mib": 3108.2,
+        "reserved_mib": 3288.0,
+        "peak_mib": 3217.5
+      }
+    },
+    "prealloc_dynamic_cache": {
+      "ok": false,
+      "error": "'DynamicCache' object has no attribute 'has_previous_state'",
+      "action_for_monday": "Use native Qwen3_5DynamicCache (pass past_key_values=None on prefill) instead of _PreallocDynamicLayer for hybrid Gated DeltaNet layers!"
+    },
+    "chunked_rlvr_backward": {
+      "ok": true,
+      "seq_len": 512,
+      "loss_step_sec": 3.49,
+      "vram": {
+        "alloc_mib": 3116.3,
+        "reserved_mib": 3204.0,
+        "peak_mib": 3651.2
+      }
+    },
+    "alu_and_generate": {
+      "ok": true,
+      "alu_injection": " 19",
+      "continuation_preview": "\nSTEP: z := y * 3 = 57\nCHAIN: 12 + 7 = 19; 19 * ",
+      "vram": {
+        "alloc_mib": 3116.3,
+        "reserved_mib": 3328.0,
+        "peak_mib": 3651.2
+      }
+    }
+  },
+  "notes": [],
+  "elapsed_sec": 37.0
+}

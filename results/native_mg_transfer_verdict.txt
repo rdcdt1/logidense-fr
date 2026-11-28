@@ -1,0 +1,7 @@
+bbh: base 76.0% (38/50) -> native_mg 92.0% (46/50)  delta +16.0pp  [1182s]
+mmlu_pro: base 58.0% (29/50) -> native_mg 58.0% (29/50)  delta +0.0pp  [1242s]
+math_bench: base 30.0% (15/50) -> native_mg 32.0% (16/50)  delta +2.0pp  [1722s]
+code_creation: base 80.0% (40/50) -> native_mg 92.0% (46/50)  delta +12.0pp  [1127s]
+arc: base 94.0% (47/50) -> native_mg 90.0% (45/50)  delta -4.0pp  [698s]
+disjunctive: base 100.0% (50/50) -> native_mg 100.0% (50/50)  delta +0.0pp  [508s]
+Big-5 overall: base 67.6% -> native_mg 72.8%  delta +5.2pp (182/250)

@@ -1,0 +1,18 @@
+{
+  "tag": "wsl-rollback-check",
+  "mode": "unsloth",
+  "max_len": 2048,
+  "steps": 2,
+  "step_deltas_s": [
+    7.19
+  ],
+  "median_step_s": 7.19,
+  "mean_step_s": 7.19,
+  "load_s": 18.5,
+  "train_wall_s": 31.3,
+  "peak_vram_gb": 3.42,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.17.0",
+  "bitsandbytes": "0.50.2",
+  "unsloth": "2026.11.5"
+}

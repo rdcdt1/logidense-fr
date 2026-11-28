@@ -1,0 +1,8 @@
+LOOP PROBE loop_probe_fix_v2final (n=60, T_max=4, 4521s)
+  arithmetic  n=10  pass@1  50.0%  loop@4  50.0%  delta  +0.0pp  avg_passes 3.10  spam_abort 0
+  disjunctive n=10  pass@1 100.0%  loop@4 100.0%  delta  +0.0pp  avg_passes 1.70  spam_abort 0
+  graph       n=10  pass@1  70.0%  loop@4  70.0%  delta  +0.0pp  avg_passes 1.10  spam_abort 0
+  logic       n=10  pass@1  90.0%  loop@4  90.0%  delta  +0.0pp  avg_passes 1.10  spam_abort 0
+  ordering    n=10  pass@1  50.0%  loop@4  60.0%  delta +10.0pp  avg_passes 3.30  spam_abort 0
+  set         n=10  pass@1  60.0%  loop@4  60.0%  delta  +0.0pp  avg_passes 2.80  spam_abort 0
+  OVERALL     n=60  pass@1 70.0%  loop@4 71.7%  delta +1.7pp

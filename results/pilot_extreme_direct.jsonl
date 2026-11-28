@@ -1,0 +1,30 @@
+{"id": "logicmc-0-0", "category": "logic", "mode": "direct", "gold": "C", "pred": "We are given a chain of relationships between various terms. The question is:\n\n**", "correct": false}
+{"id": "logicmc-0-1", "category": "logic", "mode": "direct", "gold": "A", "pred": "We are given a chain of relationships between various entities. The question is:\n\n**", "correct": false}
+{"id": "logicmc-0-2", "category": "logic", "mode": "direct", "gold": "B", "pred": "We are given a chain of facts about relationships between various entities. The question is", "correct": false}
+{"id": "logicmc-0-3", "category": "logic", "mode": "direct", "gold": "D", "pred": "We are given a series of facts about relationships between different entities, and we are", "correct": false}
+{"id": "logicmc-0-4", "category": "logic", "mode": "direct", "gold": "D", "pred": "D", "correct": true}
+{"id": "logicmc-0-5", "category": "logic", "mode": "direct", "gold": "B", "pred": "We are given a chain of relationships between various entities, and we are asked:\n\n", "correct": false}
+{"id": "logicmc-0-6", "category": "logic", "mode": "direct", "gold": "E", "pred": "We are given a chain of relationships between various entities. The question is:\n\n**", "correct": false}
+{"id": "logicmc-0-7", "category": "logic", "mode": "direct", "gold": "E", "pred": "We are given a series of logical relationships between various entities, and we are asked", "correct": false}
+{"id": "logicmc-0-8", "category": "logic", "mode": "direct", "gold": "F", "pred": "We are given a chain of relationships between various entities. The question is:\n\n**", "correct": false}
+{"id": "logicmc-0-9", "category": "logic", "mode": "direct", "gold": "D", "pred": "We are given a chain of relationships between various entities, and we are asked:\n\n", "correct": false}
+{"id": "logicmc-0-10", "category": "logic", "mode": "direct", "gold": "C", "pred": "We are given a chain of relationships between various entities, and we are asked:\n\n", "correct": false}
+{"id": "logicmc-0-11", "category": "logic", "mode": "direct", "gold": "D", "pred": "C", "correct": false}
+{"id": "logicmc-0-12", "category": "logic", "mode": "direct", "gold": "E", "pred": "We are given a chain of relationships and asked:  \n**Every droshaus", "correct": false}
+{"id": "logicmc-0-13", "category": "logic", "mode": "direct", "gold": "A", "pred": "We are given a series of facts about relationships between different entities, and we are", "correct": false}
+{"id": "logicmc-0-14", "category": "logic", "mode": "direct", "gold": "F", "pred": "We are given a chain of relationships between various entities, and we are asked:\n\n", "correct": false}
+{"id": "logicmc-0-15", "category": "logic", "mode": "direct", "gold": "C", "pred": "C", "correct": true}
+{"id": "logicmc-0-16", "category": "logic", "mode": "direct", "gold": "F", "pred": "We are given a chain of relationships between various entities, and we are asked:\n\n", "correct": false}
+{"id": "logicmc-0-17", "category": "logic", "mode": "direct", "gold": "F", "pred": "We are given a series of facts about relationships between different entities, and we are", "correct": false}
+{"id": "logicmc-0-18", "category": "logic", "mode": "direct", "gold": "E", "pred": "We are given a chain of logical relationships between various entities, and we are asked", "correct": false}
+{"id": "logicmc-0-19", "category": "logic", "mode": "direct", "gold": "E", "pred": "We are given a chain of relationships between various entities, and we are asked:\n\n", "correct": false}
+{"id": "logicmc-0-20", "category": "logic", "mode": "direct", "gold": "D", "pred": "We are given a chain of relationships between various entities, and we are asked:\n\n", "correct": false}
+{"id": "logicmc-0-21", "category": "logic", "mode": "direct", "gold": "A", "pred": "We are given a chain of logical relationships between various entities, and we are asked", "correct": false}
+{"id": "logicmc-0-22", "category": "logic", "mode": "direct", "gold": "F", "pred": "F", "correct": true}
+{"id": "logicmc-0-23", "category": "logic", "mode": "direct", "gold": "D", "pred": "We are given a chain of relationships between various entities, and we are asked:\n\n", "correct": false}
+{"id": "logicmc-0-24", "category": "logic", "mode": "direct", "gold": "A", "pred": "D", "correct": false}
+{"id": "logicmc-0-25", "category": "logic", "mode": "direct", "gold": "A", "pred": "We are given a chain of relationships between various entities, and we are asked:\n\n", "correct": false}
+{"id": "logicmc-0-26", "category": "logic", "mode": "direct", "gold": "E", "pred": "We are given a chain of relationships between various entities, and we are asked:\n\n", "correct": false}
+{"id": "logicmc-0-27", "category": "logic", "mode": "direct", "gold": "D", "pred": "We are given a series of logical relationships between various entities, and we are asked", "correct": false}
+{"id": "logicmc-0-28", "category": "logic", "mode": "direct", "gold": "D", "pred": "We are given a chain of relationships between various entities, and we are asked:\n\n", "correct": false}
+{"id": "logicmc-0-29", "category": "logic", "mode": "direct", "gold": "A", "pred": "We are given a chain of relationships between various entities, and we are asked:\n\n", "correct": false}

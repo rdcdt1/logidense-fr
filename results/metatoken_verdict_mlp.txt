@@ -1,0 +1,2 @@
+BLEED BBH cot: 42.0% (21/50)  [base 60%]
+SKILL meta-token logic: 100.0% (50/50)

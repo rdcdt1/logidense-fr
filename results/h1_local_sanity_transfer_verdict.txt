@@ -1,0 +1,4 @@
+bbh: base 76.0% (38/50) -> h1_local_sanity 78.0% (39/50)  delta +2.0pp  [1490s]
+math_bench: base 30.0% (15/50) -> h1_local_sanity 42.0% (21/50)  delta +12.0pp  [1788s]
+code_creation: base 80.0% (40/50) -> h1_local_sanity 88.0% (44/50)  delta +8.0pp  [1184s]
+Big-5 overall: base 62.0% -> h1_local_sanity 69.3%  delta +7.3pp (104/150)

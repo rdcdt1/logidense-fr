@@ -1,0 +1,183 @@
+{
+  "label": "Track-1 Verification Dry-Run",
+  "items_path": "results/alu_ablation/alu_eval_items.json",
+  "elapsed_sec": 43.8,
+  "auroc_breakdown": {
+    "disjoint_all": {
+      "n": 140,
+      "pos_rate": 0.8,
+      "step_noq": 0.7264,
+      "px_noq": 0.7417,
+      "hyb_noq": 0.7363,
+      "h1_q": 0.6853
+    },
+    "disjoint_alu_hits>0": {
+      "n": 50,
+      "pos_rate": 0.9,
+      "step_noq": 0.3644,
+      "px_noq": 0.3244,
+      "hyb_noq": 0.3689,
+      "h1_q": 0.4844
+    },
+    "disjoint_alu_hits==0": {
+      "n": 90,
+      "pos_rate": 0.7444,
+      "step_noq": 0.8689,
+      "px_noq": 0.8715,
+      "hyb_noq": 0.8702,
+      "h1_q": 0.7278
+    },
+    "full_ordering": {
+      "n": 33,
+      "pos_rate": 0.4545,
+      "step_noq": 0.9074,
+      "px_noq": 0.8889,
+      "hyb_noq": 0.9111,
+      "h1_q": 0.5815
+    },
+    "full_graph": {
+      "n": 33,
+      "pos_rate": 0.6061,
+      "step_noq": 0.7231,
+      "px_noq": 0.7269,
+      "hyb_noq": 0.7192,
+      "h1_q": 0.5462
+    },
+    "full_disjunctive": {
+      "n": 33,
+      "pos_rate": 0.8485,
+      "step_noq": 0.7857,
+      "px_noq": 0.7714,
+      "hyb_noq": 0.7786,
+      "h1_q": 0.6536
+    },
+    "full_k4_all_cands_flat": {
+      "n": 338,
+      "pos_rate": 0.7367,
+      "step_noq": 0.7003,
+      "px_noq": 0.7311,
+      "hyb_noq": 0.7181,
+      "h1_q": 0.6739
+    }
+  },
+  "n_r1_failures": 39,
+  "n_non_oracle_full": 20,
+  "n_non_oracle_disjoint": 15,
+  "n_rerank_misses_disjoint": 8,
+  "non_oracle_by_subfam": {
+    "disjunctive_case": 4,
+    "ordering_rank": 8,
+    "graph_weighted_path": 5,
+    "graph_topo_pos": 2,
+    "graph_shortest_path": 1
+  },
+  "blind_audit": {
+    "n": 200,
+    "tp_wrong_caught": 29,
+    "fn_wrong_missed": 10,
+    "fp_ok_flagged": 4,
+    "tn_ok_clean": 157,
+    "recall_on_r1_fail": 0.7436,
+    "precision": 0.8788,
+    "valid_fpr": 0.0,
+    "valid_fp_count": 0,
+    "valid_total": 131,
+    "top_wrong_violations": {
+      "missing_ans": 14,
+      "rank_arith_err": 10,
+      "rank_dup_val": 9,
+      "rank_chain_contradiction": 7,
+      "degenerate_loop": 4,
+      "bfs_suboptimal_vs_own_trace": 3,
+      "pos_mismatch": 3,
+      "wsp_suboptimal_vs_own_trace": 2,
+      "disj_all_cases_reach_rokeb504004_but_ans_false": 1,
+      "topo_step_overflow": 1,
+      "topo_duplicate_step_entity": 1
+    }
+  },
+  "v35_selector_rescore": {
+    "disjoint_140": {
+      "n": 140,
+      "pass1": 0.8,
+      "base_wmv2": 0.8357,
+      "v35_selector": 0.8429,
+      "v35_valid": 0.65,
+      "oracle": 0.8929,
+      "base_c2w": 2,
+      "v35_c2w": 1,
+      "false_early_stops_vetoed_by_audit": 1
+    },
+    "disjoint_he_80": {
+      "n": 80,
+      "pass1": 0.7875,
+      "base_wmv2": 0.825,
+      "v35_selector": 0.8375,
+      "v35_valid": 0.6125,
+      "oracle": 0.8875,
+      "base_c2w": 1,
+      "v35_c2w": 0,
+      "false_early_stops_vetoed_by_audit": 1
+    },
+    "full_200": {
+      "n": 200,
+      "pass1": 0.805,
+      "base_wmv2": 0.85,
+      "v35_selector": 0.855,
+      "v35_valid": 0.665,
+      "oracle": 0.9,
+      "base_c2w": 2,
+      "v35_c2w": 1,
+      "false_early_stops_vetoed_by_audit": 2
+    }
+  },
+  "alu_v2_replay": {
+    "false_triggers": [],
+    "stats": {
+      "v2_chain_pos": {
+        "fires": 34,
+        "matched_model": 31,
+        "corrected_model": 3
+      },
+      "v2_chain_hops": {
+        "fires": 12,
+        "matched_model": 12,
+        "corrected_model": 0
+      }
+    },
+    "n_corrections": 3
+  },
+  "late_meta": {
+    "cal_n_groups": 47,
+    "hybrid6_noq": {
+      "n_groups": 47,
+      "n_drafts": 188,
+      "ans_auroc": 0.8912,
+      "within_pair_ans": 0.7097,
+      "within_pair_n": 62,
+      "ece": 0.0868,
+      "brier": 0.1336,
+      "pass1": 0.7447,
+      "bok_argmax": 0.766,
+      "oracle_k": 0.8723,
+      "delta_pp": 2.13,
+      "c2w": 2,
+      "w2c": 3
+    },
+    "late_listwise_oof": {
+      "n_groups": 47,
+      "n_drafts": 188,
+      "ans_auroc": 0.866,
+      "within_pair_ans": 0.6774,
+      "within_pair_n": 62,
+      "ece": 0.1281,
+      "brier": 0.1562,
+      "pass1": 0.7447,
+      "bok_argmax": 0.7447,
+      "oracle_k": 0.8723,
+      "delta_pp": 0.0,
+      "c2w": 2,
+      "w2c": 2
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# TASK — Step-by-step ordering/graph traces + disjunctive CASE/SPLIT family (skill upgrade)
+
+You are gemini-4-neon-xhigh for **LogiDense-FR** (repo root = working directory). Your prior memos (SUBMODEL_LOOP_MEMO.md, NEON_STRATEGY_MEMO.md) and Carbon's independent review both concluded: single-pass symbolic validity caps at ~0.545 because `ordering_rank` and `graph_*` gold traces TELEPORT to the final answer in ~4 lines with zero intermediate deduction, and `disjunctive` (CASE:/SPLIT:) has 0/2000 training tasks. Fix the DATA so the next mode-gated run can clear >=75% validity.
+
+## Deliverable
+Create a NEW generator `build_stepwise_tasks.py` (do NOT clobber `build_rlvr_tasks.py` — the live run uses shipped data). It must write `data/rlvr_tasks_v2.jsonl` containing the FULL task set: keep logic/arithmetic/set families IDENTICAL to `build_rlvr_tasks.py` (import/call its generators), but:
+
+1. **ordering_rank — step-by-step deduction.** Replace the 4-line teleport gold with a faithful constraint-propagation deduction: emit one `STEP:` per derived relation/position, each citing the premise(s) used (e.g. anchor a fixed position, propagate `adj_above`/`between`/`above` constraints to place neighbors, eliminate impossible positions, narrow to the unique total order), THEN `CHECK:` the queried position, THEN `=> ANS: (letter) QED` + one-sentence NL answer. Every intermediate step must be a REAL deduction entailed by the prompt premises — no hallucinated relations. The final order must still satisfy ALL constraints (Z3-verified unique ordering, as today).
+
+2. **graph (shortest_path / min_cost DAG / topo) — step-by-step search.** Replace teleport with explicit frontier relaxation / elimination steps: e.g. BFS layers or Dijkstra-style `STEP:` updates of tentative distances with the edge used, discarding dominated paths, until the target's optimal distance/path is fixed; then `CHECK:` and `=> ANS:`. For min-cost DAGs show why cheapest != fewest hops via the accumulated-cost steps. Each step cites a real edge from the prompt.
+
+3. **NEW disjunctive family (~400 tasks, subfamily `disjunctive_case`).** Case-split reasoning over fresh nonce terms (reuse `_nonce_term`, contamination-guarded): premises give `A -> (B | C)` (or a small disjunction), `B -> D`, `C -> D` (constructive dilemma) and variants where the cases lead to DIFFERENT conclusions requiring elimination, plus negation/disjunctive-syllogism (`A | B`, `~A` => `B`). Gold uses `CASE:`/`SPLIT:` primitives (already in metatoken_dict TOK and native_symbolic ASCII map) to enumerate cases, derive each branch, and combine. Answer type yesno or choice; Z3-verify the conclusion is entailed and unique. Difficulty tiers medium/hard/extreme.
+
+## Hard requirements (verify before delivering)
+- EVERY new/changed gold trace must self-verify with `reward_symbolic.score_completion(prompt, gold_trace, task)` returning `reward >= 0.95`, `process_score == 1.0`, `hallucination_penalty == 0`, `ans_correct == True`. The existing process verifiers (`_verify_ordering`, `_verify_graph`, etc.) must ACCEPT the step-by-step traces — if they reject faithful intermediate steps, extend the verifier MINIMALLY and surgically (document the change) rather than weakening faithfulness checks. Do NOT break the 81 repo tests.
+- Contamination guard: reuse `fingerprint_set`/`is_contaminated` (BBH/MATH/MMLU-Pro/HumanEval/ARC/GSM8K/LogiQA/MBPP). 0 contaminated.
+- Keep the task schema IDENTICAL (id, family, subfamily, difficulty, answer_type, valid_choices, gold, prompt, prompt_mode2, gold_trace, gold_meta_count, gold_word_budget, verifier, messages, messages_mode2, meta, split). Splits: coldstart ~299 / rlvr_train / rlvr_val ~200, stratified by family+difficulty like the original. The disjunctive family must appear in train AND val.
+- `verifier` dict must carry whatever the process verifier needs (constraints/facts/edges/etc.) so gold-free soundness checking works.
+- Run it: `python build_stepwise_tasks.py` then a `--check` mode that grades ALL golds and prints per-family validity + contamination counts. Report the numbers.
+
+## Output
+Write `build_stepwise_tasks.py` + generate `data/rlvr_tasks_v2.jsonl` + print a verification report (per-family counts, % reward>=0.95, contamination=0). End your reply with a 6-10 line mobile summary: what changed, per-family task counts, verification pass rates, and any verifier extension you made. If file writes are denied, emit the full generator code in your reply.

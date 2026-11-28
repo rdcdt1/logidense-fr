@@ -1,0 +1,7 @@
+[2026-11-19 23:22:53] v2 orchestrator started; waiting for v1 frontier to finish
+[2026-11-20 07:22:54] WARNING: 8h timeout waiting for v1; proceeding anyway
+[2026-11-20 07:23:24] merging v2 corpus
+[2026-11-20 07:23:31] v2 merge exit=0
+[2026-11-20 07:23:31] training v2 MLP-only adapter (142 tokens, <=16000 traces, 2 epochs)
+[2026-11-20 08:07:12] v2 train exit=15
+[2026-11-20 08:07:12] v2 training failed or adapter not saved; aborting eval

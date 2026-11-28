@@ -1,0 +1,7 @@
+bbh: base 68.0% (34/50) -> qwen35_mg 84.0% (42/50)  delta +16.0pp  [804s]
+mmlu_pro: base 24.0% (12/50) -> qwen35_mg 56.0% (28/50)  delta +32.0pp  [800s]
+math_bench: base 2.0% (1/50) -> qwen35_mg 8.0% (4/50)  delta +6.0pp  [809s]
+code_creation: base 60.0% (30/50) -> qwen35_mg 70.0% (35/50)  delta +10.0pp  [811s]
+arc: base 82.0% (41/50) -> qwen35_mg 96.0% (48/50)  delta +14.0pp  [697s]
+disjunctive: base 92.0% (46/50) -> qwen35_mg 66.0% (33/50)  delta -26.0pp  [606s]
+Big-5 overall: base 47.2% -> qwen35_mg 62.8%  delta +15.6pp (157/250)

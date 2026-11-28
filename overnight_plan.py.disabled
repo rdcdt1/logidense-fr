@@ -1,0 +1,282 @@
+"""Overnight orchestrator (2026-11-16): finish the running n=150 adapter eval,
+report the paired checkpoint, scale both runs to limit=450 via --resume, then
+report the final deduplicated comparison. Pushes summaries to Telegram.
+
+Safe to leave unattended: keep-awake is held for the whole window, every eval
+flushes per record, failures retry once with --resume, and the GPU-free guard
+prevents colliding with another session's job.
+"""
+from __future__ import annotations
+
+import ctypes
+import json
+import os
+import subprocess
+import sys
+import time
+import traceback
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+RESULTS = os.path.join(ROOT, "results")
+LOG_PATH = os.path.join(RESULTS, "overnight_log.txt")
+CURRENT_PID = 25252
+MODEL = "Qwen/Qwen3-4B-Instruct-2507"
+ADAPTER = "adapters/diverse_5fam"
+CATS = "mmlu_pro,math_bench,bbh,arc,code_creation"
+ADAPTER_OUT = "results/adapter_big_cot.jsonl"
+BASE_OUT = "results/base_big_cot.jsonl"
+EXPECTED = 750
+
+
+def log(msg):
+    line = f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] {msg}"
+    print(line, flush=True)
+    with open(LOG_PATH, "a", encoding="utf-8") as f:
+        f.write(line + "\n")
+
+
+def keep_awake():
+    if os.name == "nt":
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
+
+
+def pid_alive(pid):
+    # ctypes liveness check: no subprocess spawn in the hot poll loop.
+    try:
+        k32 = ctypes.windll.kernel32
+        h = k32.OpenProcess(0x1000, False, pid)  # QUERY_LIMITED_INFORMATION
+        if not h:
+            return False
+        try:
+            code = ctypes.c_ulong()
+            if k32.GetExitCodeProcess(h, ctypes.byref(code)):
+                return code.value == 259  # STILL_ACTIVE
+            return True
+        finally:
+            k32.CloseHandle(h)
+    except Exception as e:
+        log(f"pid_alive check error (assuming alive): {e}")
+        return True
+
+
+def count_records(relpath):
+    path = os.path.join(ROOT, relpath)
+    if not os.path.exists(path):
+        return 0
+    n = 0
+    with open(path, "rb") as f:
+        for raw in f:
+            line = raw.decode("utf-8", errors="replace").strip()
+            if not line:
+                continue
+            try:
+                json.loads(line)
+                n += 1
+            except json.JSONDecodeError:
+                pass
+    return n
+
+
+def gpu_busy_reason():
+    try:
+        out = subprocess.run(
+            ["nvidia-smi", "--query-gpu=memory.used",
+             "--format=csv,noheader,nounits"],
+            capture_output=True, text=True, timeout=30,
+        ).stdout.strip()
+        used = int(out.splitlines()[0])
+        if used >= 1500:
+            return f"VRAM {used} MiB still occupied"
+    except Exception as e:
+        return f"nvidia-smi check failed: {e}"
+    ps = (
+        "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | "
+        "Where-Object { $_.CommandLine -match 'run_eval|train_sft|resume_pipeline' } | "
+        "Measure-Object | Select-Object -ExpandProperty Count"
+    )
+    try:
+        out = subprocess.run(
+            ["powershell", "-NoProfile", "-Command", ps],
+            capture_output=True, text=True, timeout=60,
+        ).stdout.strip()
+        if out and int(out) > 0:
+            return f"{out} other eval/train python process(es) running"
+    except Exception as e:
+        return f"process check failed: {e}"
+    return None
+
+
+def eval_cmd(adapter, out, limit):
+    cmd = [
+        sys.executable, "-m", "eval.run_eval",
+        "--backend", "hf", "--model", MODEL,
+        "--quant", "4bit", "--max-memory", "7GiB",
+        "--categories", CATS, "--limit", str(limit),
+        "--modes", "cot", "--seed", "999",
+        "--keep-awake", "--max-new-tokens", "768", "--batch-size", "8",
+        "--out", out, "--resume",
+    ]
+    if adapter:
+        cmd += ["--adapter", adapter]
+    return cmd
+
+
+def run_eval_logged(adapter, out, limit, label):
+    log(f"launch {label}: limit={limit} out={out}")
+    try:
+        with open(LOG_PATH, "a", encoding="utf-8") as lf:
+            rc = subprocess.run(
+                eval_cmd(adapter, out, limit), cwd=ROOT,
+                stdout=lf, stderr=subprocess.STDOUT,
+            ).returncode
+    except Exception as e:
+        log(f"{label} spawn failed: {e}")
+        return 1
+    log(f"{label} exit code {rc}; records now {count_records(out)}")
+    return rc
+
+
+def run_with_retry(adapter, out, limit, label):
+    rc = run_eval_logged(adapter, out, limit, label)
+    if rc != 0:
+        log(f"{label} failed; retrying once with --resume in 60s")
+        time.sleep(60)
+        rc = run_eval_logged(adapter, out, limit, label + " (retry)")
+    return rc
+
+
+def analyze(view):
+    try:
+        proc = subprocess.run(
+            [sys.executable, "analyze_big_paired.py", view],
+            cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+        )
+    except Exception as e:
+        log(f"analysis {view} spawn failed: {e}")
+        return None
+    with open(LOG_PATH, "a", encoding="utf-8") as f:
+        f.write(proc.stdout + proc.stderr)
+    if proc.returncode != 0:
+        log(f"analysis {view} FAILED: {proc.stderr[-500:]}")
+        return None
+    return proc.stdout.strip()
+
+
+def telegram(text):
+    try:
+        import requests
+
+        token = None
+        with open(os.path.expanduser("~/.env"), encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("TELEGRAM_BOT_TOKEN="):
+                    token = line.split("=", 1)[1].strip().strip('"').strip("'")
+        with open(os.path.expanduser("~/.qwen/settings.json"), encoding="utf-8") as f:
+            chat = json.load(f)["channels"]["telegram"]["allowedUsers"][0]
+        if not token:
+            log("telegram: no token found, skipping notify")
+            return
+        r = requests.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            json={"chat_id": chat, "text": text[:4000]},
+            timeout=30,
+        )
+        log(f"telegram notify: HTTP {r.status_code}")
+    except Exception as e:
+        log(f"telegram notify failed (non-fatal): {e}")
+
+
+def main():
+    os.makedirs(RESULTS, exist_ok=True)
+
+    def hook(exc_type, exc, tb):
+        text = "".join(traceback.format_exception(exc_type, exc, tb))
+        try:
+            with open(LOG_PATH, "a", encoding="utf-8") as f:
+                f.write(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] CRASH:\n{text}\n")
+        except Exception:
+            pass
+        sys.__excepthook__(exc_type, exc, tb)
+
+    sys.excepthook = hook
+    try:
+        _main()
+    except Exception:
+        log("CRASH:\n" + traceback.format_exc())
+        telegram("Overnight plan CRASHED — check results/overnight_log.txt. "
+                 "Eval results are safe on disk; resume is supported.")
+        raise
+
+
+def _main():
+    keep_awake()
+    log("overnight orchestrator started")
+
+    # Phase 1: let the running n=150 adapter eval finish.
+    ticks = 0
+    while pid_alive(CURRENT_PID):
+        time.sleep(60)
+        ticks += 1
+        if ticks % 10 == 0:
+            log(f"waiting for PID {CURRENT_PID}; "
+                f"adapter records {count_records(ADAPTER_OUT)}/{EXPECTED}")
+    log(f"PID {CURRENT_PID} exited; adapter records "
+        f"{count_records(ADAPTER_OUT)}/{EXPECTED}")
+    if count_records(ADAPTER_OUT) < EXPECTED:
+        rc = run_with_retry(ADAPTER, ADAPTER_OUT, 150, "top-up adapter n=150")
+        if rc != 0 or count_records(ADAPTER_OUT) < EXPECTED:
+            telegram("Overnight plan STOPPED: adapter n=150 run incomplete "
+                     "after retry. Check results/overnight_log.txt.")
+            return
+    if count_records(BASE_OUT) < EXPECTED:
+        rc = run_with_retry(None, BASE_OUT, 150, "top-up base n=150")
+        if rc != 0 or count_records(BASE_OUT) < EXPECTED:
+            telegram("Overnight plan STOPPED: base n=150 run incomplete "
+                     "after retry. Check results/overnight_log.txt.")
+            return
+
+    # Phase 2: GPU-free guard — wait out the other session's resume pipeline
+    # (training + its evals); 12h window covers a full training day.
+    deadline = time.time() + 43200
+    while True:
+        reason = gpu_busy_reason()
+        if reason is None:
+            break
+        if time.time() > deadline:
+            telegram(f"Scale-up STOPPED: GPU still busy after 12 h "
+                     f"({reason}). No scale-up launched.")
+            return
+        log(f"GPU busy ({reason}); waiting 120s")
+        time.sleep(120)
+
+    # Phase 3: checkpoint n=150 already confirmed and reported (2026-11-16);
+    # skip straight to the scale-up.
+    log("checkpoint already confirmed; proceeding to n=450 scale-up")
+
+    # Phase 4: scale-up wave, adapter first then base (sequential, GPU exclusive).
+    for adapter, out, label in (
+        (ADAPTER, ADAPTER_OUT, "adapter scale-up"),
+        (None, BASE_OUT, "base scale-up"),
+    ):
+        rc = run_with_retry(adapter, out, 450, label)
+        if rc != 0:
+            telegram(f"Overnight plan STOPPED: {label} failed twice. "
+                     f"Partial results are safe (--resume). "
+                     f"Check results/overnight_log.txt.")
+            return
+        time.sleep(20)
+
+    # Phase 5: final deduplicated paired report.
+    summary = analyze("final")
+    if summary:
+        telegram("LogiDense — FINAL scaled n=450 results (dedup union, "
+                 "seed 999, CoT, diverse_5fam):\nbase->adapter (Δ±95%CI):\n" + summary +
+                 "\nFull report: results/big_cot_report.md")
+    else:
+        telegram("Overnight evals finished but final analysis failed; "
+                 "raw results are complete. Check results/overnight_log.txt.")
+    log("overnight orchestrator done")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,16 @@
+max_new=512 n=200
+{"n": 200, "mean_reward": 0.3091595, "ans_correct_rate": 0.615, "process_valid_rate": 0.31, "adoption_rate": 1.0, "bypass_rate": 0.0, "halluc_rate": 0.59, "mean_format": 0.92125, "mean_completion_tokens": 323.245}
+arith_composite: 0/6 = 0.0%
+arith_modular: 2/8 = 25.0%
+arith_pipeline: 0/13 = 0.0%
+arith_state_trace: 0/7 = 0.0%
+disjunctive_case: 14/33 = 42.4%
+graph_shortest_path: 3/12 = 25.0%
+graph_topo_pos: 5/10 = 50.0%
+graph_weighted_path: 3/11 = 27.3%
+logic_binary: 1/8 = 12.5%
+logic_mc_deep: 12/17 = 70.6%
+logic_negation: 6/8 = 75.0%
+ordering_rank: 6/33 = 18.2%
+set_multi_op_card: 6/22 = 27.3%
+set_relation: 4/12 = 33.3%

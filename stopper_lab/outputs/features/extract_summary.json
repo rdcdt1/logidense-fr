@@ -1,0 +1,15 @@
+{
+  "adapter": "C:\\Users\\Iphone\\logidense-fr\\adapters\\native_mg_halt_local_v1\\final",
+  "d_lm": 2560,
+  "tap_layers": [
+    17,
+    23,
+    29,
+    35
+  ],
+  "train_records": 470,
+  "train_valid_rate": 0.35319148936170214,
+  "val_records": 160,
+  "val_valid_rate": 0.3625,
+  "ood_bbh_error": "'prompt'"
+}

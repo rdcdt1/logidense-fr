@@ -1,0 +1,13 @@
+dictionary v2: 142 tokens
+loading benchmark contamination fingerprints...
+  40231 benchmark fingerprints
+  [v2] read 5000 -> kept 5000 (invalid 0, contaminated 0, neardup 0)
+  [v2_mega] read 15000 -> kept 15000 (invalid 0, contaminated 0, neardup 0)
+  [v2_mega_b] read 15000 -> kept 15000 (invalid 0, contaminated 0, neardup 0)
+
+MERGED 35000 traces -> /mnt/c/Users/Iphone/logidense-fr/data/teacher_mode1_v2_merged.jsonl
+report -> /mnt/c/Users/Iphone/logidense-fr/data/teacher_mode1_v2_merged_report.md
+CoT meta-tokens: mean 26.1, median 25
+
+---STDERR---
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.

@@ -1,0 +1,7 @@
+bbh: base 71.3% (107/150) -> bign_qwen3_v2final 84.0% (126/150)  delta +12.7pp  [7242s]
+mmlu_pro: base 54.7% (82/150) -> bign_qwen3_v2final 59.3% (89/150)  delta +4.7pp  [7266s]
+math_bench: base 35.3% (53/150) -> bign_qwen3_v2final 44.0% (66/150)  delta +8.7pp  [9571s]
+code_creation: base 70.7% (106/150) -> bign_qwen3_v2final 88.0% (132/150)  delta +17.3pp  [7553s]
+arc: base 95.3% (143/150) -> bign_qwen3_v2final 93.3% (140/150)  delta -2.0pp  [3226s]
+disjunctive: base 100.0% (150/150) -> bign_qwen3_v2final 100.0% (150/150)  delta +0.0pp  [3426s]
+Big-5 overall: base 65.5% -> bign_qwen3_v2final 73.7%  delta +8.3pp (553/750)

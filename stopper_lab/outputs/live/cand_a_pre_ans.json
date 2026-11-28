@@ -1,0 +1,633 @@
+{
+  "n": 30,
+  "pass1": 0.6,
+  "loop_ans": 0.6,
+  "loop_valid": 0.3333,
+  "delta_pp": 0.0,
+  "c_to_w": 0.0,
+  "w_to_c": 0.0,
+  "mean_T": 2.57,
+  "pre_ans_interventions": 14,
+  "abstain_rate": 0.0667,
+  "avg_check_ms": 557.35,
+  "secs": 2522.8,
+  "items": [
+    {
+      "task_id": "rlvr-disj-273",
+      "family": "disjunctive",
+      "T": 1,
+      "best_round_idx": 0,
+      "best_score": 0.9385,
+      "halted": true,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": true,
+      "loop_correct": true,
+      "loop_valid": false,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 530.85,
+      "round_scores": [
+        0.9385
+      ]
+    },
+    {
+      "task_id": "rlvr-order-153",
+      "family": "ordering",
+      "T": 4,
+      "best_round_idx": 0,
+      "best_score": 0.3933,
+      "halted": false,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": false,
+      "loop_correct": false,
+      "loop_valid": false,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 964.32,
+      "round_scores": [
+        0.3933,
+        0.2909,
+        0.1914,
+        0.1697
+      ]
+    },
+    {
+      "task_id": "rlvr-set-card-154",
+      "family": "set",
+      "T": 1,
+      "best_round_idx": 0,
+      "best_score": 0.9153,
+      "halted": true,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": true,
+      "loop_correct": true,
+      "loop_valid": true,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 418.02,
+      "round_scores": [
+        0.9153
+      ]
+    },
+    {
+      "task_id": "rlvr-logic-neg-94",
+      "family": "logic",
+      "T": 1,
+      "best_round_idx": 0,
+      "best_score": 0.9507,
+      "halted": true,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": true,
+      "loop_correct": true,
+      "loop_valid": true,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 640.79,
+      "round_scores": [
+        0.9507
+      ]
+    },
+    {
+      "task_id": "rlvr-disj-363",
+      "family": "disjunctive",
+      "T": 4,
+      "best_round_idx": 0,
+      "best_score": 0.442,
+      "halted": false,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": true,
+      "loop_correct": true,
+      "loop_valid": false,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 838.49,
+      "round_scores": [
+        0.442,
+        0.0329,
+        0.0345,
+        0.0353
+      ]
+    },
+    {
+      "task_id": "rlvr-set-card-128",
+      "family": "set",
+      "T": 1,
+      "best_round_idx": 0,
+      "best_score": 0.9066,
+      "halted": true,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": true,
+      "loop_correct": true,
+      "loop_valid": true,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 380.54,
+      "round_scores": [
+        0.9066
+      ]
+    },
+    {
+      "task_id": "rlvr-graph-wsp-265",
+      "family": "graph",
+      "T": 1,
+      "best_round_idx": 0,
+      "best_score": 0.9535,
+      "halted": true,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": false,
+      "loop_correct": false,
+      "loop_valid": false,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 552.09,
+      "round_scores": [
+        0.9535
+      ]
+    },
+    {
+      "task_id": "rlvr-order-298",
+      "family": "ordering",
+      "T": 4,
+      "best_round_idx": 0,
+      "best_score": 0.203,
+      "halted": false,
+      "abstained": false,
+      "pre_ans_interventions": 1,
+      "pass1_correct": false,
+      "loop_correct": false,
+      "loop_valid": false,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 831.26,
+      "round_scores": [
+        0.203,
+        0.0464,
+        0.0934,
+        0.1009
+      ]
+    },
+    {
+      "task_id": "rlvr-arith-mod-79",
+      "family": "arithmetic",
+      "T": 4,
+      "best_round_idx": 3,
+      "best_score": 0.3827,
+      "halted": false,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": true,
+      "loop_correct": true,
+      "loop_valid": false,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 422.48,
+      "round_scores": [
+        0.2748,
+        0.2231,
+        0.2562,
+        0.3827
+      ]
+    },
+    {
+      "task_id": "rlvr-set-card-144",
+      "family": "set",
+      "T": 1,
+      "best_round_idx": 0,
+      "best_score": 0.9483,
+      "halted": true,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": true,
+      "loop_correct": true,
+      "loop_valid": true,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 394.57,
+      "round_scores": [
+        0.9483
+      ]
+    },
+    {
+      "task_id": "rlvr-arith-pipe-78",
+      "family": "arithmetic",
+      "T": 4,
+      "best_round_idx": 3,
+      "best_score": 0.0463,
+      "halted": false,
+      "abstained": true,
+      "pre_ans_interventions": 3,
+      "pass1_correct": false,
+      "loop_correct": false,
+      "loop_valid": false,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 509.87,
+      "round_scores": [
+        0.0421,
+        0.0216,
+        0.0238,
+        0.0463
+      ]
+    },
+    {
+      "task_id": "rlvr-set-rel-103",
+      "family": "set",
+      "T": 4,
+      "best_round_idx": 3,
+      "best_score": 0.4273,
+      "halted": false,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": true,
+      "loop_correct": true,
+      "loop_valid": false,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 442.85,
+      "round_scores": [
+        0.3628,
+        0.3439,
+        0.3602,
+        0.4273
+      ]
+    },
+    {
+      "task_id": "rlvr-logic-neg-65",
+      "family": "logic",
+      "T": 1,
+      "best_round_idx": 0,
+      "best_score": 0.9437,
+      "halted": true,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": true,
+      "loop_correct": true,
+      "loop_valid": true,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 556.96,
+      "round_scores": [
+        0.9437
+      ]
+    },
+    {
+      "task_id": "rlvr-arith-mod-43",
+      "family": "arithmetic",
+      "T": 4,
+      "best_round_idx": 0,
+      "best_score": 0.0697,
+      "halted": false,
+      "abstained": false,
+      "pre_ans_interventions": 2,
+      "pass1_correct": true,
+      "loop_correct": true,
+      "loop_valid": true,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 393.32,
+      "round_scores": [
+        0.0697,
+        0.0198,
+        0.0253,
+        0.0378
+      ]
+    },
+    {
+      "task_id": "rlvr-arith-state-41",
+      "family": "arithmetic",
+      "T": 4,
+      "best_round_idx": 3,
+      "best_score": 0.8768,
+      "halted": false,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": false,
+      "loop_correct": false,
+      "loop_valid": false,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 474.67,
+      "round_scores": [
+        0.4434,
+        0.2554,
+        0.3007,
+        0.8768
+      ]
+    },
+    {
+      "task_id": "rlvr-order-351",
+      "family": "ordering",
+      "T": 4,
+      "best_round_idx": 1,
+      "best_score": 0.0929,
+      "halted": false,
+      "abstained": false,
+      "pre_ans_interventions": 1,
+      "pass1_correct": false,
+      "loop_correct": false,
+      "loop_valid": false,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 955.52,
+      "round_scores": [
+        0.0881,
+        0.0929,
+        0.0513,
+        0.0398
+      ]
+    },
+    {
+      "task_id": "rlvr-logic-bin-32",
+      "family": "logic",
+      "T": 1,
+      "best_round_idx": 0,
+      "best_score": 0.9444,
+      "halted": true,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": true,
+      "loop_correct": true,
+      "loop_valid": true,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 542.48,
+      "round_scores": [
+        0.9444
+      ]
+    },
+    {
+      "task_id": "rlvr-logic-mc-139",
+      "family": "logic",
+      "T": 1,
+      "best_round_idx": 0,
+      "best_score": 0.9482,
+      "halted": true,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": true,
+      "loop_correct": true,
+      "loop_valid": true,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 642.51,
+      "round_scores": [
+        0.9482
+      ]
+    },
+    {
+      "task_id": "rlvr-set-card-195",
+      "family": "set",
+      "T": 4,
+      "best_round_idx": 0,
+      "best_score": 0.1508,
+      "halted": false,
+      "abstained": false,
+      "pre_ans_interventions": 3,
+      "pass1_correct": false,
+      "loop_correct": false,
+      "loop_valid": false,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 817.41,
+      "round_scores": [
+        0.1508,
+        0.0789,
+        0.11,
+        0.1429
+      ]
+    },
+    {
+      "task_id": "rlvr-set-card-214",
+      "family": "set",
+      "T": 4,
+      "best_round_idx": 3,
+      "best_score": 0.4416,
+      "halted": false,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": false,
+      "loop_correct": false,
+      "loop_valid": false,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 719.83,
+      "round_scores": [
+        0.1615,
+        0.2099,
+        0.3793,
+        0.4416
+      ]
+    },
+    {
+      "task_id": "rlvr-set-card-163",
+      "family": "set",
+      "T": 1,
+      "best_round_idx": 0,
+      "best_score": 0.9433,
+      "halted": true,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": true,
+      "loop_correct": true,
+      "loop_valid": false,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 374.06,
+      "round_scores": [
+        0.9433
+      ]
+    },
+    {
+      "task_id": "rlvr-arith-state-76",
+      "family": "arithmetic",
+      "T": 4,
+      "best_round_idx": 3,
+      "best_score": 0.8702,
+      "halted": false,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": true,
+      "loop_correct": true,
+      "loop_valid": false,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 856.83,
+      "round_scores": [
+        0.7265,
+        0.5012,
+        0.591,
+        0.8702
+      ]
+    },
+    {
+      "task_id": "rlvr-disj-173",
+      "family": "disjunctive",
+      "T": 2,
+      "best_round_idx": 1,
+      "best_score": 0.8826,
+      "halted": true,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": true,
+      "loop_correct": true,
+      "loop_valid": false,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 645.15,
+      "round_scores": [
+        0.8625,
+        0.8826
+      ]
+    },
+    {
+      "task_id": "rlvr-logic-mc-183",
+      "family": "logic",
+      "T": 1,
+      "best_round_idx": 0,
+      "best_score": 0.0,
+      "halted": false,
+      "abstained": true,
+      "pre_ans_interventions": 0,
+      "pass1_correct": false,
+      "loop_correct": false,
+      "loop_valid": false,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 0.0,
+      "round_scores": [
+        0.0
+      ]
+    },
+    {
+      "task_id": "rlvr-set-rel-128",
+      "family": "set",
+      "T": 4,
+      "best_round_idx": 0,
+      "best_score": 0.2926,
+      "halted": false,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": false,
+      "loop_correct": false,
+      "loop_valid": false,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 574.15,
+      "round_scores": [
+        0.2926,
+        0.1583,
+        0.1347,
+        0.1291
+      ]
+    },
+    {
+      "task_id": "rlvr-disj-130",
+      "family": "disjunctive",
+      "T": 1,
+      "best_round_idx": 0,
+      "best_score": 0.9458,
+      "halted": true,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": true,
+      "loop_correct": true,
+      "loop_valid": false,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 522.25,
+      "round_scores": [
+        0.9458
+      ]
+    },
+    {
+      "task_id": "rlvr-arith-mod-68",
+      "family": "arithmetic",
+      "T": 4,
+      "best_round_idx": 0,
+      "best_score": 0.4219,
+      "halted": false,
+      "abstained": false,
+      "pre_ans_interventions": 2,
+      "pass1_correct": false,
+      "loop_correct": false,
+      "loop_valid": false,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 420.37,
+      "round_scores": [
+        0.4219,
+        0.0331,
+        0.0609,
+        0.093
+      ]
+    },
+    {
+      "task_id": "rlvr-arith-comp-40",
+      "family": "arithmetic",
+      "T": 2,
+      "best_round_idx": 0,
+      "best_score": 0.171,
+      "halted": false,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": false,
+      "loop_correct": false,
+      "loop_valid": false,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 331.24,
+      "round_scores": [
+        0.171,
+        0.0
+      ]
+    },
+    {
+      "task_id": "rlvr-graph-wsp-247",
+      "family": "graph",
+      "T": 1,
+      "best_round_idx": 0,
+      "best_score": 0.9535,
+      "halted": true,
+      "abstained": false,
+      "pre_ans_interventions": 0,
+      "pass1_correct": true,
+      "loop_correct": true,
+      "loop_valid": true,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 567.71,
+      "round_scores": [
+        0.9535
+      ]
+    },
+    {
+      "task_id": "rlvr-arith-comp-22",
+      "family": "arithmetic",
+      "T": 4,
+      "best_round_idx": 0,
+      "best_score": 0.0593,
+      "halted": false,
+      "abstained": false,
+      "pre_ans_interventions": 2,
+      "pass1_correct": true,
+      "loop_correct": true,
+      "loop_valid": true,
+      "c_to_w": false,
+      "w_to_c": false,
+      "avg_check_ms": 399.98,
+      "round_scores": [
+        0.0593,
+        0.0203,
+        0.0256,
+        0.0431
+      ]
+    }
+  ]
+}

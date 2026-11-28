@@ -1,0 +1,7 @@
+bbh: base 76.0% (38/50) -> rlvr_v2 46.0% (23/50)  delta -30.0pp  [1257s]
+mmlu_pro: base 58.0% (29/50) -> rlvr_v2 30.0% (15/50)  delta -28.0pp  [2176s]
+math_bench: base 30.0% (15/50) -> rlvr_v2 10.0% (5/50)  delta -20.0pp  [1766s]
+code_creation: base 80.0% (40/50) -> rlvr_v2 74.0% (37/50)  delta -6.0pp  [1281s]
+arc: base 94.0% (47/50) -> rlvr_v2 78.0% (39/50)  delta -16.0pp  [1348s]
+disjunctive: base 100.0% (50/50) -> rlvr_v2 54.0% (27/50)  delta -46.0pp  [1036s]
+Big-5 overall: base 67.6% -> rlvr_v2 47.6%  delta -20.0pp (119/250)

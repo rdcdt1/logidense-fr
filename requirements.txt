@@ -1,0 +1,11 @@
+torch>=2.0
+transformers>=4.45
+accelerate>=0.30
+bitsandbytes>=0.43
+datasets>=2.19
+huggingface_hub>=1.5,<2.0
+openai>=1.0
+requests>=2.31
+numpy>=1.26
+pandas>=2.0
+pytest>=8.0

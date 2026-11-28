@@ -1,0 +1,10 @@
+FAST GATE (n=20, max-new=1536, bs=4) — frontier
+bbh: base 11/20 (55%) -> frontier 7/20 (35%)  delta -20pp
+mmlu_pro: base 9/20 (45%) -> frontier 3/20 (15%)  delta -30pp
+math_bench: base 11/20 (55%) -> frontier 1/20 (5%)  delta -50pp
+code_creation: base 10/20 (50%) -> frontier 1/20 (5%)  delta -45pp
+disjunctive: base 20/20 (100%) -> frontier 15/20 (75%)
+
+BLEED check (BBH/MMLU-Pro drop >10pp): YES -> bbh, mmlu_pro
+GAIN check (MATH/code up >3pp): no clear gain yet
+Skill (disjunctive): 75% (DEGRADED)

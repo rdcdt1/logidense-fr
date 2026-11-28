@@ -1,0 +1,15 @@
+[2026-11-19 00:03:34] overnight metatoken orchestrator started; waiting for training adapter
+[2026-11-19 00:35:34] training adapter saved; waiting 30s for GPU release
+[2026-11-19 00:36:04] running bleed/skill eval (BBH + held-out meta-token logic, n=50)
+[2026-11-19 00:36:15] eval exit=1
+[2026-11-19 00:36:15] overnight metatoken orchestrator done
+[2026-11-19 00:39:19] overnight metatoken orchestrator started; waiting for training adapter
+[2026-11-19 00:39:19] training adapter saved; waiting 30s for GPU release
+[2026-11-19 00:39:49] running bleed/skill eval (BBH + held-out meta-token logic, n=50)
+[2026-11-19 01:08:50] overnight metatoken orchestrator started; waiting for training adapter
+[2026-11-19 01:08:50] training adapter saved; waiting 30s for GPU release
+[2026-11-19 01:09:20] running bleed/skill eval (BBH + held-out meta-token logic, n=50)
+[2026-11-19 01:36:03] eval exit=0
+[2026-11-19 01:36:03] BLEED BBH cot: 30.0% (15/50)  [base 60%]
+[2026-11-19 01:36:03] SKILL meta-token logic: 36.0% (18/50)
+[2026-11-19 01:36:03] overnight metatoken orchestrator done

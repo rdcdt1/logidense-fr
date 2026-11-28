@@ -1,0 +1,332 @@
+{
+  "disjoint_140": [
+    {
+      "rule": "bo4",
+      "n": 140,
+      "pass1": 0.65,
+      "ans": 0.6929,
+      "delta_pp": 4.29,
+      "valid": 0.4857,
+      "c_to_w": 0.0286,
+      "w_to_c": 0.0714,
+      "by_family": {
+        "arithmetic": 0.35,
+        "disjunctive": 0.88,
+        "graph": 0.5385,
+        "logic": 0.9583,
+        "ordering": 0.5,
+        "set": 0.9048
+      }
+    },
+    {
+      "rule": "wmv_g1.0",
+      "n": 140,
+      "pass1": 0.65,
+      "ans": 0.6929,
+      "delta_pp": 4.29,
+      "valid": 0.4643,
+      "c_to_w": 0.0143,
+      "w_to_c": 0.0571,
+      "by_family": {
+        "arithmetic": 0.35,
+        "disjunctive": 0.76,
+        "graph": 0.6154,
+        "logic": 0.9583,
+        "ordering": 0.5833,
+        "set": 0.8571
+      }
+    },
+    {
+      "rule": "wmv_g1.5",
+      "n": 140,
+      "pass1": 0.65,
+      "ans": 0.7,
+      "delta_pp": 5.0,
+      "valid": 0.4786,
+      "c_to_w": 0.0214,
+      "w_to_c": 0.0714,
+      "by_family": {
+        "arithmetic": 0.35,
+        "disjunctive": 0.8,
+        "graph": 0.5769,
+        "logic": 0.9583,
+        "ordering": 0.5833,
+        "set": 0.9048
+      }
+    },
+    {
+      "rule": "wmv_g2.0",
+      "n": 140,
+      "pass1": 0.65,
+      "ans": 0.7143,
+      "delta_pp": 6.43,
+      "valid": 0.4857,
+      "c_to_w": 0.0214,
+      "w_to_c": 0.0857,
+      "by_family": {
+        "arithmetic": 0.35,
+        "disjunctive": 0.84,
+        "graph": 0.5769,
+        "logic": 0.9583,
+        "ordering": 0.625,
+        "set": 0.9048
+      }
+    },
+    {
+      "rule": "card_aware_wmv",
+      "n": 140,
+      "pass1": 0.65,
+      "ans": 0.7071,
+      "delta_pp": 5.71,
+      "valid": 0.4929,
+      "c_to_w": 0.0214,
+      "w_to_c": 0.0786,
+      "by_family": {
+        "arithmetic": 0.35,
+        "disjunctive": 0.88,
+        "graph": 0.5769,
+        "logic": 0.9583,
+        "ordering": 0.5417,
+        "set": 0.9048
+      }
+    },
+    {
+      "rule": "bayes_logodds_guard",
+      "n": 140,
+      "pass1": 0.65,
+      "ans": 0.6929,
+      "delta_pp": 4.29,
+      "valid": 0.4714,
+      "c_to_w": 0.0214,
+      "w_to_c": 0.0643,
+      "by_family": {
+        "arithmetic": 0.35,
+        "disjunctive": 0.8,
+        "graph": 0.5769,
+        "logic": 0.9583,
+        "ordering": 0.5417,
+        "set": 0.9048
+      }
+    }
+  ],
+  "disjoint_he_80": [
+    {
+      "rule": "bo4",
+      "n": 80,
+      "pass1": 0.6,
+      "ans": 0.625,
+      "delta_pp": 2.5,
+      "valid": 0.4,
+      "c_to_w": 0.0375,
+      "w_to_c": 0.0625,
+      "by_family": {
+        "arithmetic": 0.2,
+        "disjunctive": 0.8667,
+        "graph": 0.5,
+        "logic": 0.9333,
+        "ordering": 0.3571,
+        "set": 0.8
+      }
+    },
+    {
+      "rule": "wmv_g1.0",
+      "n": 80,
+      "pass1": 0.6,
+      "ans": 0.6375,
+      "delta_pp": 3.75,
+      "valid": 0.3625,
+      "c_to_w": 0.0125,
+      "w_to_c": 0.05,
+      "by_family": {
+        "arithmetic": 0.2,
+        "disjunctive": 0.7333,
+        "graph": 0.625,
+        "logic": 0.9333,
+        "ordering": 0.5,
+        "set": 0.7
+      }
+    },
+    {
+      "rule": "wmv_g1.5",
+      "n": 80,
+      "pass1": 0.6,
+      "ans": 0.65,
+      "delta_pp": 5.0,
+      "valid": 0.3875,
+      "c_to_w": 0.025,
+      "w_to_c": 0.075,
+      "by_family": {
+        "arithmetic": 0.2,
+        "disjunctive": 0.8,
+        "graph": 0.5625,
+        "logic": 0.9333,
+        "ordering": 0.5,
+        "set": 0.8
+      }
+    },
+    {
+      "rule": "wmv_g2.0",
+      "n": 80,
+      "pass1": 0.6,
+      "ans": 0.6625,
+      "delta_pp": 6.25,
+      "valid": 0.4,
+      "c_to_w": 0.025,
+      "w_to_c": 0.0875,
+      "by_family": {
+        "arithmetic": 0.2,
+        "disjunctive": 0.8667,
+        "graph": 0.5625,
+        "logic": 0.9333,
+        "ordering": 0.5,
+        "set": 0.8
+      }
+    },
+    {
+      "rule": "card_aware_wmv",
+      "n": 80,
+      "pass1": 0.6,
+      "ans": 0.65,
+      "delta_pp": 5.0,
+      "valid": 0.4,
+      "c_to_w": 0.025,
+      "w_to_c": 0.075,
+      "by_family": {
+        "arithmetic": 0.2,
+        "disjunctive": 0.8667,
+        "graph": 0.5625,
+        "logic": 0.9333,
+        "ordering": 0.4286,
+        "set": 0.8
+      }
+    },
+    {
+      "rule": "bayes_logodds_guard",
+      "n": 80,
+      "pass1": 0.6,
+      "ans": 0.65,
+      "delta_pp": 5.0,
+      "valid": 0.3875,
+      "c_to_w": 0.025,
+      "w_to_c": 0.075,
+      "by_family": {
+        "arithmetic": 0.2,
+        "disjunctive": 0.8,
+        "graph": 0.5625,
+        "logic": 0.9333,
+        "ordering": 0.5,
+        "set": 0.8
+      }
+    }
+  ],
+  "full_200": [
+    {
+      "rule": "bo4",
+      "n": 200,
+      "pass1": 0.635,
+      "ans": 0.705,
+      "delta_pp": 7.0,
+      "valid": 0.49,
+      "c_to_w": 0.03,
+      "w_to_c": 0.1,
+      "by_family": {
+        "arithmetic": 0.4118,
+        "disjunctive": 0.9091,
+        "graph": 0.5758,
+        "logic": 0.9697,
+        "ordering": 0.5152,
+        "set": 0.8529
+      }
+    },
+    {
+      "rule": "wmv_g1.0",
+      "n": 200,
+      "pass1": 0.635,
+      "ans": 0.705,
+      "delta_pp": 7.0,
+      "valid": 0.48,
+      "c_to_w": 0.01,
+      "w_to_c": 0.08,
+      "by_family": {
+        "arithmetic": 0.4412,
+        "disjunctive": 0.8182,
+        "graph": 0.6667,
+        "logic": 0.9394,
+        "ordering": 0.5455,
+        "set": 0.8235
+      }
+    },
+    {
+      "rule": "wmv_g1.5",
+      "n": 200,
+      "pass1": 0.635,
+      "ans": 0.715,
+      "delta_pp": 8.0,
+      "valid": 0.495,
+      "c_to_w": 0.015,
+      "w_to_c": 0.095,
+      "by_family": {
+        "arithmetic": 0.4412,
+        "disjunctive": 0.8485,
+        "graph": 0.6364,
+        "logic": 0.9697,
+        "ordering": 0.5455,
+        "set": 0.8529
+      }
+    },
+    {
+      "rule": "wmv_g2.0",
+      "n": 200,
+      "pass1": 0.635,
+      "ans": 0.72,
+      "delta_pp": 8.5,
+      "valid": 0.495,
+      "c_to_w": 0.02,
+      "w_to_c": 0.105,
+      "by_family": {
+        "arithmetic": 0.4118,
+        "disjunctive": 0.8788,
+        "graph": 0.6364,
+        "logic": 0.9697,
+        "ordering": 0.5758,
+        "set": 0.8529
+      }
+    },
+    {
+      "rule": "card_aware_wmv",
+      "n": 200,
+      "pass1": 0.635,
+      "ans": 0.72,
+      "delta_pp": 8.5,
+      "valid": 0.505,
+      "c_to_w": 0.015,
+      "w_to_c": 0.1,
+      "by_family": {
+        "arithmetic": 0.4412,
+        "disjunctive": 0.9091,
+        "graph": 0.6364,
+        "logic": 0.9697,
+        "ordering": 0.5152,
+        "set": 0.8529
+      }
+    },
+    {
+      "rule": "bayes_logodds_guard",
+      "n": 200,
+      "pass1": 0.635,
+      "ans": 0.705,
+      "delta_pp": 7.0,
+      "valid": 0.485,
+      "c_to_w": 0.02,
+      "w_to_c": 0.09,
+      "by_family": {
+        "arithmetic": 0.4118,
+        "disjunctive": 0.8485,
+        "graph": 0.6364,
+        "logic": 0.9697,
+        "ordering": 0.5152,
+        "set": 0.8529
+      }
+    }
+  ]
+}

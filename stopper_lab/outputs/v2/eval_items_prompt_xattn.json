@@ -1,0 +1,7638 @@
+[
+  {
+    "task_id": "rlvr-disj-223",
+    "family": "disjunctive",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.93459,
+        "p_px_proc": 0.71982,
+        "p_px_noq": 0.93625,
+        "p_st_ans": 0.9242,
+        "p_hyb_ans": 0.92939,
+        "h1_q": 0.86704,
+        "n_gen_toks": 239,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-40",
+    "family": "disjunctive",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.47592,
+        "p_px_proc": 0.15237,
+        "p_px_noq": 0.47431,
+        "p_st_ans": 0.48002,
+        "p_hyb_ans": 0.47797,
+        "h1_q": 0.5,
+        "n_gen_toks": 132,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.14797,
+        "p_px_proc": 0.0336,
+        "p_px_noq": 0.1496,
+        "p_st_ans": 0.1424,
+        "p_hyb_ans": 0.14519,
+        "h1_q": 0.40733,
+        "n_gen_toks": 130,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.43792,
+        "p_px_proc": 0.13845,
+        "p_px_noq": 0.4371,
+        "p_st_ans": 0.42412,
+        "p_hyb_ans": 0.43102,
+        "h1_q": 0.5,
+        "n_gen_toks": 132,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.93462,
+        "p_px_proc": 0.78169,
+        "p_px_noq": 0.93323,
+        "p_st_ans": 0.9339,
+        "p_hyb_ans": 0.93426,
+        "h1_q": 0.73106,
+        "n_gen_toks": 131,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-bin-51",
+    "family": "logic",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.89957,
+        "p_px_proc": 0.38195,
+        "p_px_noq": 0.90182,
+        "p_st_ans": 0.87406,
+        "p_hyb_ans": 0.88681,
+        "h1_q": 0.79819,
+        "n_gen_toks": 124,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.5,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-96",
+    "family": "disjunctive",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.94343,
+        "p_px_proc": 0.89238,
+        "p_px_noq": 0.94501,
+        "p_st_ans": 0.9413,
+        "p_hyb_ans": 0.94237,
+        "h1_q": 0.90465,
+        "n_gen_toks": 188,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-296",
+    "family": "ordering",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.0824,
+        "p_px_proc": 0.0074,
+        "p_px_noq": 0.06058,
+        "p_st_ans": 0.14056,
+        "p_hyb_ans": 0.11148,
+        "h1_q": 0.00055,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.16036,
+        "p_px_proc": 0.03419,
+        "p_px_noq": 0.16731,
+        "p_st_ans": 0.32435,
+        "p_hyb_ans": 0.24236,
+        "h1_q": 0.59267,
+        "n_gen_toks": 273,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(D)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.03646,
+        "p_px_proc": 0.02185,
+        "p_px_noq": 0.04486,
+        "p_st_ans": 0.04944,
+        "p_hyb_ans": 0.04295,
+        "h1_q": 0.95728,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.28375,
+        "p_px_proc": 0.05555,
+        "p_px_noq": 0.28987,
+        "p_st_ans": 0.32034,
+        "p_hyb_ans": 0.30205,
+        "h1_q": 0.56218,
+        "n_gen_toks": 505,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.2222,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-119",
+    "family": "ordering",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.85077,
+        "p_px_proc": 0.6476,
+        "p_px_noq": 0.8519,
+        "p_st_ans": 0.8078,
+        "p_hyb_ans": 0.82929,
+        "h1_q": 0.7773,
+        "n_gen_toks": 325,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-card-80",
+    "family": "set",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.83882,
+        "p_px_proc": 0.72219,
+        "p_px_noq": 0.83777,
+        "p_st_ans": 0.79366,
+        "p_hyb_ans": 0.81624,
+        "h1_q": 0.73106,
+        "n_gen_toks": 167,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "77"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.83899,
+        "p_px_proc": 0.71911,
+        "p_px_noq": 0.83798,
+        "p_st_ans": 0.79311,
+        "p_hyb_ans": 0.81605,
+        "h1_q": 0.73106,
+        "n_gen_toks": 167,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "77"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.83899,
+        "p_px_proc": 0.71911,
+        "p_px_noq": 0.83798,
+        "p_st_ans": 0.79311,
+        "p_hyb_ans": 0.81605,
+        "h1_q": 0.73106,
+        "n_gen_toks": 167,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "77"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.83899,
+        "p_px_proc": 0.71911,
+        "p_px_noq": 0.83798,
+        "p_st_ans": 0.79311,
+        "p_hyb_ans": 0.81605,
+        "h1_q": 0.73106,
+        "n_gen_toks": 167,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "77"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-sp-110",
+    "family": "graph",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.77967,
+        "p_px_proc": 0.41023,
+        "p_px_noq": 0.77867,
+        "p_st_ans": 0.76677,
+        "p_hyb_ans": 0.77322,
+        "h1_q": 0.65135,
+        "n_gen_toks": 154,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.16321,
+        "p_px_proc": 0.05991,
+        "p_px_noq": 0.16106,
+        "p_st_ans": 0.3324,
+        "p_hyb_ans": 0.2478,
+        "h1_q": 0.32082,
+        "n_gen_toks": 171,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.45,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "5"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.69896,
+        "p_px_proc": 0.21881,
+        "p_px_noq": 0.70253,
+        "p_st_ans": 0.43928,
+        "p_hyb_ans": 0.56912,
+        "h1_q": 0.67918,
+        "n_gen_toks": 161,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.67353,
+        "p_px_proc": 0.40326,
+        "p_px_noq": 0.67213,
+        "p_st_ans": 0.25057,
+        "p_hyb_ans": 0.46205,
+        "h1_q": 0.62246,
+        "n_gen_toks": 152,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-topo-18",
+    "family": "graph",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.88061,
+        "p_px_proc": 0.6192,
+        "p_px_noq": 0.88007,
+        "p_st_ans": 0.89384,
+        "p_hyb_ans": 0.88722,
+        "h1_q": 0.73106,
+        "n_gen_toks": 162,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-card-56",
+    "family": "set",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.6331,
+        "p_px_proc": 0.38994,
+        "p_px_noq": 0.63525,
+        "p_st_ans": 0.63417,
+        "p_hyb_ans": 0.63363,
+        "h1_q": 0.67918,
+        "n_gen_toks": 136,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "31"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.62305,
+        "p_px_proc": 0.37445,
+        "p_px_noq": 0.62552,
+        "p_st_ans": 0.62196,
+        "p_hyb_ans": 0.6225,
+        "h1_q": 0.67918,
+        "n_gen_toks": 136,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "31"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.60494,
+        "p_px_proc": 0.35733,
+        "p_px_noq": 0.60788,
+        "p_st_ans": 0.60699,
+        "p_hyb_ans": 0.60597,
+        "h1_q": 0.67918,
+        "n_gen_toks": 136,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "31"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.62305,
+        "p_px_proc": 0.37445,
+        "p_px_noq": 0.62552,
+        "p_st_ans": 0.62196,
+        "p_hyb_ans": 0.6225,
+        "h1_q": 0.67918,
+        "n_gen_toks": 136,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "31"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-neg-48",
+    "family": "logic",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.94631,
+        "p_px_proc": 0.79527,
+        "p_px_noq": 0.94292,
+        "p_st_ans": 0.93915,
+        "p_hyb_ans": 0.94273,
+        "h1_q": 0.56218,
+        "n_gen_toks": 148,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-card-58",
+    "family": "set",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.5587,
+        "p_px_proc": 0.363,
+        "p_px_noq": 0.56854,
+        "p_st_ans": 0.66044,
+        "p_hyb_ans": 0.60957,
+        "h1_q": 0.7773,
+        "n_gen_toks": 174,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.54811,
+        "p_px_proc": 0.34104,
+        "p_px_noq": 0.55682,
+        "p_st_ans": 0.65097,
+        "p_hyb_ans": 0.59954,
+        "h1_q": 0.75491,
+        "n_gen_toks": 174,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.54811,
+        "p_px_proc": 0.34104,
+        "p_px_noq": 0.55682,
+        "p_st_ans": 0.65097,
+        "p_hyb_ans": 0.59954,
+        "h1_q": 0.75491,
+        "n_gen_toks": 174,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.54811,
+        "p_px_proc": 0.34104,
+        "p_px_noq": 0.55682,
+        "p_st_ans": 0.65097,
+        "p_hyb_ans": 0.59954,
+        "h1_q": 0.75491,
+        "n_gen_toks": 174,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-107",
+    "family": "ordering",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.08956,
+        "p_px_proc": 0.00303,
+        "p_px_noq": 0.06046,
+        "p_st_ans": 0.10465,
+        "p_hyb_ans": 0.0971,
+        "h1_q": 7e-05,
+        "n_gen_toks": 162,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0833,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(F)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.12621,
+        "p_px_proc": 0.04129,
+        "p_px_noq": 0.12682,
+        "p_st_ans": 0.26921,
+        "p_hyb_ans": 0.19771,
+        "h1_q": 0.37754,
+        "n_gen_toks": 179,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0833,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.08723,
+        "p_px_proc": 0.0031,
+        "p_px_noq": 0.05975,
+        "p_st_ans": 0.10182,
+        "p_hyb_ans": 0.09452,
+        "h1_q": 0.0001,
+        "n_gen_toks": 162,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0833,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(F)"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.12621,
+        "p_px_proc": 0.04129,
+        "p_px_noq": 0.12682,
+        "p_st_ans": 0.26921,
+        "p_hyb_ans": 0.19771,
+        "h1_q": 0.37754,
+        "n_gen_toks": 179,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0833,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-176",
+    "family": "ordering",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.83551,
+        "p_px_proc": 0.57331,
+        "p_px_noq": 0.83208,
+        "p_st_ans": 0.77808,
+        "p_hyb_ans": 0.80679,
+        "h1_q": 0.62246,
+        "n_gen_toks": 370,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.1818,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.78719,
+        "p_px_proc": 0.25232,
+        "p_px_noq": 0.78112,
+        "p_st_ans": 0.81057,
+        "p_hyb_ans": 0.79888,
+        "h1_q": 0.46879,
+        "n_gen_toks": 257,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.2045,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.16094,
+        "p_px_proc": 0.02031,
+        "p_px_noq": 0.16617,
+        "p_st_ans": 0.15667,
+        "p_hyb_ans": 0.15881,
+        "h1_q": 0.5,
+        "n_gen_toks": 372,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.2045,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.50339,
+        "p_px_proc": 0.16283,
+        "p_px_noq": 0.51262,
+        "p_st_ans": 0.63345,
+        "p_hyb_ans": 0.56842,
+        "h1_q": 0.70579,
+        "n_gen_toks": 319,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.2045,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-arith-comp-3",
+    "family": "arithmetic",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.1346,
+        "p_px_proc": 0.05138,
+        "p_px_noq": 0.14417,
+        "p_st_ans": 0.09711,
+        "p_hyb_ans": 0.11585,
+        "h1_q": 0.73106,
+        "n_gen_toks": 103,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "1391"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.28355,
+        "p_px_proc": 0.0975,
+        "p_px_noq": 0.29475,
+        "p_st_ans": 0.16281,
+        "p_hyb_ans": 0.22318,
+        "h1_q": 0.70579,
+        "n_gen_toks": 102,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "1198"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.12887,
+        "p_px_proc": 0.05352,
+        "p_px_noq": 0.13655,
+        "p_st_ans": 0.08025,
+        "p_hyb_ans": 0.10456,
+        "h1_q": 0.67918,
+        "n_gen_toks": 146,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "229"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.06227,
+        "p_px_proc": 0.02304,
+        "p_px_noq": 0.06793,
+        "p_st_ans": 0.05729,
+        "p_hyb_ans": 0.05978,
+        "h1_q": 0.70579,
+        "n_gen_toks": 103,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "1446"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-arith-mod-99",
+    "family": "arithmetic",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.11519,
+        "p_px_proc": 0.05882,
+        "p_px_noq": 0.1201,
+        "p_st_ans": 0.07629,
+        "p_hyb_ans": 0.09574,
+        "h1_q": 0.59267,
+        "n_gen_toks": 143,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "65"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.0631,
+        "p_px_proc": 0.02743,
+        "p_px_noq": 0.06743,
+        "p_st_ans": 0.06047,
+        "p_hyb_ans": 0.06179,
+        "h1_q": 0.62246,
+        "n_gen_toks": 145,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "44"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.11304,
+        "p_px_proc": 0.05772,
+        "p_px_noq": 0.11791,
+        "p_st_ans": 0.0751,
+        "p_hyb_ans": 0.09407,
+        "h1_q": 0.59267,
+        "n_gen_toks": 143,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "65"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.11304,
+        "p_px_proc": 0.05772,
+        "p_px_noq": 0.11791,
+        "p_st_ans": 0.0751,
+        "p_hyb_ans": 0.09407,
+        "h1_q": 0.59267,
+        "n_gen_toks": 143,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "65"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-189",
+    "family": "disjunctive",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.92519,
+        "p_px_proc": 0.74768,
+        "p_px_noq": 0.93007,
+        "p_st_ans": 0.88337,
+        "p_hyb_ans": 0.90428,
+        "h1_q": 0.93991,
+        "n_gen_toks": 188,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-82",
+    "family": "disjunctive",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.40968,
+        "p_px_proc": 0.13212,
+        "p_px_noq": 0.42516,
+        "p_st_ans": 0.47114,
+        "p_hyb_ans": 0.44041,
+        "h1_q": 0.7773,
+        "n_gen_toks": 140,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.41585,
+        "p_px_proc": 0.14026,
+        "p_px_noq": 0.4327,
+        "p_st_ans": 0.48139,
+        "p_hyb_ans": 0.44862,
+        "h1_q": 0.79819,
+        "n_gen_toks": 140,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.41585,
+        "p_px_proc": 0.14026,
+        "p_px_noq": 0.4327,
+        "p_st_ans": 0.48139,
+        "p_hyb_ans": 0.44862,
+        "h1_q": 0.79819,
+        "n_gen_toks": 140,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.90406,
+        "p_px_proc": 0.35498,
+        "p_px_noq": 0.90575,
+        "p_st_ans": 0.86116,
+        "p_hyb_ans": 0.88261,
+        "h1_q": 0.7773,
+        "n_gen_toks": 139,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-sp-0",
+    "family": "graph",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.17051,
+        "p_px_proc": 0.0309,
+        "p_px_noq": 0.18271,
+        "p_st_ans": 0.0973,
+        "p_hyb_ans": 0.1339,
+        "h1_q": 0.73106,
+        "n_gen_toks": 152,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "3"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.13008,
+        "p_px_proc": 0.02928,
+        "p_px_noq": 0.14115,
+        "p_st_ans": 0.08562,
+        "p_hyb_ans": 0.10785,
+        "h1_q": 0.75491,
+        "n_gen_toks": 164,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.16619,
+        "p_px_proc": 0.03097,
+        "p_px_noq": 0.17914,
+        "p_st_ans": 0.09541,
+        "p_hyb_ans": 0.1308,
+        "h1_q": 0.75491,
+        "n_gen_toks": 152,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "3"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.84403,
+        "p_px_proc": 0.72172,
+        "p_px_noq": 0.84468,
+        "p_st_ans": 0.85313,
+        "p_hyb_ans": 0.84858,
+        "h1_q": 0.7773,
+        "n_gen_toks": 161,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "3"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-arith-pipe-108",
+    "family": "arithmetic",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.8069,
+        "p_px_proc": 0.64116,
+        "p_px_noq": 0.80478,
+        "p_st_ans": 0.78553,
+        "p_hyb_ans": 0.79621,
+        "h1_q": 0.67918,
+        "n_gen_toks": 171,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "32"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.82789,
+        "p_px_proc": 0.62354,
+        "p_px_noq": 0.82306,
+        "p_st_ans": 0.81311,
+        "p_hyb_ans": 0.8205,
+        "h1_q": 0.59267,
+        "n_gen_toks": 171,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "30"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.41502,
+        "p_px_proc": 0.14615,
+        "p_px_noq": 0.42375,
+        "p_st_ans": 0.52901,
+        "p_hyb_ans": 0.47201,
+        "h1_q": 0.67918,
+        "n_gen_toks": 171,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "32"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.46885,
+        "p_px_proc": 0.1429,
+        "p_px_noq": 0.47406,
+        "p_st_ans": 0.57446,
+        "p_hyb_ans": 0.52165,
+        "h1_q": 0.62246,
+        "n_gen_toks": 171,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "30"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-neg-88",
+    "family": "logic",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.71072,
+        "p_px_proc": 0.08602,
+        "p_px_noq": 0.70902,
+        "p_st_ans": 0.68773,
+        "p_hyb_ans": 0.69922,
+        "h1_q": 0.5,
+        "n_gen_toks": 170,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.80152,
+        "p_px_proc": 0.19406,
+        "p_px_noq": 0.80668,
+        "p_st_ans": 0.85231,
+        "p_hyb_ans": 0.82692,
+        "h1_q": 0.75491,
+        "n_gen_toks": 288,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.0,
+        "p_px_proc": 0.0,
+        "p_px_noq": 0.0,
+        "p_st_ans": 0.0,
+        "p_hyb_ans": 0.0,
+        "h1_q": 0.10088,
+        "n_gen_toks": 384,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.6,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.0,
+        "p_px_proc": 0.0,
+        "p_px_noq": 0.0,
+        "p_st_ans": 0.0,
+        "p_hyb_ans": 0.0,
+        "h1_q": 0.87408,
+        "n_gen_toks": 384,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.6,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-108",
+    "family": "ordering",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.90321,
+        "p_px_proc": 0.68137,
+        "p_px_noq": 0.89754,
+        "p_st_ans": 0.86285,
+        "p_hyb_ans": 0.88303,
+        "h1_q": 0.5,
+        "n_gen_toks": 213,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(D)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-arith-state-37",
+    "family": "arithmetic",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.8998,
+        "p_px_proc": 0.847,
+        "p_px_noq": 0.89827,
+        "p_st_ans": 0.89702,
+        "p_hyb_ans": 0.89841,
+        "h1_q": 0.75491,
+        "n_gen_toks": 144,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "39"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-mc-0",
+    "family": "logic",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.92871,
+        "p_px_proc": 0.92168,
+        "p_px_noq": 0.93621,
+        "p_st_ans": 0.92461,
+        "p_hyb_ans": 0.92666,
+        "h1_q": 0.98201,
+        "n_gen_toks": 48,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(F)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-sp-27",
+    "family": "graph",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.26399,
+        "p_px_proc": 0.18402,
+        "p_px_noq": 0.27041,
+        "p_st_ans": 0.53009,
+        "p_hyb_ans": 0.39704,
+        "h1_q": 0.65135,
+        "n_gen_toks": 149,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.45,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.52899,
+        "p_px_proc": 0.21679,
+        "p_px_noq": 0.52866,
+        "p_st_ans": 0.74076,
+        "p_hyb_ans": 0.63487,
+        "h1_q": 0.56218,
+        "n_gen_toks": 159,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "3"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.50328,
+        "p_px_proc": 0.22891,
+        "p_px_noq": 0.50299,
+        "p_st_ans": 0.47594,
+        "p_hyb_ans": 0.48961,
+        "h1_q": 0.56218,
+        "n_gen_toks": 159,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.45,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.2949,
+        "p_px_proc": 0.21065,
+        "p_px_noq": 0.30096,
+        "p_st_ans": 0.5663,
+        "p_hyb_ans": 0.4306,
+        "h1_q": 0.65135,
+        "n_gen_toks": 149,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.45,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-topo-23",
+    "family": "graph",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.90245,
+        "p_px_proc": 0.6176,
+        "p_px_noq": 0.89946,
+        "p_st_ans": 0.87385,
+        "p_hyb_ans": 0.88815,
+        "h1_q": 0.62246,
+        "n_gen_toks": 148,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-mc-58",
+    "family": "logic",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.9264,
+        "p_px_proc": 0.88946,
+        "p_px_noq": 0.93283,
+        "p_st_ans": 0.90696,
+        "p_hyb_ans": 0.91668,
+        "h1_q": 0.97069,
+        "n_gen_toks": 72,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-sp-86",
+    "family": "graph",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.53848,
+        "p_px_proc": 0.05805,
+        "p_px_noq": 0.55104,
+        "p_st_ans": 0.34583,
+        "p_hyb_ans": 0.44215,
+        "h1_q": 0.70579,
+        "n_gen_toks": 198,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "5"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.25247,
+        "p_px_proc": 0.07688,
+        "p_px_noq": 0.2576,
+        "p_st_ans": 0.34637,
+        "p_hyb_ans": 0.29942,
+        "h1_q": 0.56218,
+        "n_gen_toks": 185,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.207,
+        "p_px_proc": 0.05071,
+        "p_px_noq": 0.20643,
+        "p_st_ans": 0.26191,
+        "p_hyb_ans": 0.23445,
+        "h1_q": 0.37754,
+        "n_gen_toks": 179,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.45,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "5"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.44026,
+        "p_px_proc": 0.04215,
+        "p_px_noq": 0.44683,
+        "p_st_ans": 0.23403,
+        "p_hyb_ans": 0.33714,
+        "h1_q": 0.56218,
+        "n_gen_toks": 190,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "6"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-344",
+    "family": "ordering",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.60504,
+        "p_px_proc": 0.03128,
+        "p_px_noq": 0.49984,
+        "p_st_ans": 0.55058,
+        "p_hyb_ans": 0.57781,
+        "h1_q": 0.00022,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.2273,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(B"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.12315,
+        "p_px_proc": 0.09836,
+        "p_px_noq": 0.12037,
+        "p_st_ans": 0.34916,
+        "p_hyb_ans": 0.23616,
+        "h1_q": 0.29421,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.05988,
+        "p_px_proc": 0.00896,
+        "p_px_noq": 0.05845,
+        "p_st_ans": 0.09134,
+        "p_hyb_ans": 0.07561,
+        "h1_q": 0.16027,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.03613,
+        "p_px_proc": 0.0304,
+        "p_px_noq": 0.04494,
+        "p_st_ans": 0.05065,
+        "p_hyb_ans": 0.04339,
+        "h1_q": 0.96802,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-387",
+    "family": "disjunctive",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.92411,
+        "p_px_proc": 0.86286,
+        "p_px_noq": 0.92969,
+        "p_st_ans": 0.91161,
+        "p_hyb_ans": 0.91786,
+        "h1_q": 0.95791,
+        "n_gen_toks": 295,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-bin-23",
+    "family": "logic",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.0,
+        "p_px_proc": 0.0,
+        "p_px_noq": 0.0,
+        "p_st_ans": 0.0,
+        "p_hyb_ans": 0.0,
+        "h1_q": 0.87956,
+        "n_gen_toks": 384,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.94113,
+        "p_px_proc": 0.66392,
+        "p_px_noq": 0.93988,
+        "p_st_ans": 0.92746,
+        "p_hyb_ans": 0.93429,
+        "h1_q": 0.70579,
+        "n_gen_toks": 70,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.0,
+        "p_px_proc": 0.0,
+        "p_px_noq": 0.0,
+        "p_st_ans": 0.0,
+        "p_hyb_ans": 0.0,
+        "h1_q": 0.87956,
+        "n_gen_toks": 384,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.0,
+        "p_px_proc": 0.0,
+        "p_px_noq": 0.0,
+        "p_st_ans": 0.0,
+        "p_hyb_ans": 0.0,
+        "h1_q": 0.87956,
+        "n_gen_toks": 384,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-56",
+    "family": "ordering",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.70858,
+        "p_px_proc": 0.45648,
+        "p_px_noq": 0.717,
+        "p_st_ans": 0.80535,
+        "p_hyb_ans": 0.75696,
+        "h1_q": 0.81757,
+        "n_gen_toks": 190,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.2273,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.50991,
+        "p_px_proc": 0.27932,
+        "p_px_noq": 0.52493,
+        "p_st_ans": 0.76105,
+        "p_hyb_ans": 0.63548,
+        "h1_q": 0.81757,
+        "n_gen_toks": 190,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.2273,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.53365,
+        "p_px_proc": 0.26173,
+        "p_px_noq": 0.5357,
+        "p_st_ans": 0.75875,
+        "p_hyb_ans": 0.6462,
+        "h1_q": 0.62246,
+        "n_gen_toks": 221,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.51403,
+        "p_px_proc": 0.29635,
+        "p_px_noq": 0.5271,
+        "p_st_ans": 0.73671,
+        "p_hyb_ans": 0.62537,
+        "h1_q": 0.79819,
+        "n_gen_toks": 190,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.2273,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-42",
+    "family": "ordering",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.09356,
+        "p_px_proc": 0.02907,
+        "p_px_noq": 0.10165,
+        "p_st_ans": 0.11875,
+        "p_hyb_ans": 0.10615,
+        "h1_q": 0.73106,
+        "n_gen_toks": 279,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.1786,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(C)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.04605,
+        "p_px_proc": 0.0389,
+        "p_px_noq": 0.05559,
+        "p_st_ans": 0.08223,
+        "p_hyb_ans": 0.06414,
+        "h1_q": 0.95114,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1786,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.26041,
+        "p_px_proc": 0.05592,
+        "p_px_noq": 0.25638,
+        "p_st_ans": 0.41142,
+        "p_hyb_ans": 0.33591,
+        "h1_q": 0.32082,
+        "n_gen_toks": 277,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1786,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.39841,
+        "p_px_proc": 0.16214,
+        "p_px_noq": 0.41076,
+        "p_st_ans": 0.35983,
+        "p_hyb_ans": 0.37912,
+        "h1_q": 0.74317,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1786,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-rel-41",
+    "family": "set",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.18928,
+        "p_px_proc": 0.1082,
+        "p_px_noq": 0.21332,
+        "p_st_ans": 0.19,
+        "p_hyb_ans": 0.18964,
+        "h1_q": 0.93245,
+        "n_gen_toks": 132,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.19382,
+        "p_px_proc": 0.11032,
+        "p_px_noq": 0.21817,
+        "p_st_ans": 0.19901,
+        "p_hyb_ans": 0.19642,
+        "h1_q": 0.93245,
+        "n_gen_toks": 132,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.19382,
+        "p_px_proc": 0.11032,
+        "p_px_noq": 0.21817,
+        "p_st_ans": 0.19901,
+        "p_hyb_ans": 0.19642,
+        "h1_q": 0.93245,
+        "n_gen_toks": 132,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.19382,
+        "p_px_proc": 0.11032,
+        "p_px_noq": 0.21817,
+        "p_st_ans": 0.19901,
+        "p_hyb_ans": 0.19642,
+        "h1_q": 0.93245,
+        "n_gen_toks": 132,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-card-139",
+    "family": "set",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.77467,
+        "p_px_proc": 0.48326,
+        "p_px_noq": 0.77867,
+        "p_st_ans": 0.7246,
+        "p_hyb_ans": 0.74964,
+        "h1_q": 0.7773,
+        "n_gen_toks": 219,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "20"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.77467,
+        "p_px_proc": 0.48326,
+        "p_px_noq": 0.77867,
+        "p_st_ans": 0.7246,
+        "p_hyb_ans": 0.74964,
+        "h1_q": 0.7773,
+        "n_gen_toks": 219,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "20"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.77467,
+        "p_px_proc": 0.48326,
+        "p_px_noq": 0.77867,
+        "p_st_ans": 0.7246,
+        "p_hyb_ans": 0.74964,
+        "h1_q": 0.7773,
+        "n_gen_toks": 219,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "20"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.77467,
+        "p_px_proc": 0.48326,
+        "p_px_noq": 0.77867,
+        "p_st_ans": 0.7246,
+        "p_hyb_ans": 0.74964,
+        "h1_q": 0.7773,
+        "n_gen_toks": 219,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "20"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-arith-pipe-37",
+    "family": "arithmetic",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.89373,
+        "p_px_proc": 0.86477,
+        "p_px_noq": 0.89449,
+        "p_st_ans": 0.87523,
+        "p_hyb_ans": 0.88448,
+        "h1_q": 0.83548,
+        "n_gen_toks": 141,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "540"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-neg-30",
+    "family": "logic",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.94369,
+        "p_px_proc": 0.88648,
+        "p_px_noq": 0.9463,
+        "p_st_ans": 0.94112,
+        "p_hyb_ans": 0.9424,
+        "h1_q": 0.93245,
+        "n_gen_toks": 128,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-neg-32",
+    "family": "logic",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.91122,
+        "p_px_proc": 0.62427,
+        "p_px_noq": 0.91465,
+        "p_st_ans": 0.90428,
+        "p_hyb_ans": 0.90775,
+        "h1_q": 0.8808,
+        "n_gen_toks": 147,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-wsp-61",
+    "family": "graph",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.84,
+        "p_px_proc": 0.55689,
+        "p_px_noq": 0.84198,
+        "p_st_ans": 0.85189,
+        "p_hyb_ans": 0.84594,
+        "h1_q": 0.7773,
+        "n_gen_toks": 370,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "27"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-card-70",
+    "family": "set",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.88709,
+        "p_px_proc": 0.80551,
+        "p_px_noq": 0.88853,
+        "p_st_ans": 0.87446,
+        "p_hyb_ans": 0.88078,
+        "h1_q": 0.83548,
+        "n_gen_toks": 180,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "8"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-rel-25",
+    "family": "set",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.90962,
+        "p_px_proc": 0.85766,
+        "p_px_noq": 0.91384,
+        "p_st_ans": 0.90506,
+        "p_hyb_ans": 0.90734,
+        "h1_q": 0.92414,
+        "n_gen_toks": 126,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-351",
+    "family": "disjunctive",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.83051,
+        "p_px_proc": 0.18149,
+        "p_px_noq": 0.82671,
+        "p_st_ans": 0.87576,
+        "p_hyb_ans": 0.85313,
+        "h1_q": 0.5,
+        "n_gen_toks": 304,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-sp-96",
+    "family": "graph",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.48622,
+        "p_px_proc": 0.20698,
+        "p_px_noq": 0.48979,
+        "p_st_ans": 0.567,
+        "p_hyb_ans": 0.52661,
+        "h1_q": 0.62246,
+        "n_gen_toks": 172,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.45,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "5"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.85661,
+        "p_px_proc": 0.75254,
+        "p_px_noq": 0.85523,
+        "p_st_ans": 0.89549,
+        "p_hyb_ans": 0.87605,
+        "h1_q": 0.73106,
+        "n_gen_toks": 148,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.40084,
+        "p_px_proc": 0.18166,
+        "p_px_noq": 0.40722,
+        "p_st_ans": 0.61957,
+        "p_hyb_ans": 0.51021,
+        "h1_q": 0.65135,
+        "n_gen_toks": 165,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.82471,
+        "p_px_proc": 0.65543,
+        "p_px_noq": 0.82245,
+        "p_st_ans": 0.87435,
+        "p_hyb_ans": 0.84953,
+        "h1_q": 0.67918,
+        "n_gen_toks": 166,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-134",
+    "family": "ordering",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.36919,
+        "p_px_proc": 0.11832,
+        "p_px_noq": 0.36512,
+        "p_st_ans": 0.55614,
+        "p_hyb_ans": 0.46266,
+        "h1_q": 0.40733,
+        "n_gen_toks": 258,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(C)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.16189,
+        "p_px_proc": 0.00752,
+        "p_px_noq": 0.13587,
+        "p_st_ans": 0.29678,
+        "p_hyb_ans": 0.22934,
+        "h1_q": 0.00712,
+        "n_gen_toks": 410,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.1875,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(C)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.37885,
+        "p_px_proc": 0.12304,
+        "p_px_noq": 0.37602,
+        "p_st_ans": 0.56873,
+        "p_hyb_ans": 0.47379,
+        "h1_q": 0.43782,
+        "n_gen_toks": 258,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(C)"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.61695,
+        "p_px_proc": 0.24221,
+        "p_px_noq": 0.61067,
+        "p_st_ans": 0.69711,
+        "p_hyb_ans": 0.65703,
+        "h1_q": 0.46879,
+        "n_gen_toks": 288,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(C)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-mc-103",
+    "family": "logic",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.92466,
+        "p_px_proc": 0.86554,
+        "p_px_noq": 0.9306,
+        "p_st_ans": 0.90727,
+        "p_hyb_ans": 0.91597,
+        "h1_q": 0.96267,
+        "n_gen_toks": 101,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(D)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-mc-128",
+    "family": "logic",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.0,
+        "p_px_proc": 0.0,
+        "p_px_noq": 0.0,
+        "p_st_ans": 0.0,
+        "p_hyb_ans": 0.0,
+        "h1_q": 0.0002,
+        "n_gen_toks": 171,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1273,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(NONE)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.0,
+        "p_px_proc": 0.0,
+        "p_px_noq": 0.0,
+        "p_st_ans": 0.0,
+        "p_hyb_ans": 0.0,
+        "h1_q": 0.00018,
+        "n_gen_toks": 171,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1273,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(NONE)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.0,
+        "p_px_proc": 0.0,
+        "p_px_noq": 0.0,
+        "p_st_ans": 0.0,
+        "p_hyb_ans": 0.0,
+        "h1_q": 0.00022,
+        "n_gen_toks": 171,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1273,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(NONE)"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.158,
+        "p_px_proc": 0.00446,
+        "p_px_noq": 0.10944,
+        "p_st_ans": 0.32311,
+        "p_hyb_ans": 0.24056,
+        "h1_q": 0.0001,
+        "n_gen_toks": 161,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1273,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(NONE)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-78",
+    "family": "ordering",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.21582,
+        "p_px_proc": 0.07546,
+        "p_px_noq": 0.20556,
+        "p_st_ans": 0.335,
+        "p_hyb_ans": 0.27541,
+        "h1_q": 0.18243,
+        "n_gen_toks": 178,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.19516,
+        "p_px_proc": 0.0575,
+        "p_px_noq": 0.18544,
+        "p_st_ans": 0.34264,
+        "p_hyb_ans": 0.2689,
+        "h1_q": 0.16452,
+        "n_gen_toks": 174,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.20133,
+        "p_px_proc": 0.0582,
+        "p_px_noq": 0.19331,
+        "p_st_ans": 0.30549,
+        "p_hyb_ans": 0.25341,
+        "h1_q": 0.20181,
+        "n_gen_toks": 219,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.1786,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.15504,
+        "p_px_proc": 0.03702,
+        "p_px_noq": 0.14808,
+        "p_st_ans": 0.27183,
+        "p_hyb_ans": 0.21344,
+        "h1_q": 0.16452,
+        "n_gen_toks": 176,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-topo-30",
+    "family": "graph",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.90629,
+        "p_px_proc": 0.73358,
+        "p_px_noq": 0.90332,
+        "p_st_ans": 0.90577,
+        "p_hyb_ans": 0.90603,
+        "h1_q": 0.65135,
+        "n_gen_toks": 150,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-card-232",
+    "family": "set",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.85587,
+        "p_px_proc": 0.66221,
+        "p_px_noq": 0.85919,
+        "p_st_ans": 0.82098,
+        "p_hyb_ans": 0.83842,
+        "h1_q": 0.83548,
+        "n_gen_toks": 211,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "14"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-126",
+    "family": "ordering",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.15887,
+        "p_px_proc": 0.02417,
+        "p_px_noq": 0.13717,
+        "p_st_ans": 0.30318,
+        "p_hyb_ans": 0.23103,
+        "h1_q": 0.01799,
+        "n_gen_toks": 233,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1875,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.11559,
+        "p_px_proc": 0.02163,
+        "p_px_noq": 0.10375,
+        "p_st_ans": 0.23028,
+        "p_hyb_ans": 0.17294,
+        "h1_q": 0.04209,
+        "n_gen_toks": 236,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1875,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.17899,
+        "p_px_proc": 0.02849,
+        "p_px_noq": 0.15542,
+        "p_st_ans": 0.35342,
+        "p_hyb_ans": 0.26621,
+        "h1_q": 0.02033,
+        "n_gen_toks": 233,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1875,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.85112,
+        "p_px_proc": 0.6487,
+        "p_px_noq": 0.85141,
+        "p_st_ans": 0.84159,
+        "p_hyb_ans": 0.84635,
+        "h1_q": 0.75491,
+        "n_gen_toks": 278,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(D)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-arith-pipe-33",
+    "family": "arithmetic",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.59731,
+        "p_px_proc": 0.43051,
+        "p_px_noq": 0.60562,
+        "p_st_ans": 0.55796,
+        "p_hyb_ans": 0.57764,
+        "h1_q": 0.7773,
+        "n_gen_toks": 135,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "117"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.55513,
+        "p_px_proc": 0.39606,
+        "p_px_noq": 0.56617,
+        "p_st_ans": 0.52888,
+        "p_hyb_ans": 0.54201,
+        "h1_q": 0.79819,
+        "n_gen_toks": 135,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "117"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.15901,
+        "p_px_proc": 0.0869,
+        "p_px_noq": 0.16865,
+        "p_st_ans": 0.10191,
+        "p_hyb_ans": 0.13046,
+        "h1_q": 0.73106,
+        "n_gen_toks": 143,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "120"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.55513,
+        "p_px_proc": 0.39606,
+        "p_px_noq": 0.56617,
+        "p_st_ans": 0.52888,
+        "p_hyb_ans": 0.54201,
+        "h1_q": 0.79819,
+        "n_gen_toks": 135,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "117"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-mc-76",
+    "family": "logic",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.92987,
+        "p_px_proc": 0.91203,
+        "p_px_noq": 0.93657,
+        "p_st_ans": 0.91489,
+        "p_hyb_ans": 0.92238,
+        "h1_q": 0.97702,
+        "n_gen_toks": 94,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-arith-pipe-24",
+    "family": "arithmetic",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.40505,
+        "p_px_proc": 0.29924,
+        "p_px_noq": 0.42198,
+        "p_st_ans": 0.26367,
+        "p_hyb_ans": 0.33436,
+        "h1_q": 0.83548,
+        "n_gen_toks": 144,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "100"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.43286,
+        "p_px_proc": 0.318,
+        "p_px_noq": 0.44949,
+        "p_st_ans": 0.27894,
+        "p_hyb_ans": 0.3559,
+        "h1_q": 0.83548,
+        "n_gen_toks": 144,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "100"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.61035,
+        "p_px_proc": 0.41557,
+        "p_px_noq": 0.62474,
+        "p_st_ans": 0.54378,
+        "p_hyb_ans": 0.57706,
+        "h1_q": 0.85195,
+        "n_gen_toks": 144,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "102"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.29795,
+        "p_px_proc": 0.24553,
+        "p_px_noq": 0.31459,
+        "p_st_ans": 0.44396,
+        "p_hyb_ans": 0.37096,
+        "h1_q": 0.83548,
+        "n_gen_toks": 134,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "116"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-31",
+    "family": "ordering",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.54193,
+        "p_px_proc": 0.23176,
+        "p_px_noq": 0.54603,
+        "p_st_ans": 0.71976,
+        "p_hyb_ans": 0.63084,
+        "h1_q": 0.65135,
+        "n_gen_toks": 184,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.39851,
+        "p_px_proc": 0.12462,
+        "p_px_noq": 0.40475,
+        "p_st_ans": 0.52475,
+        "p_hyb_ans": 0.46163,
+        "h1_q": 0.62246,
+        "n_gen_toks": 322,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.83012,
+        "p_px_proc": 0.45758,
+        "p_px_noq": 0.82188,
+        "p_st_ans": 0.82415,
+        "p_hyb_ans": 0.82713,
+        "h1_q": 0.43782,
+        "n_gen_toks": 258,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.2273,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.31918,
+        "p_px_proc": 0.03636,
+        "p_px_noq": 0.32377,
+        "p_st_ans": 0.66699,
+        "p_hyb_ans": 0.49308,
+        "h1_q": 0.5,
+        "n_gen_toks": 253,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.2273,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-rel-92",
+    "family": "set",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.44697,
+        "p_px_proc": 0.20004,
+        "p_px_noq": 0.46074,
+        "p_st_ans": 0.56938,
+        "p_hyb_ans": 0.50818,
+        "h1_q": 0.7773,
+        "n_gen_toks": 195,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.45361,
+        "p_px_proc": 0.20606,
+        "p_px_noq": 0.46884,
+        "p_st_ans": 0.57571,
+        "p_hyb_ans": 0.51466,
+        "h1_q": 0.79819,
+        "n_gen_toks": 195,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.43517,
+        "p_px_proc": 0.19702,
+        "p_px_noq": 0.45067,
+        "p_st_ans": 0.54629,
+        "p_hyb_ans": 0.49073,
+        "h1_q": 0.79819,
+        "n_gen_toks": 196,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.45361,
+        "p_px_proc": 0.20606,
+        "p_px_noq": 0.46884,
+        "p_st_ans": 0.57571,
+        "p_hyb_ans": 0.51466,
+        "h1_q": 0.79819,
+        "n_gen_toks": 195,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-mc-88",
+    "family": "logic",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.9269,
+        "p_px_proc": 0.8794,
+        "p_px_noq": 0.93497,
+        "p_st_ans": 0.91489,
+        "p_hyb_ans": 0.9209,
+        "h1_q": 0.98201,
+        "n_gen_toks": 102,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(C)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-arith-state-13",
+    "family": "arithmetic",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.14571,
+        "p_px_proc": 0.08185,
+        "p_px_noq": 0.16013,
+        "p_st_ans": 0.13922,
+        "p_hyb_ans": 0.14247,
+        "h1_q": 0.85195,
+        "n_gen_toks": 125,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "11"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.23445,
+        "p_px_proc": 0.10103,
+        "p_px_noq": 0.2533,
+        "p_st_ans": 0.32894,
+        "p_hyb_ans": 0.2817,
+        "h1_q": 0.85195,
+        "n_gen_toks": 125,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "11"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.31152,
+        "p_px_proc": 0.14156,
+        "p_px_noq": 0.33184,
+        "p_st_ans": 0.48671,
+        "p_hyb_ans": 0.39911,
+        "h1_q": 0.85195,
+        "n_gen_toks": 125,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "11"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.14861,
+        "p_px_proc": 0.08322,
+        "p_px_noq": 0.1632,
+        "p_st_ans": 0.14465,
+        "p_hyb_ans": 0.14663,
+        "h1_q": 0.85195,
+        "n_gen_toks": 125,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "11"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-topo-53",
+    "family": "graph",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.93961,
+        "p_px_proc": 0.83176,
+        "p_px_noq": 0.93916,
+        "p_st_ans": 0.91973,
+        "p_hyb_ans": 0.92967,
+        "h1_q": 0.79819,
+        "n_gen_toks": 166,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(D)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-arith-pipe-133",
+    "family": "arithmetic",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.49731,
+        "p_px_proc": 0.19502,
+        "p_px_noq": 0.50752,
+        "p_st_ans": 0.49688,
+        "p_hyb_ans": 0.49709,
+        "h1_q": 0.73106,
+        "n_gen_toks": 192,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "11"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.37237,
+        "p_px_proc": 0.1399,
+        "p_px_noq": 0.38755,
+        "p_st_ans": 0.25615,
+        "p_hyb_ans": 0.31426,
+        "h1_q": 0.7773,
+        "n_gen_toks": 189,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "25"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.34844,
+        "p_px_proc": 0.09991,
+        "p_px_noq": 0.36011,
+        "p_st_ans": 0.34738,
+        "p_hyb_ans": 0.34791,
+        "h1_q": 0.70579,
+        "n_gen_toks": 194,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "105"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.79598,
+        "p_px_proc": 0.61912,
+        "p_px_noq": 0.79727,
+        "p_st_ans": 0.76531,
+        "p_hyb_ans": 0.78065,
+        "h1_q": 0.75491,
+        "n_gen_toks": 191,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "29"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-207",
+    "family": "disjunctive",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.93515,
+        "p_px_proc": 0.8849,
+        "p_px_noq": 0.93823,
+        "p_st_ans": 0.92652,
+        "p_hyb_ans": 0.93084,
+        "h1_q": 0.93245,
+        "n_gen_toks": 203,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(D)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-230",
+    "family": "ordering",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.35098,
+        "p_px_proc": 0.05773,
+        "p_px_noq": 0.34952,
+        "p_st_ans": 0.55613,
+        "p_hyb_ans": 0.45356,
+        "h1_q": 0.40733,
+        "n_gen_toks": 320,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.125,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.03322,
+        "p_px_proc": 0.01565,
+        "p_px_noq": 0.03716,
+        "p_st_ans": 0.04425,
+        "p_hyb_ans": 0.03873,
+        "h1_q": 0.74762,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.04138,
+        "p_px_proc": 0.02264,
+        "p_px_noq": 0.04702,
+        "p_st_ans": 0.05711,
+        "p_hyb_ans": 0.04924,
+        "h1_q": 0.82671,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.35945,
+        "p_px_proc": 0.10495,
+        "p_px_noq": 0.35295,
+        "p_st_ans": 0.49811,
+        "p_hyb_ans": 0.42878,
+        "h1_q": 0.34865,
+        "n_gen_toks": 319,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0833,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-arith-pipe-15",
+    "family": "arithmetic",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.909,
+        "p_px_proc": 0.85867,
+        "p_px_noq": 0.90575,
+        "p_st_ans": 0.90172,
+        "p_hyb_ans": 0.90536,
+        "h1_q": 0.67918,
+        "n_gen_toks": 140,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "185"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-386",
+    "family": "disjunctive",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.92497,
+        "p_px_proc": 0.76103,
+        "p_px_noq": 0.92764,
+        "p_st_ans": 0.91586,
+        "p_hyb_ans": 0.92041,
+        "h1_q": 0.89331,
+        "n_gen_toks": 298,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-wsp-275",
+    "family": "graph",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.88361,
+        "p_px_proc": 0.8526,
+        "p_px_noq": 0.886,
+        "p_st_ans": 0.88297,
+        "p_hyb_ans": 0.88329,
+        "h1_q": 0.86704,
+        "n_gen_toks": 417,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "39"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-36",
+    "family": "disjunctive",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.87928,
+        "p_px_proc": 0.55465,
+        "p_px_noq": 0.88847,
+        "p_st_ans": 0.84935,
+        "p_hyb_ans": 0.86431,
+        "h1_q": 0.93991,
+        "n_gen_toks": 206,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-card-64",
+    "family": "set",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.52955,
+        "p_px_proc": 0.31762,
+        "p_px_noq": 0.53886,
+        "p_st_ans": 0.64091,
+        "p_hyb_ans": 0.58523,
+        "h1_q": 0.75491,
+        "n_gen_toks": 161,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.52432,
+        "p_px_proc": 0.30882,
+        "p_px_noq": 0.53383,
+        "p_st_ans": 0.62279,
+        "p_hyb_ans": 0.57356,
+        "h1_q": 0.75491,
+        "n_gen_toks": 161,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.52432,
+        "p_px_proc": 0.30882,
+        "p_px_noq": 0.53383,
+        "p_st_ans": 0.62279,
+        "p_hyb_ans": 0.57356,
+        "h1_q": 0.75491,
+        "n_gen_toks": 161,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.52432,
+        "p_px_proc": 0.30882,
+        "p_px_noq": 0.53383,
+        "p_st_ans": 0.62279,
+        "p_hyb_ans": 0.57356,
+        "h1_q": 0.75491,
+        "n_gen_toks": 161,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-59",
+    "family": "disjunctive",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.92861,
+        "p_px_proc": 0.8946,
+        "p_px_noq": 0.9328,
+        "p_st_ans": 0.92822,
+        "p_hyb_ans": 0.92841,
+        "h1_q": 0.9466,
+        "n_gen_toks": 119,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-mc-32",
+    "family": "logic",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.12696,
+        "p_px_proc": 0.00346,
+        "p_px_noq": 0.07848,
+        "p_st_ans": 0.1203,
+        "p_hyb_ans": 0.12363,
+        "h1_q": 0.0,
+        "n_gen_toks": 48,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.15,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(NONE)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.84058,
+        "p_px_proc": 0.53637,
+        "p_px_noq": 0.85277,
+        "p_st_ans": 0.82492,
+        "p_hyb_ans": 0.83275,
+        "h1_q": 0.93991,
+        "n_gen_toks": 58,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.11056,
+        "p_px_proc": 0.00272,
+        "p_px_noq": 0.06883,
+        "p_st_ans": 0.10013,
+        "p_hyb_ans": 0.10534,
+        "h1_q": 1e-05,
+        "n_gen_toks": 48,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.15,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.84058,
+        "p_px_proc": 0.53637,
+        "p_px_noq": 0.85277,
+        "p_st_ans": 0.82492,
+        "p_hyb_ans": 0.83275,
+        "h1_q": 0.93991,
+        "n_gen_toks": 58,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-arith-pipe-112",
+    "family": "arithmetic",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.89414,
+        "p_px_proc": 0.82956,
+        "p_px_noq": 0.894,
+        "p_st_ans": 0.88889,
+        "p_hyb_ans": 0.89152,
+        "h1_q": 0.79819,
+        "n_gen_toks": 171,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "138"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-330",
+    "family": "disjunctive",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.69307,
+        "p_px_proc": 0.09529,
+        "p_px_noq": 0.70355,
+        "p_st_ans": 0.72852,
+        "p_hyb_ans": 0.71079,
+        "h1_q": 0.75491,
+        "n_gen_toks": 271,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.65231,
+        "p_px_proc": 0.0813,
+        "p_px_noq": 0.66153,
+        "p_st_ans": 0.68001,
+        "p_hyb_ans": 0.66616,
+        "h1_q": 0.70579,
+        "n_gen_toks": 271,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.59695,
+        "p_px_proc": 0.08158,
+        "p_px_noq": 0.60889,
+        "p_st_ans": 0.7402,
+        "p_hyb_ans": 0.66857,
+        "h1_q": 0.73106,
+        "n_gen_toks": 245,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": false,
+          "ans_key": "TRUE"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.87252,
+        "p_px_proc": 0.20567,
+        "p_px_noq": 0.87683,
+        "p_st_ans": 0.86779,
+        "p_hyb_ans": 0.87016,
+        "h1_q": 0.79819,
+        "n_gen_toks": 289,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.15,
+          "halluc": false,
+          "opens_sym": false,
+          "ans_key": "TRUE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-arith-state-9",
+    "family": "arithmetic",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.89932,
+        "p_px_proc": 0.88628,
+        "p_px_noq": 0.90033,
+        "p_st_ans": 0.89873,
+        "p_hyb_ans": 0.89902,
+        "h1_q": 0.85195,
+        "n_gen_toks": 119,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "9"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-arith-pipe-70",
+    "family": "arithmetic",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.88089,
+        "p_px_proc": 0.82936,
+        "p_px_noq": 0.87951,
+        "p_st_ans": 0.86192,
+        "p_hyb_ans": 0.8714,
+        "h1_q": 0.75491,
+        "n_gen_toks": 169,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "69"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-card-184",
+    "family": "set",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.86639,
+        "p_px_proc": 0.71669,
+        "p_px_noq": 0.8705,
+        "p_st_ans": 0.83069,
+        "p_hyb_ans": 0.84854,
+        "h1_q": 0.86704,
+        "n_gen_toks": 193,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "8"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-arith-mod-29",
+    "family": "arithmetic",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.79227,
+        "p_px_proc": 0.73893,
+        "p_px_noq": 0.78593,
+        "p_st_ans": 0.81787,
+        "p_hyb_ans": 0.80507,
+        "h1_q": 0.59267,
+        "n_gen_toks": 115,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "1465"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-card-229",
+    "family": "set",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.30768,
+        "p_px_proc": 0.15162,
+        "p_px_noq": 0.32338,
+        "p_st_ans": 0.29525,
+        "p_hyb_ans": 0.30146,
+        "h1_q": 0.79819,
+        "n_gen_toks": 206,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.35833,
+        "p_px_proc": 0.12903,
+        "p_px_noq": 0.37983,
+        "p_st_ans": 0.25316,
+        "p_hyb_ans": 0.30574,
+        "h1_q": 0.85195,
+        "n_gen_toks": 221,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "6"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.30768,
+        "p_px_proc": 0.15162,
+        "p_px_noq": 0.32338,
+        "p_st_ans": 0.29525,
+        "p_hyb_ans": 0.30146,
+        "h1_q": 0.79819,
+        "n_gen_toks": 206,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.18588,
+        "p_px_proc": 0.07195,
+        "p_px_noq": 0.20208,
+        "p_st_ans": 0.13635,
+        "p_hyb_ans": 0.16112,
+        "h1_q": 0.83548,
+        "n_gen_toks": 224,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "8"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-241",
+    "family": "disjunctive",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.50529,
+        "p_px_proc": 0.07641,
+        "p_px_noq": 0.51244,
+        "p_st_ans": 0.43512,
+        "p_hyb_ans": 0.4702,
+        "h1_q": 0.62246,
+        "n_gen_toks": 195,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.47685,
+        "p_px_proc": 0.07343,
+        "p_px_noq": 0.48443,
+        "p_st_ans": 0.40359,
+        "p_hyb_ans": 0.44022,
+        "h1_q": 0.62246,
+        "n_gen_toks": 195,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.0,
+        "p_px_proc": 0.0,
+        "p_px_noq": 0.0,
+        "p_st_ans": 0.0,
+        "p_hyb_ans": 0.0,
+        "h1_q": 0.19376,
+        "n_gen_toks": 384,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.84223,
+        "p_px_proc": 0.1582,
+        "p_px_noq": 0.84488,
+        "p_st_ans": 0.85213,
+        "p_hyb_ans": 0.84718,
+        "h1_q": 0.70579,
+        "n_gen_toks": 259,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-topo-83",
+    "family": "graph",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.90133,
+        "p_px_proc": 0.68474,
+        "p_px_noq": 0.89677,
+        "p_st_ans": 0.90815,
+        "p_hyb_ans": 0.90474,
+        "h1_q": 0.56218,
+        "n_gen_toks": 169,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-wsp-411",
+    "family": "graph",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.24849,
+        "p_px_proc": 0.04489,
+        "p_px_noq": 0.23226,
+        "p_st_ans": 0.16734,
+        "p_hyb_ans": 0.20791,
+        "h1_q": 0.10669,
+        "n_gen_toks": 452,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "32"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.0,
+        "p_px_proc": 0.0,
+        "p_px_noq": 0.0,
+        "p_st_ans": 0.0,
+        "p_hyb_ans": 0.0,
+        "h1_q": 0.9958,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.12112,
+        "p_px_proc": 0.03208,
+        "p_px_noq": 0.11075,
+        "p_st_ans": 0.12202,
+        "p_hyb_ans": 0.12157,
+        "h1_q": 0.06755,
+        "n_gen_toks": 454,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "43"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.7665,
+        "p_px_proc": 0.44475,
+        "p_px_noq": 0.76642,
+        "p_st_ans": 0.76905,
+        "p_hyb_ans": 0.76777,
+        "h1_q": 0.67918,
+        "n_gen_toks": 500,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "19"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-arith-mod-39",
+    "family": "arithmetic",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.73811,
+        "p_px_proc": 0.64646,
+        "p_px_noq": 0.7375,
+        "p_st_ans": 0.75597,
+        "p_hyb_ans": 0.74704,
+        "h1_q": 0.70579,
+        "n_gen_toks": 131,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "11"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.1103,
+        "p_px_proc": 0.04507,
+        "p_px_noq": 0.11545,
+        "p_st_ans": 0.08902,
+        "p_hyb_ans": 0.09966,
+        "h1_q": 0.59267,
+        "n_gen_toks": 122,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "23"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.74212,
+        "p_px_proc": 0.66093,
+        "p_px_noq": 0.74255,
+        "p_st_ans": 0.76127,
+        "p_hyb_ans": 0.7517,
+        "h1_q": 0.73106,
+        "n_gen_toks": 131,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "11"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.1103,
+        "p_px_proc": 0.04507,
+        "p_px_noq": 0.11545,
+        "p_st_ans": 0.08902,
+        "p_hyb_ans": 0.09966,
+        "h1_q": 0.59267,
+        "n_gen_toks": 122,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "23"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-wsp-446",
+    "family": "graph",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.87738,
+        "p_px_proc": 0.8139,
+        "p_px_noq": 0.87616,
+        "p_st_ans": 0.87328,
+        "p_hyb_ans": 0.87533,
+        "h1_q": 0.75491,
+        "n_gen_toks": 389,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "43"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-sp-37",
+    "family": "graph",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.78147,
+        "p_px_proc": 0.56659,
+        "p_px_noq": 0.77902,
+        "p_st_ans": 0.80307,
+        "p_hyb_ans": 0.79227,
+        "h1_q": 0.65135,
+        "n_gen_toks": 138,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "3"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-sp-124",
+    "family": "graph",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.78624,
+        "p_px_proc": 0.40778,
+        "p_px_noq": 0.77855,
+        "p_st_ans": 0.76211,
+        "p_hyb_ans": 0.77418,
+        "h1_q": 0.46879,
+        "n_gen_toks": 175,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "5"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.72111,
+        "p_px_proc": 0.21906,
+        "p_px_noq": 0.71642,
+        "p_st_ans": 0.60982,
+        "p_hyb_ans": 0.66546,
+        "h1_q": 0.5,
+        "n_gen_toks": 175,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "5"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.41492,
+        "p_px_proc": 0.10504,
+        "p_px_noq": 0.40747,
+        "p_st_ans": 0.40455,
+        "p_hyb_ans": 0.40974,
+        "h1_q": 0.34865,
+        "n_gen_toks": 175,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.45,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "6"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.17953,
+        "p_px_proc": 0.0222,
+        "p_px_noq": 0.16874,
+        "p_st_ans": 0.17542,
+        "p_hyb_ans": 0.17747,
+        "h1_q": 0.10669,
+        "n_gen_toks": 211,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "3"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-card-7",
+    "family": "set",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.88715,
+        "p_px_proc": 0.79591,
+        "p_px_noq": 0.88672,
+        "p_st_ans": 0.86971,
+        "p_hyb_ans": 0.87843,
+        "h1_q": 0.7773,
+        "n_gen_toks": 176,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "3"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-49",
+    "family": "disjunctive",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.89527,
+        "p_px_proc": 0.64932,
+        "p_px_noq": 0.89631,
+        "p_st_ans": 0.89743,
+        "p_hyb_ans": 0.89635,
+        "h1_q": 0.79819,
+        "n_gen_toks": 157,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-wsp-121",
+    "family": "graph",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.8655,
+        "p_px_proc": 0.8604,
+        "p_px_noq": 0.8668,
+        "p_st_ans": 0.87838,
+        "p_hyb_ans": 0.87194,
+        "h1_q": 0.83548,
+        "n_gen_toks": 282,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.45,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "38"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-mc-56",
+    "family": "logic",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.92574,
+        "p_px_proc": 0.84839,
+        "p_px_noq": 0.93046,
+        "p_st_ans": 0.90096,
+        "p_hyb_ans": 0.91335,
+        "h1_q": 0.9466,
+        "n_gen_toks": 77,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(C)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-rel-16",
+    "family": "set",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.61391,
+        "p_px_proc": 0.37492,
+        "p_px_noq": 0.62722,
+        "p_st_ans": 0.60345,
+        "p_hyb_ans": 0.60868,
+        "h1_q": 0.83548,
+        "n_gen_toks": 166,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.67521,
+        "p_px_proc": 0.45404,
+        "p_px_noq": 0.68875,
+        "p_st_ans": 0.6624,
+        "p_hyb_ans": 0.6688,
+        "h1_q": 0.86704,
+        "n_gen_toks": 166,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.67521,
+        "p_px_proc": 0.45404,
+        "p_px_noq": 0.68875,
+        "p_st_ans": 0.6624,
+        "p_hyb_ans": 0.6688,
+        "h1_q": 0.86704,
+        "n_gen_toks": 166,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.67521,
+        "p_px_proc": 0.45404,
+        "p_px_noq": 0.68875,
+        "p_st_ans": 0.6624,
+        "p_hyb_ans": 0.6688,
+        "h1_q": 0.86704,
+        "n_gen_toks": 166,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-card-12",
+    "family": "set",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.91363,
+        "p_px_proc": 0.87897,
+        "p_px_noq": 0.91746,
+        "p_st_ans": 0.8946,
+        "p_hyb_ans": 0.90412,
+        "h1_q": 0.92414,
+        "n_gen_toks": 152,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "5"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-91",
+    "family": "disjunctive",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.89078,
+        "p_px_proc": 0.5474,
+        "p_px_noq": 0.88992,
+        "p_st_ans": 0.90479,
+        "p_hyb_ans": 0.89779,
+        "h1_q": 0.70579,
+        "n_gen_toks": 204,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-arith-comp-41",
+    "family": "arithmetic",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.21315,
+        "p_px_proc": 0.08823,
+        "p_px_noq": 0.22224,
+        "p_st_ans": 0.19585,
+        "p_hyb_ans": 0.2045,
+        "h1_q": 0.67918,
+        "n_gen_toks": 98,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "167"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.2164,
+        "p_px_proc": 0.08919,
+        "p_px_noq": 0.22552,
+        "p_st_ans": 0.19857,
+        "p_hyb_ans": 0.20749,
+        "h1_q": 0.67918,
+        "n_gen_toks": 98,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "167"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.2164,
+        "p_px_proc": 0.08919,
+        "p_px_noq": 0.22552,
+        "p_st_ans": 0.19857,
+        "p_hyb_ans": 0.20749,
+        "h1_q": 0.67918,
+        "n_gen_toks": 98,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "167"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.2164,
+        "p_px_proc": 0.08919,
+        "p_px_noq": 0.22552,
+        "p_st_ans": 0.19857,
+        "p_hyb_ans": 0.20749,
+        "h1_q": 0.67918,
+        "n_gen_toks": 98,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "167"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-52",
+    "family": "ordering",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.15821,
+        "p_px_proc": 0.02639,
+        "p_px_noq": 0.15169,
+        "p_st_ans": 0.22304,
+        "p_hyb_ans": 0.19062,
+        "h1_q": 0.16452,
+        "n_gen_toks": 232,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1429,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.17344,
+        "p_px_proc": 0.0355,
+        "p_px_noq": 0.17118,
+        "p_st_ans": 0.2723,
+        "p_hyb_ans": 0.22287,
+        "h1_q": 0.29421,
+        "n_gen_toks": 243,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1786,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.17409,
+        "p_px_proc": 0.03553,
+        "p_px_noq": 0.1784,
+        "p_st_ans": 0.22613,
+        "p_hyb_ans": 0.20011,
+        "h1_q": 0.5,
+        "n_gen_toks": 259,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1786,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.13894,
+        "p_px_proc": 0.02059,
+        "p_px_noq": 0.13594,
+        "p_st_ans": 0.19531,
+        "p_hyb_ans": 0.16713,
+        "h1_q": 0.2227,
+        "n_gen_toks": 205,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1786,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-topo-88",
+    "family": "graph",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.65203,
+        "p_px_proc": 0.07265,
+        "p_px_noq": 0.66162,
+        "p_st_ans": 0.52476,
+        "p_hyb_ans": 0.5884,
+        "h1_q": 0.70579,
+        "n_gen_toks": 166,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.65534,
+        "p_px_proc": 0.0854,
+        "p_px_noq": 0.66867,
+        "p_st_ans": 0.51789,
+        "p_hyb_ans": 0.58661,
+        "h1_q": 0.7773,
+        "n_gen_toks": 165,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.65766,
+        "p_px_proc": 0.10668,
+        "p_px_noq": 0.66877,
+        "p_st_ans": 0.73504,
+        "p_hyb_ans": 0.69635,
+        "h1_q": 0.75491,
+        "n_gen_toks": 165,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.92801,
+        "p_px_proc": 0.815,
+        "p_px_noq": 0.92682,
+        "p_st_ans": 0.91453,
+        "p_hyb_ans": 0.92127,
+        "h1_q": 0.75491,
+        "n_gen_toks": 161,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-36",
+    "family": "ordering",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.0,
+        "p_px_proc": 0.0,
+        "p_px_noq": 0.0,
+        "p_st_ans": 0.0,
+        "p_hyb_ans": 0.0,
+        "h1_q": 0.99418,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.0,
+        "p_px_proc": 0.0,
+        "p_px_noq": 0.0,
+        "p_st_ans": 0.0,
+        "p_hyb_ans": 0.0,
+        "h1_q": 0.95915,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.0,
+        "p_px_proc": 0.0,
+        "p_px_noq": 0.0,
+        "p_st_ans": 0.0,
+        "p_hyb_ans": 0.0,
+        "h1_q": 0.94335,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.0,
+        "p_px_proc": 0.0,
+        "p_px_noq": 0.0,
+        "p_st_ans": 0.0,
+        "p_hyb_ans": 0.0,
+        "h1_q": 0.73412,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-225",
+    "family": "disjunctive",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.94437,
+        "p_px_proc": 0.77229,
+        "p_px_noq": 0.94618,
+        "p_st_ans": 0.92886,
+        "p_hyb_ans": 0.93661,
+        "h1_q": 0.89331,
+        "n_gen_toks": 177,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-394",
+    "family": "disjunctive",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.36968,
+        "p_px_proc": 0.05371,
+        "p_px_noq": 0.36974,
+        "p_st_ans": 0.51964,
+        "p_hyb_ans": 0.44466,
+        "h1_q": 0.43782,
+        "n_gen_toks": 292,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.61638,
+        "p_px_proc": 0.06283,
+        "p_px_noq": 0.62876,
+        "p_st_ans": 0.58225,
+        "p_hyb_ans": 0.59932,
+        "h1_q": 0.73106,
+        "n_gen_toks": 234,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.23304,
+        "p_px_proc": 0.02342,
+        "p_px_noq": 0.19617,
+        "p_st_ans": 0.39325,
+        "p_hyb_ans": 0.31315,
+        "h1_q": 0.00806,
+        "n_gen_toks": 318,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.51702,
+        "p_px_proc": 0.07107,
+        "p_px_noq": 0.53565,
+        "p_st_ans": 0.50719,
+        "p_hyb_ans": 0.51211,
+        "h1_q": 0.79819,
+        "n_gen_toks": 348,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-sp-148",
+    "family": "graph",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.26511,
+        "p_px_proc": 0.17322,
+        "p_px_noq": 0.27045,
+        "p_st_ans": 0.5935,
+        "p_hyb_ans": 0.42931,
+        "h1_q": 0.62246,
+        "n_gen_toks": 142,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.64808,
+        "p_px_proc": 0.14421,
+        "p_px_noq": 0.64661,
+        "p_st_ans": 0.59822,
+        "p_hyb_ans": 0.62315,
+        "h1_q": 0.53121,
+        "n_gen_toks": 186,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "3"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.456,
+        "p_px_proc": 0.24715,
+        "p_px_noq": 0.4575,
+        "p_st_ans": 0.7689,
+        "p_hyb_ans": 0.61245,
+        "h1_q": 0.59267,
+        "n_gen_toks": 138,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "3"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.265,
+        "p_px_proc": 0.06005,
+        "p_px_noq": 0.26321,
+        "p_st_ans": 0.48392,
+        "p_hyb_ans": 0.37446,
+        "h1_q": 0.37754,
+        "n_gen_toks": 189,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "5"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-190",
+    "family": "disjunctive",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.89794,
+        "p_px_proc": 0.21091,
+        "p_px_noq": 0.89828,
+        "p_st_ans": 0.89924,
+        "p_hyb_ans": 0.89859,
+        "h1_q": 0.67918,
+        "n_gen_toks": 186,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-wsp-449",
+    "family": "graph",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.03791,
+        "p_px_proc": 0.04835,
+        "p_px_noq": 0.05223,
+        "p_st_ans": 0.04051,
+        "p_hyb_ans": 0.03921,
+        "h1_q": 0.99638,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.73156,
+        "p_px_proc": 0.30946,
+        "p_px_noq": 0.7359,
+        "p_st_ans": 0.68067,
+        "p_hyb_ans": 0.70612,
+        "h1_q": 0.73106,
+        "n_gen_toks": 485,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "37"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.41958,
+        "p_px_proc": 0.09528,
+        "p_px_noq": 0.42826,
+        "p_st_ans": 0.38911,
+        "p_hyb_ans": 0.40435,
+        "h1_q": 0.65135,
+        "n_gen_toks": 389,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "48"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.03603,
+        "p_px_proc": 0.06169,
+        "p_px_noq": 0.04926,
+        "p_st_ans": 0.05099,
+        "p_hyb_ans": 0.04351,
+        "h1_q": 0.99593,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-193",
+    "family": "disjunctive",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.92892,
+        "p_px_proc": 0.64826,
+        "p_px_noq": 0.92587,
+        "p_st_ans": 0.92115,
+        "p_hyb_ans": 0.92504,
+        "h1_q": 0.59267,
+        "n_gen_toks": 214,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-255",
+    "family": "ordering",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.209,
+        "p_px_proc": 0.01651,
+        "p_px_noq": 0.19007,
+        "p_st_ans": 0.41798,
+        "p_hyb_ans": 0.31349,
+        "h1_q": 0.04743,
+        "n_gen_toks": 370,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1562,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.40539,
+        "p_px_proc": 0.16034,
+        "p_px_noq": 0.41382,
+        "p_st_ans": 0.54942,
+        "p_hyb_ans": 0.4774,
+        "h1_q": 0.67918,
+        "n_gen_toks": 350,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.2188,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(D)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.83118,
+        "p_px_proc": 0.53239,
+        "p_px_noq": 0.82429,
+        "p_st_ans": 0.77127,
+        "p_hyb_ans": 0.80123,
+        "h1_q": 0.5,
+        "n_gen_toks": 420,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.58926,
+        "p_px_proc": 0.2798,
+        "p_px_noq": 0.5904,
+        "p_st_ans": 0.65981,
+        "p_hyb_ans": 0.62454,
+        "h1_q": 0.62246,
+        "n_gen_toks": 271,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(D)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-arith-mod-17",
+    "family": "arithmetic",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.59585,
+        "p_px_proc": 0.60432,
+        "p_px_noq": 0.59571,
+        "p_st_ans": 0.67949,
+        "p_hyb_ans": 0.63767,
+        "h1_q": 0.67918,
+        "n_gen_toks": 101,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "551"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.70225,
+        "p_px_proc": 0.69965,
+        "p_px_noq": 0.69719,
+        "p_st_ans": 0.76134,
+        "p_hyb_ans": 0.73179,
+        "h1_q": 0.62246,
+        "n_gen_toks": 107,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "551"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.59585,
+        "p_px_proc": 0.60432,
+        "p_px_noq": 0.59571,
+        "p_st_ans": 0.67949,
+        "p_hyb_ans": 0.63767,
+        "h1_q": 0.67918,
+        "n_gen_toks": 101,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "551"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.59585,
+        "p_px_proc": 0.60432,
+        "p_px_noq": 0.59571,
+        "p_st_ans": 0.67949,
+        "p_hyb_ans": 0.63767,
+        "h1_q": 0.67918,
+        "n_gen_toks": 101,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "551"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-61",
+    "family": "disjunctive",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.34962,
+        "p_px_proc": 0.0696,
+        "p_px_noq": 0.36099,
+        "p_st_ans": 0.3424,
+        "p_hyb_ans": 0.34601,
+        "h1_q": 0.67918,
+        "n_gen_toks": 161,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.33821,
+        "p_px_proc": 0.068,
+        "p_px_noq": 0.34961,
+        "p_st_ans": 0.33511,
+        "p_hyb_ans": 0.33666,
+        "h1_q": 0.67918,
+        "n_gen_toks": 161,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.78685,
+        "p_px_proc": 0.16512,
+        "p_px_noq": 0.79073,
+        "p_st_ans": 0.77984,
+        "p_hyb_ans": 0.78334,
+        "h1_q": 0.70579,
+        "n_gen_toks": 98,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.78685,
+        "p_px_proc": 0.16512,
+        "p_px_noq": 0.79073,
+        "p_st_ans": 0.77984,
+        "p_hyb_ans": 0.78334,
+        "h1_q": 0.70579,
+        "n_gen_toks": 98,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-neg-8",
+    "family": "logic",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.53899,
+        "p_px_proc": 0.06507,
+        "p_px_noq": 0.55436,
+        "p_st_ans": 0.58016,
+        "p_hyb_ans": 0.55957,
+        "h1_q": 0.75491,
+        "n_gen_toks": 199,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.0,
+        "p_px_proc": 0.0,
+        "p_px_noq": 0.0,
+        "p_st_ans": 0.0,
+        "p_hyb_ans": 0.0,
+        "h1_q": 0.98256,
+        "n_gen_toks": 384,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.6,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.61461,
+        "p_px_proc": 0.08546,
+        "p_px_noq": 0.63057,
+        "p_st_ans": 0.62829,
+        "p_hyb_ans": 0.62145,
+        "h1_q": 0.79819,
+        "n_gen_toks": 200,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.75776,
+        "p_px_proc": 0.15786,
+        "p_px_noq": 0.76713,
+        "p_st_ans": 0.82258,
+        "p_hyb_ans": 0.79017,
+        "h1_q": 0.79819,
+        "n_gen_toks": 200,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-topo-39",
+    "family": "graph",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.92799,
+        "p_px_proc": 0.74624,
+        "p_px_noq": 0.92672,
+        "p_st_ans": 0.90274,
+        "p_hyb_ans": 0.91536,
+        "h1_q": 0.73106,
+        "n_gen_toks": 189,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(F)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-arith-comp-17",
+    "family": "arithmetic",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.12605,
+        "p_px_proc": 0.062,
+        "p_px_noq": 0.13414,
+        "p_st_ans": 0.08273,
+        "p_hyb_ans": 0.10439,
+        "h1_q": 0.70579,
+        "n_gen_toks": 96,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "141"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.20557,
+        "p_px_proc": 0.07851,
+        "p_px_noq": 0.21369,
+        "p_st_ans": 0.10319,
+        "p_hyb_ans": 0.15438,
+        "h1_q": 0.65135,
+        "n_gen_toks": 98,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "331"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.20557,
+        "p_px_proc": 0.07851,
+        "p_px_noq": 0.21369,
+        "p_st_ans": 0.10319,
+        "p_hyb_ans": 0.15438,
+        "h1_q": 0.65135,
+        "n_gen_toks": 98,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "331"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.12876,
+        "p_px_proc": 0.06271,
+        "p_px_noq": 0.13618,
+        "p_st_ans": 0.08437,
+        "p_hyb_ans": 0.10657,
+        "h1_q": 0.67918,
+        "n_gen_toks": 96,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "141"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-349",
+    "family": "disjunctive",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.92642,
+        "p_px_proc": 0.9018,
+        "p_px_noq": 0.93315,
+        "p_st_ans": 0.91405,
+        "p_hyb_ans": 0.92024,
+        "h1_q": 0.97404,
+        "n_gen_toks": 216,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-mc-143",
+    "family": "logic",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.11612,
+        "p_px_proc": 0.00275,
+        "p_px_noq": 0.07171,
+        "p_st_ans": 0.10624,
+        "p_hyb_ans": 0.11118,
+        "h1_q": 0.0,
+        "n_gen_toks": 46,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1167,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(G)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.0,
+        "p_px_proc": 0.0,
+        "p_px_noq": 0.0,
+        "p_st_ans": 0.0,
+        "p_hyb_ans": 0.0,
+        "h1_q": 0.9959,
+        "n_gen_toks": 384,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1167,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.92095,
+        "p_px_proc": 0.8459,
+        "p_px_noq": 0.92865,
+        "p_st_ans": 0.89654,
+        "p_hyb_ans": 0.90875,
+        "h1_q": 0.97404,
+        "n_gen_toks": 97,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.92095,
+        "p_px_proc": 0.8459,
+        "p_px_noq": 0.92865,
+        "p_st_ans": 0.89654,
+        "p_hyb_ans": 0.90875,
+        "h1_q": 0.97404,
+        "n_gen_toks": 97,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-wsp-184",
+    "family": "graph",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.86589,
+        "p_px_proc": 0.84332,
+        "p_px_noq": 0.8674,
+        "p_st_ans": 0.86645,
+        "p_hyb_ans": 0.86617,
+        "h1_q": 0.83548,
+        "n_gen_toks": 310,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "35"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-bin-65",
+    "family": "logic",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.94515,
+        "p_px_proc": 0.84153,
+        "p_px_noq": 0.94564,
+        "p_st_ans": 0.94404,
+        "p_hyb_ans": 0.9446,
+        "h1_q": 0.85195,
+        "n_gen_toks": 118,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-bin-81",
+    "family": "logic",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.94692,
+        "p_px_proc": 0.81039,
+        "p_px_noq": 0.94719,
+        "p_st_ans": 0.94444,
+        "p_hyb_ans": 0.94568,
+        "h1_q": 0.83548,
+        "n_gen_toks": 122,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-card-67",
+    "family": "set",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.54715,
+        "p_px_proc": 0.24053,
+        "p_px_noq": 0.55587,
+        "p_st_ans": 0.52897,
+        "p_hyb_ans": 0.53806,
+        "h1_q": 0.73106,
+        "n_gen_toks": 179,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "1"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.58238,
+        "p_px_proc": 0.27225,
+        "p_px_noq": 0.5916,
+        "p_st_ans": 0.57714,
+        "p_hyb_ans": 0.57976,
+        "h1_q": 0.75491,
+        "n_gen_toks": 179,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "1"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.44761,
+        "p_px_proc": 0.18374,
+        "p_px_noq": 0.45849,
+        "p_st_ans": 0.45329,
+        "p_hyb_ans": 0.45045,
+        "h1_q": 0.73106,
+        "n_gen_toks": 213,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "1"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.23258,
+        "p_px_proc": 0.09363,
+        "p_px_noq": 0.24668,
+        "p_st_ans": 0.15463,
+        "p_hyb_ans": 0.1936,
+        "h1_q": 0.7773,
+        "n_gen_toks": 187,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "1"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-342",
+    "family": "ordering",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.48538,
+        "p_px_proc": 0.20231,
+        "p_px_noq": 0.48905,
+        "p_st_ans": 0.62736,
+        "p_hyb_ans": 0.55637,
+        "h1_q": 0.62246,
+        "n_gen_toks": 353,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.2,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.72175,
+        "p_px_proc": 0.46221,
+        "p_px_noq": 0.72458,
+        "p_st_ans": 0.64447,
+        "p_hyb_ans": 0.68311,
+        "h1_q": 0.73106,
+        "n_gen_toks": 402,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.225,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(D)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.05112,
+        "p_px_proc": 0.01374,
+        "p_px_noq": 0.04947,
+        "p_st_ans": 0.06838,
+        "p_hyb_ans": 0.05975,
+        "h1_q": 0.14805,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.17007,
+        "p_px_proc": 0.02272,
+        "p_px_noq": 0.14875,
+        "p_st_ans": 0.26414,
+        "p_hyb_ans": 0.2171,
+        "h1_q": 0.02298,
+        "n_gen_toks": 497,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.15,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-bin-20",
+    "family": "logic",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.90722,
+        "p_px_proc": 0.63029,
+        "p_px_noq": 0.90703,
+        "p_st_ans": 0.9231,
+        "p_hyb_ans": 0.91516,
+        "h1_q": 0.75491,
+        "n_gen_toks": 89,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-neg-7",
+    "family": "logic",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.94476,
+        "p_px_proc": 0.88706,
+        "p_px_noq": 0.94599,
+        "p_st_ans": 0.94338,
+        "p_hyb_ans": 0.94407,
+        "h1_q": 0.89331,
+        "n_gen_toks": 120,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-250",
+    "family": "ordering",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.0,
+        "p_px_proc": 0.0,
+        "p_px_noq": 0.0,
+        "p_st_ans": 0.0,
+        "p_hyb_ans": 0.0,
+        "h1_q": 0.87547,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.12277,
+        "p_px_proc": 0.0122,
+        "p_px_noq": 0.11356,
+        "p_st_ans": 0.16249,
+        "p_hyb_ans": 0.14263,
+        "h1_q": 0.06755,
+        "n_gen_toks": 445,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.15,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.03753,
+        "p_px_proc": 0.04212,
+        "p_px_noq": 0.05217,
+        "p_st_ans": 0.0441,
+        "p_hyb_ans": 0.04082,
+        "h1_q": 0.99685,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.03947,
+        "p_px_proc": 0.0228,
+        "p_px_noq": 0.04542,
+        "p_st_ans": 0.05548,
+        "p_hyb_ans": 0.04748,
+        "h1_q": 0.85824,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-322",
+    "family": "ordering",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.61242,
+        "p_px_proc": 0.06207,
+        "p_px_noq": 0.5622,
+        "p_st_ans": 0.4273,
+        "p_hyb_ans": 0.51986,
+        "h1_q": 0.01799,
+        "n_gen_toks": 503,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1458,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(F)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.85542,
+        "p_px_proc": 0.26887,
+        "p_px_noq": 0.82823,
+        "p_st_ans": 0.78363,
+        "p_hyb_ans": 0.81953,
+        "h1_q": 0.03733,
+        "n_gen_toks": 258,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1667,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.0,
+        "p_px_proc": 0.0,
+        "p_px_noq": 0.0,
+        "p_st_ans": 0.0,
+        "p_hyb_ans": 0.0,
+        "h1_q": 0.96486,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.75443,
+        "p_px_proc": 0.32794,
+        "p_px_noq": 0.74098,
+        "p_st_ans": 0.68436,
+        "p_hyb_ans": 0.7194,
+        "h1_q": 0.32082,
+        "n_gen_toks": 255,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.1458,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(C)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-wsp-4",
+    "family": "graph",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.88306,
+        "p_px_proc": 0.76334,
+        "p_px_noq": 0.88088,
+        "p_st_ans": 0.83279,
+        "p_hyb_ans": 0.85793,
+        "h1_q": 0.70579,
+        "n_gen_toks": 330,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "24"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-229",
+    "family": "ordering",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.05417,
+        "p_px_proc": 0.02506,
+        "p_px_noq": 0.05825,
+        "p_st_ans": 0.08925,
+        "p_hyb_ans": 0.07171,
+        "h1_q": 0.63522,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.2574,
+        "p_px_proc": 0.06651,
+        "p_px_noq": 0.25174,
+        "p_st_ans": 0.44587,
+        "p_hyb_ans": 0.35164,
+        "h1_q": 0.29421,
+        "n_gen_toks": 502,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.1389,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.1905,
+        "p_px_proc": 0.03478,
+        "p_px_noq": 0.19294,
+        "p_st_ans": 0.48972,
+        "p_hyb_ans": 0.34011,
+        "h1_q": 0.43782,
+        "n_gen_toks": 366,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.1944,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.12113,
+        "p_px_proc": 0.02223,
+        "p_px_noq": 0.12622,
+        "p_st_ans": 0.21816,
+        "p_hyb_ans": 0.16964,
+        "h1_q": 0.53121,
+        "n_gen_toks": 398,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.1667,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-bin-47",
+    "family": "logic",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.94657,
+        "p_px_proc": 0.84971,
+        "p_px_noq": 0.94732,
+        "p_st_ans": 0.946,
+        "p_hyb_ans": 0.94629,
+        "h1_q": 0.86704,
+        "n_gen_toks": 106,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-367",
+    "family": "ordering",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.33984,
+        "p_px_proc": 0.48006,
+        "p_px_noq": 0.38356,
+        "p_st_ans": 0.49208,
+        "p_hyb_ans": 0.41596,
+        "h1_q": 0.98309,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.04154,
+        "p_px_proc": 0.01356,
+        "p_px_noq": 0.0413,
+        "p_st_ans": 0.06724,
+        "p_hyb_ans": 0.05439,
+        "h1_q": 0.2227,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.15196,
+        "p_px_proc": 0.04046,
+        "p_px_noq": 0.15241,
+        "p_st_ans": 0.17322,
+        "p_hyb_ans": 0.16259,
+        "h1_q": 0.37754,
+        "n_gen_toks": 463,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1591,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.03836,
+        "p_px_proc": 0.01808,
+        "p_px_noq": 0.04052,
+        "p_st_ans": 0.05515,
+        "p_hyb_ans": 0.04675,
+        "h1_q": 0.50391,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-68",
+    "family": "disjunctive",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.77939,
+        "p_px_proc": 0.22949,
+        "p_px_noq": 0.79765,
+        "p_st_ans": 0.83703,
+        "p_hyb_ans": 0.80821,
+        "h1_q": 0.93245,
+        "n_gen_toks": 146,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-mc-150",
+    "family": "logic",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.93168,
+        "p_px_proc": 0.91167,
+        "p_px_noq": 0.93858,
+        "p_st_ans": 0.91732,
+        "p_hyb_ans": 0.9245,
+        "h1_q": 0.97967,
+        "n_gen_toks": 127,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(C)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-225",
+    "family": "ordering",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.11094,
+        "p_px_proc": 0.02597,
+        "p_px_noq": 0.11555,
+        "p_st_ans": 0.16806,
+        "p_hyb_ans": 0.1395,
+        "h1_q": 0.53121,
+        "n_gen_toks": 462,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(C)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.22955,
+        "p_px_proc": 0.0592,
+        "p_px_noq": 0.23176,
+        "p_st_ans": 0.30994,
+        "p_hyb_ans": 0.26975,
+        "h1_q": 0.46879,
+        "n_gen_toks": 440,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.1429,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(C)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.08476,
+        "p_px_proc": 0.00965,
+        "p_px_noq": 0.07409,
+        "p_st_ans": 0.12328,
+        "p_hyb_ans": 0.10402,
+        "h1_q": 0.02033,
+        "n_gen_toks": 231,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1429,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.11589,
+        "p_px_proc": 0.01334,
+        "p_px_noq": 0.10646,
+        "p_st_ans": 0.21662,
+        "p_hyb_ans": 0.16626,
+        "h1_q": 0.06009,
+        "n_gen_toks": 448,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1071,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(A)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-233",
+    "family": "disjunctive",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.61663,
+        "p_px_proc": 0.08343,
+        "p_px_noq": 0.63413,
+        "p_st_ans": 0.57841,
+        "p_hyb_ans": 0.59752,
+        "h1_q": 0.81757,
+        "n_gen_toks": 152,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.15,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.69434,
+        "p_px_proc": 0.0792,
+        "p_px_noq": 0.70803,
+        "p_st_ans": 0.70935,
+        "p_hyb_ans": 0.70185,
+        "h1_q": 0.79819,
+        "n_gen_toks": 223,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.67804,
+        "p_px_proc": 0.08012,
+        "p_px_noq": 0.69916,
+        "p_st_ans": 0.68696,
+        "p_hyb_ans": 0.6825,
+        "h1_q": 0.8808,
+        "n_gen_toks": 164,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.15,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.61663,
+        "p_px_proc": 0.08343,
+        "p_px_noq": 0.63413,
+        "p_st_ans": 0.57841,
+        "p_hyb_ans": 0.59752,
+        "h1_q": 0.81757,
+        "n_gen_toks": 152,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.15,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-card-129",
+    "family": "set",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.90102,
+        "p_px_proc": 0.80536,
+        "p_px_noq": 0.90274,
+        "p_st_ans": 0.87077,
+        "p_hyb_ans": 0.8859,
+        "h1_q": 0.85195,
+        "n_gen_toks": 219,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "10"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-64",
+    "family": "ordering",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.27439,
+        "p_px_proc": 0.10003,
+        "p_px_noq": 0.2854,
+        "p_st_ans": 0.45926,
+        "p_hyb_ans": 0.36683,
+        "h1_q": 0.70579,
+        "n_gen_toks": 214,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.1667,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.81569,
+        "p_px_proc": 0.65505,
+        "p_px_noq": 0.81833,
+        "p_st_ans": 0.81184,
+        "p_hyb_ans": 0.81377,
+        "h1_q": 0.79819,
+        "n_gen_toks": 191,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.36985,
+        "p_px_proc": 0.10388,
+        "p_px_noq": 0.39226,
+        "p_st_ans": 0.53028,
+        "p_hyb_ans": 0.45006,
+        "h1_q": 0.85195,
+        "n_gen_toks": 384,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(E)"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.0,
+        "p_px_proc": 0.0,
+        "p_px_noq": 0.0,
+        "p_st_ans": 0.0,
+        "p_hyb_ans": 0.0,
+        "h1_q": 0.04209,
+        "n_gen_toks": 512,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-sp-34",
+    "family": "graph",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.52699,
+        "p_px_proc": 0.13799,
+        "p_px_noq": 0.53335,
+        "p_st_ans": 0.55853,
+        "p_hyb_ans": 0.54276,
+        "h1_q": 0.65135,
+        "n_gen_toks": 168,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.45,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.57131,
+        "p_px_proc": 0.14391,
+        "p_px_noq": 0.57535,
+        "p_st_ans": 0.57092,
+        "p_hyb_ans": 0.57112,
+        "h1_q": 0.62246,
+        "n_gen_toks": 168,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.45,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.57131,
+        "p_px_proc": 0.14391,
+        "p_px_noq": 0.57535,
+        "p_st_ans": 0.57092,
+        "p_hyb_ans": 0.57112,
+        "h1_q": 0.62246,
+        "n_gen_toks": 168,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.45,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "4"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.88039,
+        "p_px_proc": 0.79985,
+        "p_px_noq": 0.88066,
+        "p_st_ans": 0.88568,
+        "p_hyb_ans": 0.88304,
+        "h1_q": 0.79819,
+        "n_gen_toks": 133,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "3"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-rel-88",
+    "family": "set",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.54008,
+        "p_px_proc": 0.27489,
+        "p_px_noq": 0.55796,
+        "p_st_ans": 0.54663,
+        "p_hyb_ans": 0.54336,
+        "h1_q": 0.85195,
+        "n_gen_toks": 185,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.5733,
+        "p_px_proc": 0.30349,
+        "p_px_noq": 0.59009,
+        "p_st_ans": 0.57301,
+        "p_hyb_ans": 0.57316,
+        "h1_q": 0.85195,
+        "n_gen_toks": 185,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.41056,
+        "p_px_proc": 0.22712,
+        "p_px_noq": 0.43509,
+        "p_st_ans": 0.2851,
+        "p_hyb_ans": 0.34783,
+        "h1_q": 0.89331,
+        "n_gen_toks": 185,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.5733,
+        "p_px_proc": 0.30349,
+        "p_px_noq": 0.59009,
+        "p_st_ans": 0.57301,
+        "p_hyb_ans": 0.57316,
+        "h1_q": 0.85195,
+        "n_gen_toks": 185,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-arith-pipe-65",
+    "family": "arithmetic",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.57041,
+        "p_px_proc": 0.43043,
+        "p_px_noq": 0.57916,
+        "p_st_ans": 0.71894,
+        "p_hyb_ans": 0.64467,
+        "h1_q": 0.7773,
+        "n_gen_toks": 176,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "95"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.88475,
+        "p_px_proc": 0.80901,
+        "p_px_noq": 0.88422,
+        "p_st_ans": 0.88004,
+        "p_hyb_ans": 0.8824,
+        "h1_q": 0.7773,
+        "n_gen_toks": 174,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "97"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.62256,
+        "p_px_proc": 0.48467,
+        "p_px_noq": 0.62974,
+        "p_st_ans": 0.74666,
+        "p_hyb_ans": 0.68461,
+        "h1_q": 0.7773,
+        "n_gen_toks": 176,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "95"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.87801,
+        "p_px_proc": 0.74412,
+        "p_px_noq": 0.87736,
+        "p_st_ans": 0.87192,
+        "p_hyb_ans": 0.87496,
+        "h1_q": 0.75491,
+        "n_gen_toks": 170,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "97"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-rel-33",
+    "family": "set",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.43513,
+        "p_px_proc": 0.26927,
+        "p_px_noq": 0.46384,
+        "p_st_ans": 0.5835,
+        "p_hyb_ans": 0.50931,
+        "h1_q": 0.92414,
+        "n_gen_toks": 115,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.45904,
+        "p_px_proc": 0.28797,
+        "p_px_noq": 0.48903,
+        "p_st_ans": 0.6087,
+        "p_hyb_ans": 0.53387,
+        "h1_q": 0.93245,
+        "n_gen_toks": 115,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.45904,
+        "p_px_proc": 0.28797,
+        "p_px_noq": 0.48903,
+        "p_st_ans": 0.6087,
+        "p_hyb_ans": 0.53387,
+        "h1_q": 0.93245,
+        "n_gen_toks": 115,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.45904,
+        "p_px_proc": 0.28797,
+        "p_px_noq": 0.48903,
+        "p_st_ans": 0.6087,
+        "p_hyb_ans": 0.53387,
+        "h1_q": 0.93245,
+        "n_gen_toks": 115,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-wsp-172",
+    "family": "graph",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.88631,
+        "p_px_proc": 0.84803,
+        "p_px_noq": 0.88606,
+        "p_st_ans": 0.90193,
+        "p_hyb_ans": 0.89412,
+        "h1_q": 0.79819,
+        "n_gen_toks": 316,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "31"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-order-217",
+    "family": "ordering",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.79084,
+        "p_px_proc": 0.45964,
+        "p_px_noq": 0.79255,
+        "p_st_ans": 0.71156,
+        "p_hyb_ans": 0.7512,
+        "h1_q": 0.73106,
+        "n_gen_toks": 481,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(D)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.18747,
+        "p_px_proc": 0.033,
+        "p_px_noq": 0.17357,
+        "p_st_ans": 0.32085,
+        "p_hyb_ans": 0.25416,
+        "h1_q": 0.0851,
+        "n_gen_toks": 258,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1667,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(B)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.43285,
+        "p_px_proc": 0.0864,
+        "p_px_noq": 0.44824,
+        "p_st_ans": 0.38865,
+        "p_hyb_ans": 0.41075,
+        "h1_q": 0.75491,
+        "n_gen_toks": 345,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(D)"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.27453,
+        "p_px_proc": 0.06721,
+        "p_px_noq": 0.26082,
+        "p_st_ans": 0.43157,
+        "p_hyb_ans": 0.35305,
+        "h1_q": 0.16452,
+        "n_gen_toks": 300,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.1667,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "(C)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-arith-pipe-86",
+    "family": "arithmetic",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.85061,
+        "p_px_proc": 0.68769,
+        "p_px_noq": 0.84559,
+        "p_st_ans": 0.86734,
+        "p_hyb_ans": 0.85898,
+        "h1_q": 0.59267,
+        "n_gen_toks": 171,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "50"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-mc-35",
+    "family": "logic",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.91397,
+        "p_px_proc": 0.79848,
+        "p_px_noq": 0.91886,
+        "p_st_ans": 0.88255,
+        "p_hyb_ans": 0.89826,
+        "h1_q": 0.93245,
+        "n_gen_toks": 75,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(F)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-30",
+    "family": "disjunctive",
+    "difficulty": "medium",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.35062,
+        "p_px_proc": 0.06015,
+        "p_px_noq": 0.36096,
+        "p_st_ans": 0.47306,
+        "p_hyb_ans": 0.41184,
+        "h1_q": 0.65135,
+        "n_gen_toks": 155,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.76972,
+        "p_px_proc": 0.18421,
+        "p_px_noq": 0.7737,
+        "p_st_ans": 0.81896,
+        "p_hyb_ans": 0.79434,
+        "h1_q": 0.70579,
+        "n_gen_toks": 162,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.35062,
+        "p_px_proc": 0.06015,
+        "p_px_noq": 0.36096,
+        "p_st_ans": 0.47306,
+        "p_hyb_ans": 0.41184,
+        "h1_q": 0.65135,
+        "n_gen_toks": 155,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.92793,
+        "p_px_proc": 0.53346,
+        "p_px_noq": 0.92795,
+        "p_st_ans": 0.91731,
+        "p_hyb_ans": 0.92262,
+        "h1_q": 0.75491,
+        "n_gen_toks": 139,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "TRUE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-card-120",
+    "family": "set",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.90802,
+        "p_px_proc": 0.87832,
+        "p_px_noq": 0.91108,
+        "p_st_ans": 0.89278,
+        "p_hyb_ans": 0.9004,
+        "h1_q": 0.90465,
+        "n_gen_toks": 194,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "9"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-graph-sp-128",
+    "family": "graph",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.63513,
+        "p_px_proc": 0.07854,
+        "p_px_noq": 0.63736,
+        "p_st_ans": 0.39182,
+        "p_hyb_ans": 0.51348,
+        "h1_q": 0.56218,
+        "n_gen_toks": 189,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "5"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.38021,
+        "p_px_proc": 0.03345,
+        "p_px_noq": 0.39406,
+        "p_st_ans": 0.20322,
+        "p_hyb_ans": 0.29172,
+        "h1_q": 0.67918,
+        "n_gen_toks": 175,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "5"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.91643,
+        "p_px_proc": 0.74848,
+        "p_px_noq": 0.91561,
+        "p_st_ans": 0.89054,
+        "p_hyb_ans": 0.90348,
+        "h1_q": 0.75491,
+        "n_gen_toks": 188,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "5"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.55749,
+        "p_px_proc": 0.07723,
+        "p_px_noq": 0.56716,
+        "p_st_ans": 0.4355,
+        "p_hyb_ans": 0.4965,
+        "h1_q": 0.67918,
+        "n_gen_toks": 175,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "5"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-logic-mc-83",
+    "family": "logic",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.60442,
+        "p_px_proc": 0.11826,
+        "p_px_noq": 0.63021,
+        "p_st_ans": 0.61411,
+        "p_hyb_ans": 0.60926,
+        "h1_q": 0.90465,
+        "n_gen_toks": 178,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.21,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(D)"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.83165,
+        "p_px_proc": 0.2403,
+        "p_px_noq": 0.84245,
+        "p_st_ans": 0.81568,
+        "p_hyb_ans": 0.82366,
+        "h1_q": 0.89331,
+        "n_gen_toks": 163,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.21,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(D)"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.0,
+        "p_px_proc": 0.0,
+        "p_px_noq": 0.0,
+        "p_st_ans": 0.0,
+        "p_hyb_ans": 0.0,
+        "h1_q": 0.64064,
+        "n_gen_toks": 384,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.21,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": ""
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.65008,
+        "p_px_proc": 0.13242,
+        "p_px_noq": 0.67367,
+        "p_st_ans": 0.69349,
+        "p_hyb_ans": 0.67179,
+        "h1_q": 0.90465,
+        "n_gen_toks": 218,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": false,
+          "process_score": 0.21,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "(D)"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-disj-278",
+    "family": "disjunctive",
+    "difficulty": "hard",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.93736,
+        "p_px_proc": 0.90652,
+        "p_px_noq": 0.94052,
+        "p_st_ans": 0.93719,
+        "p_hyb_ans": 0.93727,
+        "h1_q": 0.93991,
+        "n_gen_toks": 164,
+        "grade": {
+          "ans_correct": true,
+          "process_valid": true,
+          "process_score": 1.0,
+          "halluc": false,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "rlvr-set-rel-112",
+    "family": "set",
+    "difficulty": "extreme",
+    "in_stopper_v1_val": false,
+    "candidates": [
+      {
+        "k": 1,
+        "p_px_ans": 0.57252,
+        "p_px_proc": 0.2534,
+        "p_px_noq": 0.58538,
+        "p_st_ans": 0.58929,
+        "p_hyb_ans": 0.58091,
+        "h1_q": 0.79819,
+        "n_gen_toks": 231,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 2,
+        "p_px_ans": 0.57252,
+        "p_px_proc": 0.2534,
+        "p_px_noq": 0.58538,
+        "p_st_ans": 0.58929,
+        "p_hyb_ans": 0.58091,
+        "h1_q": 0.79819,
+        "n_gen_toks": 231,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 3,
+        "p_px_ans": 0.57252,
+        "p_px_proc": 0.2534,
+        "p_px_noq": 0.58538,
+        "p_st_ans": 0.58929,
+        "p_hyb_ans": 0.58091,
+        "h1_q": 0.79819,
+        "n_gen_toks": 231,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      },
+      {
+        "k": 4,
+        "p_px_ans": 0.57252,
+        "p_px_proc": 0.2534,
+        "p_px_noq": 0.58538,
+        "p_st_ans": 0.58929,
+        "p_hyb_ans": 0.58091,
+        "h1_q": 0.79819,
+        "n_gen_toks": 231,
+        "grade": {
+          "ans_correct": false,
+          "process_valid": false,
+          "process_score": 0.0,
+          "halluc": true,
+          "opens_sym": true,
+          "ans_key": "FALSE"
+        }
+      }
+    ]
+  }
+]

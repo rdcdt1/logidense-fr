@@ -1,0 +1,3 @@
+{"id": "rlvr-arith-mod-82", "family": "arithmetic", "difficulty": "extreme", "passes": 2, "spam_abort": false, "p1_sound": false, "p1_correct": false, "loop_sound": false, "loop_correct": false}
+{"id": "rlvr-graph-topo-36", "family": "graph", "difficulty": "hard", "passes": 1, "spam_abort": false, "p1_sound": true, "p1_correct": true, "loop_sound": true, "loop_correct": true}
+{"id": "rlvr-logic-bin-42", "family": "logic", "difficulty": "hard", "passes": 1, "spam_abort": false, "p1_sound": true, "p1_correct": true, "loop_sound": true, "loop_correct": true}

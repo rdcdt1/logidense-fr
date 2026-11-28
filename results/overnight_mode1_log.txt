@@ -1,0 +1,10 @@
+[2026-11-19 09:37:53] mode1 orchestrator started; waiting for training adapter
+[2026-11-19 10:26:53] adapter saved; waiting 30s for GPU release
+[2026-11-19 10:27:23] running full Big-5 + disjunctive transfer eval (mode-1)
+[2026-11-19 11:18:16] eval exit=1
+[2026-11-19 11:18:16] mode1 orchestrator done
+[2026-11-19 11:19:33] mode1 orchestrator started; waiting for training adapter
+[2026-11-19 11:19:33] adapter saved; waiting 30s for GPU release
+[2026-11-19 11:20:03] running full Big-5 + disjunctive transfer eval (mode-1)
+[2026-11-19 18:29:48] eval exit=15
+[2026-11-19 18:29:48] mode1 orchestrator done

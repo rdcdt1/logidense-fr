@@ -1,0 +1,7 @@
+bbh: base 76.0% (38/50) -> diverse_5fam_1024 86.0% (43/50)  delta +10.0pp  [1663s]
+mmlu_pro: base 58.0% (29/50) -> diverse_5fam_1024 62.0% (31/50)  delta +4.0pp  [1136s]
+math_bench: base 30.0% (15/50) -> diverse_5fam_1024 38.0% (19/50)  delta +8.0pp  [1772s]
+code_creation: base 80.0% (40/50) -> diverse_5fam_1024 68.0% (34/50)  delta -12.0pp  [1019s]
+arc: base 94.0% (47/50) -> diverse_5fam_1024 90.0% (45/50)  delta -4.0pp  [538s]
+disjunctive: base 100.0% (50/50) -> diverse_5fam_1024 76.0% (38/50)  delta -24.0pp  [731s]
+Big-5 overall: base 67.6% -> diverse_5fam_1024 68.8%  delta +1.2pp (172/250)

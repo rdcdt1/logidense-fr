@@ -1,0 +1,41 @@
+# Heavy model weights, LoRA adapters, and archives (GitHub 100 MB limit)
+models/
+adapters/
+halting_kit/
+*.zip
+*.tar
+*.tar.gz
+*.safetensors
+*.bin
+*.gguf
+*.ckpt
+*.pth
+
+# Large cached feature tensors & partial checkpoints
+stopper_lab/outputs/**/*.pt
+stopper_lab/outputs/**/*.partial
+stopper_lab/outputs/_smoke_*/
+!stopper_lab/outputs/v3_alu/stopper_v3_step_ensemble.pt
+!stopper_lab/outputs/v3_alu/stopper_v3_prompt_xattn.pt
+
+# Heavy raw dataset dumps (keep core rlvr_tasks_halting.jsonl & meta_tokens configs)
+data/*
+!data/rlvr_tasks_halting.jsonl
+!data/meta_tokens.json
+!data/meta_tokens_v2.json
+
+# Runtime logs, scratch outputs, Python caches, and credentials
+*.log
+results/*.log
+results/_smoke_*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+.env
+.env.*
+kaggle.json
+*.pem
+*.key

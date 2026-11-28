@@ -1,0 +1,42 @@
+[2026-11-19 18:30:06] frontier orchestrator started
+[2026-11-19 18:30:06] training frontier MLP-only adapter (6500 traces, 3 epochs)
+[2026-11-19 19:26:17] train exit=15
+[2026-11-19 19:26:17] training failed or adapter not saved; aborting eval
+[2026-11-19 19:26:42] frontier orchestrator started
+[2026-11-19 19:26:42] training frontier MLP-only adapter (merged corpus, 3 epochs)
+[2026-11-20 18:05:32] train exit=15
+[2026-11-20 18:05:32] training failed or adapter not saved; aborting eval
+[2026-11-20 18:10:13] frontier orchestrator started
+[2026-11-20 18:10:13] training frontier MLP-only adapter (merged corpus, 3 epochs)
+[2026-11-20 18:36:00] train exit=15
+[2026-11-20 18:36:00] training failed or adapter not saved; aborting eval
+[2026-11-20 18:36:19] frontier orchestrator started
+[2026-11-20 18:36:19] training frontier MLP-only adapter (merged corpus, 3 epochs)
+[2026-11-20 23:13:27] train exit=15
+[2026-11-20 23:13:27] training failed or adapter not saved; aborting eval
+[2026-11-20 23:19:33] frontier orchestrator started
+[2026-11-20 23:19:33] training frontier MLP-only adapter (merged corpus, 3 epochs)
+[2026-11-21 02:11:35] train exit=0
+[2026-11-21 02:11:35] adapter saved; waiting 30s for GPU release
+[2026-11-21 02:12:05] running FAST gate (no-bleed + gain, n=20)
+[2026-11-21 02:33:38] fast gate exit=0
+[2026-11-21 02:33:38] FAST GATE (n=20, max-new=1536, bs=4) — frontier
+[2026-11-21 02:33:38] bbh: base 11/20 (55%) -> frontier 7/20 (35%)  delta -20pp
+[2026-11-21 02:33:38] mmlu_pro: base 9/20 (45%) -> frontier 3/20 (15%)  delta -30pp
+[2026-11-21 02:33:38] math_bench: base 11/20 (55%) -> frontier 1/20 (5%)  delta -50pp
+[2026-11-21 02:33:38] code_creation: base 10/20 (50%) -> frontier 1/20 (5%)  delta -45pp
+[2026-11-21 02:33:38] disjunctive: base 20/20 (100%) -> frontier 15/20 (75%)
+[2026-11-21 02:33:38] 
+[2026-11-21 02:33:38] BLEED check (BBH/MMLU-Pro drop >10pp): YES -> bbh, mmlu_pro
+[2026-11-21 02:33:38] GAIN check (MATH/code up >3pp): no clear gain yet
+[2026-11-21 02:33:38] Skill (disjunctive): 75% (DEGRADED)
+[2026-11-21 02:33:38] running frontier Big-5 + disjunctive transfer eval (max-new 4096)
+[2026-11-21 03:38:32] eval exit=0
+[2026-11-21 03:38:32] bbh: base 60% -> frontier 32.0% (16/50)
+[2026-11-21 03:38:32] mmlu_pro: base 44% -> frontier 24.0% (12/50)
+[2026-11-21 03:38:32] math_bench: base 52% -> frontier 2.0% (1/50)
+[2026-11-21 03:38:32] code_creation: base 60% -> frontier 4.0% (2/50)
+[2026-11-21 03:38:32] arc: base 82% -> frontier 68.0% (34/50)
+[2026-11-21 03:38:32] disjunctive: base 100% -> frontier 66.0% (33/50)
+[2026-11-21 03:38:32] Big-5 overall: base 59.6% -> frontier 26.0% (65/250)
+[2026-11-21 03:38:32] frontier orchestrator done

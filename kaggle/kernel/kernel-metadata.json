@@ -1,0 +1,13 @@
+{
+  "id": "jahidulac/qwen3-frontier-train",
+  "title": "Qwen3 Frontier Train",
+  "code_file": "train_metatoken_kaggle.py",
+  "language": "python",
+  "kernel_type": "script",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "dataset_sources": ["jahidulac/teacher-mode1", "jahidulac/qwen3-4b-instruct-2507"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

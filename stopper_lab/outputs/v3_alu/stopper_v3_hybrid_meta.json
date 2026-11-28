@@ -1,0 +1,10 @@
+{
+  "alpha_px": 0.5,
+  "tau_stop_hyb": 0.75,
+  "cal_n": 200,
+  "cal_step_ans_auroc": 0.9018,
+  "cal_px_ans_auroc": 0.9005,
+  "cal_hyb_ans_auroc": 0.9059,
+  "cal_hyb_within_pair_ans": 0.75,
+  "cal_hyb_within_pair_n": 76
+}

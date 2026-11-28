@@ -1,0 +1,36 @@
+{
+ "blind": {
+  "n": 60,
+  "use_verifier": false,
+  "pass1_acc": 0.6,
+  "loop_acc": 0.5667,
+  "loop_valid": 0.4,
+  "delta_pp": -3.33,
+  "mean_T": 1.367,
+  "c_to_w": 2,
+  "w_to_c": 0,
+  "c_to_w_rate": 0.0333,
+  "prem_wrong_halt_rate": 0.625,
+  "degen_rate": 0.05,
+  "ece": 0.2322,
+  "brier": 0.2406,
+  "secs": 711
+ },
+ "verif": {
+  "n": 60,
+  "use_verifier": true,
+  "pass1_acc": 0.6,
+  "loop_acc": 0.55,
+  "loop_valid": 0.4667,
+  "delta_pp": -5.0,
+  "mean_T": 2.383,
+  "c_to_w": 6,
+  "w_to_c": 3,
+  "c_to_w_rate": 0.1,
+  "prem_wrong_halt_rate": 0.0417,
+  "degen_rate": 0.05,
+  "ece": 0.2877,
+  "brier": 0.2503,
+  "secs": 928
+ }
+}

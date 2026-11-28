@@ -1,0 +1,7 @@
+LOOP PROBE loop_probe_mg (n=60, T_max=4, 1969s)
+  arithmetic  n=12  pass@1  58.3%  loop@4  50.0%  delta  -8.3pp  avg_passes 2.75  spam_abort 0
+  graph       n=12  pass@1  50.0%  loop@4  41.7%  delta  -8.3pp  avg_passes 2.75  spam_abort 0
+  logic       n=12  pass@1  41.7%  loop@4  25.0%  delta -16.7pp  avg_passes 3.58  spam_abort 0
+  ordering    n=12  pass@1  50.0%  loop@4  25.0%  delta -25.0pp  avg_passes 3.25  spam_abort 0
+  set         n=12  pass@1  66.7%  loop@4  41.7%  delta -25.0pp  avg_passes 2.75  spam_abort 0
+  OVERALL     n=60  pass@1 53.3%  loop@4 36.7%  delta -16.7pp
