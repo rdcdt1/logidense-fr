@@ -1,0 +1,190 @@
+{
+  "label": "qwen3_4b_v3_all6_cot_k1",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "adapter": "adapters/native_mg_halt_v3/final",
+  "K": 1,
+  "use_alu": false,
+  "disable_thinking": false,
+  "suites": {
+    "frontier_v2": {
+      "suite": "frontier_v2",
+      "n": 30,
+      "K": 1,
+      "use_alu": false,
+      "alu_hits_total": 0,
+      "pass1": 0.3333,
+      "hyb_wmv2": 0.3333,
+      "px_wmv2": 0.3333,
+      "oracle": 0.3333,
+      "auroc_hyb": 0.86,
+      "auroc_px": 0.83,
+      "elapsed_min": 16.77,
+      "by_subfamily": {
+        "arith_inverse_crt": {
+          "n": 6,
+          "pass1": 0.5,
+          "hyb_wmv2": 0.5,
+          "oracle": 0.5
+        },
+        "disjunctive_nested_sat": {
+          "n": 6,
+          "pass1": 0.6667,
+          "hyb_wmv2": 0.6667,
+          "oracle": 0.6667
+        },
+        "graph_waypoint_wsp": {
+          "n": 6,
+          "pass1": 0.0,
+          "hyb_wmv2": 0.0,
+          "oracle": 0.0
+        },
+        "ordering_csp_hard": {
+          "n": 6,
+          "pass1": 0.1667,
+          "hyb_wmv2": 0.1667,
+          "oracle": 0.1667
+        },
+        "set_inclusion_exclusion": {
+          "n": 6,
+          "pass1": 0.3333,
+          "hyb_wmv2": 0.3333,
+          "oracle": 0.3333
+        }
+      }
+    },
+    "math_l5": {
+      "suite": "math_l5",
+      "n": 30,
+      "K": 1,
+      "use_alu": false,
+      "alu_hits_total": 0,
+      "pass1": 0.3,
+      "hyb_wmv2": 0.3,
+      "px_wmv2": 0.3,
+      "oracle": 0.3,
+      "auroc_hyb": 0.8254,
+      "auroc_px": 0.8148,
+      "elapsed_min": 17.48,
+      "by_subfamily": {
+        "math_l5": {
+          "n": 30,
+          "pass1": 0.3,
+          "hyb_wmv2": 0.3,
+          "oracle": 0.3
+        }
+      }
+    },
+    "mmlu_pro_stem": {
+      "suite": "mmlu_pro_stem",
+      "n": 30,
+      "K": 1,
+      "use_alu": false,
+      "alu_hits_total": 0,
+      "pass1": 0.6333,
+      "hyb_wmv2": 0.6333,
+      "px_wmv2": 0.6333,
+      "oracle": 0.6333,
+      "auroc_hyb": 0.866,
+      "auroc_px": 0.8517,
+      "elapsed_min": 13.92,
+      "by_subfamily": {
+        "chemistry": {
+          "n": 6,
+          "pass1": 1.0,
+          "hyb_wmv2": 1.0,
+          "oracle": 1.0
+        },
+        "computer science": {
+          "n": 6,
+          "pass1": 0.6667,
+          "hyb_wmv2": 0.6667,
+          "oracle": 0.6667
+        },
+        "engineering": {
+          "n": 6,
+          "pass1": 0.3333,
+          "hyb_wmv2": 0.3333,
+          "oracle": 0.3333
+        },
+        "math": {
+          "n": 6,
+          "pass1": 0.8333,
+          "hyb_wmv2": 0.8333,
+          "oracle": 0.8333
+        },
+        "physics": {
+          "n": 6,
+          "pass1": 0.3333,
+          "hyb_wmv2": 0.3333,
+          "oracle": 0.3333
+        }
+      }
+    },
+    "physics_hard": {
+      "suite": "physics_hard",
+      "n": 30,
+      "K": 1,
+      "use_alu": false,
+      "alu_hits_total": 0,
+      "pass1": 0.4667,
+      "hyb_wmv2": 0.4667,
+      "px_wmv2": 0.4667,
+      "oracle": 0.4667,
+      "auroc_hyb": 0.7589,
+      "auroc_px": 0.7723,
+      "elapsed_min": 11.56,
+      "by_subfamily": {
+        "physics_hard": {
+          "n": 30,
+          "pass1": 0.4667,
+          "hyb_wmv2": 0.4667,
+          "oracle": 0.4667
+        }
+      }
+    },
+    "code_live": {
+      "suite": "code_live",
+      "n": 30,
+      "K": 1,
+      "use_alu": false,
+      "alu_hits_total": 0,
+      "pass1": 0.0333,
+      "hyb_wmv2": 0.0333,
+      "px_wmv2": 0.0333,
+      "oracle": 0.0333,
+      "auroc_hyb": 0.4138,
+      "auroc_px": 0.4138,
+      "elapsed_min": 17.72,
+      "by_subfamily": {
+        "code_live": {
+          "n": 30,
+          "pass1": 0.0333,
+          "hyb_wmv2": 0.0333,
+          "oracle": 0.0333
+        }
+      }
+    },
+    "code_hard": {
+      "suite": "code_hard",
+      "n": 30,
+      "K": 1,
+      "use_alu": false,
+      "alu_hits_total": 0,
+      "pass1": 0.0667,
+      "hyb_wmv2": 0.0667,
+      "px_wmv2": 0.0667,
+      "oracle": 0.0667,
+      "auroc_hyb": 0.6607,
+      "auroc_px": 0.6786,
+      "elapsed_min": 17.78,
+      "by_subfamily": {
+        "code_hard": {
+          "n": 30,
+          "pass1": 0.0667,
+          "hyb_wmv2": 0.0667,
+          "oracle": 0.0667
+        }
+      }
+    }
+  }
+}

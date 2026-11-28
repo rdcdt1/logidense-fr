@@ -46,10 +46,6 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from build_frontier_v2_tasks import grade_frontier_v2
-from eval import datasets as D
-from eval.extract import extract_last_number
-from eval.prompts import build_messages
-from eval.score import _norm_math, score_item
 from native_symbolic import SYS_MODE2_HALTING
 from train_halting import load_tiny_smoke_model, resolve_halting_tokens
 from train_native_rlvr import is_degenerate, load_native_model
@@ -144,6 +140,7 @@ def _parse_physics_scalar(ans: str, allow_bare_unit: bool = True) -> tuple[float
 def grade_physics_hard(pred_text: str, gold_val: float, raw_gold: str) -> tuple[bool, str]:
     """Grade numeric Olympiad physics answer within 1.5% relative tolerance (strict at tiny scales)."""
     from eval.datasets import _extract_boxed
+    from eval.extract import extract_last_number
 
     text = pred_text or ""
     boxed = _extract_boxed(text)
@@ -171,6 +168,7 @@ def grade_physics_hard(pred_text: str, gold_val: float, raw_gold: str) -> tuple[
 
 
 def load_mmlu_pro_stem(limit: int = 100, seed: int = 2026) -> list[dict[str, Any]]:
+    from eval import datasets as D
     from huggingface_hub import hf_hub_download
     import pandas as pd
 
@@ -233,6 +231,7 @@ def load_physics_hard(limit: int = 50, seed: int = 2026, min_diff: int = 3) -> l
 
 
 def load_frontier_v2(limit: int | None = None, seed: int = 2026) -> list[dict[str, Any]]:
+    from eval import datasets as D
     path = os.path.join(ROOT, "data", "frontier_v2_hard.jsonl")
     rows = [json.loads(l) for l in open(path, encoding="utf-8")]
     if limit is not None and limit < len(rows):
@@ -243,6 +242,7 @@ def load_frontier_v2(limit: int | None = None, seed: int = 2026) -> list[dict[st
 
 
 def load_suite_items(suite: str, limit: int, seed: int) -> list[dict[str, Any]]:
+    from eval import datasets as D
     if suite == "frontier_v2":
         return load_frontier_v2(limit=limit, seed=seed)
     if suite == "math_l5":
@@ -289,6 +289,7 @@ def _item_messages(item: dict[str, Any], suite: str, mode2_symbolic: bool) -> li
             {"role": "system", "content": "You are an expert physicist. Solve step by step and put the final numerical value in \\boxed{...}."},
             {"role": "user", "content": item["question"]},
         ]
+    from eval.prompts import build_messages
     return build_messages(item, mode="cot")
 
 
@@ -300,6 +301,7 @@ def _grade_suite_item(item: dict[str, Any], suite: str, raw_text: str) -> tuple[
         return bool(g["ans_correct"]), str(g["ans_key"])
     if suite == "physics_hard":
         return grade_physics_hard(raw_text, float(item["gold_scalar"]), str(item["gold"]))
+    from eval.score import _norm_math, score_item
     ok = bool(score_item(item, raw_text))
     # Extract answer key for consensus voting on K>1
     ak = ""
@@ -397,6 +399,11 @@ def evaluate_suite(
                 }],
             }
 
+        if ((bi // max(1, bs)) + 1) % 4 == 0 or bi + max(1, bs) >= len(order):
+            done_r1 = min(len(order), bi + max(1, bs))
+            ok_r1 = sum(int(records[i]["candidates"][0]["ok"]) for i in order[:done_r1] if records[i] is not None)
+            print(f"  [{suite}] R1 {done_r1}/{len(order)} pass@1={100*ok_r1/max(1,done_r1):.1f}% alu_hits={alu_hits_tot} ({(time.time()-t0)/60:.1f}m)", flush=True)
+
     # Pass 2: K-1 Fresh-KV samples (if K > 1)
     if K > 1:
         jobs = [(idx, k) for idx in order for k in range(2, K + 1)]
@@ -417,6 +424,9 @@ def evaluate_suite(
                 records[idx]["candidates"].append({
                     "k": k, "ok": ok, "ans_key": ak, **sc, "alu_hits": ah, "n_gen_toks": int(r["n_gen_toks"]),
                 })
+            if ((bi // max(1, bs)) + 1) % 6 == 0 or bi + max(1, bs) >= len(jobs):
+                done_p2 = min(len(jobs), bi + max(1, bs))
+                print(f"  [{suite}] K-samples {done_p2}/{len(jobs)} alu_hits={alu_hits_tot} ({(time.time()-t0)/60:.1f}m)", flush=True)
 
     recs = [x for x in records if x is not None]
     n = max(1, len(recs))

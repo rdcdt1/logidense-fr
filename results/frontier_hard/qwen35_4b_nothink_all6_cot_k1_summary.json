@@ -1,0 +1,56 @@
+{
+  "label": "qwen35_4b_nothink_all6_cot_k1",
+  "base_model": "Qwen/Qwen3.5-4B",
+  "adapter": null,
+  "K": 1,
+  "use_alu": false,
+  "disable_thinking": true,
+  "suites": {
+    "frontier_v2": {
+      "suite": "frontier_v2",
+      "n": 30,
+      "K": 1,
+      "use_alu": false,
+      "alu_hits_total": 0,
+      "pass1": 0.1667,
+      "hyb_wmv2": 0.1667,
+      "px_wmv2": 0.1667,
+      "oracle": 0.1667,
+      "auroc_hyb": 0.5,
+      "auroc_px": 0.5,
+      "elapsed_min": 71.05,
+      "by_subfamily": {
+        "arith_inverse_crt": {
+          "n": 6,
+          "pass1": 0.0,
+          "hyb_wmv2": 0.0,
+          "oracle": 0.0
+        },
+        "disjunctive_nested_sat": {
+          "n": 6,
+          "pass1": 0.6667,
+          "hyb_wmv2": 0.6667,
+          "oracle": 0.6667
+        },
+        "graph_waypoint_wsp": {
+          "n": 6,
+          "pass1": 0.0,
+          "hyb_wmv2": 0.0,
+          "oracle": 0.0
+        },
+        "ordering_csp_hard": {
+          "n": 6,
+          "pass1": 0.1667,
+          "hyb_wmv2": 0.1667,
+          "oracle": 0.1667
+        },
+        "set_inclusion_exclusion": {
+          "n": 6,
+          "pass1": 0.0,
+          "hyb_wmv2": 0.0,
+          "oracle": 0.0
+        }
+      }
+    }
+  }
+}

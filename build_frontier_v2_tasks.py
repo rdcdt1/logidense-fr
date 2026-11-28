@@ -42,15 +42,12 @@ import sys
 import time
 from typing import Any
 
-import z3
-
 ROOT = os.path.dirname(os.path.abspath(__file__))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from native_symbolic import SYS_MODE2_HALTING, extract_round_text
 from eval.extract import extract_choice, extract_last_number
-from eval.score import _norm_math
 from symbolic_alu import check_alu_trigger
 
 OUT_DEFAULT = os.path.join(ROOT, "data", "frontier_v2_hard.jsonl")
@@ -142,7 +139,8 @@ def _wrap_task(
 # --------------------------------------------------------------------------- #
 # 1. ordering_csp_hard: 8-10 entity Zebra/CSP with disjunctive/conditional clues
 # --------------------------------------------------------------------------- #
-def _z3_unique_ordering(n: int, z3_vars: list[z3.ArithRef], constraints: list[z3.BoolRef], true_pos: dict[int, int]) -> bool:
+def _z3_unique_ordering(n: int, z3_vars: list[Any], constraints: list[Any], true_pos: dict[int, int]) -> bool:
+    import z3
     s = z3.Solver()
     s.add(z3.Distinct(*z3_vars))
     for v in z3_vars:
@@ -157,6 +155,7 @@ def _z3_unique_ordering(n: int, z3_vars: list[z3.ArithRef], constraints: list[z3
 
 
 def gen_ordering_csp_hard(n_tasks: int, seed: int) -> list[dict[str, Any]]:
+    import z3
     rng = random.Random(seed)
     tasks: list[dict[str, Any]] = []
     attempts = 0
@@ -481,6 +480,7 @@ def gen_graph_waypoint_wsp(n_tasks: int, seed: int) -> list[dict[str, Any]]:
 # 3. arith_inverse_crt: 3-modulus CRT + Coupled Inverse Systems (ALU-proof!)
 # --------------------------------------------------------------------------- #
 def gen_arith_inverse_crt(n_tasks: int, seed: int) -> list[dict[str, Any]]:
+    import z3
     rng = random.Random(seed)
     tasks: list[dict[str, Any]] = []
     coprime_triples = [
@@ -587,6 +587,7 @@ def gen_arith_inverse_crt(n_tasks: int, seed: int) -> list[dict[str, Any]]:
 # 4. set_inclusion_exclusion: 3-set Venn Cardinality CSP (no literal sets!)
 # --------------------------------------------------------------------------- #
 def gen_set_inclusion_exclusion(n_tasks: int, seed: int) -> list[dict[str, Any]]:
+    import z3
     rng = random.Random(seed)
     tasks: list[dict[str, Any]] = []
     for i in range(n_tasks):
@@ -691,6 +692,7 @@ def gen_set_inclusion_exclusion(n_tasks: int, seed: int) -> list[dict[str, Any]]
 # 5. disjunctive_nested_sat: 2-level nested SPLIT/CASE + CONTRA branch pruning
 # --------------------------------------------------------------------------- #
 def gen_disjunctive_nested_sat(n_tasks: int, seed: int) -> list[dict[str, Any]]:
+    import z3
     rng = random.Random(seed)
     tasks: list[dict[str, Any]] = []
     idx = 0
@@ -854,6 +856,7 @@ def grade_frontier_v2(task: dict[str, Any], pred_text: str) -> dict[str, Any]:
             pred_key = "TRUE" if tok in ("TRUE", "YES") else "FALSE"
             ok = (pred_key == gold.upper())
     else:
+        from eval.score import _norm_math
         pred_key = _norm_math(target_text)
         ok = (pred_key == _norm_math(gold))
 
