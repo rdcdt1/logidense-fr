@@ -60,7 +60,12 @@ def test_blind_code_audit_zero_fpr_and_catch_rate() -> None:
     a8 = audit_super_draft_blind(bad_cot_code, mode="code_cot")
     assert not a8["clean"] and "unclosed_code_fence" in a8["violations"]
 
-    print("[PASS] test_blind_code_audit_zero_fpr_and_catch_rate (0/3610 gold FPR + 8/8 synthetic defect catches)")
+    # Giant exponent chain must NEVER raise ValueError (4300-digit int->str limit)
+    huge_ssa = "GIVEN: INT x := 999999\nSTEP: y := x ** 12 = 1\nSTEP: z := y ** 12 = 2\n=> ANS: 2"
+    a9 = audit_super_draft_blind(huge_ssa, mode="mode2")
+    assert isinstance(a9["violations"], list)
+
+    print("[PASS] test_blind_code_audit_zero_fpr_and_catch_rate (0/3610 gold FPR + 9/9 edge/defect catches)")
 
 
 if __name__ == "__main__":

@@ -70,11 +70,14 @@ def _safe_eval_int_blind(expr: str, env: dict[str, int]) -> int | None:
             return int(_SAFE_UNOPS[type(node.op)](_ev(node.operand)))
         if isinstance(node, ast.BinOp) and type(node.op) in _SAFE_BINOPS:
             lv, rv = _ev(node.left), _ev(node.right)
-            if isinstance(node.op, ast.Pow) and (rv < 0 or rv > 12):
+            if isinstance(node.op, ast.Pow) and (rv < 0 or rv > 12 or abs(lv) > 10**6):
                 raise ValueError("pow")
             if isinstance(node.op, (ast.FloorDiv, ast.Mod)) and rv == 0:
                 raise ValueError("div0")
-            return int(_SAFE_BINOPS[type(node.op)](lv, rv))
+            res = int(_SAFE_BINOPS[type(node.op)](lv, rv))
+            if abs(res) > 10**18:
+                raise ValueError("overflow")
+            return res
         raise ValueError("unsupported")
 
     try:
@@ -178,7 +181,7 @@ def _audit_ssa_blind(text: str) -> list[str]:
                 claimed = _safe_eval_int_blind(claimed_s, env)
                 if val is not None and claimed is not None:
                     if val != claimed:
-                        viols.append(f"ssa_mismatch:{var}:{claimed}!={val}")
+                        viols.append(f"ssa_mismatch:{var}")
                     env[var] = val
                 elif claimed is not None:
                     env[var] = claimed

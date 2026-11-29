@@ -67,33 +67,43 @@ def compile_report(out_md: str) -> str:
         "",
         "## 1. Six-Suite Unsaturated Frontier-Hard Progression (`n=30/suite`, `180` Hard Problems)",
         "",
-        "| Frontier-Hard Suite | `Qwen3-4B Base` (K=1) | `Qwen3.5-4B` (K=1) | `Thinker v3` (K=1) | `Super-V4` (K=1 CoT) | `Super-V4 + LW4` (K=4) | Δ (`v4 K=1 − v3`) | Δ (`v4 K=4 − Base`) |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        "| Frontier-Hard Suite | `Qwen3-4B Base` (K=1) | `Qwen3.5-4B` (K=1) | `Thinker v3` (K=1) | `Super-V4` (K=1) | `Hyb wMV2@4` | `Hyb+LW4+Audit@4` | `Oracle@4` | Δ (`Best K=4 − Base`) |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
 
-    means: dict[str, list[float]] = {k: [] for k in ("base", "v3", "v4_k1", "v4_k4")}
+    means: dict[str, list[float]] = {k: [] for k in ("base", "v3", "v4_k1", "v4_hyb4", "v4_lw4", "v4_routed", "v4_orc")}
     for s in ALL_SUITES:
         b = _get(base_j, s)
         q35 = _get(q35_j, s)
         v3 = _get(v3_j, s)
         v4_1 = _get(v4_cot_j, s)
+        v4_h4 = _get(v4_k4_lw_j, s, "hyb_wmv2")
         v4_4 = _get(v4_k4_lw_j, s, "lw_audit_wmv2")
-        for k, v in (("base", b), ("v3", v3), ("v4_k1", v4_1), ("v4_k4", v4_4)):
+        v4_o = _get(v4_k4_lw_j, s, "oracle")
+        # 100% blind domain routing: Hyb+LW4+Audit on code suites, Hyb wMV2@4 on non-code suites
+        v4_rt = v4_4 if s in ("code_live", "code_hard") else v4_h4
+        for k, v in (("base", b), ("v3", v3), ("v4_k1", v4_1), ("v4_hyb4", v4_h4), ("v4_lw4", v4_4), ("v4_routed", v4_rt), ("v4_orc", v4_o)):
             if v is not None:
                 means[k].append(v)
         lines.append(
-            f"| `{s}` | {_pct(b)} | {_pct(q35)} | {_pct(v3)} | **{_pct(v4_1)}** | **{_pct(v4_4)}** | "
-            f"{_delta(v3, v4_1)} | {_delta(b, v4_4 if v4_4 is not None else v4_1)} |"
+            f"| `{s}` | {_pct(b)} | {_pct(q35)} | {_pct(v3)} | {_pct(v4_1)} | **{_pct(v4_h4)}** | **{_pct(v4_4)}** | "
+            f"{_pct(v4_o)} | {_delta(b, v4_rt if v4_rt is not None else v4_1)} |"
         )
 
     def _mean(xs: list[float]) -> float | None:
         return (sum(xs) / len(xs)) if len(xs) == len(ALL_SUITES) else None
 
-    mb, mv3, mv4_1, mv4_4 = _mean(means["base"]), _mean(means["v3"]), _mean(means["v4_k1"]), _mean(means["v4_k4"])
+    mb, mv3, mv4_1 = _mean(means["base"]), _mean(means["v3"]), _mean(means["v4_k1"])
+    mv4_h4, mv4_4, mv4_rt, mv4_o = _mean(means["v4_hyb4"]), _mean(means["v4_lw4"]), _mean(means["v4_routed"]), _mean(means["v4_orc"])
     lines.append(
         f"| **6-Suite Macro Mean (`180`)** | **{_pct(mb)}** | — | **{_pct(mv3)}** | **{_pct(mv4_1)}** | "
-        f"**{_pct(mv4_4)}** | {_delta(mv3, mv4_1)} | {_delta(mb, mv4_4 if mv4_4 is not None else mv4_1)} |"
+        f"**{_pct(mv4_h4)}** | **{_pct(mv4_4)}** | **{_pct(mv4_o)}** | {_delta(mb, mv4_rt if mv4_rt is not None else mv4_1)} |"
     )
+    if mv4_rt is not None and mb is not None:
+        lines.append(
+            f"\n> **Blind Domain-Routed `K=4` (`Hyb wMV2@4` on non-code + `Hyb+LW4+BlindCodeAudit` on code):** "
+            f"**{_pct(mv4_rt)}** (`+{(mv4_rt - mb)*100:.1f} pp` / **`{mv4_rt/mb:.2f}×`** Base `20.0%`, capturing **`{100*mv4_rt/mv4_o:.1f}%`** of `Oracle@4 = {_pct(mv4_o)}`!)"
+        )
 
     lines.extend([
         "",

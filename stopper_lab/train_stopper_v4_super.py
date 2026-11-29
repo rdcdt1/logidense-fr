@@ -256,6 +256,9 @@ def stage_extract_v4_super(
             cached_ph[idx] = r["feats"]["prompt_h"]
             alu_tot += int(r.get("alu_hits", 0))
             records.append(_pack_record(picked[idx], r, k=1))
+        if ((bi // max(1, rollout_bs)) + 1) % 8 == 0 or bi + max(1, rollout_bs) >= len(order):
+            n_ok_now = sum(int(x["ans_correct"]) for x in records)
+            print(f"  [v4-extract] R1 {len(records)}/{len(order)} ans={100*n_ok_now/max(1,len(records)):.1f}% alu={alu_tot} ({(time.time()-t0)/60:.1f}m)", flush=True)
 
     # Pass 2: K-1 Fresh-KV samples
     if K > 1:
@@ -269,6 +272,10 @@ def stage_extract_v4_super(
             for (idx, k), r in zip(ch, res_b):
                 alu_tot += int(r.get("alu_hits", 0))
                 records.append(_pack_record(picked[idx], r, k=k))
+            if ((bi // max(1, rollout_bs)) + 1) % 12 == 0 or bi + max(1, rollout_bs) >= len(jobs):
+                done_p2 = min(len(jobs), bi + max(1, rollout_bs))
+                n_ok_now = sum(int(x["ans_correct"]) for x in records)
+                print(f"  [v4-extract] K-samples {done_p2}/{len(jobs)} tot_ans={100*n_ok_now/max(1,len(records)):.1f}% alu={alu_tot} ({(time.time()-t0)/60:.1f}m)", flush=True)
 
     n_ok = sum(int(x["ans_correct"]) for x in records)
     n_val = sum(int(x["round_valid"]) for x in records)

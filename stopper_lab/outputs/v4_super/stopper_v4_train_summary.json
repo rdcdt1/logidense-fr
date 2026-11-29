@@ -1,0 +1,19 @@
+{
+  "hybrid_v4": {
+    "alpha_px": 0.0,
+    "tau_stop_hyb": 0.75,
+    "cal_n": 144,
+    "cal_step_ans_auroc": 0.9494,
+    "cal_px_ans_auroc": 0.9428,
+    "cal_hyb_ans_auroc": 0.9494,
+    "cal_hyb_within_pair_ans": 0.8077,
+    "cal_hyb_within_pair_n": 26
+  },
+  "listwise_v4": {
+    "ckpt": "stopper_lab/outputs/v4_super\\listwise\\stopper_v4_listwise_ensemble.pt",
+    "n_cal_groups": 36,
+    "ans_auroc": 0.9317,
+    "within_pair_ans": 0.7692
+  },
+  "out_dir": "stopper_lab/outputs/v4_super"
+}

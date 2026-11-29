@@ -1,0 +1,32 @@
+{
+  "suites": {
+    "frontier_v2": {
+      "n": 40,
+      "K": 4,
+      "pass1": 0.35,
+      "v3_wmv2": 0.35,
+      "v4_hyb_wmv2": 0.325,
+      "v4_lw_audit_wmv2": 0.325,
+      "oracle": 0.35,
+      "auroc_v3": 0.9395,
+      "auroc_v4_hyb": 0.9674,
+      "auroc_v4_lw": 0.9739,
+      "pair_v4_hyb": 0.6667,
+      "pair_v4_lw": 0.6667
+    },
+    "code_reveng_mod": {
+      "n": 60,
+      "K": 4,
+      "pass1": 0.3667,
+      "v3_wmv2": 0.3667,
+      "v4_hyb_wmv2": 0.35,
+      "v4_lw_audit_wmv2": 0.3667,
+      "oracle": 0.3667,
+      "auroc_v3": 0.6162,
+      "auroc_v4_hyb": 0.9958,
+      "auroc_v4_lw": 0.9906,
+      "pair_v4_hyb": 0.8636,
+      "pair_v4_lw": 0.6818
+    }
+  }
+}

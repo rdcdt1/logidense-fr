@@ -91,7 +91,9 @@ def _load_stopper_bundle(stopper_dir: str, device: torch.device) -> dict[str, An
         p = os.path.join(stopper_dir, nm)
         if os.path.exists(p):
             try:
-                alpha_px = float(json.load(open(p, encoding="utf-8")).get("alpha_px", 0.5))
+                raw_a = float(json.load(open(p, encoding="utf-8")).get("alpha_px", 0.5))
+                # Keep balanced StepTx+PromptXAttn ensemble on OOD Plain-CoT suites
+                alpha_px = max(0.35, min(0.65, raw_a))
             except Exception:
                 pass
             break
@@ -208,6 +210,10 @@ def evaluate_suite_k4(
         for idx, r in zip(idxs, res_b):
             cached_ph[idx] = r["feats"]["prompt_h"]
             _record(idx, 1, r)
+        if ((bi // max(1, bs)) + 1) % 4 == 0 or bi + max(1, bs) >= len(order):
+            done_r1 = min(len(order), bi + max(1, bs))
+            ok_r1 = sum(int(groups[i][0]["ok"]) for i in order[:done_r1] if groups[i])
+            print(f"  [v4-k4:{suite}] R1 {done_r1}/{len(order)} p@1={100*ok_r1/max(1,done_r1):.1f}% vetoes={audit_vetoes} ({(time.time()-t0)/60:.1f}m)", flush=True)
 
     # Pass 2: K-1 Fresh-KV samples
     if K > 1:
@@ -220,6 +226,9 @@ def evaluate_suite_k4(
             )
             for (idx, k), r in zip(ch, res_b):
                 _record(idx, k, r)
+            if ((bi // max(1, bs)) + 1) % 8 == 0 or bi + max(1, bs) >= len(jobs):
+                done_p2 = min(len(jobs), bi + max(1, bs))
+                print(f"  [v4-k4:{suite}] K-samples {done_p2}/{len(jobs)} vetoes={audit_vetoes} ({(time.time()-t0)/60:.1f}m)", flush=True)
 
     # Pass 3: Joint Listwise reranking across K candidates
     flat_recs, sc_hyb, sc_lw, sc_blend = [], [], [], []

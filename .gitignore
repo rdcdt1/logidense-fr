@@ -17,6 +17,9 @@ stopper_lab/outputs/**/*.partial
 stopper_lab/outputs/_smoke_*/
 !stopper_lab/outputs/v3_alu/stopper_v3_step_ensemble.pt
 !stopper_lab/outputs/v3_alu/stopper_v3_prompt_xattn.pt
+!stopper_lab/outputs/v4_super/stopper_v4_step_ensemble.pt
+!stopper_lab/outputs/v4_super/stopper_v4_prompt_xattn.pt
+!stopper_lab/outputs/v4_super/listwise/stopper_v4_listwise_ensemble.pt
 
 # Heavy raw dataset dumps (keep core rlvr_tasks_halting.jsonl, frontier_v2_hard.jsonl & meta_tokens configs)
 data/*
