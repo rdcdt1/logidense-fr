@@ -49,8 +49,10 @@ from eval_frontier_hard import (
     _item_messages,
     load_suite_items,
 )
+from eval_lockbox_holdout import load_strictly_disjoint_lockbox
 from train_halting import load_tiny_smoke_model, resolve_halting_tokens
 from train_native_rlvr import is_degenerate, load_native_model
+from win_nommap_loader import windows_nommap_safetensors
 
 from stopper_lab.blind_code_audit import audit_super_draft_blind, blind_audit_penalty_weight
 from stopper_lab.listwise_reranker import ListwiseRerankerEnsemble
@@ -270,6 +272,7 @@ def evaluate_suite_k4(
         "audit_vetoes": audit_vetoes,
         "alu_hits_total": alu_hits_tot,
         "elapsed_min": round((time.time() - t0) / 60.0, 2),
+        "_groups": groups,
     }
 
 
@@ -286,6 +289,7 @@ def main() -> None:
     ap.add_argument("--bs", type=int, default=4)
     ap.add_argument("--max-new", type=int, default=768)
     ap.add_argument("--seed", type=int, default=2026)
+    ap.add_argument("--lockbox", action="store_true", help="Use SHA-256 zero-overlap Lockbox excluding seed=2026 (n=30)")
     ap.add_argument("--use-alu", action="store_true")
     ap.add_argument("--plain-frontier", action="store_true")
     ap.add_argument("--disable-thinking", action="store_true")
@@ -310,9 +314,10 @@ def main() -> None:
         bundle = {"step": None, "px": None, "lw": None, "alpha_px": 0.5}
     else:
         tm = "all-linear" if ("3.5" in args.base_model or "3_5" in args.base_model) else None
-        model, tok = load_native_model(
-            args.base_model, adapter_dir=args.adapter, lora_r=16, load_in_4bit=True, target_modules=tm
-        )
+        with windows_nommap_safetensors():
+            model, tok = load_native_model(
+                args.base_model, adapter_dir=args.adapter, lora_r=16, load_in_4bit=True, target_modules=tm
+            )
         dev = next(model.parameters()).device
         sdir = args.stopper_dir if os.path.isdir(args.stopper_dir) else os.path.join(ROOT, "stopper_lab", "outputs", "v3_alu")
         bundle = _load_stopper_bundle(sdir, dev)
@@ -326,6 +331,8 @@ def main() -> None:
         "base_model": "tiny_smoke" if args.tiny_smoke else args.base_model,
         "adapter": args.adapter,
         "stopper_dir": args.stopper_dir,
+        "seed": args.seed,
+        "lockbox": bool(args.lockbox),
         "K": args.K,
         "alpha_lw": args.alpha_lw,
         "suites": {},
@@ -357,13 +364,21 @@ def main() -> None:
         if args.resume and suite in results["suites"]:
             print(f"[v4-k4] Skipping completed suite: {suite}", flush=True)
             continue
-        items = load_suite_items(suite, limit=args.n, seed=args.seed)
+        if args.lockbox:
+            items = load_strictly_disjoint_lockbox(
+                suite, limit=args.n, dev_limit=30, dev_seed=2026, lock_seed=args.seed
+            )
+        else:
+            items = load_suite_items(suite, limit=args.n, seed=args.seed)
         rep = evaluate_suite_k4(
             suite=suite, items=items, tok=tok, htoks=htoks, inl_ext=inl_ext,
             bundle=bundle, alpha_lw=args.alpha_lw, K=args.K, temp=args.temp,
             bs=args.bs, max_new=args.max_new, use_alu=args.use_alu,
             mode2_symbolic=(not args.plain_frontier), disable_thinking=args.disable_thinking,
         )
+        groups_saved = rep.pop("_groups", [])
+        with open(os.path.join(args.out_dir, f"{args.label}_{suite}_cands.json"), "w", encoding="utf-8") as f:
+            json.dump(groups_saved, f, indent=2)
         results["suites"][suite] = rep
         _flush()
         print(f"[v4-k4] {suite:16s}: {json.dumps(rep)}", flush=True)
