@@ -37,6 +37,7 @@ os.environ.setdefault("HALTING_GC_REENTRANT", "1")
 from eval_frontier_hard import ALL_SUITES, evaluate_suite, load_suite_items
 from train_halting import load_tiny_smoke_model, resolve_halting_tokens
 from train_native_rlvr import load_native_model
+from win_nommap_loader import windows_nommap_safetensors
 
 from stopper_lab.run_post_phase2_enhancements import PromptXAttnEnsemble
 from stopper_lab.stopper_v2 import InlineBatchedExtractor
@@ -160,9 +161,10 @@ def main() -> None:
         alpha_px = 0.5
     else:
         tm = "all-linear" if ("3.5" in args.base_model or "3_5" in args.base_model) else None
-        model, tok = load_native_model(
-            args.base_model, adapter_dir=args.adapter, lora_r=16, load_in_4bit=True, target_modules=tm
-        )
+        with windows_nommap_safetensors():
+            model, tok = load_native_model(
+                args.base_model, adapter_dir=args.adapter, lora_r=16, load_in_4bit=True, target_modules=tm
+            )
         dev = next(model.parameters()).device
         st_p = os.path.join(args.stopper_dir, "stopper_v4_step_ensemble.pt")
         px_p = os.path.join(args.stopper_dir, "stopper_v4_prompt_xattn.pt")

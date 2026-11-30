@@ -51,6 +51,140 @@
           "oracle": 0.0
         }
       }
+    },
+    "math_l5": {
+      "suite": "math_l5",
+      "n": 30,
+      "K": 1,
+      "use_alu": false,
+      "alu_hits_total": 0,
+      "pass1": 0.1667,
+      "hyb_wmv2": 0.1667,
+      "px_wmv2": 0.1667,
+      "oracle": 0.1667,
+      "auroc_hyb": 0.5,
+      "auroc_px": 0.5,
+      "elapsed_min": 67.17,
+      "by_subfamily": {
+        "math_l5": {
+          "n": 30,
+          "pass1": 0.1667,
+          "hyb_wmv2": 0.1667,
+          "oracle": 0.1667
+        }
+      }
+    },
+    "mmlu_pro_stem": {
+      "suite": "mmlu_pro_stem",
+      "n": 30,
+      "K": 1,
+      "use_alu": false,
+      "alu_hits_total": 0,
+      "pass1": 0.5,
+      "hyb_wmv2": 0.5,
+      "px_wmv2": 0.5,
+      "oracle": 0.5,
+      "auroc_hyb": 0.5,
+      "auroc_px": 0.5,
+      "elapsed_min": 63.2,
+      "by_subfamily": {
+        "chemistry": {
+          "n": 6,
+          "pass1": 0.5,
+          "hyb_wmv2": 0.5,
+          "oracle": 0.5
+        },
+        "computer science": {
+          "n": 6,
+          "pass1": 0.5,
+          "hyb_wmv2": 0.5,
+          "oracle": 0.5
+        },
+        "engineering": {
+          "n": 6,
+          "pass1": 0.3333,
+          "hyb_wmv2": 0.3333,
+          "oracle": 0.3333
+        },
+        "math": {
+          "n": 6,
+          "pass1": 0.6667,
+          "hyb_wmv2": 0.6667,
+          "oracle": 0.6667
+        },
+        "physics": {
+          "n": 6,
+          "pass1": 0.5,
+          "hyb_wmv2": 0.5,
+          "oracle": 0.5
+        }
+      }
+    },
+    "physics_hard": {
+      "suite": "physics_hard",
+      "n": 30,
+      "K": 1,
+      "use_alu": false,
+      "alu_hits_total": 0,
+      "pass1": 0.3,
+      "hyb_wmv2": 0.3,
+      "px_wmv2": 0.3,
+      "oracle": 0.3,
+      "auroc_hyb": 0.5,
+      "auroc_px": 0.5,
+      "elapsed_min": 67.35,
+      "by_subfamily": {
+        "physics_hard": {
+          "n": 30,
+          "pass1": 0.3,
+          "hyb_wmv2": 0.3,
+          "oracle": 0.3
+        }
+      }
+    },
+    "code_live": {
+      "suite": "code_live",
+      "n": 30,
+      "K": 1,
+      "use_alu": false,
+      "alu_hits_total": 0,
+      "pass1": 0.0333,
+      "hyb_wmv2": 0.0333,
+      "px_wmv2": 0.0333,
+      "oracle": 0.0333,
+      "auroc_hyb": 0.5172,
+      "auroc_px": 0.5172,
+      "elapsed_min": 67.86,
+      "by_subfamily": {
+        "code_live": {
+          "n": 30,
+          "pass1": 0.0333,
+          "hyb_wmv2": 0.0333,
+          "oracle": 0.0333
+        }
+      }
+    },
+    "code_hard": {
+      "suite": "code_hard",
+      "n": 30,
+      "K": 1,
+      "use_alu": false,
+      "alu_hits_total": 0,
+      "pass1": 0.0,
+      "hyb_wmv2": 0.0,
+      "px_wmv2": 0.0,
+      "oracle": 0.0,
+      "auroc_hyb": null,
+      "auroc_px": null,
+      "elapsed_min": 70.46,
+      "by_subfamily": {
+        "code_hard": {
+          "n": 30,
+          "pass1": 0.0,
+          "hyb_wmv2": 0.0,
+          "oracle": 0.0
+        }
+      }
     }
   }
 }
