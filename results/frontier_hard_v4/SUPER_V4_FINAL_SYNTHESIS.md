@@ -29,7 +29,7 @@
 | `frontier_v2` | 40 | 35.0% | 35.0% | 32.5% | **32.5%** | 35.0% | 0.9395 | 0.9674 | **0.9739** | **0.6667** |
 | `code_reveng_mod` | 60 | 36.7% | 36.7% | 35.0% | **36.7%** | 36.7% | 0.6162 | 0.9958 | **0.9906** | **0.6818** |
 
-## 4. Strictly Disjoint Lockbox Anti-Overfitting Audit (`seed=99999`, SHA-256 0-Overlap with `dev_2026`, Plain-CoT `K=1`)
+## 4. Strictly Disjoint Lockbox Anti-Overfitting Audit (`seed=99999`, SHA-256 0-Overlap with `dev_2026`)
 
 | Lockbox Suite (`seed=99999`) | n | Dev Base (`2026`) | Dev Super-V4 (`2026`) | Dev Δ | **Lockbox Base (`99999`)** | **Lockbox Super-V4 (`99999`)** | **Lockbox Δ** |
 |---|---:|---:|---:|---:|---:|---:|---:|

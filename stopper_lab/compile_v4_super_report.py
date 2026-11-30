@@ -185,40 +185,71 @@ def compile_report(out_md: str) -> str:
     lb_dir = os.path.join(ROOT, "results", "lockbox_99999")
     lb_base_j = _load_json(os.path.join(lb_dir, "lockbox_base_k1_summary.json"))
     lb_v4_j = _load_json(os.path.join(lb_dir, "lockbox_v4_super_k1_summary.json"))
+    lb_l1_j = _load_json(_find_first([
+        os.path.join(ROOT, "results", "lever1_lockbox99999", "*summary.json"),
+    ]))
     if lb_base_j and lb_v4_j:
+        has_l1 = bool(lb_l1_j and lb_l1_j.get("suites"))
         lines.extend([
             "",
-            "## 4. Strictly Disjoint Lockbox Anti-Overfitting Audit (`seed=99999`, SHA-256 0-Overlap with `dev_2026`, Plain-CoT `K=1`)",
+            "## 4. Strictly Disjoint Lockbox Anti-Overfitting Audit (`seed=99999`, SHA-256 0-Overlap with `dev_2026`)",
             "",
-            "| Lockbox Suite (`seed=99999`) | n | Dev Base (`2026`) | Dev Super-V4 (`2026`) | Dev Δ | **Lockbox Base (`99999`)** | **Lockbox Super-V4 (`99999`)** | **Lockbox Δ** |",
-            "|---|---:|---:|---:|---:|---:|---:|---:|",
         ])
+        if has_l1:
+            lines.extend([
+                "| Lockbox Suite (`seed=99999`) | n | Dev Base (`2026`) | Dev Super-V4 | **Lockbox Base** | **Lockbox Super-V4 (K=1)** | **Lockbox + Lever 1** | **Δ (`K=1 − Base`)** | **Δ (`Lever 1 − Base`)** |",
+                "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+            ])
+        else:
+            lines.extend([
+                "| Lockbox Suite (`seed=99999`) | n | Dev Base (`2026`) | Dev Super-V4 (`2026`) | Dev Δ | **Lockbox Base (`99999`)** | **Lockbox Super-V4 (`99999`)** | **Lockbox Δ** |",
+                "|---|---:|---:|---:|---:|---:|---:|---:|",
+            ])
         ext_suites = ("math_l5", "mmlu_pro_stem", "physics_hard", "code_live", "code_hard")
-        acc_lb: dict[str, list[float]] = {k: [] for k in ("db", "dv", "lb", "lv", "edb", "edv", "elb", "elv")}
+        acc_lb: dict[str, list[float]] = {k: [] for k in ("db", "dv", "lb", "lv", "l1", "edb", "edv", "elb", "elv", "el1")}
         for s in ALL_SUITES:
             db, dv = _get(base_j, s), _get(v4_cot_j, s)
             lb, lv = _get(lb_base_j, s), _get(lb_v4_j, s)
+            l1 = _get(lb_l1_j, s, "acc") if has_l1 else None
             n_l = lb_v4_j.get("suites", {}).get(s, {}).get("n", "—")
-            for k, v in (("db", db), ("dv", dv), ("lb", lb), ("lv", lv)):
+            for k, v in (("db", db), ("dv", dv), ("lb", lb), ("lv", lv), ("l1", l1)):
                 if v is not None:
                     acc_lb[k].append(v)
             if s in ext_suites:
-                for k, v in (("edb", db), ("edv", dv), ("elb", lb), ("elv", lv)):
+                for k, v in (("edb", db), ("edv", dv), ("elb", lb), ("elv", lv), ("el1", l1)):
                     if v is not None:
                         acc_lb[k].append(v)
             tag = f"`{s}` *(25/25 `ordering_csp_hard`)*" if s == "frontier_v2" else f"`{s}`"
-            lines.append(f"| {tag} | {n_l} | {_pct(db)} | {_pct(dv)} | {_delta(db, dv)} | **{_pct(lb)}** | **{_pct(lv)}** | {_delta(lb, lv)} |")
+            if has_l1:
+                lines.append(
+                    f"| {tag} | {n_l} | {_pct(db)} | {_pct(dv)} | **{_pct(lb)}** | **{_pct(lv)}** | **{_pct(l1)}** | "
+                    f"{_delta(lb, lv)} | {_delta(lb, l1)} |"
+                )
+            else:
+                lines.append(f"| {tag} | {n_l} | {_pct(db)} | {_pct(dv)} | {_delta(db, dv)} | **{_pct(lb)}** | **{_pct(lv)}** | {_delta(lb, lv)} |")
         _em = lambda xs, k: (sum(xs) / len(xs)) if len(xs) == k else None
-        lines.append(
-            f"| **5 External Unseen Suites Mean** | **121** | **{_pct(_em(acc_lb['edb'], 5))}** | **{_pct(_em(acc_lb['edv'], 5))}** | "
-            f"{_delta(_em(acc_lb['edb'], 5), _em(acc_lb['edv'], 5))} | **{_pct(_em(acc_lb['elb'], 5))}** | **{_pct(_em(acc_lb['elv'], 5))}** | "
-            f"{_delta(_em(acc_lb['elb'], 5), _em(acc_lb['elv'], 5))} |"
-        )
-        lines.append(
-            f"| **6-Suite Macro Mean** | **146** | **{_pct(_em(acc_lb['db'], 6))}** | **{_pct(_em(acc_lb['dv'], 6))}** | "
-            f"{_delta(_em(acc_lb['db'], 6), _em(acc_lb['dv'], 6))} | **{_pct(_em(acc_lb['lb'], 6))}** | **{_pct(_em(acc_lb['lv'], 6))}** | "
-            f"{_delta(_em(acc_lb['lb'], 6), _em(acc_lb['lv'], 6))} |"
-        )
+        if has_l1:
+            lines.append(
+                f"| **5 External Unseen Suites Mean** | **121** | **{_pct(_em(acc_lb['edb'], 5))}** | **{_pct(_em(acc_lb['edv'], 5))}** | "
+                f"**{_pct(_em(acc_lb['elb'], 5))}** | **{_pct(_em(acc_lb['elv'], 5))}** | **{_pct(_em(acc_lb['el1'], 5))}** | "
+                f"{_delta(_em(acc_lb['elb'], 5), _em(acc_lb['elv'], 5))} | {_delta(_em(acc_lb['elb'], 5), _em(acc_lb['el1'], 5))} |"
+            )
+            lines.append(
+                f"| **6-Suite Macro Mean** | **146** | **{_pct(_em(acc_lb['db'], 6))}** | **{_pct(_em(acc_lb['dv'], 6))}** | "
+                f"**{_pct(_em(acc_lb['lb'], 6))}** | **{_pct(_em(acc_lb['lv'], 6))}** | **{_pct(_em(acc_lb['l1'], 6))}** | "
+                f"{_delta(_em(acc_lb['lb'], 6), _em(acc_lb['lv'], 6))} | {_delta(_em(acc_lb['lb'], 6), _em(acc_lb['l1'], 6))} |"
+            )
+        else:
+            lines.append(
+                f"| **5 External Unseen Suites Mean** | **121** | **{_pct(_em(acc_lb['edb'], 5))}** | **{_pct(_em(acc_lb['edv'], 5))}** | "
+                f"{_delta(_em(acc_lb['edb'], 5), _em(acc_lb['edv'], 5))} | **{_pct(_em(acc_lb['elb'], 5))}** | **{_pct(_em(acc_lb['elv'], 5))}** | "
+                f"{_delta(_em(acc_lb['elb'], 5), _em(acc_lb['elv'], 5))} |"
+            )
+            lines.append(
+                f"| **6-Suite Macro Mean** | **146** | **{_pct(_em(acc_lb['db'], 6))}** | **{_pct(_em(acc_lb['dv'], 6))}** | "
+                f"{_delta(_em(acc_lb['db'], 6), _em(acc_lb['dv'], 6))} | **{_pct(_em(acc_lb['lb'], 6))}** | **{_pct(_em(acc_lb['lv'], 6))}** | "
+                f"{_delta(_em(acc_lb['lb'], 6), _em(acc_lb['lv'], 6))} |"
+            )
 
     text = "\n".join(lines) + "\n"
     os.makedirs(os.path.dirname(os.path.abspath(out_md)), exist_ok=True)

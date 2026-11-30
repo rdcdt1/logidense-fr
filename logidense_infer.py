@@ -37,6 +37,7 @@ if ROOT not in sys.path:
 from native_symbolic import SYS_MODE2_HALTING
 from train_halting import load_tiny_smoke_model, resolve_halting_tokens
 from train_native_rlvr import is_degenerate, load_native_model, prompt_string
+from win_nommap_loader import windows_nommap_safetensors
 
 from stopper_lab.blind_code_audit import audit_super_draft_blind
 from stopper_lab.listwise_reranker import GroupConsensusSelector, ListwiseRerankerEnsemble
@@ -212,13 +213,14 @@ class LogiDenseEngine:
         else:
             self.resolved_adapter = resolve_best_adapter(cfg.adapter_dir)
             tm = "all-linear" if ("3.5" in cfg.base_model or "3_5" in cfg.base_model) else None
-            self.model, self.tok = load_native_model(
-                cfg.base_model,
-                adapter_dir=self.resolved_adapter,
-                lora_r=16,
-                load_in_4bit=cfg.load_in_4bit,
-                target_modules=tm,
-            )
+            with windows_nommap_safetensors():
+                self.model, self.tok = load_native_model(
+                    cfg.base_model,
+                    adapter_dir=self.resolved_adapter,
+                    lora_r=16,
+                    load_in_4bit=cfg.load_in_4bit,
+                    target_modules=tm,
+                )
             self.device = next(self.model.parameters()).device
             st_info = resolve_best_stoppers(
                 cfg.step_stopper_ckpt,
@@ -406,6 +408,90 @@ class LogiDenseEngine:
         caps = [max_new_tokens] if max_new_tokens is not None else None
         return self.solve_batch([prompt], families=[family], caps=caps)[0]
 
+    @torch.no_grad()
+    def solve_grounded(
+        self,
+        prompt: str,
+        mode: str = "auto",
+        answer_format_hint: str = "Give the clear final answer.",
+        max_repairs: int = 2,
+        K: int | None = None,
+        max_new_tokens: int | None = None,
+    ) -> dict[str, Any]:
+        """Solve with Lever 1 Execution-Grounded Fresh-KV Repair (code) or Python Scratchpad (math/STEM)."""
+        from grounded_exec_loop import (
+            extract_public_samples_from_prompt,
+            run_code_grounded_repair,
+            run_scratchpad_math_loop,
+        )
+
+        t0 = time.time()
+        pad_id = self.tok.pad_token_id if self.tok.pad_token_id is not None else self.tok.eos_token_id
+        prev_cache = getattr(getattr(self.model, "config", None), "use_cache", False)
+        prev_base_cache = getattr(getattr(getattr(self.model, "base_model", None), "config", None), "use_cache", False)
+
+        def _gen_fresh(messages: list[dict[str, str]], temp: float, max_new: int) -> str:
+            txt = prompt_string(self.tok, messages)
+            enc = self.tok(txt, return_tensors="pt").to(self.device)
+            gen_kw: dict[str, Any] = dict(
+                max_new_tokens=int(max_new),
+                pad_token_id=pad_id,
+                eos_token_id=self.tok.eos_token_id,
+                use_cache=True,
+            )
+            if temp > 0.0:
+                gen_kw.update(do_sample=True, temperature=float(temp), top_p=0.95)
+            else:
+                gen_kw.update(do_sample=False)
+            out = self.model.generate(**enc, **gen_kw)
+            new_ids = out[0, enc["input_ids"].shape[1] :]
+            return self.tok.decode(new_ids, skip_special_tokens=True).strip()
+
+        resolved_mode = mode
+        if resolved_mode == "auto":
+            spec = extract_public_samples_from_prompt(prompt)
+            looks_code = bool(
+                spec["samples"]
+                or re.search(r"```python|def\s+\w+\(|class\s+Solution|write a python (?:function|program|script)", prompt, re.IGNORECASE)
+            )
+            resolved_mode = "code" if looks_code else "scratchpad"
+
+        max_new = int(max_new_tokens or self.cfg.max_new_tokens)
+        k_use = int(K if K is not None else min(2, max(1, self.cfg.K)))
+
+        try:
+            if hasattr(self.model, "config"):
+                self.model.config.use_cache = True
+            if hasattr(self.model, "base_model") and hasattr(self.model.base_model, "config"):
+                self.model.base_model.config.use_cache = True
+
+            if resolved_mode == "code":
+                res = run_code_grounded_repair(
+                    _gen_fresh,
+                    prompt,
+                    max_repairs=max_repairs,
+                    K=k_use,
+                    max_new=max_new,
+                )
+            else:
+                res = run_scratchpad_math_loop(
+                    _gen_fresh,
+                    prompt,
+                    answer_format_hint=answer_format_hint,
+                    max_repairs=min(1, max_repairs),
+                    max_new_code=min(max_new, 640),
+                    max_new_final=min(max_new, 256),
+                )
+        finally:
+            if hasattr(self.model, "config"):
+                self.model.config.use_cache = prev_cache
+            if hasattr(self.model, "base_model") and hasattr(self.model.base_model, "config"):
+                self.model.base_model.config.use_cache = prev_base_cache
+
+        res["grounded_mode"] = resolved_mode
+        res["latency_ms"] = round(1000.0 * (time.time() - t0), 1)
+        return res
+
 
 def offline_rescore_eval_items(path: str) -> dict[str, Any]:
     """Evaluate `GroupConsensusSelector` offline on any saved `eval_items*.json` (CPU, 0 GPU)."""
@@ -481,6 +567,8 @@ def main() -> None:
     ap.add_argument("--listwise-ckpt", default=None)
     ap.add_argument("--alpha-listwise", type=float, default=0.0)
     ap.add_argument("--no-alu", action="store_true")
+    ap.add_argument("--grounded-mode", choices=["auto", "code", "scratchpad"], default=None, help="Run Lever 1 execution-grounded repair or Python scratchpad loop")
+    ap.add_argument("--max-repairs", type=int, default=2)
     ap.add_argument("--tiny-smoke", action="store_true")
     ap.add_argument("--offline-rescore", default=None, help="Path to eval_items JSON to rescore with GroupConsensusSelector on CPU")
     args = ap.parse_args()
@@ -501,8 +589,12 @@ def main() -> None:
     )
     engine = LogiDenseEngine(cfg)
     prompt = args.prompt or "Start with 18, multiply by 7, then add 25. What is the final value?"
-    res = engine.solve(prompt)
-    print(json.dumps({k: v for k, v in res.items() if k != "raw_text"}, indent=2, ensure_ascii=False))
+    if args.grounded_mode:
+        res = engine.solve_grounded(prompt, mode=args.grounded_mode, max_repairs=args.max_repairs)
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+    else:
+        res = engine.solve(prompt)
+        print(json.dumps({k: v for k, v in res.items() if k != "raw_text"}, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":
