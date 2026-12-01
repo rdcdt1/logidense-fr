@@ -188,14 +188,24 @@ def compile_report(out_md: str) -> str:
     lb_l1_j = _load_json(_find_first([
         os.path.join(ROOT, "results", "lever1_lockbox99999", "*summary.json"),
     ]))
+    lb_k4_j = _load_json(os.path.join(lb_dir, "k4_stopper", "lockbox_v4_super_k4_summary.json"))
+    lb_exk8_j = _load_json(_find_first([
+        os.path.join(ROOT, "results", "lever1_exec_k8", "*lockbox99999*summary.json"),
+    ]))
     if lb_base_j and lb_v4_j:
+        has_hyb = bool(lb_k4_j and lb_exk8_j)
         has_l1 = bool(lb_l1_j and lb_l1_j.get("suites"))
         lines.extend([
             "",
             "## 4. Strictly Disjoint Lockbox Anti-Overfitting Audit (`seed=99999`, SHA-256 0-Overlap with `dev_2026`)",
             "",
         ])
-        if has_l1:
+        if has_hyb:
+            lines.extend([
+                "| Lockbox Suite (`seed=99999`) | n | Lockbox Base (`K=1`) | Super-V4 (`K=1`) | Scratchpad Abl. | **Hybrid (`Exec-K8` / `LW4@4`)** | Oracle | Δ (`K=1 − Base`) | **Δ (`Hybrid − Base`)** |",
+                "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+            ])
+        elif has_l1:
             lines.extend([
                 "| Lockbox Suite (`seed=99999`) | n | Dev Base (`2026`) | Dev Super-V4 | **Lockbox Base** | **Lockbox Super-V4 (K=1)** | **Lockbox + Lever 1** | **Δ (`K=1 − Base`)** | **Δ (`Lever 1 − Base`)** |",
                 "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -206,21 +216,37 @@ def compile_report(out_md: str) -> str:
                 "|---|---:|---:|---:|---:|---:|---:|---:|",
             ])
         ext_suites = ("math_l5", "mmlu_pro_stem", "physics_hard", "code_live", "code_hard")
-        acc_lb: dict[str, list[float]] = {k: [] for k in ("db", "dv", "lb", "lv", "l1", "edb", "edv", "elb", "elv", "el1")}
+        acc_lb: dict[str, list[float]] = {
+            k: [] for k in ("db", "dv", "lb", "lv", "l1", "hy", "oc", "edb", "edv", "elb", "elv", "el1", "ehy", "eoc")
+        }
         for s in ALL_SUITES:
             db, dv = _get(base_j, s), _get(v4_cot_j, s)
             lb, lv = _get(lb_base_j, s), _get(lb_v4_j, s)
             l1 = _get(lb_l1_j, s, "acc") if has_l1 else None
+            if has_hyb:
+                if s in ("code_live", "code_hard"):
+                    hy = _get(lb_exk8_j, s, "exec_k8_acc")
+                    oc = _get(lb_exk8_j, s, "oracle_k8")
+                else:
+                    hy = _get(lb_k4_j, s, "lw_audit_wmv2")
+                    oc = _get(lb_k4_j, s, "oracle")
+            else:
+                hy, oc = None, None
             n_l = lb_v4_j.get("suites", {}).get(s, {}).get("n", "—")
-            for k, v in (("db", db), ("dv", dv), ("lb", lb), ("lv", lv), ("l1", l1)):
+            for k, v in (("db", db), ("dv", dv), ("lb", lb), ("lv", lv), ("l1", l1), ("hy", hy), ("oc", oc)):
                 if v is not None:
                     acc_lb[k].append(v)
             if s in ext_suites:
-                for k, v in (("edb", db), ("edv", dv), ("elb", lb), ("elv", lv), ("el1", l1)):
+                for k, v in (("edb", db), ("edv", dv), ("elb", lb), ("elv", lv), ("el1", l1), ("ehy", hy), ("eoc", oc)):
                     if v is not None:
                         acc_lb[k].append(v)
             tag = f"`{s}` *(25/25 `ordering_csp_hard`)*" if s == "frontier_v2" else f"`{s}`"
-            if has_l1:
+            if has_hyb:
+                lines.append(
+                    f"| {tag} | {n_l} | {_pct(lb)} | **{_pct(lv)}** | {_pct(l1)} | **{_pct(hy)}** | {_pct(oc)} | "
+                    f"{_delta(lb, lv)} | {_delta(lb, hy)} |"
+                )
+            elif has_l1:
                 lines.append(
                     f"| {tag} | {n_l} | {_pct(db)} | {_pct(dv)} | **{_pct(lb)}** | **{_pct(lv)}** | **{_pct(l1)}** | "
                     f"{_delta(lb, lv)} | {_delta(lb, l1)} |"
@@ -228,7 +254,27 @@ def compile_report(out_md: str) -> str:
             else:
                 lines.append(f"| {tag} | {n_l} | {_pct(db)} | {_pct(dv)} | {_delta(db, dv)} | **{_pct(lb)}** | **{_pct(lv)}** | {_delta(lb, lv)} |")
         _em = lambda xs, k: (sum(xs) / len(xs)) if len(xs) == k else None
-        if has_l1:
+        if has_hyb:
+            elb_m, elv_m, el1_m, ehy_m, eoc_m = (
+                _em(acc_lb["elb"], 5), _em(acc_lb["elv"], 5), _em(acc_lb["el1"], 5), _em(acc_lb["ehy"], 5), _em(acc_lb["eoc"], 5)
+            )
+            lb_m, lv_m, l1_m, hy_m, oc_m = (
+                _em(acc_lb["lb"], 6), _em(acc_lb["lv"], 6), _em(acc_lb["l1"], 6), _em(acc_lb["hy"], 6), _em(acc_lb["oc"], 6)
+            )
+            lines.append(
+                f"| **5 External Unseen Suites Mean** | **121** | **{_pct(elb_m)}** | **{_pct(elv_m)}** | {_pct(el1_m)} | "
+                f"**{_pct(ehy_m)}** | {_pct(eoc_m)} | {_delta(elb_m, elv_m)} | {_delta(elb_m, ehy_m)} |"
+            )
+            lines.append(
+                f"| **6-Suite Macro Mean** | **146** | **{_pct(lb_m)}** | **{_pct(lv_m)}** | {_pct(l1_m)} | "
+                f"**{_pct(hy_m)}** | {_pct(oc_m)} | {_delta(lb_m, lv_m)} | {_delta(lb_m, hy_m)} |"
+            )
+            if hy_m is not None and lb_m is not None and oc_m is not None:
+                lines.append(
+                    f"\n> **Zero-Overlap Lockbox Hybrid Grounded System (`Exec-K8` on code + `Stopper v4 + Listwise v4 K=4` on non-code, ZERO hidden tests, ZERO gold):** "
+                    f"**{_pct(hy_m)}** macro across `146` never-peeked tasks (**`+{(hy_m - lb_m)*100:.1f} pp`** / **`{hy_m/lb_m:.2f}×`** Base `{_pct(lb_m)}`, capturing **`{100*hy_m/oc_m:.1f}%`** of `Oracle = {_pct(oc_m)}`, and **`{_pct(ehy_m)}`** across the `121` pure external tasks = **`+{(ehy_m - elb_m)*100:.1f} pp`** over Base `{_pct(elb_m)}`!)"
+                )
+        elif has_l1:
             lines.append(
                 f"| **5 External Unseen Suites Mean** | **121** | **{_pct(_em(acc_lb['edb'], 5))}** | **{_pct(_em(acc_lb['edv'], 5))}** | "
                 f"**{_pct(_em(acc_lb['elb'], 5))}** | **{_pct(_em(acc_lb['elv'], 5))}** | **{_pct(_em(acc_lb['el1'], 5))}** | "

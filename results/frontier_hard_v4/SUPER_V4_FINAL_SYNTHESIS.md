@@ -31,13 +31,15 @@
 
 ## 4. Strictly Disjoint Lockbox Anti-Overfitting Audit (`seed=99999`, SHA-256 0-Overlap with `dev_2026`)
 
-| Lockbox Suite (`seed=99999`) | n | Dev Base (`2026`) | Dev Super-V4 (`2026`) | Dev Δ | **Lockbox Base (`99999`)** | **Lockbox Super-V4 (`99999`)** | **Lockbox Δ** |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| `frontier_v2` *(25/25 `ordering_csp_hard`)* | 25 | 13.3% | 46.7% | **+33.3 pp** | **12.0%** | **8.0%** | **-4.0 pp** |
-| `math_l5` | 25 | 23.3% | 23.3% | **+0.0 pp** | **16.0%** | **32.0%** | **+16.0 pp** |
-| `mmlu_pro_stem` | 25 | 50.0% | 60.0% | **+10.0 pp** | **40.0%** | **48.0%** | **+8.0 pp** |
-| `physics_hard` | 21 | 33.3% | 50.0% | **+16.7 pp** | **52.4%** | **57.1%** | **+4.8 pp** |
-| `code_live` | 25 | 0.0% | 10.0% | **+10.0 pp** | **0.0%** | **24.0%** | **+24.0 pp** |
-| `code_hard` | 25 | 0.0% | 13.3% | **+13.3 pp** | **0.0%** | **24.0%** | **+24.0 pp** |
-| **5 External Unseen Suites Mean** | **121** | **21.3%** | **31.3%** | **+10.0 pp** | **21.7%** | **37.0%** | **+15.4 pp** |
-| **6-Suite Macro Mean** | **146** | **20.0%** | **33.9%** | **+13.9 pp** | **20.1%** | **32.2%** | **+12.1 pp** |
+| Lockbox Suite (`seed=99999`) | n | Lockbox Base (`K=1`) | Super-V4 (`K=1`) | Scratchpad Abl. | **Hybrid (`Exec-K8` / `LW4@4`)** | Oracle | Δ (`K=1 − Base`) | **Δ (`Hybrid − Base`)** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `frontier_v2` *(25/25 `ordering_csp_hard`)* | 25 | 12.0% | **8.0%** | 4.0% | **32.0%** | 36.0% | **-4.0 pp** | **+20.0 pp** |
+| `math_l5` | 25 | 16.0% | **32.0%** | 28.0% | **36.0%** | 40.0% | **+16.0 pp** | **+20.0 pp** |
+| `mmlu_pro_stem` | 25 | 40.0% | **48.0%** | 40.0% | **48.0%** | 64.0% | **+8.0 pp** | **+8.0 pp** |
+| `physics_hard` | 21 | 52.4% | **57.1%** | 42.9% | **57.1%** | 71.4% | **+4.8 pp** | **+4.8 pp** |
+| `code_live` | 25 | 0.0% | **24.0%** | 28.0% | **48.0%** | 48.0% | **+24.0 pp** | **+48.0 pp** |
+| `code_hard` | 25 | 0.0% | **24.0%** | 24.0% | **32.0%** | 32.0% | **+24.0 pp** | **+32.0 pp** |
+| **5 External Unseen Suites Mean** | **121** | **21.7%** | **37.0%** | 32.6% | **44.2%** | 51.1% | **+15.4 pp** | **+22.6 pp** |
+| **6-Suite Macro Mean** | **146** | **20.1%** | **32.2%** | 27.8% | **42.2%** | 48.6% | **+12.1 pp** | **+22.1 pp** |
+
+> **Zero-Overlap Lockbox Hybrid Grounded System (`Exec-K8` on code + `Stopper v4 + Listwise v4 K=4` on non-code, ZERO hidden tests, ZERO gold):** **42.2%** macro across `146` never-peeked tasks (**`+22.1 pp`** / **`2.10×`** Base `20.1%`, capturing **`86.9%`** of `Oracle = 48.6%`, and **`44.2%`** across the `121` pure external tasks = **`+22.6 pp`** over Base `21.7%`!)
