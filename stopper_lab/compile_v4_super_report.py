@@ -298,6 +298,36 @@ def compile_report(out_md: str) -> str:
             )
 
     text = "\n".join(lines) + "\n"
+
+    # Optional Section 5: Lever 2 Zero-SFT Plain-CoT RLVR Lockbox Comparison (auto-appears once evaluated!)
+    l2_k1_j = _load_json(_find_first([
+        os.path.join(lb_dir, "*lever2*k1*summary.json"),
+        os.path.join(ROOT, "results", "lever2*", "*lockbox*k1*summary.json"),
+    ]))
+    l2_k4_j = _load_json(_find_first([
+        os.path.join(lb_dir, "**", "*lever2*k4*summary.json"),
+        os.path.join(ROOT, "results", "lever2*", "*lockbox*k4*summary.json"),
+    ]))
+    l2_exk8_j = _load_json(_find_first([
+        os.path.join(ROOT, "results", "lever2*", "*exec_k8*lockbox*summary.json"),
+        os.path.join(ROOT, "results", "lever1_exec_k8", "*lever2*lockbox*summary.json"),
+    ]))
+    if l2_k1_j or l2_k4_j or l2_exk8_j:
+        s5 = [
+            "",
+            "## 5. Lever 2 Zero-SFT Plain-CoT RLVR (`native_mg_halt_lever2_plain`) vs `Super-V4` on Lockbox (`seed=99999`)",
+            "",
+            "| Lockbox Suite (`seed=99999`) | `Super-V4` (`K=1`) | **`Lever 2` (`K=1`)** | `Super-V4` Hybrid | **`Lever 2` Hybrid** | Δ (`Lever 2 K=1 − V4 K=1`) |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+        for s in ALL_SUITES:
+            v4_1 = _get(lb_v4_j, s)
+            l2_1 = _get(l2_k1_j, s)
+            v4_h = _get(lb_exk8_j, s, "exec_k8_acc") if s in ("code_live", "code_hard") else _get(lb_k4_j, s, "lw_audit_wmv2")
+            l2_h = _get(l2_exk8_j, s, "exec_k8_acc") if s in ("code_live", "code_hard") else _get(l2_k4_j, s, "lw_audit_wmv2")
+            s5.append(f"| `{s}` | {_pct(v4_1)} | **{_pct(l2_1)}** | {_pct(v4_h)} | **{_pct(l2_h)}** | {_delta(v4_1, l2_1)} |")
+        text = text + "\n".join(s5) + "\n"
+
     os.makedirs(os.path.dirname(os.path.abspath(out_md)), exist_ok=True)
     with open(out_md, "w", encoding="utf-8") as f:
         f.write(text)
