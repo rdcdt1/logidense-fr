@@ -549,7 +549,8 @@ class LoopedQwen3(nn.Module):
         logit_slice: slice | None = None,
         ckpt: bool = False,
         coda_lora_active: bool = False,
-    ) -> tuple[torch.Tensor, torch.Tensor]:
+        skip_lm_head: bool = False,
+    ) -> tuple[torch.Tensor | None, torch.Tensor]:
         for lid in range(self.cfg.core_end, self.num_layers):
             if ckpt and self.training and h.requires_grad:
                 def _fn(x, _lid=lid, _act=coda_lora_active):
@@ -565,7 +566,7 @@ class LoopedQwen3(nn.Module):
                 )
         h_s = h if logit_slice is None else h[:, logit_slice, :]
         normed = self.qwen_model.norm(h_s)
-        logits = self.causallm.lm_head(normed)
+        logits = None if skip_lm_head else self.causallm.lm_head(normed)
         return logits, normed
 
     @torch.no_grad()
@@ -576,8 +577,9 @@ class LoopedQwen3(nn.Module):
         position_ids: torch.LongTensor | None = None,
         logit_slice: slice | None = None,
         return_ref_logits: bool = True,
+        return_ref_hidden: bool = False,
     ) -> dict[str, Any]:
-        """Run frozen Prelude + Pass-0 Core OUTSIDE autograd -> `(anchor, s0, ref_logits)`."""
+        """Run frozen Prelude + Pass-0 Core OUTSIDE autograd -> `(anchor, s0, ref_logits/ref_hidden)`."""
         self._set_core_lora_active(False)
         self._set_coda_lora_active(False)
 
@@ -596,17 +598,23 @@ class LoopedQwen3(nn.Module):
         s0 = h.detach()
 
         ref_logits = None
-        if return_ref_logits:
-            ref_logits, _ = self._run_coda_and_head(
+        ref_hidden = None
+        if return_ref_logits or return_ref_hidden:
+            ref_logits, ref_hidden = self._run_coda_and_head(
                 s0, causal_mask_mapping, position_embeddings, position_ids,
                 past_key_values=None, use_cache=False, logit_slice=logit_slice, ckpt=False,
+                skip_lm_head=(not return_ref_logits),
             )
-            ref_logits = ref_logits.detach()
+            if ref_logits is not None:
+                ref_logits = ref_logits.detach()
+            if ref_hidden is not None:
+                ref_hidden = ref_hidden.detach()
 
         return {
             "anchor": anchor,
             "s0": s0,
             "ref_logits": ref_logits,
+            "ref_hidden": ref_hidden,
             "causal_mask_mapping": causal_mask_mapping,
             "position_embeddings": position_embeddings,
             "position_ids": position_ids,
@@ -619,6 +627,7 @@ class LoopedQwen3(nn.Module):
         logit_slice: slice | None = None,
         deep_supervision: bool = False,
         loop_cd_omega: float | None = None,
+        skip_lm_head: bool = False,
     ) -> dict[str, Any]:
         """Execute passes `p = 1..T-1` + Coda with gradients ONLY through loop passes & Coda."""
         T = int(self.cfg.num_passes if num_passes is None else num_passes)
@@ -637,9 +646,10 @@ class LoopedQwen3(nn.Module):
             self._set_core_lora_active(False)
             self._set_coda_lora_active(False)
             logits, normed = self._run_coda_and_head(
-                s0, masks, pos_emb, pos_ids, None, False, logit_slice=logit_slice, ckpt=False
+                s0, masks, pos_emb, pos_ids, None, False, logit_slice=logit_slice, ckpt=False,
+                skip_lm_head=skip_lm_head,
             )
-            return {"logits": logits, "pass_logits": [logits], "core_outs": [s0], "hidden": normed}
+            return {"logits": logits, "pass_logits": [logits], "pass_hiddens": [normed], "core_outs": [s0], "hidden": normed}
 
         core_outs: list[torch.Tensor] = [s0]
         m_prev = s0
@@ -650,15 +660,7 @@ class LoopedQwen3(nn.Module):
             rem_idx = T - 1 - p
             self._set_core_pass_context(p_idx, rem_idx, max_slot)
 
-            if ckpt:
-                x = torch_checkpoint(
-                    lambda a, sp, _pi=p_idx, _ri=rem_idx: self.workspace_entry(a, sp, _pi, _ri, max_slot),
-                    anchor,
-                    m_prev,
-                    use_reentrant=False,
-                )
-            else:
-                x = self.workspace_entry(anchor, m_prev, p_idx, rem_idx, max_slot=max_slot)
+            x = self.workspace_entry(anchor, m_prev, p_idx, rem_idx, max_slot=max_slot)
 
             for ci, lid in enumerate(range(self.cfg.core_start, self.cfg.core_end)):
                 mixer = self.cross_mixers[ci]
@@ -677,26 +679,37 @@ class LoopedQwen3(nn.Module):
 
         self._set_core_lora_active(False)
 
-        pass_logits: list[torch.Tensor] = []
+        pass_logits: list[torch.Tensor | None] = []
+        pass_hiddens: list[torch.Tensor] = []
         if deep_supervision:
             for p_out in core_outs[1:]:
-                pl, _ = self._run_coda_and_head(
+                pl, ph = self._run_coda_and_head(
                     p_out, masks, pos_emb, pos_ids, None, False,
                     logit_slice=logit_slice, ckpt=ckpt, coda_lora_active=True,
+                    skip_lm_head=skip_lm_head,
                 )
                 pass_logits.append(pl)
+                pass_hiddens.append(ph)
             logits = pass_logits[-1]
-            normed = None
+            normed = pass_hiddens[-1]
         else:
             h_in = self._apply_loopcd_hidden(core_outs, omega=loop_cd_omega)
             logits, normed = self._run_coda_and_head(
                 h_in, masks, pos_emb, pos_ids, None, False,
                 logit_slice=logit_slice, ckpt=ckpt, coda_lora_active=True,
+                skip_lm_head=skip_lm_head,
             )
             pass_logits.append(logits)
+            pass_hiddens.append(normed)
 
         self._set_coda_lora_active(False)
-        return {"logits": logits, "pass_logits": pass_logits, "core_outs": core_outs, "hidden": normed}
+        return {
+            "logits": logits,
+            "pass_logits": pass_logits,
+            "pass_hiddens": pass_hiddens,
+            "core_outs": core_outs,
+            "hidden": normed,
+        }
 
     def forward(
         self,

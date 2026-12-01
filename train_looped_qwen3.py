@@ -80,6 +80,57 @@ def topk_kl_loss(
     return (kl_top + kl_tail).clamp(min=0.0).mean()
 
 
+def chunked_ce_and_topk_kl(
+    stu_hidden: torch.Tensor,
+    ref_hidden: torch.Tensor | None,
+    targets: torch.LongTensor,
+    lm_head: torch.nn.Module,
+    lam_kl: float = 0.25,
+    top_k: int = 64,
+    chunk_size: int = 64,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Compute exact CE + residual-tail Top-K KL in 64-token checkpointed chunks (~40 MB peak VRAM!)."""
+    from torch.utils.checkpoint import checkpoint as _ckpt
+
+    seq_m = int(stu_hidden.shape[1])
+    total_ce = torch.zeros((), device=stu_hidden.device, dtype=torch.float32)
+    total_kl = torch.zeros((), device=stu_hidden.device, dtype=torch.float32)
+    total_loss = torch.zeros((), device=stu_hidden.device, dtype=torch.float32)
+
+    for c0 in range(0, seq_m, chunk_size):
+        c1 = min(seq_m, c0 + chunk_size)
+        hc = stu_hidden[:, c0:c1, :]
+        tc = targets[:, c0:c1]
+        rc = ref_hidden[:, c0:c1, :] if (lam_kl > 0.0 and ref_hidden is not None) else None
+        weight_c = float(c1 - c0) / float(seq_m)
+
+        ce_box = [0.0]
+        kl_box = [0.0]
+
+        def _chunk_loss(h_sub: torch.Tensor, _tc=tc, _rc=rc) -> torch.Tensor:
+            lg_s = lm_head(h_sub)
+            ce_sub = F.cross_entropy(lg_s.float().reshape(-1, lg_s.shape[-1]), _tc.reshape(-1))
+            ce_box[0] = float(ce_sub.detach().item())
+            if lam_kl > 0.0 and _rc is not None:
+                with torch.no_grad():
+                    lg_r = lm_head(_rc)
+                kl_sub = topk_kl_loss(lg_s, lg_r, top_k=top_k)
+                kl_box[0] = float(kl_sub.detach().item())
+                return ce_sub + lam_kl * kl_sub
+            return ce_sub
+
+        if hc.requires_grad:
+            loss_c = _ckpt(_chunk_loss, hc, use_reentrant=False)
+        else:
+            loss_c = _chunk_loss(hc)
+
+        total_loss = total_loss + weight_c * loss_c
+        total_ce = total_ce + weight_c * ce_box[0]
+        total_kl = total_kl + weight_c * kl_box[0]
+
+    return total_loss, total_ce, total_kl
+
+
 def pass_weights(T: int, final_only: bool = True) -> list[float]:
     """Pass 0 is frozen; supervise final pass (1x coda, default) or quadratic multi-pass."""
     if T <= 1:
@@ -295,38 +346,44 @@ def main() -> None:
                 l_slice = slice(p_len - 1, ids.shape[1] - 1)
                 targets = ids[:, p_len:]
 
-                # 1. Detached frozen stem (Prelude + Pass-0 Core + T=1 ref_logits) outside autograd!
-                stem = model.compute_stem(ids, logit_slice=l_slice, return_ref_logits=(args.lam_kl > 0.0))
-                ref_logits = stem["ref_logits"]
+                # 1. Detached frozen stem (Prelude + Pass-0 Core + T=1 ref_hidden ONLY — zero full logit tensor!)
+                stem = model.compute_stem(
+                    ids, logit_slice=l_slice, return_ref_logits=False, return_ref_hidden=(args.lam_kl > 0.0)
+                )
+                ref_hidden = stem["ref_hidden"]
 
-                # 2. Forward passes p=1..T-1 + Coda inside autograd
+                # 2. Forward passes p=1..T-1 + Coda inside autograd (skip_lm_head=True -> chunked 64-tok CE+KL!)
                 out = model.forward_from_stem(
                     stem,
                     num_passes=T,
                     logit_slice=l_slice,
                     deep_supervision=args.deep_supervision,
+                    skip_lm_head=True,
                 )
-                p_logits = out["pass_logits"]
+                p_hiddens = out["pass_hiddens"]
                 pw = pass_weights(T, final_only=(not args.deep_supervision))
                 active_w = [w for w in pw[1:] if w > 0.0]
-                if len(active_w) != len(p_logits):
-                    active_w = [1.0 / len(p_logits)] * len(p_logits)
+                if len(active_w) != len(p_hiddens):
+                    active_w = [1.0 / len(p_hiddens)] * len(p_hiddens)
 
-                ce_loss = torch.zeros((), device=dev, dtype=torch.float32)
-                kl_loss = torch.zeros((), device=dev, dtype=torch.float32)
-                for w, lg in zip(active_w, p_logits):
-                    ce_i = F.cross_entropy(lg.float().reshape(-1, lg.shape[-1]), targets.reshape(-1))
-                    ce_loss = ce_loss + w * ce_i
-                    if args.lam_kl > 0.0 and ref_logits is not None:
-                        kl_loss = kl_loss + w * topk_kl_loss(lg, ref_logits, top_k=args.kl_topk)
+                comb_loss = torch.zeros((), device=dev, dtype=torch.float32)
+                ce_log = 0.0
+                kl_log = 0.0
+                for w, ph in zip(active_w, p_hiddens):
+                    lc, cec, klc = chunked_ce_and_topk_kl(
+                        ph, ref_hidden, targets, model.causallm.lm_head,
+                        lam_kl=args.lam_kl, top_k=args.kl_topk, chunk_size=64,
+                    )
+                    comb_loss = comb_loss + w * lc
+                    ce_log += w * float(cec.item())
+                    kl_log += w * float(klc.item())
 
-                loss = (ce_loss + args.lam_kl * kl_loss) / float(args.grad_accum)
-                loss.backward()
+                (comb_loss / float(args.grad_accum)).backward()
 
-                ce_acc += float(ce_loss.item()) / args.grad_accum
-                kl_acc += float(kl_loss.item()) / args.grad_accum
-                loss_acc += float((ce_loss + args.lam_kl * kl_loss).item()) / args.grad_accum
-                del stem, out, p_logits, ref_logits, loss
+                ce_acc += ce_log / args.grad_accum
+                kl_acc += kl_log / args.grad_accum
+                loss_acc += float(comb_loss.item()) / args.grad_accum
+                del stem, out, p_hiddens, ref_hidden, comb_loss
 
             gnorm = float(torch.nn.utils.clip_grad_norm_(trainable_params, max_norm=1.0).item())
             lr_s = cosine_lr_scale(step, args.steps, warmup_steps)
