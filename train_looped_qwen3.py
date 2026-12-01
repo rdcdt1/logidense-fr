@@ -263,6 +263,20 @@ def main() -> None:
     log_path = os.path.join(args.out, "train_looped_log.jsonl")
     t_start = time.time()
 
+    # Shuffled epoch cycling so every example is visited evenly (no sampling imbalance)
+    order: list[int] = []
+    pos = 0
+
+    def _next_item() -> tuple[torch.LongTensor, int]:
+        nonlocal order, pos
+        if pos >= len(order):
+            order = list(range(len(encoded)))
+            rng.shuffle(order)
+            pos = 0
+        idx = order[pos]
+        pos += 1
+        return encoded[idx]
+
     with open(log_path, "a", encoding="utf-8") as logf:
         for step in range(args.steps):
             t0 = time.time()
@@ -271,7 +285,7 @@ def main() -> None:
             sampled_ts: list[int] = []
 
             for _ in range(args.grad_accum):
-                ids, p_len = rng.choice(encoded)
+                ids, p_len = _next_item()
                 ids = ids.to(dev)
                 T = rng.randint(2, max(2, args.max_train_passes))
                 sampled_ts.append(T)
@@ -319,6 +333,11 @@ def main() -> None:
             for g, blr in zip(opt.param_groups, base_lrs):
                 g["lr"] = blr * lr_s
             opt.step()
+            if torch.cuda.is_available():
+                peak_gb = torch.cuda.max_memory_allocated() / 1e9
+                torch.cuda.empty_cache()
+            else:
+                peak_gb = 0.0
 
             rec = {
                 "step": step + 1,
@@ -328,6 +347,7 @@ def main() -> None:
                 "kl": round(kl_acc, 4),
                 "gnorm": round(gnorm, 4),
                 "lr_scale": round(lr_s, 4),
+                "peak_gb": round(peak_gb, 2),
                 "sec": round(time.time() - t0, 2),
             }
             logf.write(json.dumps(rec) + "\n")
@@ -335,7 +355,7 @@ def main() -> None:
             print(
                 f"[looped-train] step {step+1:4d}/{args.steps} Ts={sampled_ts} "
                 f"loss={rec['loss']:.4f} ce={rec['ce']:.4f} kl={rec['kl']:.4f} "
-                f"gnorm={rec['gnorm']:.3f} ({rec['sec']:.1f}s)",
+                f"gnorm={rec['gnorm']:.3f} peak={rec['peak_gb']:.2f}GB ({rec['sec']:.1f}s)",
                 flush=True,
             )
 
