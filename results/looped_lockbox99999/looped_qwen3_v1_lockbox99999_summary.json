@@ -1,0 +1,110 @@
+{
+  "label": "looped_qwen3_v1_lockbox99999",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "base_adapter": "adapters/native_mg_halt_v4_super/final",
+  "loop_adapter": "adapters/looped_qwen3_v1/final",
+  "seed": 99999,
+  "lockbox": true,
+  "configs": {
+    "T1_w0": {
+      "frontier_v2": {
+        "suite": "frontier_v2",
+        "n": 25,
+        "ok": 3,
+        "pass1": 0.12,
+        "avg_toks": 719.5,
+        "elapsed_min": 11.78
+      },
+      "math_l5": {
+        "suite": "math_l5",
+        "n": 25,
+        "ok": 9,
+        "pass1": 0.36,
+        "avg_toks": 621.2,
+        "elapsed_min": 11.18
+      },
+      "mmlu_pro_stem": {
+        "suite": "mmlu_pro_stem",
+        "n": 25,
+        "ok": 12,
+        "pass1": 0.48,
+        "avg_toks": 316.0,
+        "elapsed_min": 7.83
+      },
+      "physics_hard": {
+        "suite": "physics_hard",
+        "n": 21,
+        "ok": 12,
+        "pass1": 0.5714,
+        "avg_toks": 373.2,
+        "elapsed_min": 6.51
+      },
+      "code_live": {
+        "suite": "code_live",
+        "n": 25,
+        "ok": 5,
+        "pass1": 0.2,
+        "avg_toks": 714.1,
+        "elapsed_min": 12.02
+      },
+      "code_hard": {
+        "suite": "code_hard",
+        "n": 25,
+        "ok": 5,
+        "pass1": 0.2,
+        "avg_toks": 712.8,
+        "elapsed_min": 11.93
+      }
+    },
+    "T2_w0": {
+      "frontier_v2": {
+        "suite": "frontier_v2",
+        "n": 25,
+        "ok": 2,
+        "pass1": 0.08,
+        "avg_toks": 691.2,
+        "elapsed_min": 16.54
+      },
+      "math_l5": {
+        "suite": "math_l5",
+        "n": 25,
+        "ok": 5,
+        "pass1": 0.2,
+        "avg_toks": 527.8,
+        "elapsed_min": 16.07
+      },
+      "mmlu_pro_stem": {
+        "suite": "mmlu_pro_stem",
+        "n": 25,
+        "ok": 10,
+        "pass1": 0.4,
+        "avg_toks": 298.3,
+        "elapsed_min": 10.89
+      },
+      "physics_hard": {
+        "suite": "physics_hard",
+        "n": 21,
+        "ok": 6,
+        "pass1": 0.2857,
+        "avg_toks": 312.2,
+        "elapsed_min": 9.92
+      },
+      "code_live": {
+        "suite": "code_live",
+        "n": 25,
+        "ok": 4,
+        "pass1": 0.16,
+        "avg_toks": 664.0,
+        "elapsed_min": 17.03
+      },
+      "code_hard": {
+        "suite": "code_hard",
+        "n": 25,
+        "ok": 6,
+        "pass1": 0.24,
+        "avg_toks": 671.5,
+        "elapsed_min": 16.87
+      }
+    }
+  }
+}
