@@ -1,0 +1,74 @@
+{
+  "name": "lockbox_v2_77777",
+  "seed": 77777,
+  "total_tasks": 360,
+  "suites": {
+    "aime_24_25": {
+      "n": 60,
+      "subfamilies": {
+        "aime_2024": 30,
+        "aime_2025": 30
+      }
+    },
+    "olympiad_physics": {
+      "n": 50,
+      "subfamilies": {
+        "Electromagnetism": 12,
+        "Mechanics": 11,
+        "Modern Physics": 11,
+        "Optics": 5,
+        "Thermodynamics": 11
+      }
+    },
+    "frontier_v2": {
+      "n": 50,
+      "subfamilies": {
+        "arith_inverse_crt": 10,
+        "disjunctive_nested_sat": 10,
+        "graph_waypoint_wsp": 10,
+        "ordering_csp_hard": 10,
+        "set_inclusion_exclusion": 10
+      }
+    },
+    "math_l5": {
+      "n": 50,
+      "subfamilies": {
+        "math_l5": 50
+      }
+    },
+    "mmlu_pro_stem": {
+      "n": 50,
+      "subfamilies": {
+        "chemistry": 10,
+        "computer science": 10,
+        "engineering": 10,
+        "math": 10,
+        "physics": 10
+      }
+    },
+    "code_live": {
+      "n": 50,
+      "subfamilies": {
+        "code_live": 50
+      }
+    },
+    "code_hard": {
+      "n": 50,
+      "subfamilies": {
+        "code_hard": 50
+      }
+    }
+  },
+  "exclusion_audit": {
+    "dev_2026_items": 180,
+    "lockbox_99999_items": 146,
+    "train_rows_hashed": 25986,
+    "train_files_hashed": 15,
+    "total_unique_excluded_hashes": 20746
+  },
+  "overlap_with_dev_2026": 0,
+  "overlap_with_lockbox_99999": 0,
+  "overlap_with_train_files": 0,
+  "file_path": "data/lockbox_v2_77777.jsonl",
+  "file_sha256": "c863c23e538d7cd35abbf2af7f1e2f8315728c1af8a19e0ecfcb8f07d10bc997"
+}
