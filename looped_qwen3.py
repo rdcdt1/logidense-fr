@@ -547,6 +547,7 @@ class LoopedQwen3(nn.Module):
         past_key_values: DynamicCache | None = None,
         use_cache: bool = False,
         logit_slice: slice | None = None,
+        logits_to_keep: int | None = None,
         ckpt: bool = False,
         coda_lora_active: bool = False,
         skip_lm_head: bool = False,
@@ -564,9 +565,19 @@ class LoopedQwen3(nn.Module):
                 h = self._run_layer(
                     lid, h, causal_mask_mapping, position_embeddings, position_ids, past_key_values, use_cache
                 )
-        h_s = h if logit_slice is None else h[:, logit_slice, :]
-        normed = self.qwen_model.norm(h_s)
-        logits = None if skip_lm_head else self.causallm.lm_head(normed)
+        if logit_slice is not None:
+            normed = self.qwen_model.norm(h[:, logit_slice, :])
+            logits = None if skip_lm_head else self.causallm.lm_head(normed)
+        else:
+            # Matches HF Qwen3ForCausalLM contract: run final RMSNorm on full sequence (so norm hooks
+            # capture full prefill states!), then slice only `logits_to_keep` positions before `lm_head`.
+            normed = self.qwen_model.norm(h)
+            if skip_lm_head:
+                logits = None
+            elif logits_to_keep is not None and int(logits_to_keep) > 0:
+                logits = self.causallm.lm_head(normed[:, -int(logits_to_keep) :, :])
+            else:
+                logits = self.causallm.lm_head(normed)
         return logits, normed
 
     @torch.no_grad()
@@ -721,6 +732,7 @@ class LoopedQwen3(nn.Module):
         num_passes: int | None = None,
         loop_cd_omega: float | None = None,
         logit_slice: slice | None = None,
+        logits_to_keep: int | None = None,
     ) -> dict[str, Any]:
         """Full forward with optional per-pass `LoopedDynamicCache` and `LoopCD-Hidden`."""
         T = int(self.cfg.num_passes if num_passes is None else num_passes)
@@ -772,7 +784,7 @@ class LoopedQwen3(nn.Module):
         h_coda_in = self._apply_loopcd_hidden(core_outs, omega=loop_cd_omega)
         logits, normed = self._run_coda_and_head(
             h_coda_in, masks, pos_emb, pos_ids, main_cache, use_cache,
-            logit_slice=logit_slice, ckpt=False, coda_lora_active=(T > 1),
+            logit_slice=logit_slice, logits_to_keep=logits_to_keep, ckpt=False, coda_lora_active=(T > 1),
         )
         self._set_coda_lora_active(False)
         return {
@@ -906,3 +918,42 @@ class LoopedQwen3(nn.Module):
                 p.copy_(loaded[k].to(device=p.device, dtype=p.dtype))
         cfg_p = os.path.join(adapter_dir, "loop_config.json")
         return json.load(open(cfg_p, encoding="utf-8")) if os.path.exists(cfg_p) else {}
+
+
+def resolve_loop_cd_omega(spec: str | float | None, is_code: bool = False) -> float:
+    """Resolve `loop_cd_omega` from float or `'auto'` (Lockbox-verified: `0.0` on code, `0.15` non-code)."""
+    if spec is None:
+        return 0.0
+    if isinstance(spec, (int, float)):
+        return float(spec)
+    s = str(spec).strip().lower()
+    if s == "auto":
+        return 0.0 if is_code else 0.15
+    return float(s)
+
+
+def wrap_with_loop_adapter(
+    base_model: nn.Module,
+    loop_adapter_dir: str | None = None,
+    num_passes: int = 2,
+    loop_cd_omega: float = 0.0,
+) -> LoopedQwen3:
+    """Wrap a frozen Qwen3/PEFT model in `LoopedQwen3` and optionally load saved loop weights."""
+    cfg: LoopConfig | None = None
+    if loop_adapter_dir:
+        cfg_p = os.path.join(loop_adapter_dir, "loop_config.json")
+        if os.path.exists(cfg_p):
+            meta = json.load(open(cfg_p, encoding="utf-8"))
+            lc = meta.get("loop_config", meta)
+            valid_fields = {f.name for f in dataclasses.fields(LoopConfig)}
+            cfg = LoopConfig(**{k: v for k, v in lc.items() if k in valid_fields})
+    if cfg is not None:
+        cfg.num_passes = int(num_passes)
+        cfg.loop_cd_omega = float(loop_cd_omega)
+    looped = LoopedQwen3(base_model, cfg=cfg)
+    looped.cfg.num_passes = int(num_passes)
+    looped.cfg.loop_cd_omega = float(loop_cd_omega)
+    if loop_adapter_dir:
+        looped.load_loop_adapter(loop_adapter_dir)
+    looped.eval()
+    return looped

@@ -1063,16 +1063,32 @@ class InlineBatchedExtractor:
     """Generates fresh-KV batches while capturing 4-layer step hidden states,
     prompt premise segments, exact token entropy/margin, and h1_q_t INLINE
     with ZERO extra forward passes and ZERO extra lm_head calls!
+    Supports both standard `Qwen3ForCausalLM` (with PEFT LoRA) and `LoopedQwen3`
+    with runtime-switchable depth `num_passes` and `loop_cd_omega`.
     """
 
-    def __init__(self, model, tok, tap_layers: list[int] | None = None, max_len: int = 1280):
+    def __init__(
+        self,
+        model,
+        tok,
+        tap_layers: list[int] | None = None,
+        max_len: int = 1280,
+        num_passes: int | None = None,
+        loop_cd_omega: float | None = None,
+    ):
         self.model = model
         self.tok = tok
-        self.base_causal = model.get_base_model() if hasattr(model, "get_base_model") else model
-        self.tap_layers = tap_layers if tap_layers is not None else resolve_tap_layers(model)
+        self._is_looped = hasattr(model, "causallm") and hasattr(model, "workspace_entry")
+        if self._is_looped:
+            self.base_causal = model.causallm
+        else:
+            self.base_causal = model.get_base_model() if hasattr(model, "get_base_model") else model
+        self.tap_layers = tap_layers if tap_layers is not None else resolve_tap_layers(self.base_causal)
         self.n_taps = len(self.tap_layers)
         self.d_lm = int(self.base_causal.config.hidden_size)
         self.max_len = max_len
+        self.num_passes = num_passes
+        self.loop_cd_omega = loop_cd_omega
 
     @torch.no_grad()
     def generate_fresh_batch_with_features(
@@ -1085,12 +1101,17 @@ class InlineBatchedExtractor:
         chunk_size: int = 256,
         cached_prompt_h: list[torch.Tensor | None] | None = None,
         use_alu: bool = False,
+        num_passes: int | None = None,
+        loop_cd_omega: float | None = None,
     ) -> list[dict[str, Any]]:
         """Run ONE OOM-safe prealloc-KV batched generation capturing all Stopper v2 features inline."""
         B = len(prompt_strs)
         assert B == len(raw_prompts) == len(caps)
         if B == 0:
             return []
+
+        eff_passes = self.num_passes if num_passes is None else num_passes
+        eff_omega = self.loop_cd_omega if loop_cd_omega is None else loop_cd_omega
 
         dev = next(self.base_causal.parameters()).device
         pad_id = int(htoks["pad"])
@@ -1112,7 +1133,36 @@ class InlineBatchedExtractor:
 
         max_cap = max(caps)
         init_cap = max_p + max_cap + 16
-        past_kv = _make_prealloc_cache(self.model, init_cap=init_cap)
+        if self._is_looped:
+            from looped_qwen3 import LoopedDynamicCache
+
+            t_use = int(eff_passes if eff_passes is not None else self.model.cfg.num_passes)
+            past_kv = LoopedDynamicCache(self.base_causal.config, num_passes=t_use)
+        else:
+            past_kv = _make_prealloc_cache(self.model, init_cap=init_cap)
+
+        def _forward_step(in_ids: torch.Tensor, a_mask: torch.Tensor, p_ids_t: torch.Tensor, kv):
+            if self._is_looped:
+                o = self.model(
+                    input_ids=in_ids,
+                    attention_mask=a_mask,
+                    position_ids=p_ids_t,
+                    past_key_values=kv,
+                    use_cache=True,
+                    num_passes=eff_passes,
+                    loop_cd_omega=eff_omega,
+                    logits_to_keep=1,
+                )
+                return o["logits"], o["past_key_values"]
+            o = self.model(
+                input_ids=in_ids,
+                attention_mask=a_mask,
+                position_ids=p_ids_t,
+                past_key_values=kv,
+                use_cache=True,
+                logits_to_keep=1,
+            )
+            return o.logits, o.past_key_values
 
         # ---- 1. Chunked prefill + optional inline prompt_h capture (final RMSNorm) ----
         need_prompt_h = (cached_prompt_h is None) or any(x is None for x in cached_prompt_h)
@@ -1134,17 +1184,9 @@ class InlineBatchedExtractor:
                 if bool(all_pad.any().item()):
                     c_mask = c_mask.clone()
                     c_mask[all_pad, 0] = 1
-                out = self.model(
-                    input_ids=full_p_ids[:, s:e],
-                    attention_mask=c_mask,
-                    position_ids=pos_ids[:, s:e],
-                    past_key_values=past_kv,
-                    use_cache=True,
-                    logits_to_keep=1,
-                )
-                past_kv = out.past_key_values
+                step_logits, past_kv = _forward_step(full_p_ids[:, s:e], c_mask, pos_ids[:, s:e], past_kv)
                 if e == max_p:
-                    next_logits = out.logits[:, -1, :].clone()
+                    next_logits = step_logits[:, -1, :].clone()
         finally:
             for hdl in handles:
                 hdl.remove()
@@ -1273,15 +1315,12 @@ class InlineBatchedExtractor:
 
                 attn_mask = torch.cat([attn_mask, torch.tensor(step_mask, dtype=torch.long, device=dev)], dim=1)
                 step_taps_buf.clear()
-                out = self.model(
-                    input_ids=torch.tensor(step_ids, dtype=torch.long, device=dev),
-                    attention_mask=attn_mask,
-                    position_ids=torch.tensor(step_pos, dtype=torch.long, device=dev),
-                    past_key_values=past_kv,
-                    use_cache=True,
-                    logits_to_keep=1,
+                step_logits, past_kv = _forward_step(
+                    torch.tensor(step_ids, dtype=torch.long, device=dev),
+                    attn_mask,
+                    torch.tensor(step_pos, dtype=torch.long, device=dev),
+                    past_kv,
                 )
-                past_kv = out.past_key_values
 
                 # Record [M, d_lm] fp16 tap for each active lane
                 stacked = torch.stack([step_taps_buf[slot] for slot in range(self.n_taps)], dim=1)  # [B, M, d_lm]
@@ -1289,10 +1328,10 @@ class InlineBatchedExtractor:
                     per_lane_taps[s].append(stacked[s])
 
                 if len(step_lanes) == B:
-                    next_logits = out.logits[:, -1, :].clone()
+                    next_logits = step_logits[:, -1, :].clone()
                 else:
                     for s, _, _, _, _ in step_lanes:
-                        next_logits[s] = out.logits[s, -1, :]
+                        next_logits[s] = step_logits[s, -1, :]
 
                 next_live: list[int] = []
                 for s, tid, _, _, is_inj in step_lanes:

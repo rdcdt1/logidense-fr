@@ -141,6 +141,8 @@ def evaluate_suite_k4(
     use_alu: bool,
     mode2_symbolic: bool,
     disable_thinking: bool,
+    num_passes: int | None = None,
+    loop_cd_omega: float | None = None,
 ) -> dict[str, Any]:
     t0 = time.time()
     p_strs = [_format_chat(tok, _item_messages(it, suite, mode2_symbolic), disable_thinking=disable_thinking) for it in items]
@@ -208,6 +210,7 @@ def evaluate_suite_k4(
         res_b = inl_ext.generate_fresh_batch_with_features(
             [p_strs[i] for i in idxs], [raw_ps[i] for i in idxs], [max_new] * len(idxs),
             htoks, temp=0.0, use_alu=use_alu_here,
+            num_passes=num_passes, loop_cd_omega=loop_cd_omega,
         )
         for idx, r in zip(idxs, res_b):
             cached_ph[idx] = r["feats"]["prompt_h"]
@@ -225,6 +228,7 @@ def evaluate_suite_k4(
             res_b = inl_ext.generate_fresh_batch_with_features(
                 [p_strs[i] for i, _ in ch], [raw_ps[i] for i, _ in ch], [max_new] * len(ch),
                 htoks, temp=temp, cached_prompt_h=[cached_ph[i] for i, _ in ch], use_alu=use_alu_here,
+                num_passes=num_passes, loop_cd_omega=loop_cd_omega,
             )
             for (idx, k), r in zip(ch, res_b):
                 _record(idx, k, r)
@@ -280,6 +284,9 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="K=4 Listwise + BlindCodeAudit Frontier-Hard Evaluator")
     ap.add_argument("--base-model", default="Qwen/Qwen3-4B-Instruct-2507")
     ap.add_argument("--adapter", default=os.path.join(ROOT, "adapters", "native_mg_halt_v4_super", "final"))
+    ap.add_argument("--loop-adapter", default=None, help="Optional LoopedQwen3 adapter dir (e.g. adapters/looped_qwen3_v2_rlvr/final)")
+    ap.add_argument("--num-passes", type=int, default=1, help="Recurrent passes T when --loop-adapter is set (1=bit-exact base)")
+    ap.add_argument("--loop-cd-omega", default="0.0", help="LoopCD-Hidden omega float or 'auto' (0.0 code / 0.15 non-code)")
     ap.add_argument("--stopper-dir", default=os.path.join(ROOT, "stopper_lab", "outputs", "v4_super"))
     ap.add_argument("--suites", default=",".join(ALL_SUITES))
     ap.add_argument("--n", type=int, default=30)
@@ -303,10 +310,27 @@ def main() -> None:
     out_json = os.path.join(args.out_dir, f"{args.label}_summary.json")
     out_md = os.path.join(args.out_dir, f"{args.label}_REPORT.md")
     suites = [s.strip() for s in args.suites.split(",") if s.strip()]
+    use_loop = bool(args.loop_adapter) or (args.tiny_smoke and args.num_passes > 1)
 
     if args.tiny_smoke:
         os.environ["CUDA_VISIBLE_DEVICES"] = ""
         model, tok = load_tiny_smoke_model(os.path.join(ROOT, "adapters", "native_mg_v2_final"), lora_r=4)
+        if use_loop:
+            from transformers import Qwen3Config, Qwen3ForCausalLM
+            from looped_qwen3 import LoopConfig, LoopedQwen3
+
+            qcfg = Qwen3Config(
+                vocab_size=len(tok),
+                hidden_size=64,
+                intermediate_size=128,
+                num_hidden_layers=6,
+                num_attention_heads=4,
+                num_key_value_heads=2,
+                head_dim=16,
+            )
+            tiny_q = Qwen3ForCausalLM(qcfg).eval()
+            lcfg = LoopConfig(core_start=2, core_end=4, coda_lora_layers=1, entry_rank=4, mixer_rank=4, lora_rank=4, coda_lora_rank=4, num_passes=args.num_passes)
+            model = LoopedQwen3(tiny_q, cfg=lcfg)
         args.n = 2
         args.K = 2
         args.bs = 2
@@ -318,18 +342,35 @@ def main() -> None:
             model, tok = load_native_model(
                 args.base_model, adapter_dir=args.adapter, lora_r=16, load_in_4bit=True, target_modules=tm
             )
+        if use_loop:
+            from looped_qwen3 import resolve_loop_cd_omega, wrap_with_loop_adapter
+
+            model = wrap_with_loop_adapter(
+                model,
+                loop_adapter_dir=args.loop_adapter,
+                num_passes=args.num_passes,
+                loop_cd_omega=resolve_loop_cd_omega(args.loop_cd_omega, is_code=False),
+            )
+            print(f"[v4-k4] Wrapped LoopedQwen3 ({args.loop_adapter}, T={args.num_passes}, omega={args.loop_cd_omega})", flush=True)
         dev = next(model.parameters()).device
         sdir = args.stopper_dir if os.path.isdir(args.stopper_dir) else os.path.join(ROOT, "stopper_lab", "outputs", "v3_alu")
         bundle = _load_stopper_bundle(sdir, dev)
 
     model.eval()
     htoks = resolve_halting_tokens(tok)
-    inl_ext = InlineBatchedExtractor(model, tok)
+    inl_ext = InlineBatchedExtractor(
+        model, tok,
+        num_passes=args.num_passes if use_loop else None,
+        loop_cd_omega=0.0 if use_loop else None,
+    )
 
     results: dict[str, Any] = {
         "label": args.label,
         "base_model": "tiny_smoke" if args.tiny_smoke else args.base_model,
         "adapter": args.adapter,
+        "loop_adapter": args.loop_adapter,
+        "num_passes": args.num_passes if use_loop else 1,
+        "loop_cd_omega": str(args.loop_cd_omega) if use_loop else "0.0",
         "stopper_dir": args.stopper_dir,
         "seed": args.seed,
         "lockbox": bool(args.lockbox),
@@ -343,10 +384,11 @@ def main() -> None:
     def _flush() -> None:
         with open(out_json, "w", encoding="utf-8") as f:
             json.dump(results, f, indent=2)
+        loop_hdr = f" | **Loop:** `{args.loop_adapter}` (`T={args.num_passes}`, `omega={args.loop_cd_omega}`)" if use_loop else ""
         lines = [
             f"# K={args.K} Listwise + BlindCodeAudit Frontier-Hard Report: `{args.label}`",
             "",
-            f"- **Adapter:** `{args.adapter}` | **Stopper Dir:** `{args.stopper_dir}` | **K:** `{args.K}` | **α_lw:** `{args.alpha_lw}`",
+            f"- **Adapter:** `{args.adapter}`{loop_hdr} | **Stopper Dir:** `{args.stopper_dir}` | **K:** `{args.K}` | **α_lw:** `{args.alpha_lw}`",
             "",
             "| Suite | n | pass@1 | MV@K | Hyb wMV2@K | **Hyb+LW+Audit wMV2@K** | Oracle@K | Hyb AUROC | LW AUROC | Pair LW | Audit Vetoes | Min |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -370,11 +412,18 @@ def main() -> None:
             )
         else:
             items = load_suite_items(suite, limit=args.n, seed=args.seed)
+        suite_omega = None
+        if use_loop:
+            from looped_qwen3 import resolve_loop_cd_omega
+
+            suite_omega = resolve_loop_cd_omega(args.loop_cd_omega, is_code=(suite in CODE_COT_SUITES))
         rep = evaluate_suite_k4(
             suite=suite, items=items, tok=tok, htoks=htoks, inl_ext=inl_ext,
             bundle=bundle, alpha_lw=args.alpha_lw, K=args.K, temp=args.temp,
             bs=args.bs, max_new=args.max_new, use_alu=args.use_alu,
             mode2_symbolic=(not args.plain_frontier), disable_thinking=args.disable_thinking,
+            num_passes=args.num_passes if use_loop else None,
+            loop_cd_omega=suite_omega,
         )
         groups_saved = rep.pop("_groups", [])
         with open(os.path.join(args.out_dir, f"{args.label}_{suite}_cands.json"), "w", encoding="utf-8") as f:

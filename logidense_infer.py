@@ -165,6 +165,9 @@ def resolve_best_stoppers(
 class LogiDenseConfig:
     base_model: str = "Qwen/Qwen3-4B-Instruct-2507"
     adapter_dir: str | None = None
+    loop_adapter_dir: str | None = None
+    num_passes: int = 1
+    loop_cd_omega: str = "auto"
     step_stopper_ckpt: str | None = None
     px_stopper_ckpt: str | None = None
     listwise_stopper_ckpt: str | None = None
@@ -199,11 +202,32 @@ class LogiDenseEngine:
         if cfg.cpu_only or cfg.tiny_smoke:
             os.environ["CUDA_VISIBLE_DEVICES"] = ""
 
+        self.use_loop = bool(cfg.loop_adapter_dir) or (cfg.tiny_smoke and cfg.num_passes > 1)
         if cfg.tiny_smoke:
             self.device = torch.device("cpu")
             self.model, self.tok = load_tiny_smoke_model(
                 os.path.join(ROOT, "adapters", "native_mg_v2_final"), lora_r=4
             )
+            if self.use_loop:
+                from transformers import Qwen3Config, Qwen3ForCausalLM
+                from looped_qwen3 import LoopConfig, LoopedQwen3
+
+                qcfg = Qwen3Config(
+                    vocab_size=len(self.tok),
+                    hidden_size=64,
+                    intermediate_size=128,
+                    num_hidden_layers=6,
+                    num_attention_heads=4,
+                    num_key_value_heads=2,
+                    head_dim=16,
+                )
+                tiny_q = Qwen3ForCausalLM(qcfg).eval()
+                lcfg = LoopConfig(
+                    core_start=2, core_end=4, coda_lora_layers=1,
+                    entry_rank=4, mixer_rank=4, lora_rank=4, coda_lora_rank=4,
+                    num_passes=cfg.num_passes,
+                )
+                self.model = LoopedQwen3(tiny_q, cfg=lcfg)
             self.resolved_adapter = "tiny_smoke"
             self.step_ens = None
             self.px_ens = None
@@ -220,6 +244,15 @@ class LogiDenseEngine:
                     lora_r=16,
                     load_in_4bit=cfg.load_in_4bit,
                     target_modules=tm,
+                )
+            if self.use_loop:
+                from looped_qwen3 import resolve_loop_cd_omega, wrap_with_loop_adapter
+
+                self.model = wrap_with_loop_adapter(
+                    self.model,
+                    loop_adapter_dir=cfg.loop_adapter_dir,
+                    num_passes=cfg.num_passes,
+                    loop_cd_omega=resolve_loop_cd_omega(cfg.loop_cd_omega, is_code=False),
                 )
             self.device = next(self.model.parameters()).device
             st_info = resolve_best_stoppers(
@@ -240,7 +273,17 @@ class LogiDenseEngine:
 
         self.model.eval()
         self.htoks = resolve_halting_tokens(self.tok)
-        self.extractor = InlineBatchedExtractor(self.model, self.tok)
+        self._noncode_omega: float | None = None
+        if self.use_loop:
+            from looped_qwen3 import resolve_loop_cd_omega
+
+            self._noncode_omega = resolve_loop_cd_omega(cfg.loop_cd_omega, is_code=False)
+        self.extractor = InlineBatchedExtractor(
+            self.model,
+            self.tok,
+            num_passes=cfg.num_passes if self.use_loop else None,
+            loop_cd_omega=self._noncode_omega if self.use_loop else None,
+        )
         self.selector = GroupConsensusSelector(
             tau_stop=self.tau_stop,
             gamma=cfg.gamma,
@@ -430,26 +473,46 @@ class LogiDenseEngine:
         prev_cache = getattr(getattr(self.model, "config", None), "use_cache", False)
         prev_base_cache = getattr(getattr(getattr(self.model, "base_model", None), "config", None), "use_cache", False)
 
-        def _gen_fresh(messages: list[dict[str, str]], temp: float, max_new: int) -> str:
-            txt = prompt_string(self.tok, messages)
-            enc = self.tok(txt, return_tensors="pt").to(self.device)
-            gen_kw: dict[str, Any] = dict(
-                max_new_tokens=int(max_new),
-                pad_token_id=pad_id,
-                eos_token_id=self.tok.eos_token_id,
-                use_cache=True,
-            )
-            if temp > 0.0:
-                gen_kw.update(do_sample=True, temperature=float(temp), top_p=0.95)
-            else:
-                gen_kw.update(do_sample=False)
-            out = self.model.generate(**enc, **gen_kw)
-            new_ids = out[0, enc["input_ids"].shape[1] :]
-            return self.tok.decode(new_ids, skip_special_tokens=True).strip()
-
         resolved_mode = mode
         if resolved_mode == "auto":
             resolved_mode = "exec_k8" if _looks_like_code_prompt(prompt) else "scratchpad"
+
+        is_code_mode = resolved_mode in ("exec_k8", "code")
+        loop_omega_here = 0.0
+        if self.use_loop:
+            from looped_qwen3 import resolve_loop_cd_omega
+
+            loop_omega_here = resolve_loop_cd_omega(self.cfg.loop_cd_omega, is_code=is_code_mode)
+
+        def _gen_fresh(messages: list[dict[str, str]], temp: float, max_new: int) -> str:
+            txt = prompt_string(self.tok, messages)
+            enc = self.tok(txt, return_tensors="pt").to(self.device)
+            if self.use_loop:
+                out = self.model.generate(
+                    input_ids=enc["input_ids"],
+                    attention_mask=enc.get("attention_mask"),
+                    max_new_tokens=int(max_new),
+                    num_passes=self.cfg.num_passes,
+                    loop_cd_omega=loop_omega_here,
+                    temperature=float(temp) if temp > 0.0 else 0.0,
+                    top_p=0.95,
+                    eos_token_id=self.tok.eos_token_id,
+                    pad_token_id=pad_id,
+                )
+            else:
+                gen_kw: dict[str, Any] = dict(
+                    max_new_tokens=int(max_new),
+                    pad_token_id=pad_id,
+                    eos_token_id=self.tok.eos_token_id,
+                    use_cache=True,
+                )
+                if temp > 0.0:
+                    gen_kw.update(do_sample=True, temperature=float(temp), top_p=0.95)
+                else:
+                    gen_kw.update(do_sample=False)
+                out = self.model.generate(**enc, **gen_kw)
+            new_ids = out[0, enc["input_ids"].shape[1] :]
+            return self.tok.decode(new_ids, skip_special_tokens=True).strip()
 
         max_new = int(max_new_tokens or self.cfg.max_new_tokens)
         k_use = int(K if K is not None else (max(1, self.cfg.K) if resolved_mode == "exec_k8" else min(2, max(1, self.cfg.K))))
@@ -694,6 +757,9 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Unified LogiDense-FR Inference Engine")
     ap.add_argument("--prompt", default=None)
     ap.add_argument("--adapter", default=None)
+    ap.add_argument("--loop-adapter", default=None, help="Optional LoopedQwen3 adapter dir (e.g. adapters/looped_qwen3_v2_rlvr/final)")
+    ap.add_argument("--num-passes", type=int, default=1, help="Recurrent passes T when --loop-adapter is set")
+    ap.add_argument("--loop-cd-omega", default="auto", help="LoopCD-Hidden omega float or 'auto' (0.0 code / 0.15 non-code)")
     ap.add_argument("--K", type=int, default=4)
     ap.add_argument("--listwise-ckpt", default=None)
     ap.add_argument("--alpha-listwise", type=float, default=0.0)
@@ -715,6 +781,9 @@ def main() -> None:
 
     cfg = LogiDenseConfig(
         adapter_dir=args.adapter,
+        loop_adapter_dir=args.loop_adapter,
+        num_passes=args.num_passes,
+        loop_cd_omega=str(args.loop_cd_omega),
         listwise_stopper_ckpt=args.listwise_ckpt,
         alpha_listwise=args.alpha_listwise,
         K=2 if args.tiny_smoke else args.K,
