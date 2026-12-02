@@ -190,6 +190,7 @@ def compile_report(out_md: str) -> str:
     ]))
     lb_k4_j = _load_json(os.path.join(lb_dir, "k4_stopper", "lockbox_v4_super_k4_summary.json"))
     lb_exk8_j = _load_json(_find_first([
+        os.path.join(ROOT, "results", "lever1_exec_k8", "*superv4*lockbox99999*summary.json"),
         os.path.join(ROOT, "results", "lever1_exec_k8", "*lockbox99999*summary.json"),
     ]))
     if lb_base_j and lb_v4_j:

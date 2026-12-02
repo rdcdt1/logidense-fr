@@ -38,11 +38,11 @@
 | `mmlu_pro_stem` | 25 | 40.0% | **48.0%** | 40.0% | **48.0%** | 64.0% | **+8.0 pp** | **+8.0 pp** |
 | `physics_hard` | 21 | 52.4% | **57.1%** | 42.9% | **57.1%** | 71.4% | **+4.8 pp** | **+4.8 pp** |
 | `code_live` | 25 | 0.0% | **24.0%** | 28.0% | **48.0%** | 48.0% | **+24.0 pp** | **+48.0 pp** |
-| `code_hard` | 25 | 0.0% | **24.0%** | 24.0% | **40.0%** | 40.0% | **+24.0 pp** | **+40.0 pp** |
-| **5 External Unseen Suites Mean** | **121** | **21.7%** | **37.0%** | 32.6% | **45.8%** | 52.7% | **+15.4 pp** | **+24.2 pp** |
-| **6-Suite Macro Mean** | **146** | **20.1%** | **32.2%** | 27.8% | **43.5%** | 49.9% | **+12.1 pp** | **+23.5 pp** |
+| `code_hard` | 25 | 0.0% | **24.0%** | 24.0% | **32.0%** | 32.0% | **+24.0 pp** | **+32.0 pp** |
+| **5 External Unseen Suites Mean** | **121** | **21.7%** | **37.0%** | 32.6% | **44.2%** | 51.1% | **+15.4 pp** | **+22.6 pp** |
+| **6-Suite Macro Mean** | **146** | **20.1%** | **32.2%** | 27.8% | **42.2%** | 48.6% | **+12.1 pp** | **+22.1 pp** |
 
-> **Zero-Overlap Lockbox Hybrid Grounded System (`Exec-K8` on code + `Stopper v4 + Listwise v4 K=4` on non-code, ZERO hidden tests, ZERO gold):** **43.5%** macro across `146` never-peeked tasks (**`+23.5 pp`** / **`2.17×`** Base `20.1%`, capturing **`87.2%`** of `Oracle = 49.9%`, and **`45.8%`** across the `121` pure external tasks = **`+24.2 pp`** over Base `21.7%`!)
+> **Zero-Overlap Lockbox Hybrid Grounded System (`Exec-K8` on code + `Stopper v4 + Listwise v4 K=4` on non-code, ZERO hidden tests, ZERO gold):** **42.2%** macro across `146` never-peeked tasks (**`+22.1 pp`** / **`2.10×`** Base `20.1%`, capturing **`86.9%`** of `Oracle = 48.6%`, and **`44.2%`** across the `121` pure external tasks = **`+22.6 pp`** over Base `21.7%`!)
 
 ## 5. Lever 2 Zero-SFT Plain-CoT RLVR (`native_mg_halt_lever2_plain`) vs `Super-V4` on Lockbox (`seed=99999`)
 
@@ -53,7 +53,7 @@
 | `mmlu_pro_stem` | 48.0% | **48.0%** | 48.0% | **—** | **+0.0 pp** |
 | `physics_hard` | 57.1% | **57.1%** | 57.1% | **—** | **+0.0 pp** |
 | `code_live` | 24.0% | **16.0%** | 48.0% | **—** | **-8.0 pp** |
-| `code_hard` | 24.0% | **20.0%** | 40.0% | **—** | **-4.0 pp** |
+| `code_hard` | 24.0% | **20.0%** | 32.0% | **—** | **-4.0 pp** |
 
 ## 6. Lever 3: `Looped-Qwen3` Recurrent Latent-Depth Retrofit on Lockbox (`seed=99999`, `Super-V4` 100% Frozen)
 
@@ -79,8 +79,8 @@
 | `mmlu_pro_stem` | 25 | 40.0% | 48.0% | **48.0%** | 64.0% | **68.0%** | **+0.0 pp** | **+8.0 pp** |
 | `physics_hard` | 21 | 52.4% | 57.1% | **61.9%** | 71.4% | **66.7%** | **+4.8 pp** | **+9.5 pp** |
 | `code_live` | 25 | 0.0% | 48.0% | **48.0%** | 48.0% | **48.0%** | **+0.0 pp** | **+48.0 pp** |
-| `code_hard` | 25 | 0.0% | 40.0% | **40.0%** | 40.0% | **40.0%** | **+0.0 pp** | **+40.0 pp** |
-| **5 External Unseen Suites Mean** | **121** | **21.7%** | 45.8% | **46.8%** | 52.7% | **51.7%** | **+1.0 pp** | **+25.1 pp** |
-| **6-Suite Macro Mean** | **146** | **20.1%** | 43.5% | **44.3%** | 49.9% | **51.1%** | **+0.8 pp** | **+24.3 pp** |
+| `code_hard` | 25 | 0.0% | 32.0% | **40.0%** | 32.0% | **40.0%** | **+8.0 pp** | **+40.0 pp** |
+| **5 External Unseen Suites Mean** | **121** | **21.7%** | 44.2% | **46.8%** | 51.1% | **51.7%** | **+2.6 pp** | **+25.1 pp** |
+| **6-Suite Macro Mean** | **146** | **20.1%** | 42.2% | **44.3%** | 48.6% | **51.1%** | **+2.1 pp** | **+24.3 pp** |
 
-> **NEW ALL-TIME LOCKBOX RECORD — Unified `Lever 3B (Looped-Qwen3 T=2)` × `Lever 1` Hybrid System (`Exec-K8 w=0.0` on code + `Stopper v4 + LW4@4 w=0.15` on non-code, ZERO hidden tests, ZERO gold):** **44.3%** 6-suite macro across `146` never-peeked tasks (**`+24.3 pp`** / **`2.21×`** Base `20.1%`, **`+0.8 pp`** above `Super-V4 Hybrid` `43.5%` with **0/6 suite regressions**, capturing **`86.7%`** of the new **`51.1%`** Oracle ceiling!), and **`46.8%`** across the `121` pure external tasks (**`+25.1 pp`** / **`2.16×`** Base `21.7%`!). Zero-shot `Stopper v4` early-stopping at `tau_stop=0.75` preserves **`100.0%`** of `K=4` accuracy (`0.0 pp` loss) while saving **`14.4%`** tokens (`avg_K=3.15`).
+> **NEW ALL-TIME LOCKBOX RECORD — Unified `Lever 3B (Looped-Qwen3 T=2)` × `Lever 1` Hybrid System (`Exec-K8 w=0.0` on code + `Stopper v4 + LW4@4 w=0.15` on non-code, ZERO hidden tests, ZERO gold):** **44.3%** 6-suite macro across `146` never-peeked tasks (**`+24.3 pp`** / **`2.21×`** Base `20.1%`, **`+2.1 pp`** above `Super-V4 Hybrid` `42.2%` with **0/6 suite regressions**, capturing **`86.7%`** of the new **`51.1%`** Oracle ceiling!), and **`46.8%`** across the `121` pure external tasks (**`+25.1 pp`** / **`2.16×`** Base `21.7%`!). Zero-shot `Stopper v4` early-stopping at `tau_stop=0.75` preserves **`100.0%`** of `K=4` accuracy (`0.0 pp` loss) while saving **`14.4%`** tokens (`avg_K=3.15`).
