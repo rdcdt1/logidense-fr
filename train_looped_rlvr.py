@@ -104,9 +104,10 @@ def chunked_token_logp_and_kl(
 def load_rlvr_pools(
     v6_path: str,
     v5_path: str,
+    v7_path: str | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
-    """Load strictly `rlvr_train` splits from V6 stdin-algo + math_nt_recurrence + frontier_v2."""
-    pools: dict[str, list[dict[str, Any]]] = {"v6_stdin": [], "math_nt": [], "frontier_v2": []}
+    """Load strictly `rlvr_train` splits from V6 stdin-algo + V7 math/physics + math_nt_recurrence + frontier_v2."""
+    pools: dict[str, list[dict[str, Any]]] = {"v6_stdin": [], "v7_math_phys": [], "math_nt": [], "frontier_v2": []}
     if v6_path and os.path.exists(v6_path):
         for ln in open(v6_path, encoding="utf-8"):
             if not ln.strip():
@@ -114,6 +115,14 @@ def load_rlvr_pools(
             r = json.loads(ln)
             if r.get("split") == "rlvr_train" and str(r.get("subfamily", "")) in V6_STDIN_ALGO_SUBFAMILIES:
                 pools["v6_stdin"].append(r)
+
+    if v7_path and os.path.exists(v7_path):
+        for ln in open(v7_path, encoding="utf-8"):
+            if not ln.strip():
+                continue
+            r = json.loads(ln)
+            if r.get("split") == "rlvr_train" and str(r.get("subfamily", "")).startswith("v7_"):
+                pools["v7_math_phys"].append(r)
 
     if v5_path and os.path.exists(v5_path):
         for ln in open(v5_path, encoding="utf-8"):
@@ -137,14 +146,17 @@ def sample_round_tasks(
     rng: random.Random,
     w_stdin: float = 0.60,
     w_math: float = 0.20,
+    w_v7: float = 0.0,
 ) -> list[dict[str, Any]]:
+    n_v7 = min(len(pools["v7_math_phys"]), int(round(n_tasks * w_v7))) if w_v7 > 0 else 0
     n_st = min(len(pools["v6_stdin"]), int(round(n_tasks * w_stdin)))
     n_ma = min(len(pools["math_nt"]), int(round(n_tasks * w_math)))
-    n_fv = min(len(pools["frontier_v2"]), max(0, n_tasks - n_st - n_ma))
+    n_fv = min(len(pools["frontier_v2"]), max(0, n_tasks - n_v7 - n_st - n_ma))
     chosen = (
-        rng.sample(pools["v6_stdin"], n_st)
-        + rng.sample(pools["math_nt"], n_ma)
-        + rng.sample(pools["frontier_v2"], n_fv)
+        (rng.sample(pools["v7_math_phys"], n_v7) if n_v7 > 0 else [])
+        + (rng.sample(pools["v6_stdin"], n_st) if n_st > 0 else [])
+        + (rng.sample(pools["math_nt"], n_ma) if n_ma > 0 else [])
+        + (rng.sample(pools["frontier_v2"], n_fv) if n_fv > 0 else [])
     )
     rng.shuffle(chosen)
     return chosen
@@ -204,7 +216,11 @@ def main() -> None:
     ap.add_argument("--base-adapter", default=os.path.join(ROOT, "adapters", "native_mg_halt_v4_super", "final"))
     ap.add_argument("--loop-init", default=None, help="Optional loop adapter init (omit for pure Zero-SFT zero-init!)")
     ap.add_argument("--v6-stdin-data", default=os.path.join(ROOT, "data", "v6_stdin_algo_tasks.jsonl"))
+    ap.add_argument("--v7-math-data", default=None, help="Optional V7 procedural math+physics RLVR jsonl (e.g. data/v7_math_physics_tasks.jsonl)")
     ap.add_argument("--v5-data", default=os.path.join(ROOT, "data", "rlvr_v5_mega_tasks.jsonl"))
+    ap.add_argument("--w-stdin", type=float, default=0.60, help="Fraction of round tasks from V6 stdin-algo")
+    ap.add_argument("--w-v7", type=float, default=0.0, help="Fraction of round tasks from V7 math+physics")
+    ap.add_argument("--w-math", type=float, default=0.20, help="Fraction of round tasks from V5 math_nt_recurrence")
     ap.add_argument("--out", default=os.path.join(ROOT, "adapters", "looped_qwen3_v2_rlvr"))
     ap.add_argument("--rounds", type=int, default=3)
     ap.add_argument("--tasks-per-round", type=int, default=60)
@@ -279,10 +295,12 @@ def main() -> None:
     pcounts = model.count_loop_params()
     print(f"[looped-rlvr] Trainable loop params: {pcounts} (~{pcounts['total']*4/1e6:.1f} MB fp32)", flush=True)
 
-    pools = load_rlvr_pools(args.v6_stdin_data, args.v5_data)
+    pools = load_rlvr_pools(args.v6_stdin_data, args.v5_data, v7_path=args.v7_math_data)
     print(
         f"[looped-rlvr] Curriculum pools: v6_stdin={len(pools['v6_stdin'])}, "
-        f"math_nt={len(pools['math_nt'])}, frontier_v2={len(pools['frontier_v2'])}",
+        f"v7_math_phys={len(pools['v7_math_phys'])}, "
+        f"math_nt={len(pools['math_nt'])}, frontier_v2={len(pools['frontier_v2'])} "
+        f"(weights: stdin={args.w_stdin:.2f}, v7={args.w_v7:.2f}, math_nt={args.w_math:.2f})",
         flush=True,
     )
 
@@ -296,7 +314,10 @@ def main() -> None:
 
     for rd in range(1, args.rounds + 1):
         t_rd = time.time()
-        tasks = sample_round_tasks(pools, args.tasks_per_round, rng)
+        tasks = sample_round_tasks(
+            pools, args.tasks_per_round, rng,
+            w_stdin=args.w_stdin, w_math=args.w_math, w_v7=args.w_v7,
+        )
         print(f"\n==================== [Looped-RLVR Round {rd}/{args.rounds}] n={len(tasks)}, T={args.train_passes}, K={args.K} ====================", flush=True)
 
         p_strs: list[str] = []
