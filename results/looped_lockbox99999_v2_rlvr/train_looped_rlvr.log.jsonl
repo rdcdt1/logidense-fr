@@ -1,0 +1,3 @@
+{"round": 1, "n_tasks": 60, "oracle_k": 0.6333, "pass_rate": 0.3583, "mixed_units": 31, "opt_steps": 8, "mean_loss": 0.4211, "mean_kl_t1": 0.0023, "mean_simpo": 0.9541, "peak_gb": 4.31, "upd_s": 160.5, "round_min": 142.3}
+{"round": 2, "n_tasks": 60, "oracle_k": 0.6333, "pass_rate": 0.4208, "mixed_units": 25, "opt_steps": 7, "mean_loss": 0.4155, "mean_kl_t1": 0.0165, "mean_simpo": 0.9537, "peak_gb": 4.31, "upd_s": 131.8, "round_min": 138.9}
+{"round": 3, "n_tasks": 60, "oracle_k": 0.7167, "pass_rate": 0.4708, "mixed_units": 31, "opt_steps": 8, "mean_loss": 0.3931, "mean_kl_t1": 0.0357, "mean_simpo": 0.9373, "peak_gb": 4.31, "upd_s": 144.2, "round_min": 140.2}

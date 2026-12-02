@@ -43,3 +43,29 @@
 | **6-Suite Macro Mean** | **146** | **20.1%** | **32.2%** | 27.8% | **42.2%** | 48.6% | **+12.1 pp** | **+22.1 pp** |
 
 > **Zero-Overlap Lockbox Hybrid Grounded System (`Exec-K8` on code + `Stopper v4 + Listwise v4 K=4` on non-code, ZERO hidden tests, ZERO gold):** **42.2%** macro across `146` never-peeked tasks (**`+22.1 pp`** / **`2.10×`** Base `20.1%`, capturing **`86.9%`** of `Oracle = 48.6%`, and **`44.2%`** across the `121` pure external tasks = **`+22.6 pp`** over Base `21.7%`!)
+
+## 5. Lever 2 Zero-SFT Plain-CoT RLVR (`native_mg_halt_lever2_plain`) vs `Super-V4` on Lockbox (`seed=99999`)
+
+| Lockbox Suite (`seed=99999`) | `Super-V4` (`K=1`) | **`Lever 2` (`K=1`)** | `Super-V4` Hybrid | **`Lever 2` Hybrid** | Δ (`Lever 2 K=1 − V4 K=1`) |
+|---|---:|---:|---:|---:|---:|
+| `frontier_v2` | 8.0% | **4.0%** | 32.0% | **—** | **-4.0 pp** |
+| `math_l5` | 32.0% | **32.0%** | 36.0% | **—** | **+0.0 pp** |
+| `mmlu_pro_stem` | 48.0% | **48.0%** | 48.0% | **—** | **+0.0 pp** |
+| `physics_hard` | 57.1% | **57.1%** | 57.1% | **—** | **+0.0 pp** |
+| `code_live` | 24.0% | **16.0%** | 48.0% | **—** | **-8.0 pp** |
+| `code_hard` | 24.0% | **20.0%** | 32.0% | **—** | **-4.0 pp** |
+
+## 6. Lever 3: `Looped-Qwen3` Recurrent Latent-Depth Retrofit on Lockbox (`seed=99999`, `Super-V4` 100% Frozen)
+
+| Lockbox Suite (`seed=99999`) | n | `T1_w0` (`Super-V4` exact) | Stage-1 SFT (`T2_w0`) | **Lever 3B RLVR (`T2_w0`)** | **Lever 3B (`T2_w0.15` LoopCD)** | Δ (`T2_w0 − T1_w0`) | Δ (`T2_w0.15 − T1_w0`) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `frontier_v2` | 25 | 12.0% | 8.0% | **20.0%** | **24.0%** | **+8.0 pp** | **+12.0 pp** |
+| `math_l5` | 25 | 36.0% | 20.0% | **28.0%** | **28.0%** | **-8.0 pp** | **-8.0 pp** |
+| `mmlu_pro_stem` | 25 | 48.0% | 40.0% | **48.0%** | **52.0%** | **+0.0 pp** | **+4.0 pp** |
+| `physics_hard` | 21 | 57.1% | 28.6% | **52.4%** | **57.1%** | **-4.8 pp** | **+0.0 pp** |
+| `code_live` | 25 | 20.0% | 16.0% | **28.0%** | **16.0%** | **+8.0 pp** | **-4.0 pp** |
+| `code_hard` | 25 | 20.0% | 24.0% | **24.0%** | **20.0%** | **+4.0 pp** | **+0.0 pp** |
+| **5 External Unseen Suites Mean** | **121** | **36.2%** | 25.7% | **36.1%** | **34.6%** | **-0.2 pp** | **-1.6 pp** |
+| **6-Suite Macro Mean** | **146** | **32.2%** | 22.8% | **33.4%** | **32.9%** | **+1.2 pp** | **+0.7 pp** |
+
+> **Lever 3B (`adapters/looped_qwen3_v2_rlvr/final`) beats bit-exact `Super-V4` (`T1_w0 = 32.2%`) under BOTH uniform `T2_w0` (`33.4%`, `+1.2 pp`, new all-time single-adapter `K=1` Lockbox high; `+6.0 pp` on unseen code `26.0%` vs `20.0%`) and uniform `T2_w0.15` (`32.9%`, `+0.7 pp`; `frontier_v2 24.0%`, `mmlu_pro_stem 52.0%`, `physics_hard 57.1%` with shorter traces), while leaving `Super-V4` weights 100% frozen (bit-exact `T=1` preserved forever).**

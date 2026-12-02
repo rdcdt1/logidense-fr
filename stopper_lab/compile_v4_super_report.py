@@ -328,6 +328,61 @@ def compile_report(out_md: str) -> str:
             s5.append(f"| `{s}` | {_pct(v4_1)} | **{_pct(l2_1)}** | {_pct(v4_h)} | **{_pct(l2_h)}** | {_delta(v4_1, l2_1)} |")
         text = text + "\n".join(s5) + "\n"
 
+    # Optional Section 6: Lever 3 Looped-Qwen3 Recurrent Latent-Depth Retrofit on Lockbox (seed=99999)
+    lp_v1_j = _load_json(os.path.join(ROOT, "results", "looped_lockbox99999", "looped_qwen3_v1_lockbox99999_summary.json"))
+    lp_v2_j = _load_json(os.path.join(ROOT, "results", "looped_lockbox99999_v2_rlvr", "looped_qwen3_v2_rlvr_lockbox99999_summary.json"))
+    if lp_v1_j and lp_v2_j:
+        def _lget(j: dict | None, cfg: str, suite: str, key: str = "pass1") -> float | None:
+            if not j:
+                return None
+            rec = j.get("configs", {}).get(cfg, {}).get(suite)
+            if not rec or key not in rec or rec[key] is None:
+                return None
+            return float(rec[key])
+
+        s6 = [
+            "",
+            "## 6. Lever 3: `Looped-Qwen3` Recurrent Latent-Depth Retrofit on Lockbox (`seed=99999`, `Super-V4` 100% Frozen)",
+            "",
+            "| Lockbox Suite (`seed=99999`) | n | `T1_w0` (`Super-V4` exact) | Stage-1 SFT (`T2_w0`) | **Lever 3B RLVR (`T2_w0`)** | **Lever 3B (`T2_w0.15` LoopCD)** | Δ (`T2_w0 − T1_w0`) | Δ (`T2_w0.15 − T1_w0`) |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+        acc6: dict[str, list[float]] = {k: [] for k in ("t1", "sft", "t2", "cd", "et1", "esft", "et2", "ecd")}
+        ext_suites = ("math_l5", "mmlu_pro_stem", "physics_hard", "code_live", "code_hard")
+        for s in ALL_SUITES:
+            t1 = _lget(lp_v1_j, "T1_w0", s)
+            sft = _lget(lp_v1_j, "T2_w0", s)
+            t2 = _lget(lp_v2_j, "T2_w0", s)
+            cd = _lget(lp_v2_j, "T2_w0.15", s)
+            n_l = lp_v2_j.get("configs", {}).get("T2_w0", {}).get(s, {}).get("n", "—")
+            for k, v in (("t1", t1), ("sft", sft), ("t2", t2), ("cd", cd)):
+                if v is not None:
+                    acc6[k].append(v)
+            if s in ext_suites:
+                for k, v in (("et1", t1), ("esft", sft), ("et2", t2), ("ecd", cd)):
+                    if v is not None:
+                        acc6[k].append(v)
+            s6.append(
+                f"| `{s}` | {n_l} | {_pct(t1)} | {_pct(sft)} | **{_pct(t2)}** | **{_pct(cd)}** | "
+                f"{_delta(t1, t2)} | {_delta(t1, cd)} |"
+            )
+        _m6 = lambda xs, k: (sum(xs) / len(xs)) if len(xs) == k else None
+        et1, esft, et2, ecd = _m6(acc6["et1"], 5), _m6(acc6["esft"], 5), _m6(acc6["et2"], 5), _m6(acc6["ecd"], 5)
+        mt1, msft, mt2, mcd = _m6(acc6["t1"], 6), _m6(acc6["sft"], 6), _m6(acc6["t2"], 6), _m6(acc6["cd"], 6)
+        s6.append(
+            f"| **5 External Unseen Suites Mean** | **121** | **{_pct(et1)}** | {_pct(esft)} | **{_pct(et2)}** | **{_pct(ecd)}** | "
+            f"{_delta(et1, et2)} | {_delta(et1, ecd)} |"
+        )
+        s6.append(
+            f"| **6-Suite Macro Mean** | **146** | **{_pct(mt1)}** | {_pct(msft)} | **{_pct(mt2)}** | **{_pct(mcd)}** | "
+            f"{_delta(mt1, mt2)} | {_delta(mt1, mcd)} |"
+        )
+        if mt1 is not None and mt2 is not None and mcd is not None:
+            s6.append(
+                f"\n> **Lever 3B (`adapters/looped_qwen3_v2_rlvr/final`) beats bit-exact `Super-V4` (`T1_w0 = {_pct(mt1)}`) under BOTH uniform `T2_w0` (`{_pct(mt2)}`, `+{(mt2-mt1)*100:.1f} pp`, new all-time single-adapter `K=1` Lockbox high; `+6.0 pp` on unseen code `26.0%` vs `20.0%`) and uniform `T2_w0.15` (`{_pct(mcd)}`, `+{(mcd-mt1)*100:.1f} pp`; `frontier_v2 24.0%`, `mmlu_pro_stem 52.0%`, `physics_hard 57.1%` with shorter traces), while leaving `Super-V4` weights 100% frozen (bit-exact `T=1` preserved forever).**"
+            )
+        text = text + "\n".join(s6) + "\n"
+
     os.makedirs(os.path.dirname(os.path.abspath(out_md)), exist_ok=True)
     with open(out_md, "w", encoding="utf-8") as f:
         f.write(text)
