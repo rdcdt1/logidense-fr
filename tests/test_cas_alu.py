@@ -128,17 +128,18 @@ def test_trigger_and_thrash_guard() -> None:
     assert check_cas_trigger("Therefore x => 5") is None
     assert check_cas_trigger("[CAS] x = 5 => 5\nNext line") is None
 
-    # Realistic aime25-1 thrash text MUST trigger ThrashGuard
-    thrash_txt = (
-        "Let's find the length AB on triangle ABC.\n" * 6
+    # Realistic aime25-1 thrash text MUST NOT fire mid-sentence, MUST fire cleanly on trailing newline
+    thrash_mid = (
+        "Let's find the length AB on triangle ABC.\n" * 8
         + "AD = 4, DE = 16, EB = 8. So total AB = 4+16+8 = 32.\n"
         + "Wait - E is at 20, B is at 28. Contradiction!\n"
         + "Hold on, let me check again: 4 + 16 + 8 = 32, but 20 + 8 = 28.\n"
         + "Actually wait, let's check positions again. Oops, mistake? Contradiction!\n"
-        + "Wait — let me re-check: AB = 28 — contradiction.\n"
+        + "Wait — let me re-check: AB = 28 — contradiction. Wait, f(d) = d^2 -"
     )
     g = ThrashGuard()
-    piv = g.check(thrash_txt)
+    assert g.check(thrash_mid) is None and g.interventions == 0, "Must never slice mid-equation!"
+    piv = g.check(thrash_mid + "\n")
     assert piv is not None and "[CAS]" in piv and g.interventions == 1, piv
 
     # Clean unique multi-step math proof must NOT trigger ThrashGuard

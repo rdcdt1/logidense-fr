@@ -50,6 +50,7 @@ from eval_frontier_hard import _format_chat
 from eval_lockbox_v2 import CODE_V2_SUITES, EXTERNAL_V2_SUITES, grade_item_v2, load_sealed_lockbox_v2
 from looped_qwen3 import LoopConfig, LoopedQwen3, load_raw_4bit_base, resolve_loop_cd_omega, wrap_with_loop_adapter
 from cas_alu import PersistentCasWorker, build_cas_messages, generate_with_cas_alu
+from epoch_cas_loop import run_epoch_cas_loop
 from math_phys_verifier import (
     build_compact_messages,
     select_verified_consensus,
@@ -434,6 +435,157 @@ def evaluate_cas_alu_suite(
     }
 
 
+def evaluate_epoch_cas_suite(
+    model: Any,
+    tok: Any,
+    suite: str,
+    items: list[dict[str, Any]],
+    is_looped: bool,
+    num_passes: int,
+    omega: float,
+    K: int,
+    temp: float,
+    max_epochs: int,
+    epoch_max_new: int,
+    disable_thinking: bool,
+    seed: int,
+    preds_jsonl: str,
+) -> dict[str, Any]:
+    """Outer Conclusion-Block Carry-Over Loop + Live Inline SymPy CAS (`--mode epoch_cas`)."""
+    t0 = time.time()
+    n = len(items)
+    cand_pools: list[list[dict[str, Any]]] = [[] for _ in range(n)]
+    tok_totals: list[int] = [0] * n
+    n_calls_tot = 0
+    active = list(range(n))
+
+    with PersistentCasWorker(timeout_s=2.0) as worker:
+        for wave in range(max(1, K)):
+            if not active:
+                break
+            tk = 0.0 if wave == 0 else float(temp)
+            for idx in active:
+                torch.manual_seed(seed + 1000 * wave + idx)
+                res = run_epoch_cas_loop(
+                    model=model,
+                    tok=tok,
+                    item=items[idx],
+                    suite=suite,
+                    is_looped=is_looped,
+                    num_passes=num_passes,
+                    omega=omega,
+                    max_epochs=max_epochs,
+                    epoch_max_new=epoch_max_new,
+                    summary_max_new=min(220, max(32, epoch_max_new // 4)),
+                    temperature=tk,
+                    disable_thinking=disable_thinking,
+                    cas_backend=worker,
+                    enable_cas=True,
+                    enable_thrash_guard=True,
+                )
+                n_calls_tot += int(res["epochs_used"])
+                tok_totals[idx] += int(res["n_tokens"])
+                _, ak = grade_item_v2(items[idx], suite, res["text"])
+                w = (2.5 if res["cas_ok"] > 0 else 1.0) if ak else 0.1
+                cand_pools[idx].append({
+                    "raw_text": res["text"],
+                    "verified_text": res["text"],
+                    "chosen_ans": ak,
+                    "weight": w,
+                    "source": "epoch_cas" if res["cas_ok"] > 0 else "epoch_cot",
+                    "exec_ok": res["cas_ok"] > 0,
+                    "consistent": bool(ak and res["cas_ok"] > 0),
+                    "epochs_used": int(res["epochs_used"]),
+                    "halt_reason": str(res["halt_reason"]),
+                    "cas_calls": int(res["cas_calls"]),
+                    "cas_ok": int(res["cas_ok"]),
+                    "thrash_resets": int(res["thrash_resets"]),
+                    "peak_epoch_tokens": int(res["peak_epoch_tokens"]),
+                    "n_tokens": int(res["n_tokens"]),
+                    "wave": wave,
+                })
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
+
+            if wave >= 1:
+                next_active = []
+                for idx in active:
+                    g = cand_pools[idx]
+                    if len(g) >= 2 and g[0]["chosen_ans"] and g[0]["chosen_ans"] == g[-1]["chosen_ans"]:
+                        continue
+                    next_active.append(idx)
+                active = next_active
+
+    ok_raw1 = ok_cons = ok_orc = 0
+    cas_used_w0 = solved_halt_w0 = 0
+    ep_sum = cas_calls_sum = cas_ok_sum = thr_sum = w0_tok_sum = peak_ep_sum = 0
+    with open(preds_jsonl, "w", encoding="utf-8") as pf:
+        for i, it in enumerate(items):
+            pool = cand_pools[i]
+            c0 = pool[0]
+            r0_ok, _ = grade_item_v2(it, suite, c0["raw_text"])
+            chosen = select_verified_consensus(pool, suite)
+            ck_ok, ak_fin = grade_item_v2(it, suite, chosen["verified_text"])
+            orc_ok = any(grade_item_v2(it, suite, c["raw_text"])[0] for c in pool)
+
+            ok_raw1 += int(r0_ok)
+            ok_cons += int(ck_ok)
+            ok_orc += int(orc_ok)
+            cas_used_w0 += int(c0["cas_ok"] > 0)
+            solved_halt_w0 += int(c0["halt_reason"] == "solved")
+            ep_sum += int(c0["epochs_used"])
+            cas_calls_sum += int(c0["cas_calls"])
+            cas_ok_sum += int(c0["cas_ok"])
+            thr_sum += int(c0["thrash_resets"])
+            w0_tok_sum += int(c0["n_tokens"])
+            peak_ep_sum += int(c0["peak_epoch_tokens"])
+
+            pf.write(json.dumps({
+                "id": it.get("id"),
+                "suite": suite,
+                "ok_raw1": bool(r0_ok),
+                "ok_cons": bool(ck_ok),
+                "ok_oracle": bool(orc_ok),
+                "chosen_ans": ak_fin,
+                "chosen_source": chosen["source"],
+                "w0_epochs": c0["epochs_used"],
+                "w0_halt_reason": c0["halt_reason"],
+                "w0_tokens": c0["n_tokens"],
+                "w0_peak_epoch_tokens": c0["peak_epoch_tokens"],
+                "w0_cas_calls": c0["cas_calls"],
+                "w0_cas_ok": c0["cas_ok"],
+                "w0_thrash_resets": c0["thrash_resets"],
+                "n_cands": len(pool),
+                "w0_response": c0["raw_text"],
+            }, ensure_ascii=False) + "\n")
+
+    denom = max(1, n)
+    return {
+        "suite": suite,
+        "mode": "epoch_cas",
+        "n": n,
+        "K": K,
+        "max_epochs": max_epochs,
+        "epoch_max_new": epoch_max_new,
+        "pass1_raw": round(ok_raw1 / denom, 4),
+        "pass1_verified": round(ok_raw1 / denom, 4),
+        "consensus_k": round(ok_cons / denom, 4),
+        "oracle_k": round(ok_orc / denom, 4),
+        "w0_exec_ok_rate": round(cas_used_w0 / denom, 4),
+        "w0_avg_epochs": round(ep_sum / denom, 2),
+        "w0_solved_halt_rate": round(solved_halt_w0 / denom, 4),
+        "w0_avg_cas_calls": round(cas_calls_sum / denom, 2),
+        "w0_avg_cas_ok": round(cas_ok_sum / denom, 2),
+        "w0_avg_thrash_resets": round(thr_sum / denom, 2),
+        "w0_avg_toks": round(w0_tok_sum / denom, 1),
+        "w0_avg_peak_epoch_toks": round(peak_ep_sum / denom, 1),
+        "w0_trunc_rate": round((denom - solved_halt_w0) / denom, 4),
+        "avg_calls": round(n_calls_tot / denom, 2),
+        "avg_toks_total": round(sum(tok_totals) / denom, 1),
+        "elapsed_min": round((time.time() - t0) / 60.0, 2),
+    }
+
+
 def evaluate_code_exec_suite(
     model: Any,
     tok: Any,
@@ -571,7 +723,9 @@ def main() -> None:
     ap.add_argument("--num-passes", type=int, default=1)
     ap.add_argument("--loop-cd-omega", default="0.15", help="Float or 'auto'")
     ap.add_argument("--suites", default="aime_24_25,olympiad_physics,math_l5")
-    ap.add_argument("--mode", choices=["compact_verify", "compact_cot", "cas_alu"], default="compact_verify")
+    ap.add_argument("--mode", choices=["compact_verify", "compact_cot", "cas_alu", "epoch_cas"], default="compact_verify")
+    ap.add_argument("--max-epochs", type=int, default=4, help="Max outer reasoning epochs for --mode epoch_cas")
+    ap.add_argument("--epoch-max-new", type=int, default=1536, help="Per-epoch KV-bounded token cap for --mode epoch_cas")
     ap.add_argument("--n-per-suite", type=int, default=0)
     ap.add_argument("--K", type=int, default=4, help="K waves for math/physics consensus")
     ap.add_argument("--code-K", type=int, default=8, help="K waves for code Exec-K8")
@@ -620,6 +774,8 @@ def main() -> None:
         args.code_K = 2
         args.bs = 2
         args.max_new = 24
+        args.max_epochs = 2
+        args.epoch_max_new = 24
         suites = ["aime_24_25", "olympiad_physics", "code_live"]
     else:
         tm = "all-linear" if ("3.5" in args.base_model or "3_5" in args.base_model) else None
@@ -712,6 +868,12 @@ def main() -> None:
             rep = evaluate_cas_alu_suite(
                 model, tok, s, items, use_loop, args.num_passes, omega_s,
                 args.K, args.temp, args.max_new, args.disable_thinking, args.seed, preds_p,
+            )
+        elif args.mode == "epoch_cas":
+            rep = evaluate_epoch_cas_suite(
+                model, tok, s, items, use_loop, args.num_passes, omega_s,
+                args.K, args.temp, args.max_epochs, args.epoch_max_new,
+                args.disable_thinking, args.seed, preds_p,
             )
         else:
             rep = evaluate_math_phys_suite(

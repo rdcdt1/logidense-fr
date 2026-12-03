@@ -765,16 +765,18 @@ class ThrashGuard:
     def __init__(
         self,
         window_chars: int = 1600,
-        min_backtracks: int = 5,
-        min_line_repeats: int = 3,
+        min_backtracks: int = 7,
+        min_line_repeats: int = 4,
         max_interventions: int = 2,
-        cooldown_chars: int = 500,
+        cooldown_chars: int = 600,
+        require_newline: bool = True,
     ) -> None:
         self.window_chars = int(window_chars)
         self.min_backtracks = int(min_backtracks)
         self.min_line_repeats = int(min_line_repeats)
         self.max_interventions = int(max_interventions)
         self.cooldown_chars = int(cooldown_chars)
+        self.require_newline = bool(require_newline)
         self.interventions = 0
         self._last_fire_pos = -10**9
 
@@ -782,12 +784,15 @@ class ThrashGuard:
         """Return a clean `[CAS]` pivot injection string if thrashing is detected, else `None`."""
         if self.interventions >= self.max_interventions:
             return None
-        if len(text_so_far) < 400 or (len(text_so_far) - self._last_fire_pos) < self.cooldown_chars:
+        if len(text_so_far) < 500 or (len(text_so_far) - self._last_fire_pos) < self.cooldown_chars:
+            return None
+        # Never slice mid-equation or mid-sentence: wait for a clean newline boundary
+        if self.require_newline and not text_so_far.endswith("\n"):
             return None
         # Never interrupt inside an open `[CAS]` line or fenced code block
         if text_so_far.count("```") % 2 == 1:
             return None
-        last_line = text_so_far.rsplit("\n", 1)[-1]
+        last_line = text_so_far.rstrip("\n").rsplit("\n", 1)[-1]
         if "[CAS]" in last_line or "CAS:" in last_line:
             return None
 
@@ -804,7 +809,7 @@ class ThrashGuard:
         if n_bt >= self.min_backtracks or max_rep >= self.min_line_repeats:
             self.interventions += 1
             self._last_fire_pos = len(text_so_far)
-            return "\n[Verify with CAS instead of repeating:]\n[CAS] "
+            return "[Verify with CAS instead of repeating:]\n[CAS] "
         return None
 
 
@@ -891,8 +896,11 @@ def generate_with_cas_alu(
     temperature: float = 0.0,
     top_p: float = 0.95,
     cas_backend: CasSession | PersistentCasWorker | None = None,
+    reset_cas_session: bool = True,
     enable_cas: bool = True,
     enable_thrash_guard: bool = True,
+    stop_on_thrash: bool = False,
+    stop_strings: tuple[str, ...] = (),
     max_cas_calls: int = 24,
 ) -> dict[str, Any]:
     """Live KV-cached decoding with inline `[CAS] ... =>` SymPy injection + `ThrashGuard`.
@@ -927,7 +935,7 @@ def generate_with_cas_alu(
         if cas_backend is None:
             cas_backend = CasSession()
             owns_session = True
-        else:
+        elif reset_cas_session:
             cas_backend.reset()
     guard = ThrashGuard() if enable_thrash_guard else None
 
@@ -978,6 +986,8 @@ def generate_with_cas_alu(
     cas_err = 0
     cas_log: list[dict[str, Any]] = []
     steps_used = 0
+    stopped_by_thrash = False
+    stopped_by_tag = ""
 
     while steps_used < int(max_new_tokens):
         nxt_t = _sample_next_token(next_logits, temperature=temperature, top_p=top_p)
@@ -988,40 +998,53 @@ def generate_with_cas_alu(
             break
 
         next_logits = _step_model(nxt_t.view(1, 1))
+        tail_s = tok.decode(gen_ids[-8:], skip_special_tokens=True)
 
-        # Check live inline `[CAS] ... =>` trigger (fast 4-token tail check avoids full decode every step)
-        if enable_cas and cas_calls < max_cas_calls:
-            tail_s = tok.decode(gen_ids[-4:], skip_special_tokens=True)
-            if ">" in tail_s:
-                text_now = tok.decode(gen_ids, skip_special_tokens=True)
-                expr = check_cas_trigger(text_now)
-                if expr is not None:
-                    cas_calls += 1
-                    assert cas_backend is not None
-                    res = cas_backend.eval_line(expr)
-                    cas_log.append({"expr": expr, **res})
-                    if res["ok"]:
-                        cas_ok += 1
-                        inj_body = res["result"]
-                    else:
-                        cas_err += 1
-                        inj_body = f"ERR({res['error'][:48]})"
-                    trailing_sp = text_now.endswith((" ", "\t"))
-                    inj_str = ("" if trailing_sp else " ") + inj_body + "\n"
-                    inj_ids = tok.encode(inj_str, add_special_tokens=False)
-                    if inj_ids and steps_used < int(max_new_tokens):
-                        keep = inj_ids[: max(1, int(max_new_tokens) - steps_used)]
-                        gen_ids.extend(keep)
-                        steps_used += len(keep)
-                        inj_t = torch.tensor([keep], dtype=torch.long, device=dev)
-                        next_logits = _step_model(inj_t)
-                    continue
+        # Optional clean stop-string boundary (e.g. `</CONCLUSION>` for Outer Epoch Carry-Over)
+        if stop_strings:
+            hit_stop = False
+            for ss in stop_strings:
+                if ss in tail_s:
+                    stopped_by_tag = ss
+                    hit_stop = True
+                    break
+            if hit_stop:
+                break
 
-        # Periodic semantic ThrashGuard check (every 24 tokens to stay negligible overhead)
-        if guard is not None and steps_used >= 120 and (steps_used % 24 == 0):
+        # Check live inline `[CAS] ... =>` trigger (fast tail check avoids full decode every step)
+        if enable_cas and cas_calls < max_cas_calls and ">" in tail_s:
+            text_now = tok.decode(gen_ids, skip_special_tokens=True)
+            expr = check_cas_trigger(text_now)
+            if expr is not None:
+                cas_calls += 1
+                assert cas_backend is not None
+                res = cas_backend.eval_line(expr)
+                cas_log.append({"expr": expr, **res})
+                if res["ok"]:
+                    cas_ok += 1
+                    inj_body = res["result"]
+                else:
+                    cas_err += 1
+                    inj_body = f"ERR({res['error'][:48]})"
+                trailing_sp = text_now.endswith((" ", "\t"))
+                inj_str = ("" if trailing_sp else " ") + inj_body + "\n"
+                inj_ids = tok.encode(inj_str, add_special_tokens=False)
+                if inj_ids and steps_used < int(max_new_tokens):
+                    keep = inj_ids[: max(1, int(max_new_tokens) - steps_used)]
+                    gen_ids.extend(keep)
+                    steps_used += len(keep)
+                    inj_t = torch.tensor([keep], dtype=torch.long, device=dev)
+                    next_logits = _step_model(inj_t)
+                continue
+
+        # Newline-aligned semantic ThrashGuard check (fires ONLY on clean `\n` boundaries!)
+        if guard is not None and steps_used >= 120 and "\n" in tail_s[-3:]:
             text_now = tok.decode(gen_ids, skip_special_tokens=True)
             pivot = guard.check(text_now)
             if pivot is not None:
+                if stop_on_thrash:
+                    stopped_by_thrash = True
+                    break
                 piv_ids = tok.encode(pivot, add_special_tokens=False)
                 if piv_ids and steps_used + len(piv_ids) < int(max_new_tokens):
                     gen_ids.extend(piv_ids)
@@ -1041,6 +1064,8 @@ def generate_with_cas_alu(
         "cas_err": cas_err,
         "cas_log": cas_log,
         "thrash_interventions": guard.interventions if guard is not None else 0,
+        "stopped_by_thrash": stopped_by_thrash,
+        "stopped_by_tag": stopped_by_tag,
         "elapsed_s": round(time.time() - t0, 2),
         "prompt_tokens": L0,
     }

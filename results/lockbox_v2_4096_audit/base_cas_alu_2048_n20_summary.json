@@ -1,0 +1,33 @@
+{
+  "label": "base_cas_alu_2048_n20",
+  "mode": "cas_alu",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "adapter": null,
+  "loop_adapter": null,
+  "num_passes": 1,
+  "loop_cd_omega": "0.0",
+  "max_new": 2048,
+  "K": 1,
+  "code_K": 8,
+  "suites": {
+    "aime_24_25": {
+      "suite": "aime_24_25",
+      "mode": "cas_alu",
+      "n": 20,
+      "K": 1,
+      "pass1_raw": 0.15,
+      "pass1_verified": 0.15,
+      "consensus_k": 0.15,
+      "oracle_k": 0.15,
+      "w0_exec_ok_rate": 0.3,
+      "w0_avg_cas_calls": 0.65,
+      "w0_avg_cas_ok": 0.65,
+      "w0_avg_thrash": 0.5,
+      "w0_avg_toks": 1944.9,
+      "w0_trunc_rate": 0.85,
+      "avg_calls": 1.0,
+      "avg_toks_total": 1944.9,
+      "elapsed_min": 44.9
+    }
+  }
+}
