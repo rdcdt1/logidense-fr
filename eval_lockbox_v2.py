@@ -45,7 +45,7 @@ os.environ.setdefault("HALTING_GC_REENTRANT", "1")
 
 from build_lockbox_v2 import LOCKBOX_V2_SUITES
 from eval_frontier_hard import _format_chat, _grade_suite_item, _item_messages, _parse_physics_scalar
-from looped_qwen3 import LoopConfig, LoopedQwen3, resolve_loop_cd_omega, wrap_with_loop_adapter
+from looped_qwen3 import LoopConfig, LoopedQwen3, load_raw_4bit_base, resolve_loop_cd_omega, wrap_with_loop_adapter
 from train_native_rlvr import is_degenerate, load_native_model
 from win_nommap_loader import windows_nommap_safetensors
 
@@ -365,9 +365,12 @@ def main() -> None:
     else:
         tm = "all-linear" if ("3.5" in args.base_model or "3_5" in args.base_model) else None
         with windows_nommap_safetensors():
-            base_m, tok = load_native_model(
-                args.base_model, adapter_dir=adapter_arg, lora_r=16, load_in_4bit=True, target_modules=tm
-            )
+            if adapter_arg is None:
+                base_m, tok = load_raw_4bit_base(args.base_model, for_training=False, load_in_4bit=True)
+            else:
+                base_m, tok = load_native_model(
+                    args.base_model, adapter_dir=adapter_arg, lora_r=16, load_in_4bit=True, target_modules=tm
+                )
         if use_loop:
             model = wrap_with_loop_adapter(
                 base_m,
@@ -377,8 +380,6 @@ def main() -> None:
             )
         else:
             model = base_m
-            if adapter_arg is None and hasattr(model, "disable_adapter"):
-                model.disable_adapter()
             if hasattr(model, "config"):
                 model.config.use_cache = True
             if hasattr(model, "base_model") and hasattr(model.base_model, "config"):

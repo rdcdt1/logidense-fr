@@ -932,6 +932,48 @@ def resolve_loop_cd_omega(spec: str | float | None, is_code: bool = False) -> fl
     return float(s)
 
 
+def load_raw_4bit_base(
+    base_model: str,
+    *,
+    for_training: bool = False,
+    load_in_4bit: bool = True,
+) -> tuple[nn.Module, Any]:
+    """Load unmodified frozen 4-bit NF4 base model + tokenizer with ZERO PEFT wrapper overhead."""
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+
+    tok = AutoTokenizer.from_pretrained(base_model)
+    if tok.pad_token is None:
+        tok.pad_token = tok.eos_token
+    kwargs: dict[str, Any] = {
+        "device_map": "auto",
+        "attn_implementation": "sdpa",
+        "dtype": torch.bfloat16,
+    }
+    if load_in_4bit:
+        kwargs["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_compute_dtype=torch.bfloat16,
+            bnb_4bit_use_double_quant=True,
+        )
+    base_m = AutoModelForCausalLM.from_pretrained(base_model, **kwargs)
+    for p in base_m.parameters():
+        p.requires_grad = False
+    if for_training:
+        base_m.config.use_cache = False
+        if hasattr(base_m, "enable_input_require_grads"):
+            base_m.enable_input_require_grads()
+    else:
+        base_m.config.use_cache = True
+        if hasattr(base_m, "generation_config") and base_m.generation_config is not None:
+            base_m.generation_config.do_sample = False
+            base_m.generation_config.temperature = None
+            base_m.generation_config.top_p = None
+            base_m.generation_config.top_k = None
+        base_m.eval()
+    return base_m, tok
+
+
 def wrap_with_loop_adapter(
     base_model: nn.Module,
     loop_adapter_dir: str | None = None,

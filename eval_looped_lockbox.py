@@ -43,7 +43,7 @@ os.environ.setdefault("HALTING_GC_REENTRANT", "1")
 
 from eval_frontier_hard import ALL_SUITES, _format_chat, _grade_suite_item, _item_messages, load_suite_items
 from eval_lockbox_holdout import load_strictly_disjoint_lockbox
-from looped_qwen3 import LoopConfig, LoopedQwen3
+from looped_qwen3 import LoopConfig, LoopedQwen3, load_raw_4bit_base
 from train_native_rlvr import load_native_model
 from win_nommap_loader import windows_nommap_safetensors
 
@@ -176,10 +176,14 @@ def main() -> None:
         args.bs = 2
         args.max_new = 16
     else:
+        base_adp = None if (not args.base_adapter or str(args.base_adapter).lower() == "none") else args.base_adapter
         with windows_nommap_safetensors():
-            base_m, tok = load_native_model(
-                args.base_model, adapter_dir=args.base_adapter, lora_r=16, load_in_4bit=True
-            )
+            if base_adp is None:
+                base_m, tok = load_raw_4bit_base(args.base_model, for_training=False, load_in_4bit=True)
+            else:
+                base_m, tok = load_native_model(
+                    args.base_model, adapter_dir=base_adp, lora_r=16, load_in_4bit=True
+                )
         lcfg = None
         if args.loop_adapter:
             meta_p = os.path.join(args.loop_adapter, "loop_config.json")

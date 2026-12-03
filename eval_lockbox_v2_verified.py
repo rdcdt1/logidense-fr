@@ -48,7 +48,7 @@ os.environ.setdefault("HALTING_GC_REENTRANT", "1")
 from build_lockbox_v2 import LOCKBOX_V2_SUITES
 from eval_frontier_hard import _format_chat
 from eval_lockbox_v2 import CODE_V2_SUITES, EXTERNAL_V2_SUITES, grade_item_v2, load_sealed_lockbox_v2
-from looped_qwen3 import LoopConfig, LoopedQwen3, resolve_loop_cd_omega, wrap_with_loop_adapter
+from looped_qwen3 import LoopConfig, LoopedQwen3, load_raw_4bit_base, resolve_loop_cd_omega, wrap_with_loop_adapter
 from math_phys_verifier import (
     build_compact_messages,
     select_verified_consensus,
@@ -220,7 +220,7 @@ def evaluate_math_phys_suite(
         if repair_jobs:
             torch.manual_seed(seed + 777)
             rep_outs, rep_tlens = _generate_batch_strings(
-                model, tok, [x[1] for x in repair_jobs], is_looped, num_passes, omega, 0.20, min(max_new, 1024), bs
+                model, tok, [x[1] for x in repair_jobs], is_looped, num_passes, omega, 0.20, min(max_new, 1536), bs
             )
             n_calls_tot += len(repair_jobs)
             for (idx, _, orig_c), raw_r, nt_r in zip(repair_jobs, rep_outs, rep_tlens):
@@ -440,6 +440,12 @@ def main() -> None:
     ap.add_argument("--temp", type=float, default=0.60)
     ap.add_argument("--bs", type=int, default=2)
     ap.add_argument("--max-new", type=int, default=2048)
+    ap.add_argument(
+        "--code-max-new",
+        type=int,
+        default=0,
+        help="Optional decode cap for code_live/code_hard (0 = use --max-new)",
+    )
     ap.add_argument("--seed", type=int, default=77777)
     ap.add_argument("--disable-thinking", action="store_true")
     ap.add_argument("--out-dir", default=os.path.join(ROOT, "results", "lockbox_v2_77777", "lever4_verified"))
@@ -480,9 +486,12 @@ def main() -> None:
     else:
         tm = "all-linear" if ("3.5" in args.base_model or "3_5" in args.base_model) else None
         with windows_nommap_safetensors():
-            base_m, tok = load_native_model(
-                args.base_model, adapter_dir=adapter_arg, lora_r=16, load_in_4bit=True, target_modules=tm
-            )
+            if adapter_arg is None:
+                base_m, tok = load_raw_4bit_base(args.base_model, for_training=False, load_in_4bit=True)
+            else:
+                base_m, tok = load_native_model(
+                    args.base_model, adapter_dir=adapter_arg, lora_r=16, load_in_4bit=True, target_modules=tm
+                )
         if use_loop:
             model = wrap_with_loop_adapter(
                 base_m,
@@ -492,12 +501,15 @@ def main() -> None:
             )
         else:
             model = base_m
-            if adapter_arg is None and hasattr(model, "disable_adapter"):
-                model.disable_adapter()
             if hasattr(model, "config"):
                 model.config.use_cache = True
             if hasattr(model, "base_model") and hasattr(model.base_model, "config"):
                 model.base_model.config.use_cache = True
+            if hasattr(model, "generation_config") and model.generation_config is not None:
+                model.generation_config.do_sample = False
+                model.generation_config.temperature = None
+                model.generation_config.top_p = None
+                model.generation_config.top_k = None
 
     model.eval()
     out_json = os.path.join(args.out_dir, f"{args.label}_summary.json")
@@ -552,9 +564,10 @@ def main() -> None:
         omega_s = resolve_loop_cd_omega(args.loop_cd_omega, is_code=(s in CODE_V2_SUITES)) if use_loop else 0.0
         preds_p = os.path.join(args.out_dir, f"{args.label}_{s}_preds.jsonl")
         if s in CODE_V2_SUITES:
+            code_cap = int(args.code_max_new) if int(args.code_max_new) > 0 else int(args.max_new)
             rep = evaluate_code_exec_suite(
                 model, tok, s, items, use_loop, args.num_passes, omega_s,
-                args.code_K, max(0.70, args.temp), args.bs, min(args.max_new, 1024),
+                args.code_K, max(0.70, args.temp), args.bs, code_cap,
                 args.disable_thinking, args.seed, preds_p,
             )
         else:
