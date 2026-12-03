@@ -84,3 +84,19 @@
 | **6-Suite Macro Mean** | **146** | **20.1%** | 42.2% | **44.3%** | 48.6% | **51.1%** | **+2.1 pp** | **+24.3 pp** |
 
 > **NEW ALL-TIME LOCKBOX RECORD — Unified `Lever 3B (Looped-Qwen3 T=2)` × `Lever 1` Hybrid System (`Exec-K8 w=0.0` on code + `Stopper v4 + LW4@4 w=0.15` on non-code, ZERO hidden tests, ZERO gold):** **44.3%** 6-suite macro across `146` never-peeked tasks (**`+24.3 pp`** / **`2.21×`** Base `20.1%`, **`+2.1 pp`** above `Super-V4 Hybrid` `42.2%` with **0/6 suite regressions**, capturing **`86.7%`** of the new **`51.1%`** Oracle ceiling!), and **`46.8%`** across the `121` pure external tasks (**`+25.1 pp`** / **`2.16×`** Base `21.7%`!). Zero-shot `Stopper v4` early-stopping at `tau_stop=0.75` preserves **`100.0%`** of `K=4` accuracy (`0.0 pp` loss) while saving **`14.4%`** tokens (`avg_K=3.15`).
+
+## 8. Sealed Virgin Lockbox V2 Final Exam (`seed=77777`, `n=360`, `max_new=1024`, `0` Overlap with `dev_2026`, `lockbox_99999`, & `25,986` Train Rows)
+
+| Virgin Lockbox V2 Suite | n | `Qwen3-4B Base` | `Super-V4` (`T=1`) | **`Lever 3C` (`T2_w0.15`, uniform)** | Δ (`L3C − V4`) | **Δ (`L3C − Base`)** |
+|---|---:|---:|---:|---:|---:|---:|
+| `aime_24_25` | 60 | 0.0% | 1.7% | **3.3%** | **+1.7 pp** | **+3.3 pp** |
+| `olympiad_physics` | 50 | 4.0% | 8.0% | **10.0%** | **+2.0 pp** | **+6.0 pp** |
+| `frontier_v2` | 50 | 24.0% | 46.0% | **48.0%** | **+2.0 pp** | **+24.0 pp** |
+| `math_l5` | 50 | 32.0% | 46.0% | **50.0%** | **+4.0 pp** | **+18.0 pp** |
+| `mmlu_pro_stem` | 50 | 52.0% | 46.0% | **50.0%** | **+4.0 pp** | **-2.0 pp** |
+| `code_live` | 50 | 0.0% | 4.0% | **12.0%** | **+8.0 pp** | **+12.0 pp** |
+| `code_hard` | 50 | 2.0% | 14.0% | **18.0%** | **+4.0 pp** | **+16.0 pp** |
+| **6 Pure External Suites Mean (`310`)** | **310** | **15.0%** | **19.9%** | **23.9%** | **+3.9 pp** | **+8.9 pp** |
+| **7-Suite Macro Mean (`360`)** | **360** | **16.3%** | **23.7%** | **27.3%** | **+3.7 pp** | **+11.0 pp** |
+
+> **UNANIMOUS 7-FOR-7 CLEAN SWEEP ON SEALED VIRGIN LOCKBOX V2 (`seed=77777`, `n=360`):** `Lever 3C` (`adapters/looped_qwen3_v3_rlvr_v7/final`, uniform `T=2, omega=0.15`, `Super-V4` 100% frozen) beat bit-exact `Super-V4` (`T=1`) on **all 7/7 untouched suites** (`p=0.0078` suite sign test; **27.3%** vs **23.7%** = `+3.7 pp`, and **23.9%** vs **19.9%** across `310` pure external tasks = `+3.9 pp`, McNemar `+22/-10`, two-sided `p=0.0501`) and beat `Qwen3-4B Base` (`16.3%`) by **`+11.0 pp` (`1.68×`, McNemar `+49/-10`, `p=2.71e-7`)** while shortening responses (`765.9t` vs `775.2t` V4 vs `983.3t` Base)!

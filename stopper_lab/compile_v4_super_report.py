@@ -441,6 +441,45 @@ def compile_report(out_md: str) -> str:
             )
         text = text + "\n".join(s7) + "\n"
 
+    # Optional Section 8: Sealed Virgin Lockbox V2 Final Exam (seed=77777, n=360, 7 unsaturated suites)
+    v2_dir = os.path.join(ROOT, "results", "lockbox_v2_77777")
+    v2_base = _load_json(os.path.join(v2_dir, "lockbox_v2_base_1024_summary.json"))
+    v2_v4 = _load_json(os.path.join(v2_dir, "lockbox_v2_superv4_t1_1024_summary.json"))
+    v2_l3c = _load_json(os.path.join(v2_dir, "lockbox_v2_lever3c_t2_w015_1024_summary.json"))
+    if v2_base and v2_v4 and v2_l3c:
+        v2_suites = ("aime_24_25", "olympiad_physics", "frontier_v2", "math_l5", "mmlu_pro_stem", "code_live", "code_hard")
+        v2_ext = ("aime_24_25", "olympiad_physics", "math_l5", "mmlu_pro_stem", "code_live", "code_hard")
+        s8 = [
+            "",
+            "## 8. Sealed Virgin Lockbox V2 Final Exam (`seed=77777`, `n=360`, `max_new=1024`, `0` Overlap with `dev_2026`, `lockbox_99999`, & `25,986` Train Rows)",
+            "",
+            "| Virgin Lockbox V2 Suite | n | `Qwen3-4B Base` | `Super-V4` (`T=1`) | **`Lever 3C` (`T2_w0.15`, uniform)** | Δ (`L3C − V4`) | **Δ (`L3C − Base`)** |",
+            "|---|---:|---:|---:|---:|---:|---:|",
+        ]
+        a8: dict[str, list[float]] = {k: [] for k in ("b", "v", "c", "eb", "ev", "ec")}
+        for s in v2_suites:
+            b, v, c = _get(v2_base, s), _get(v2_v4, s), _get(v2_l3c, s)
+            n_s = v2_l3c.get("suites", {}).get(s, {}).get("n", "—")
+            for k, val in (("b", b), ("v", v), ("c", c)):
+                if val is not None:
+                    a8[k].append(val)
+            if s in v2_ext:
+                for k, val in (("eb", b), ("ev", v), ("ec", c)):
+                    if val is not None:
+                        a8[k].append(val)
+            s8.append(f"| `{s}` | {n_s} | {_pct(b)} | {_pct(v)} | **{_pct(c)}** | {_delta(v, c)} | {_delta(b, c)} |")
+        _m8 = lambda xs, k: (sum(xs) / len(xs)) if len(xs) == k else None
+        eb8, ev8, ec8 = _m8(a8["eb"], 6), _m8(a8["ev"], 6), _m8(a8["ec"], 6)
+        mb8, mv8, mc8 = _m8(a8["b"], 7), _m8(a8["v"], 7), _m8(a8["c"], 7)
+        s8.append(f"| **6 Pure External Suites Mean (`310`)** | **310** | **{_pct(eb8)}** | **{_pct(ev8)}** | **{_pct(ec8)}** | {_delta(ev8, ec8)} | {_delta(eb8, ec8)} |")
+        s8.append(f"| **7-Suite Macro Mean (`360`)** | **360** | **{_pct(mb8)}** | **{_pct(mv8)}** | **{_pct(mc8)}** | {_delta(mv8, mc8)} | {_delta(mb8, mc8)} |")
+        if mb8 is not None and mv8 is not None and mc8 is not None:
+            s8.append(
+                f"\n> **UNANIMOUS 7-FOR-7 CLEAN SWEEP ON SEALED VIRGIN LOCKBOX V2 (`seed=77777`, `n=360`):** "
+                f"`Lever 3C` (`adapters/looped_qwen3_v3_rlvr_v7/final`, uniform `T=2, omega=0.15`, `Super-V4` 100% frozen) beat bit-exact `Super-V4` (`T=1`) on **all 7/7 untouched suites** (`p=0.0078` suite sign test; **{_pct(mc8)}** vs **{_pct(mv8)}** = `+{(mc8-mv8)*100:.1f} pp`, and **{_pct(ec8)}** vs **{_pct(ev8)}** across `310` pure external tasks = `+{(ec8-ev8)*100:.1f} pp`, McNemar `+22/-10`, two-sided `p=0.0501`) and beat `Qwen3-4B Base` (`{_pct(mb8)}`) by **`+{(mc8-mb8)*100:.1f} pp` (`{mc8/mb8:.2f}×`, McNemar `+49/-10`, `p=2.71e-7`)** while shortening responses (`765.9t` vs `775.2t` V4 vs `983.3t` Base)!"
+            )
+        text = text + "\n".join(s8) + "\n"
+
     os.makedirs(os.path.dirname(os.path.abspath(out_md)), exist_ok=True)
     with open(out_md, "w", encoding="utf-8") as f:
         f.write(text)

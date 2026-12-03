@@ -1,0 +1,196 @@
+{
+  "label": "lockbox_v2_lever3c_t2_w015_1024",
+  "lockbox_version": "v2_77777",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "adapter": "adapters/native_mg_halt_v4_super/final",
+  "loop_adapter": "adapters/looped_qwen3_v3_rlvr_v7/final",
+  "num_passes": 2,
+  "loop_cd_omega": "0.15",
+  "max_new": 1024,
+  "suites": {
+    "aime_24_25": {
+      "suite": "aime_24_25",
+      "n": 60,
+      "ok": 2,
+      "pass1": 0.0333,
+      "avg_toks": 1003.8,
+      "trunc_rate": 0.95,
+      "omega": 0.15,
+      "elapsed_min": 45.09,
+      "by_subfamily": {
+        "aime_2024": {
+          "n": 30,
+          "ok": 1,
+          "pass1": 0.0333
+        },
+        "aime_2025": {
+          "n": 30,
+          "ok": 1,
+          "pass1": 0.0333
+        }
+      }
+    },
+    "olympiad_physics": {
+      "suite": "olympiad_physics",
+      "n": 50,
+      "ok": 5,
+      "pass1": 0.1,
+      "avg_toks": 865.4,
+      "trunc_rate": 0.62,
+      "omega": 0.15,
+      "elapsed_min": 40.88,
+      "by_subfamily": {
+        "Electromagnetism": {
+          "n": 12,
+          "ok": 2,
+          "pass1": 0.1667
+        },
+        "Mechanics": {
+          "n": 11,
+          "ok": 1,
+          "pass1": 0.0909
+        },
+        "Modern Physics": {
+          "n": 11,
+          "ok": 1,
+          "pass1": 0.0909
+        },
+        "Optics": {
+          "n": 5,
+          "ok": 0,
+          "pass1": 0.0
+        },
+        "Thermodynamics": {
+          "n": 11,
+          "ok": 1,
+          "pass1": 0.0909
+        }
+      }
+    },
+    "frontier_v2": {
+      "suite": "frontier_v2",
+      "n": 50,
+      "ok": 24,
+      "pass1": 0.48,
+      "avg_toks": 630.0,
+      "trunc_rate": 0.3,
+      "omega": 0.15,
+      "elapsed_min": 31.0,
+      "by_subfamily": {
+        "arith_inverse_crt": {
+          "n": 10,
+          "ok": 5,
+          "pass1": 0.5
+        },
+        "disjunctive_nested_sat": {
+          "n": 10,
+          "ok": 8,
+          "pass1": 0.8
+        },
+        "graph_waypoint_wsp": {
+          "n": 10,
+          "ok": 2,
+          "pass1": 0.2
+        },
+        "ordering_csp_hard": {
+          "n": 10,
+          "ok": 1,
+          "pass1": 0.1
+        },
+        "set_inclusion_exclusion": {
+          "n": 10,
+          "ok": 8,
+          "pass1": 0.8
+        }
+      }
+    },
+    "math_l5": {
+      "suite": "math_l5",
+      "n": 50,
+      "ok": 25,
+      "pass1": 0.5,
+      "avg_toks": 732.8,
+      "trunc_rate": 0.42,
+      "omega": 0.15,
+      "elapsed_min": 37.31,
+      "by_subfamily": {
+        "math_l5": {
+          "n": 50,
+          "ok": 25,
+          "pass1": 0.5
+        }
+      }
+    },
+    "mmlu_pro_stem": {
+      "suite": "mmlu_pro_stem",
+      "n": 50,
+      "ok": 25,
+      "pass1": 0.5,
+      "avg_toks": 356.3,
+      "trunc_rate": 0.14,
+      "omega": 0.15,
+      "elapsed_min": 25.42,
+      "by_subfamily": {
+        "chemistry": {
+          "n": 10,
+          "ok": 7,
+          "pass1": 0.7
+        },
+        "computer science": {
+          "n": 10,
+          "ok": 3,
+          "pass1": 0.3
+        },
+        "engineering": {
+          "n": 10,
+          "ok": 2,
+          "pass1": 0.2
+        },
+        "math": {
+          "n": 10,
+          "ok": 6,
+          "pass1": 0.6
+        },
+        "physics": {
+          "n": 10,
+          "ok": 7,
+          "pass1": 0.7
+        }
+      }
+    },
+    "code_live": {
+      "suite": "code_live",
+      "n": 50,
+      "ok": 6,
+      "pass1": 0.12,
+      "avg_toks": 865.3,
+      "trunc_rate": 0.54,
+      "omega": 0.15,
+      "elapsed_min": 41.05,
+      "by_subfamily": {
+        "code_live": {
+          "n": 50,
+          "ok": 6,
+          "pass1": 0.12
+        }
+      }
+    },
+    "code_hard": {
+      "suite": "code_hard",
+      "n": 50,
+      "ok": 9,
+      "pass1": 0.18,
+      "avg_toks": 860.3,
+      "trunc_rate": 0.5,
+      "omega": 0.15,
+      "elapsed_min": 40.61,
+      "by_subfamily": {
+        "code_hard": {
+          "n": 50,
+          "ok": 9,
+          "pass1": 0.18
+        }
+      }
+    }
+  }
+}

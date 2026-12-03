@@ -1,0 +1,196 @@
+{
+  "label": "lockbox_v2_base_1024",
+  "lockbox_version": "v2_77777",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "adapter": null,
+  "loop_adapter": null,
+  "num_passes": 1,
+  "loop_cd_omega": "0.0",
+  "max_new": 1024,
+  "suites": {
+    "aime_24_25": {
+      "suite": "aime_24_25",
+      "n": 60,
+      "ok": 0,
+      "pass1": 0.0,
+      "avg_toks": 1024.0,
+      "trunc_rate": 1.0,
+      "omega": 0.0,
+      "elapsed_min": 31.67,
+      "by_subfamily": {
+        "aime_2024": {
+          "n": 30,
+          "ok": 0,
+          "pass1": 0.0
+        },
+        "aime_2025": {
+          "n": 30,
+          "ok": 0,
+          "pass1": 0.0
+        }
+      }
+    },
+    "olympiad_physics": {
+      "suite": "olympiad_physics",
+      "n": 50,
+      "ok": 2,
+      "pass1": 0.04,
+      "avg_toks": 1018.8,
+      "trunc_rate": 0.98,
+      "omega": 0.0,
+      "elapsed_min": 30.13,
+      "by_subfamily": {
+        "Electromagnetism": {
+          "n": 12,
+          "ok": 0,
+          "pass1": 0.0
+        },
+        "Mechanics": {
+          "n": 11,
+          "ok": 1,
+          "pass1": 0.0909
+        },
+        "Modern Physics": {
+          "n": 11,
+          "ok": 1,
+          "pass1": 0.0909
+        },
+        "Optics": {
+          "n": 5,
+          "ok": 0,
+          "pass1": 0.0
+        },
+        "Thermodynamics": {
+          "n": 11,
+          "ok": 0,
+          "pass1": 0.0
+        }
+      }
+    },
+    "frontier_v2": {
+      "suite": "frontier_v2",
+      "n": 50,
+      "ok": 12,
+      "pass1": 0.24,
+      "avg_toks": 1007.3,
+      "trunc_rate": 0.9,
+      "omega": 0.0,
+      "elapsed_min": 27.93,
+      "by_subfamily": {
+        "arith_inverse_crt": {
+          "n": 10,
+          "ok": 2,
+          "pass1": 0.2
+        },
+        "disjunctive_nested_sat": {
+          "n": 10,
+          "ok": 3,
+          "pass1": 0.3
+        },
+        "graph_waypoint_wsp": {
+          "n": 10,
+          "ok": 0,
+          "pass1": 0.0
+        },
+        "ordering_csp_hard": {
+          "n": 10,
+          "ok": 2,
+          "pass1": 0.2
+        },
+        "set_inclusion_exclusion": {
+          "n": 10,
+          "ok": 5,
+          "pass1": 0.5
+        }
+      }
+    },
+    "math_l5": {
+      "suite": "math_l5",
+      "n": 50,
+      "ok": 16,
+      "pass1": 0.32,
+      "avg_toks": 904.8,
+      "trunc_rate": 0.64,
+      "omega": 0.0,
+      "elapsed_min": 27.63,
+      "by_subfamily": {
+        "math_l5": {
+          "n": 50,
+          "ok": 16,
+          "pass1": 0.32
+        }
+      }
+    },
+    "mmlu_pro_stem": {
+      "suite": "mmlu_pro_stem",
+      "n": 50,
+      "ok": 26,
+      "pass1": 0.52,
+      "avg_toks": 877.5,
+      "trunc_rate": 0.6,
+      "omega": 0.0,
+      "elapsed_min": 27.39,
+      "by_subfamily": {
+        "chemistry": {
+          "n": 10,
+          "ok": 5,
+          "pass1": 0.5
+        },
+        "computer science": {
+          "n": 10,
+          "ok": 4,
+          "pass1": 0.4
+        },
+        "engineering": {
+          "n": 10,
+          "ok": 3,
+          "pass1": 0.3
+        },
+        "math": {
+          "n": 10,
+          "ok": 6,
+          "pass1": 0.6
+        },
+        "physics": {
+          "n": 10,
+          "ok": 8,
+          "pass1": 0.8
+        }
+      }
+    },
+    "code_live": {
+      "suite": "code_live",
+      "n": 50,
+      "ok": 0,
+      "pass1": 0.0,
+      "avg_toks": 1024.0,
+      "trunc_rate": 1.0,
+      "omega": 0.0,
+      "elapsed_min": 28.73,
+      "by_subfamily": {
+        "code_live": {
+          "n": 50,
+          "ok": 0,
+          "pass1": 0.0
+        }
+      }
+    },
+    "code_hard": {
+      "suite": "code_hard",
+      "n": 50,
+      "ok": 1,
+      "pass1": 0.02,
+      "avg_toks": 1018.2,
+      "trunc_rate": 0.98,
+      "omega": 0.0,
+      "elapsed_min": 28.7,
+      "by_subfamily": {
+        "code_hard": {
+          "n": 50,
+          "ok": 1,
+          "pass1": 0.02
+        }
+      }
+    }
+  }
+}
