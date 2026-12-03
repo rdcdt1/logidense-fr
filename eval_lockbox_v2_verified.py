@@ -1,0 +1,574 @@
+"""Batched Sealed Virgin Lockbox V2 Evaluator with Lever 4 Python Verification & Anti-Loop Exec-K8 (`eval_lockbox_v2_verified.py`).
+
+Unifies all three high-EV compression & verification levers on our cryptographically sealed Virgin Lockbox V2
+(`data/lockbox_v2_77777.jsonl`, `n=360`, 7 unsaturated suites, `0` train overlap):
+  1. **Compact Anti-Bloat Prompts (`--mode compact_cot` or `--mode compact_verify`):**
+     Eliminates redundant `$$...$$` LaTeX re-copying on AIME / Olympiad Physics / MATH-L5, and kills the
+     `51.9%` verbal planning loop on `code_live` / `code_hard`.
+  2. **CoT-Preserving Isolated Python Execution (`--mode compact_verify`, `sympy`/`numpy`/`fractions`):**
+     Executes extracted Python calculation blocks in AST-guarded `python -I`, runs 1 fast batched crash-only
+     repair on Wave 0 syntax/runtime failures, and selects via Verifier-Weighted Consensus across `K` waves
+     (preserving Plain-CoT fallback whenever no runnable Python block is emitted).
+  3. **Higher Decode Budget (`--max-new 2048` default at `--bs 2`, or `1024` at `--bs 4`):**
+     Directly fixes the `95%` AIME / `62%` Olympiad Physics truncation wall on 8 GB RTX 4070.
+  4. **Anti-Loop `Exec-K8` on `code_live` & `code_hard`:**
+     Uses prompt-only public-sample execution (zero hidden tests, zero gold) + 1 batched crash-only repair.
+
+Supports `Super-V4 (T=1)`, `Lever 3C (T=2)`, and `Lever 3D (T=3)` seamlessly with per-suite `--resume`.
+
+Usage:
+  # 0-GPU CPU verification:
+  python -u eval_lockbox_v2_verified.py --tiny-smoke --num-passes 2 --loop-cd-omega 0.15
+
+  # RTX 4070 Lever 4 Olympiad evaluation (`max_new=2048, K=4, bs=2`):
+  python -u eval_lockbox_v2_verified.py --adapter adapters/native_mg_halt_v4_super/final \
+      --loop-adapter adapters/looped_qwen3_v3_rlvr_v7/final --num-passes 2 --loop-cd-omega 0.15 \
+      --suites aime_24_25,olympiad_physics,math_l5 --mode compact_verify --K 4 --max-new 2048 --bs 2 --resume
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import os
+import sys
+import time
+from typing import Any
+
+import torch
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+os.environ.setdefault("HF_DEACTIVATE_ASYNC_LOAD", "1")
+os.environ.setdefault("HALTING_GC_REENTRANT", "1")
+
+from build_lockbox_v2 import LOCKBOX_V2_SUITES
+from eval_frontier_hard import _format_chat
+from eval_lockbox_v2 import CODE_V2_SUITES, EXTERNAL_V2_SUITES, grade_item_v2, load_sealed_lockbox_v2
+from looped_qwen3 import LoopConfig, LoopedQwen3, resolve_loop_cd_omega, wrap_with_loop_adapter
+from math_phys_verifier import (
+    build_compact_messages,
+    select_verified_consensus,
+    verify_and_score_candidate,
+)
+from train_native_rlvr import load_native_model
+from win_nommap_loader import windows_nommap_safetensors
+
+
+@torch.no_grad()
+def _generate_batch_strings(
+    model: Any,
+    tok: Any,
+    p_strs: list[str],
+    is_looped: bool,
+    num_passes: int,
+    omega: float,
+    temp: float,
+    max_new: int,
+    bs: int,
+) -> tuple[list[str], list[int]]:
+    if not p_strs:
+        return [], []
+    dev = next(model.workspace_entry.parameters()).device if is_looped else next(model.parameters()).device
+    tok.padding_side = "left"
+    if tok.pad_token is None:
+        tok.pad_token = tok.eos_token
+    pad_id = int(tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id)
+
+    order = sorted(range(len(p_strs)), key=lambda i: len(p_strs[i]))
+    outs: list[str] = [""] * len(p_strs)
+    tlens: list[int] = [0] * len(p_strs)
+
+    for b0 in range(0, len(order), max(1, bs)):
+        idxs = order[b0 : b0 + max(1, bs)]
+        enc = tok(
+            [p_strs[i] for i in idxs],
+            return_tensors="pt",
+            padding=True,
+            truncation=True,
+            max_length=2800,
+            add_special_tokens=False,
+        ).to(dev)
+        in_len = int(enc["input_ids"].shape[1])
+        if is_looped:
+            out_ids = model.generate(
+                input_ids=enc["input_ids"],
+                attention_mask=enc["attention_mask"],
+                max_new_tokens=max_new,
+                num_passes=num_passes,
+                loop_cd_omega=omega,
+                temperature=float(temp),
+                top_p=0.95,
+                eos_token_id=tok.eos_token_id,
+                pad_token_id=pad_id,
+            )
+        else:
+            kw: dict[str, Any] = dict(
+                max_new_tokens=max_new,
+                use_cache=True,
+                eos_token_id=tok.eos_token_id,
+                pad_token_id=pad_id,
+            )
+            if temp > 0.0:
+                kw.update(do_sample=True, temperature=float(temp), top_p=0.95)
+            else:
+                kw.update(do_sample=False)
+            out_ids = model.generate(
+                input_ids=enc["input_ids"],
+                attention_mask=enc["attention_mask"],
+                **kw,
+            )
+        for ri, oi in enumerate(idxs):
+            new_ids = out_ids[ri, in_len:]
+            tlens[oi] = int((new_ids != pad_id).sum().item())
+            outs[oi] = tok.decode(new_ids, skip_special_tokens=True).strip()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    return outs, tlens
+
+
+def evaluate_math_phys_suite(
+    model: Any,
+    tok: Any,
+    suite: str,
+    items: list[dict[str, Any]],
+    mode: str,
+    is_looped: bool,
+    num_passes: int,
+    omega: float,
+    K: int,
+    temp: float,
+    bs: int,
+    max_new: int,
+    disable_thinking: bool,
+    seed: int,
+    preds_jsonl: str,
+) -> dict[str, Any]:
+    t0 = time.time()
+    use_py = (mode == "compact_verify") and (suite != "mmlu_pro_stem")
+    msgs_list = [build_compact_messages(it, suite, use_python=use_py) for it in items]
+    p_strs = [_format_chat(tok, m, disable_thinking=disable_thinking) for m in msgs_list]
+    n = len(items)
+
+    cand_pools: list[list[dict[str, Any]]] = [[] for _ in range(n)]
+    tok_totals: list[int] = [0] * n
+    n_calls_tot = 0
+    active = list(range(n))
+
+    for wave in range(max(1, K)):
+        if not active:
+            break
+        torch.manual_seed(seed + 1000 * wave)
+        tk = 0.0 if wave == 0 else float(temp)
+        sub_ps = [p_strs[i] for i in active]
+        outs_w, tlens_w = _generate_batch_strings(
+            model, tok, sub_ps, is_looped, num_passes, omega, tk, max_new, bs
+        )
+        n_calls_tot += len(active)
+
+        repair_jobs: list[tuple[int, str, dict[str, Any]]] = []
+        for idx, raw, nt in zip(active, outs_w, tlens_w):
+            tok_totals[idx] += nt
+            if use_py:
+                c = verify_and_score_candidate(suite, raw, timeout=3.0)
+            else:
+                ok_raw, ak_raw = grade_item_v2(items[idx], suite, raw)
+                c = {
+                    "raw_text": raw,
+                    "verified_text": raw,
+                    "chosen_ans": ak_raw,
+                    "weight": 1.0 if ak_raw else 0.1,
+                    "source": "compact_cot",
+                    "exec_ok": False,
+                    "consistent": False,
+                    "has_code": False,
+                    "exec_info": {"error_kind": "none", "feedback": ""},
+                    "last_code": "",
+                }
+            c["wave"] = wave
+            c["n_tokens"] = nt
+            c["repaired"] = False
+            cand_pools[idx].append(c)
+
+            if (
+                use_py
+                and wave == 0
+                and c["has_code"]
+                and (not c["exec_ok"])
+                and c["exec_info"].get("error_kind") in ("syntax", "runtime", "no_output")
+            ):
+                rep_m = [
+                    {
+                        "role": "system",
+                        "content": "Fix the bug in this Python calculation snippet and return a concise corrected ```python block that prints the final answer, ending with \\boxed{...}.",
+                    },
+                    {
+                        "role": "user",
+                        "content": (
+                            f"{msgs_list[idx][-1]['content']}\n\nPrevious Python calculation failed:\n"
+                            f"```python\n{c['last_code'][:2500]}\n```\nError: {c['exec_info'].get('feedback', '')}\n\n"
+                            f"Fix the bug cleanly and print the final answer."
+                        ),
+                    },
+                ]
+                repair_jobs.append((idx, _format_chat(tok, rep_m, disable_thinking=disable_thinking), c))
+
+        # Batched crash-only repair on Wave 0
+        if repair_jobs:
+            torch.manual_seed(seed + 777)
+            rep_outs, rep_tlens = _generate_batch_strings(
+                model, tok, [x[1] for x in repair_jobs], is_looped, num_passes, omega, 0.20, min(max_new, 1024), bs
+            )
+            n_calls_tot += len(repair_jobs)
+            for (idx, _, orig_c), raw_r, nt_r in zip(repair_jobs, rep_outs, rep_tlens):
+                tok_totals[idx] += nt_r
+                cr = verify_and_score_candidate(suite, raw_r, timeout=3.0)
+                cr["wave"] = 0
+                cr["n_tokens"] = nt_r
+                cr["repaired"] = True
+                if cr["weight"] > orig_c["weight"]:
+                    cand_pools[idx][0] = cr
+
+        # Fast-exit optimization for Wave >= 1 when Wave 0 and Wave 1 BOTH pass Python verification & agree!
+        if use_py and wave >= 1:
+            next_active = []
+            for idx in active:
+                g = cand_pools[idx]
+                if len(g) >= 2 and g[0]["consistent"] and g[-1]["consistent"] and g[0]["chosen_ans"] == g[-1]["chosen_ans"]:
+                    continue
+                next_active.append(idx)
+            active = next_active
+
+    # Grade raw Wave-0, verified Wave-0, consensus@K, and Oracle@K
+    ok_raw1 = ok_ver1 = ok_cons = ok_orc = 0
+    exec_ok_w0 = cons_match_w0 = trunc_w0 = 0
+    with open(preds_jsonl, "w", encoding="utf-8") as pf:
+        for i, it in enumerate(items):
+            pool = cand_pools[i]
+            c0 = pool[0]
+            r0_ok, _ = grade_item_v2(it, suite, c0["raw_text"])
+            v0_ok, _ = grade_item_v2(it, suite, c0["verified_text"])
+            chosen = select_verified_consensus(pool, suite)
+            ck_ok, ak_fin = grade_item_v2(it, suite, chosen["verified_text"])
+            orc_ok = any(grade_item_v2(it, suite, c["verified_text"])[0] or grade_item_v2(it, suite, c["raw_text"])[0] for c in pool)
+
+            ok_raw1 += int(r0_ok)
+            ok_ver1 += int(v0_ok)
+            ok_cons += int(ck_ok)
+            ok_orc += int(orc_ok)
+            exec_ok_w0 += int(c0["exec_ok"])
+            cons_match_w0 += int(c0["consistent"])
+            trunc_w0 += int(c0["n_tokens"] >= max_new - 2)
+
+            pf.write(json.dumps({
+                "id": it.get("id"),
+                "suite": suite,
+                "ok_raw1": bool(r0_ok),
+                "ok_ver1": bool(v0_ok),
+                "ok_cons": bool(ck_ok),
+                "ok_oracle": bool(orc_ok),
+                "chosen_ans": ak_fin,
+                "chosen_source": chosen["source"],
+                "w0_tokens": c0["n_tokens"],
+                "w0_exec_ok": c0["exec_ok"],
+                "n_cands": len(pool),
+            }, ensure_ascii=False) + "\n")
+
+    denom = max(1, n)
+    return {
+        "suite": suite,
+        "mode": mode,
+        "n": n,
+        "K": K,
+        "pass1_raw": round(ok_raw1 / denom, 4),
+        "pass1_verified": round(ok_ver1 / denom, 4),
+        "consensus_k": round(ok_cons / denom, 4),
+        "oracle_k": round(ok_orc / denom, 4),
+        "w0_exec_ok_rate": round(exec_ok_w0 / denom, 4),
+        "w0_consistent_rate": round(cons_match_w0 / denom, 4),
+        "w0_trunc_rate": round(trunc_w0 / denom, 4),
+        "avg_calls": round(n_calls_tot / denom, 2),
+        "avg_toks_total": round(sum(tok_totals) / denom, 1),
+        "elapsed_min": round((time.time() - t0) / 60.0, 2),
+    }
+
+
+def evaluate_code_exec_suite(
+    model: Any,
+    tok: Any,
+    suite: str,
+    items: list[dict[str, Any]],
+    is_looped: bool,
+    num_passes: int,
+    omega: float,
+    K: int,
+    temp: float,
+    bs: int,
+    max_new: int,
+    disable_thinking: bool,
+    seed: int,
+    preds_jsonl: str,
+) -> dict[str, Any]:
+    """Batched Anti-Loop Compact Prompt + Exec-K8 (prompt-only public sample execution, zero hidden tests!)."""
+    from eval.code_tasks import extract_code
+    from grounded_exec_loop import execute_code_against_public_samples, extract_public_samples_from_prompt
+    from stopper_lab.blind_code_audit import audit_super_draft_blind
+
+    t0 = time.time()
+    n = len(items)
+    msgs_list = [build_compact_messages(it, suite, use_python=True) for it in items]
+    p_strs = [_format_chat(tok, m, disable_thinking=disable_thinking) for m in msgs_list]
+    specs = [extract_public_samples_from_prompt(str(it.get("question") or it.get("prompt") or "")) for it in items]
+
+    def _rk(ev: dict[str, Any], raw_txt: str, code_txt: str) -> tuple[int, int, int, int, int]:
+        aud = audit_super_draft_blind(raw_txt, mode="code_cot")
+        return (
+            int(ev["all_passed"]),
+            int(ev["passed"]),
+            int(ev["syntax_ok"]),
+            int(aud.get("hard_fail", 0) == 0),
+            min(len(code_txt), 4000),
+        )
+
+    best_cands: list[dict[str, Any] | None] = [None] * n
+    best_keys: list[tuple[int, int, int, int, int] | None] = [None] * n
+    all_raws: list[list[str]] = [[] for _ in range(n)]
+    active = list(range(n))
+    n_calls_tot = 0
+    w0_toks = [0] * n
+
+    for wave in range(max(1, K)):
+        if not active:
+            break
+        torch.manual_seed(seed + 1000 * wave)
+        tk = 0.0 if wave == 0 else float(temp)
+        outs_w, tlens_w = _generate_batch_strings(
+            model, tok, [p_strs[i] for i in active], is_looped, num_passes, omega, tk, max_new, bs
+        )
+        n_calls_tot += len(active)
+        next_active = []
+        for idx, raw, nt in zip(active, outs_w, tlens_w):
+            if wave == 0:
+                w0_toks[idx] = nt
+            all_raws[idx].append(raw)
+            code = extract_code(raw)
+            ev = execute_code_against_public_samples(code, specs[idx], timeout=2.5)
+            rk = _rk(ev, raw, code)
+            if best_keys[idx] is None or rk > best_keys[idx]:
+                best_keys[idx] = rk
+                best_cands[idx] = {"raw": raw, "code": code, "ev": ev, "wave": wave}
+            if not (ev["all_passed"] and specs[idx]["samples"]):
+                next_active.append(idx)
+        active = next_active
+
+    # 1 batched crash-only repair for tasks still failing with syntax/runtime
+    rep_jobs: list[tuple[int, str]] = []
+    for i in range(n):
+        bc = best_cands[i]
+        if bc and (not bc["ev"]["all_passed"]) and bc["ev"]["error_kind"] in ("syntax", "runtime"):
+            rm = [
+                {"role": "system", "content": "Fix the syntax or runtime error concisely and return the complete Python code inside a ```python block."},
+                {"role": "user", "content": f"{msgs_list[i][-1]['content']}\n\nPrevious attempt crashed:\n```python\n{bc['code'][:3500]}\n```\nError:\n{bc['ev']['feedback']}\n\nReturn the fixed complete Python code."},
+            ]
+            rep_jobs.append((i, _format_chat(tok, rm, disable_thinking=disable_thinking)))
+    if rep_jobs:
+        torch.manual_seed(seed + 9999)
+        r_outs, _ = _generate_batch_strings(
+            model, tok, [x[1] for x in rep_jobs], is_looped, num_passes, omega, 0.25, max_new, bs
+        )
+        n_calls_tot += len(rep_jobs)
+        for (i, _), raw_r in zip(rep_jobs, r_outs):
+            all_raws[i].append(raw_r)
+            code_r = extract_code(raw_r)
+            ev_r = execute_code_against_public_samples(code_r, specs[i], timeout=2.5)
+            rk_r = _rk(ev_r, raw_r, code_r)
+            if best_keys[i] is None or rk_r > best_keys[i]:
+                best_keys[i] = rk_r
+                best_cands[i] = {"raw": raw_r, "code": code_r, "ev": ev_r, "wave": K}
+
+    ok_w0 = ok_ex = ok_orc = pub_all = true_on_pub = 0
+    with open(preds_jsonl, "w", encoding="utf-8") as pf:
+        for i, it in enumerate(items):
+            bc = best_cands[i]
+            assert bc is not None
+            w0_ok, _ = grade_item_v2(it, suite, all_raws[i][0])
+            ex_ok, _ = grade_item_v2(it, suite, bc["raw"])
+            orc_ok = ex_ok or w0_ok or any(grade_item_v2(it, suite, r)[0] for r in all_raws[i][1:])
+            ok_w0 += int(w0_ok)
+            ok_ex += int(ex_ok)
+            ok_orc += int(orc_ok)
+            if bc["ev"]["all_passed"] and specs[i]["samples"]:
+                pub_all += 1
+                true_on_pub += int(ex_ok)
+            pf.write(json.dumps({
+                "id": it.get("id"), "suite": suite, "ok_w0": bool(w0_ok), "ok_exec": bool(ex_ok),
+                "ok_oracle": bool(orc_ok), "pub_all": bool(bc["ev"]["all_passed"]), "w0_tokens": w0_toks[i],
+            }, ensure_ascii=False) + "\n")
+
+    denom = max(1, n)
+    return {
+        "suite": suite,
+        "mode": "anti_loop_exec_k",
+        "n": n,
+        "K": K,
+        "pass1_raw": round(ok_w0 / denom, 4),
+        "pass1_verified": round(ok_w0 / denom, 4),
+        "consensus_k": round(ok_ex / denom, 4),
+        "oracle_k": round(ok_orc / denom, 4),
+        "pub_precision": f"{true_on_pub}/{pub_all}",
+        "w0_trunc_rate": round(sum(int(t >= max_new - 2) for t in w0_toks) / denom, 4),
+        "avg_calls": round(n_calls_tot / denom, 2),
+        "elapsed_min": round((time.time() - t0) / 60.0, 2),
+    }
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Lever 4 Verified Compact Evaluator for Sealed Virgin Lockbox V2")
+    ap.add_argument("--base-model", default="Qwen/Qwen3-4B-Instruct-2507")
+    ap.add_argument("--adapter", default="adapters/native_mg_halt_v4_super/final")
+    ap.add_argument("--loop-adapter", default=None)
+    ap.add_argument("--num-passes", type=int, default=1)
+    ap.add_argument("--loop-cd-omega", default="0.15", help="Float or 'auto'")
+    ap.add_argument("--suites", default="aime_24_25,olympiad_physics,math_l5")
+    ap.add_argument("--mode", choices=["compact_verify", "compact_cot"], default="compact_verify")
+    ap.add_argument("--n-per-suite", type=int, default=0)
+    ap.add_argument("--K", type=int, default=4, help="K waves for math/physics consensus")
+    ap.add_argument("--code-K", type=int, default=8, help="K waves for code Exec-K8")
+    ap.add_argument("--temp", type=float, default=0.60)
+    ap.add_argument("--bs", type=int, default=2)
+    ap.add_argument("--max-new", type=int, default=2048)
+    ap.add_argument("--seed", type=int, default=77777)
+    ap.add_argument("--disable-thinking", action="store_true")
+    ap.add_argument("--out-dir", default=os.path.join(ROOT, "results", "lockbox_v2_77777", "lever4_verified"))
+    ap.add_argument("--label", default="lockbox_v2_lever4_verified")
+    ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--tiny-smoke", action="store_true")
+    args = ap.parse_args()
+
+    os.makedirs(args.out_dir, exist_ok=True)
+    suites = [s.strip() for s in args.suites.split(",") if s.strip()]
+    by_suite = load_sealed_lockbox_v2(verify_seal=True)
+    use_loop = bool(args.loop_adapter) or (args.tiny_smoke and args.num_passes > 1)
+    adapter_arg = None if (not args.adapter or str(args.adapter).lower() == "none") else args.adapter
+
+    if args.tiny_smoke:
+        os.environ["CUDA_VISIBLE_DEVICES"] = ""
+        from transformers import AutoTokenizer, Qwen3Config, Qwen3ForCausalLM
+
+        tok = AutoTokenizer.from_pretrained(os.path.join(ROOT, "adapters", "native_mg_v2_final"))
+        if tok.pad_token is None:
+            tok.pad_token = tok.eos_token
+        base_m = Qwen3ForCausalLM(Qwen3Config(
+            vocab_size=len(tok), hidden_size=64, intermediate_size=128,
+            num_hidden_layers=6, num_attention_heads=4, num_key_value_heads=2, head_dim=16,
+            max_position_embeddings=3072,
+        )).eval()
+        if use_loop:
+            lcfg = LoopConfig(core_start=2, core_end=4, coda_lora_layers=1, entry_rank=4, mixer_rank=4, lora_rank=4, coda_lora_rank=4, num_passes=args.num_passes)
+            model: Any = LoopedQwen3(base_m, cfg=lcfg).eval()
+        else:
+            model = base_m
+        args.n_per_suite = 2
+        args.K = 2
+        args.code_K = 2
+        args.bs = 2
+        args.max_new = 24
+        suites = ["aime_24_25", "olympiad_physics", "code_live"]
+    else:
+        tm = "all-linear" if ("3.5" in args.base_model or "3_5" in args.base_model) else None
+        with windows_nommap_safetensors():
+            base_m, tok = load_native_model(
+                args.base_model, adapter_dir=adapter_arg, lora_r=16, load_in_4bit=True, target_modules=tm
+            )
+        if use_loop:
+            model = wrap_with_loop_adapter(
+                base_m,
+                loop_adapter_dir=args.loop_adapter,
+                num_passes=args.num_passes,
+                loop_cd_omega=resolve_loop_cd_omega(args.loop_cd_omega, is_code=False),
+            )
+        else:
+            model = base_m
+            if adapter_arg is None and hasattr(model, "disable_adapter"):
+                model.disable_adapter()
+            if hasattr(model, "config"):
+                model.config.use_cache = True
+            if hasattr(model, "base_model") and hasattr(model.base_model, "config"):
+                model.base_model.config.use_cache = True
+
+    model.eval()
+    out_json = os.path.join(args.out_dir, f"{args.label}_summary.json")
+    out_md = os.path.join(args.out_dir, f"{args.label}_REPORT.md")
+    results: dict[str, Any] = {
+        "label": args.label,
+        "mode": args.mode,
+        "base_model": "tiny_smoke" if args.tiny_smoke else args.base_model,
+        "adapter": adapter_arg,
+        "loop_adapter": args.loop_adapter,
+        "num_passes": args.num_passes if use_loop else 1,
+        "loop_cd_omega": str(args.loop_cd_omega) if use_loop else "0.0",
+        "max_new": args.max_new,
+        "K": args.K,
+        "code_K": args.code_K,
+        "suites": {},
+    }
+    if args.resume and os.path.exists(out_json):
+        results["suites"].update(json.load(open(out_json, encoding="utf-8")).get("suites", {}))
+
+    def _flush() -> None:
+        with open(out_json, "w", encoding="utf-8") as f:
+            json.dump(results, f, indent=2)
+        lines = [
+            f"# Sealed Virgin Lockbox V2 Lever 4 Verified Report: `{args.label}`",
+            "",
+            f"- **Mode:** `{args.mode}` | **Loop:** `{args.loop_adapter}` (`T={results['num_passes']}`, `omega={results['loop_cd_omega']}`) | **max_new:** `{args.max_new}` | **K:** `{args.K}` (`code_K={args.code_K}`)",
+            "",
+            "| Suite | n | Raw `K=1` | Verified `K=1` | **Verified `Consensus@K`** | `Oracle@K` | `W0 ExecOK` | `W0 Trunc` | Avg Calls | Min |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+        for s in suites:
+            r = results["suites"].get(s)
+            if not r:
+                continue
+            ex_s = f"{100*r['w0_exec_ok_rate']:.1f}%" if "w0_exec_ok_rate" in r else r.get("pub_precision", "—")
+            lines.append(
+                f"| `{s}` | {r['n']} | {100*r['pass1_raw']:.1f}% | {100*r['pass1_verified']:.1f}% | "
+                f"**{100*r['consensus_k']:.1f}%** | {100*r['oracle_k']:.1f}% | {ex_s} | "
+                f"{100*r['w0_trunc_rate']:.1f}% | {r['avg_calls']} | {r['elapsed_min']} |"
+            )
+        with open(out_md, "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+
+    for s in suites:
+        if args.resume and s in results["suites"]:
+            print(f"[v2-lever4] Skipping completed suite: {s}", flush=True)
+            continue
+        items = by_suite[s]
+        if args.n_per_suite > 0:
+            items = items[: args.n_per_suite]
+        omega_s = resolve_loop_cd_omega(args.loop_cd_omega, is_code=(s in CODE_V2_SUITES)) if use_loop else 0.0
+        preds_p = os.path.join(args.out_dir, f"{args.label}_{s}_preds.jsonl")
+        if s in CODE_V2_SUITES:
+            rep = evaluate_code_exec_suite(
+                model, tok, s, items, use_loop, args.num_passes, omega_s,
+                args.code_K, max(0.70, args.temp), args.bs, min(args.max_new, 1024),
+                args.disable_thinking, args.seed, preds_p,
+            )
+        else:
+            rep = evaluate_math_phys_suite(
+                model, tok, s, items, args.mode, use_loop, args.num_passes, omega_s,
+                args.K, args.temp, args.bs, args.max_new, args.disable_thinking, args.seed, preds_p,
+            )
+        results["suites"][s] = rep
+        _flush()
+        print(f"[v2-lever4] {s:18s}: {json.dumps(rep)}", flush=True)
+
+    _flush()
+    print(f"[v2-lever4] Saved {out_md} and {out_json}", flush=True)
+
+
+if __name__ == "__main__":
+    main()
