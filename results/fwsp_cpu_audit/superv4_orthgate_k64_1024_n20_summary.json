@@ -1,0 +1,66 @@
+{
+  "label": "superv4_orthgate_k64_1024_n20",
+  "lockbox_version": "v2_77777",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "adapter": "adapters/superv4_orthgate_k64_l24_35",
+  "loop_adapter": null,
+  "num_passes": 1,
+  "loop_cd_omega": "0.0",
+  "max_new": 1024,
+  "suites": {
+    "mmlu_pro_stem": {
+      "suite": "mmlu_pro_stem",
+      "n": 20,
+      "ok": 8,
+      "pass1": 0.4,
+      "avg_toks": 332.6,
+      "trunc_rate": 0.1,
+      "omega": 0.0,
+      "elapsed_min": 8.02,
+      "by_subfamily": {
+        "chemistry": {
+          "n": 3,
+          "ok": 3,
+          "pass1": 1.0
+        },
+        "computer science": {
+          "n": 7,
+          "ok": 3,
+          "pass1": 0.4286
+        },
+        "engineering": {
+          "n": 6,
+          "ok": 1,
+          "pass1": 0.1667
+        },
+        "math": {
+          "n": 3,
+          "ok": 1,
+          "pass1": 0.3333
+        },
+        "physics": {
+          "n": 1,
+          "ok": 0,
+          "pass1": 0.0
+        }
+      }
+    },
+    "math_l5": {
+      "suite": "math_l5",
+      "n": 20,
+      "ok": 10,
+      "pass1": 0.5,
+      "avg_toks": 667.6,
+      "trunc_rate": 0.3,
+      "omega": 0.0,
+      "elapsed_min": 10.42,
+      "by_subfamily": {
+        "math_l5": {
+          "n": 20,
+          "ok": 10,
+          "pass1": 0.5
+        }
+      }
+    }
+  }
+}
