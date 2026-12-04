@@ -485,7 +485,14 @@ def evaluate_epoch_cas_suite(
                 )
                 n_calls_tot += int(res["epochs_used"])
                 tok_totals[idx] += int(res["n_tokens"])
-                _, ak = grade_item_v2(items[idx], suite, res["text"])
+                ok_i, ak = grade_item_v2(items[idx], suite, res["text"])
+                print(
+                    f"  [epoch-cas] {suite} w{wave} {idx+1:2d}/{n} id={items[idx].get('id')} "
+                    f"ok={int(ok_i)} ep={res['epochs_used']}/{max_epochs}({res['halt_reason']}) "
+                    f"cas={res['cas_ok']}/{res['cas_calls']} thr={res['thrash_resets']} "
+                    f"toks={res['n_tokens']} peak_kv={res['peak_epoch_tokens']} ({res['elapsed_s']:.0f}s)",
+                    flush=True,
+                )
                 w = (2.5 if res["cas_ok"] > 0 else 1.0) if ak else 0.1
                 cand_pools[idx].append({
                     "raw_text": res["text"],
