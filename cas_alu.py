@@ -64,9 +64,11 @@ _SAFE_FUNC_NAMES = frozenset({
     "Symbol", "symbols", "Rational", "Integer", "Float", "Eq", "Ne", "Lt", "Le", "Gt", "Ge",
     "simplify", "nsimplify", "expand", "factor", "collect", "cancel", "apart", "together",
     "radsimp", "trigsimp", "powsimp", "ratsimp", "combsimp", "gammasimp",
-    "solve", "linsolve", "nonlinsolve", "roots", "real_roots", "nroots", "Poly",
+    "solve", "linsolve", "nonlinsolve", "nsolve", "solveset", "roots", "real_roots", "nroots", "Poly",
+    "resultant", "discriminant", "cyclotomic_poly", "div", "groebner", "Interval", "S",
     "diff", "integrate", "limit", "series", "summation", "product", "Sum", "Product",
     "Matrix", "det", "eye", "zeros", "ones", "diag",
+    "euler", "bernoulli", "harmonic",
     # Elementary & special functions
     "sqrt", "cbrt", "root", "exp", "log", "ln", "log10", "log2",
     "sin", "cos", "tan", "cot", "sec", "csc", "asin", "acos", "atan", "atan2",
@@ -114,17 +116,68 @@ _BACKTRACK_RE = re.compile(
 )
 
 
+_SAFE_IMPORT_STMT_RE = re.compile(
+    r"^(?:from\s+(?:sympy(?:\.[A-Za-z0-9_.]+)?|math|fractions|itertools)\s+import\s+[A-Za-z0-9_,\s*]+|"
+    r"import\s+(?:sympy|math|fractions)(?:\s+as\s+[A-Za-z_][A-Za-z0-9_]*)?)$"
+)
+_FUNC_DEF_SHORTHAND_RE = re.compile(
+    r"^([A-Za-z_][A-Za-z0-9_]*)\s*\(\s*([A-Za-z_][A-Za-z0-9_]*(?:\s*,\s*[A-Za-z_][A-Za-z0-9_]*)*)\s*\)\s*=\s*(?!=)(.+)$"
+)
+_IMPLICIT_NUM_IDENT_RE = re.compile(r"(?<![A-Za-z0-9_.])(\d+(?:\.\d+)?)([A-Za-z_][A-Za-z0-9_]*)")
+_IMPLICIT_NUM_PAREN_RE = re.compile(r"(?<![A-Za-z0-9_.])(\d+(?:\.\d+)?)\s*\(")
+
+
+def _insert_implicit_mul(src: str) -> str:
+    """Convert `5x` -> `5*x`, `3V` -> `3*V`, `2(x+1)` -> `2*(x+1)` while preserving `1.38e-23` / `1e5` / `0x...`."""
+    def _rep_ident(m: re.Match[str]) -> str:
+        num, ident = m.group(1), m.group(2)
+        end = m.end()
+        # Preserve scientific notation like `1.38e-23`, `1e+5`, `2e3`, and hex/bin/oct `0x10`
+        if num == "0" and ident[0] in ("x", "X", "b", "B", "o", "O"):
+            return m.group(0)
+        if ident in ("e", "E") and end < len(src) and src[end] in ("+", "-"):
+            return m.group(0)
+        if re.fullmatch(r"[eE]\d+", ident):
+            return m.group(0)
+        return f"{num}*{ident}"
+
+    out = _IMPLICIT_NUM_IDENT_RE.sub(_rep_ident, src)
+    out = _IMPLICIT_NUM_PAREN_RE.sub(r"\1*(", out)
+    return out
+
+
 def _preprocess_math_expr(expr: str) -> str:
-    """Normalize common math syntax (`^` -> `**`, Unicode ops, implicit `2x` left explicit) safely."""
+    """Normalize common math syntax (`^`, Unicode ops, implicit `5x`, `f(x) = ...`, harmless sympy imports)."""
     s = expr.strip()
     for u, a in _UNICODE_SUBS:
         s = s.replace(u, a)
-    # Replace caret `^` with `**` (standard math power; bitwise XOR is available via `a ^ b` only if not math,
-    # in CAS notation `^` is universally exponentiation).
     s = s.replace("^", "**")
-    # Replace bare `=` inside `solve(lhs = rhs, ...)`? Leave `Eq(lhs, rhs)` or `lhs - (rhs)` intact;
-    # only strip trailing semicolons.
-    return s.rstrip(";").strip()
+
+    raw_stmts = _split_top_level_semicolons(s)
+    defined_fns: dict[str, str] = {}  # fn_name -> arg_sig (stripped)
+    cleaned: list[str] = []
+    for st in raw_stmts:
+        if _SAFE_IMPORT_STMT_RE.match(st):
+            continue
+        m_fn = _FUNC_DEF_SHORTHAND_RE.match(st)
+        if m_fn and m_fn.group(1) not in _SAFE_FUNC_NAMES:
+            fn_name = m_fn.group(1)
+            fn_args = re.sub(r"\s+", "", m_fn.group(2))
+            rhs = m_fn.group(3).strip()
+            defined_fns[fn_name] = fn_args
+            st = f"{fn_name} = {rhs}"
+        else:
+            # Replace `f(x)` calls matching a shorthand `f(x) = ...` definition in this line -> `f`
+            for fn_name, fn_args in defined_fns.items():
+                st = re.sub(
+                    rf"\b{re.escape(fn_name)}\s*\(\s*{re.escape(fn_args)}\s*\)",
+                    fn_name,
+                    st,
+                )
+        st = _insert_implicit_mul(st)
+        cleaned.append(st)
+
+    return "; ".join(cleaned).strip()
 
 
 def _split_top_level_semicolons(src: str) -> list[str]:
@@ -316,10 +369,22 @@ def _build_sympy_namespace() -> dict[str, Any]:
         "solve": sp.solve,
         "linsolve": sp.linsolve,
         "nonlinsolve": sp.nonlinsolve,
+        "nsolve": sp.nsolve,
+        "solveset": sp.solveset,
         "roots": sp.roots,
         "real_roots": sp.real_roots,
         "nroots": sp.nroots,
         "Poly": sp.Poly,
+        "resultant": sp.resultant,
+        "discriminant": sp.discriminant,
+        "cyclotomic_poly": sp.cyclotomic_poly,
+        "div": sp.div,
+        "groebner": sp.groebner,
+        "Interval": sp.Interval,
+        "S": sp.S,
+        "euler": sp.euler,
+        "bernoulli": sp.bernoulli,
+        "harmonic": sp.harmonic,
         "diff": sp.diff,
         "integrate": sp.integrate,
         "limit": sp.limit,
@@ -516,14 +581,20 @@ def format_cas_result(val: Any) -> str:
     if isinstance(val, float):
         if not math.isfinite(val):
             return str(val)
-        if abs(val - round(val)) < 1e-11 * max(1.0, abs(val)):
+        if val == 0.0:
+            return "0"
+        if abs(val) >= 0.5 and abs(val - round(val)) < 1e-11 * abs(val):
             return str(int(round(val)))
         return f"{val:.10g}"
     if isinstance(val, sp.Float):
         fv = float(val)
-        if math.isfinite(fv) and abs(fv - round(fv)) < 1e-11 * max(1.0, abs(fv)):
+        if not math.isfinite(fv):
+            return str(val)
+        if fv == 0.0:
+            return "0"
+        if abs(fv) >= 0.5 and abs(fv - round(fv)) < 1e-11 * abs(fv):
             return str(int(round(fv)))
-        return f"{fv:.10g}" if math.isfinite(fv) else str(val)
+        return f"{fv:.10g}"
     if isinstance(val, sp.Integer):
         s = str(int(val))
         return s if len(s) <= MAX_RESULT_CHARS else (s[:MAX_RESULT_CHARS] + "...")
@@ -590,7 +661,9 @@ class CasSession:
                         raise ValueError(f"forbidden var {lhs_name}")
                     exec(compile(rewritten, "<cas>", "exec"), ns, ns)
                     last_val = ns[lhs_name]
-                    self.env[lhs_name] = last_val
+                    # Never let a variable assignment permanently shadow a callable CAS builtin (`prod`, `sum`, `solve`, ...)
+                    if not (lhs_name in self._builtins and callable(self._builtins[lhs_name])):
+                        self.env[lhs_name] = last_val
                     if lhs_name in temp_symbols:
                         temp_symbols.remove(lhs_name)
                 else:

@@ -80,7 +80,26 @@ def test_real_olympiad_and_stem_cas_session() -> None:
     r17 = s.eval_line("comb(12, 5)")
     assert r17["ok"] and r17["result"] == "792", r17
 
-    print("[PASS] test_real_olympiad_and_stem_cas_session (17/17 exact AIME/MMLU/CAS checks)")
+    # 8. Real live-trace fixes from aime24-79 / aime25-23 / aime24-65:
+    # (a) `resultant` + `f(x)=` shorthand + harmless `from sympy import resultant`
+    r18 = s.eval_line("f(x) = x**2 - 2*x + 2; g(x) = x**13 - 1; resultant(f, g, x)")
+    assert r18["ok"] and r18["result"] == "8321", r18
+    r19 = s.eval_line("from sympy import resultant; resultant(x**2 - 2*x + 2, x**13 - 1, x) % 1000")
+    assert r19["ok"] and r19["result"] == "321", r19
+    # (b) Implicit multiplication (`5x`, `3V`, `2(x+1)`) while preserving scientific notation (`1.38e-23`)
+    r20 = s.eval_line("solve(cos(5x) == 0, x)")
+    assert r20["ok"] and "pi/10" in r20["result"], r20
+    r21 = s.eval_line("V = 12; A = 9; r = 3V / A")
+    assert r21["ok"] and r21["result"] == "4", r21
+    r22 = s.eval_line("1.38e-23 * 290 * 22000")
+    assert r22["ok"] and "8.8044e-17" in r22["result"], r22
+    # (c) Callable-builtin shadowing guard (`prod = 1` MUST NOT break future `prod(...)`!)
+    r23a = s.eval_line("prod = 99")
+    assert r23a["ok"] and r23a["result"] == "99", r23a
+    r23b = s.eval_line("prod(k for k in range(1, 6))")
+    assert r23b["ok"] and r23b["result"] == "120", r23b
+
+    print("[PASS] test_real_olympiad_and_stem_cas_session (24/24 exact AIME/MMLU/CAS checks)")
 
 
 def test_ast_security_and_worker_timeout_recovery() -> None:
