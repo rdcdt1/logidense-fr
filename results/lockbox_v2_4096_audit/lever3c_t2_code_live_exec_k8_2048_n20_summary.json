@@ -1,0 +1,28 @@
+{
+  "label": "lever3c_t2_code_live_exec_k8_2048_n20",
+  "mode": "compact_verify",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "adapter": "adapters/native_mg_halt_v4_super/final",
+  "loop_adapter": "adapters/looped_qwen3_v3_rlvr_v7/final",
+  "num_passes": 2,
+  "loop_cd_omega": "0.0",
+  "max_new": 2048,
+  "K": 4,
+  "code_K": 8,
+  "suites": {
+    "code_live": {
+      "suite": "code_live",
+      "mode": "anti_loop_exec_k",
+      "n": 20,
+      "K": 8,
+      "pass1_raw": 0.3,
+      "pass1_verified": 0.3,
+      "consensus_k": 0.4,
+      "oracle_k": 0.4,
+      "pub_precision": "8/11",
+      "w0_trunc_rate": 0.1,
+      "avg_calls": 4.9,
+      "elapsed_min": 81.38
+    }
+  }
+}
