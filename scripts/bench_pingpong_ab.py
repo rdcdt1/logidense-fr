@@ -30,7 +30,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from looped_qwen3 import LoopConfig, LoopedQwen3, load_raw_4bit_base
+from looped_qwen3 import LoopConfig, LoopedQwen3, PassGatedLoRALinear, load_raw_4bit_base
 from pingpong_looped_qwen3 import PingPongConfig, PingPongLoopedQwen3
 
 
@@ -418,19 +418,25 @@ def main() -> None:
         lr_gates=args.lr_gates, lr_lora=args.lr_lora, num_passes=args.num_passes,
         seed=args.seed, save_dir=save_dir,
     )
-    del model_a, base_a
+    # Strip PassGatedLoRALinear wrappers to restore the 100% frozen base cleanly (avoids 2nd mmap load!)
+    for layer in base_a.model.layers:
+        for parent in (layer.self_attn, layer.mlp):
+            for nm in ("q_proj", "k_proj", "v_proj", "o_proj", "up_proj", "down_proj"):
+                mod = getattr(parent, nm, None)
+                if isinstance(mod, PassGatedLoRALinear):
+                    setattr(parent, nm, mod.base)
+    del model_a
     gc.collect()
     torch.cuda.empty_cache()
 
-    base_b, _ = load_raw_4bit_base(args.base_model)
-    model_b = PingPongLoopedQwen3(base_b, pp_cfg)
+    model_b = PingPongLoopedQwen3(base_a, pp_cfg)
     res_b = run_arm(
         "pingpong_FRF", model_b, train_items, val_items, dev,
         steps=args.steps, grad_accum=args.grad_accum, beta_kl=args.beta_kl,
         lr_gates=args.lr_gates, lr_lora=args.lr_lora, num_passes=args.num_passes,
         seed=args.seed, save_dir=save_dir,
     )
-    del model_b, base_b
+    del model_b, base_a
     gc.collect()
     torch.cuda.empty_cache()
 
