@@ -27,7 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from looped_qwen3 import LoopConfig, LoopedDynamicCache, LoopedQwen3
+from looped_qwen3 import LoopConfig, LoopedDynamicCache, LoopedQwen3, LoopedStaticCache
 
 
 def _make_mini_qwen3(seed: int = 42) -> Qwen3ForCausalLM:
@@ -250,6 +250,81 @@ def test_topk_kl_exact_zero_at_identity() -> None:
     print(f"[PASS] test_topk_kl_exact_zero_at_identity (same={kl_same:.2e}, diff={kl_diff:.4f})")
 
 
+def test_static_cache_left_padded_mask_override_parity() -> None:
+    base = _make_mini_qwen3(13)
+    lcfg = LoopConfig(
+        core_start=2, core_end=4, num_passes=3, max_passes=5, t_max=4,
+        entry_rank=16, mixer_rank=16, lora_rank=8, coda_lora_rank=8, coda_lora_layers=2,
+        grad_checkpoint=False,
+    )
+    lm = LoopedQwen3(base, lcfg)
+    _perturb_loop_params(lm, scale=0.10)
+    lm.eval()
+
+    B, L0 = 2, 8
+    ids = torch.randint(0, 256, (B, L0), dtype=torch.long)
+    mask = torch.ones_like(ids)
+    mask[1, :3] = 0
+    pos_ids = (mask.long().cumsum(dim=-1) - 1).clamp(min=0)
+    decode_tokens = torch.randint(0, 256, (B, 3), dtype=torch.long)
+
+    max_cache_len = L0 + 8
+    neg_inf = torch.finfo(torch.float32).min
+    kv_idx = torch.arange(max_cache_len, dtype=torch.long).view(1, 1, 1, max_cache_len)
+    lp_col = (mask == 0).sum(dim=-1).long().view(B, 1, 1, 1)
+
+    for T in (1, 3):
+        for omega in (0.0, 0.20):
+            with torch.no_grad():
+                dyn_cache = LoopedDynamicCache(lm.config, num_passes=T)
+                o_dyn = lm(
+                    ids, attention_mask=mask, position_ids=pos_ids,
+                    past_key_values=dyn_cache, use_cache=True, num_passes=T, loop_cd_omega=omega,
+                )
+                dyn_chunks = [o_dyn["logits"]]
+
+                stat_cache = LoopedStaticCache(lm.config, num_passes=T, max_cache_len=max_cache_len)
+                o_stat = lm(
+                    ids, attention_mask=mask, position_ids=pos_ids,
+                    past_key_values=stat_cache, use_cache=True, num_passes=T, loop_cd_omega=omega,
+                    cache_position=torch.arange(L0, dtype=torch.long),
+                )
+                stat_chunks = [o_stat["logits"]]
+
+                g_mask = torch.full((B, 1, 1, max_cache_len), neg_inf, dtype=torch.float32)
+                mask_override = {"full_attention": g_mask, "sliding_attention": g_mask}
+
+                for step in range(3):
+                    next_tok = decode_tokens[:, step : step + 1]
+                    step_pos = pos_ids[:, -1:] + step + 1
+                    step_mask = torch.cat([mask, torch.ones((B, step + 1), dtype=torch.long)], dim=-1)
+                    dyn_chunks.append(
+                        lm(
+                            next_tok, attention_mask=step_mask, position_ids=step_pos,
+                            past_key_values=dyn_cache, use_cache=True, num_passes=T, loop_cd_omega=omega,
+                        )["logits"]
+                    )
+
+                    cpos_val = L0 + step
+                    valid = (kv_idx >= lp_col) & (kv_idx <= cpos_val)
+                    g_mask.copy_(torch.where(valid, 0.0, neg_inf))
+                    stat_chunks.append(
+                        lm(
+                            next_tok, attention_mask=None, position_ids=step_pos,
+                            past_key_values=stat_cache, use_cache=True, num_passes=T, loop_cd_omega=omega,
+                            cache_position=torch.tensor([cpos_val], dtype=torch.long),
+                            causal_mask_override=mask_override,
+                        )["logits"]
+                    )
+
+                dyn_logits = torch.cat(dyn_chunks, dim=1)
+                stat_logits = torch.cat(stat_chunks, dim=1)
+                diff = (dyn_logits - stat_logits).abs().max().item()
+                assert diff < 1e-4, f"StaticCache left-padded parity failed at T={T}, omega={omega}: max_diff={diff}"
+
+    print("[PASS] test_static_cache_left_padded_mask_override_parity (B=2 left-padded, T=1,3 x omega=0.0,0.20)")
+
+
 if __name__ == "__main__":
     test_bit_exact_t1_and_step0_identity()
     test_detached_stem_parity_and_step0_gradient_flow()
@@ -257,4 +332,5 @@ if __name__ == "__main__":
     test_peft_base_wrapping_and_save_reload()
     test_qwen3_4b_param_budget_estimate()
     test_topk_kl_exact_zero_at_identity()
+    test_static_cache_left_padded_mask_override_parity()
     print("\nALL LOOPED-QWEN3 MATHEMATICAL & KV-PARITY CPU TESTS PASSED!")

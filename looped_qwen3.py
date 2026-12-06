@@ -770,6 +770,7 @@ class LoopedQwen3(nn.Module):
         logit_slice: slice | None = None,
         logits_to_keep: int | None = None,
         cache_position: torch.LongTensor | None = None,
+        causal_mask_override: dict[str, torch.Tensor | None] | None = None,
     ) -> dict[str, Any]:
         """Full forward with optional per-pass `LoopedDynamicCache` / `LoopedStaticCache` and `LoopCD-Hidden`."""
         T = int(self.cfg.num_passes if num_passes is None else num_passes)
@@ -783,9 +784,15 @@ class LoopedQwen3(nn.Module):
 
         main_cache = past_key_values.main_cache if past_key_values is not None else None
         embeds = self.qwen_model.embed_tokens(input_ids)
-        masks, pos_emb, pos_ids = self._prepare_masks_and_pos(
-            embeds, attention_mask, position_ids, main_cache, cache_position=cache_position
-        )
+        if causal_mask_override is not None:
+            assert position_ids is not None
+            masks = causal_mask_override
+            pos_ids = position_ids
+            pos_emb = self.qwen_model.rotary_emb(embeds, pos_ids)
+        else:
+            masks, pos_emb, pos_ids = self._prepare_masks_and_pos(
+                embeds, attention_mask, position_ids, main_cache, cache_position=cache_position
+            )
 
         # Prelude + Pass-0 Core (100% frozen -> bit-exact T=1!)
         self._set_core_lora_active(False)
@@ -871,13 +878,14 @@ class LoopedQwen3(nn.Module):
             cg_step_fn: Any = None
             cache: Any = None
 
-            if use_cudagraph and dev.type == "cuda" and unpadded and B >= 1:
+            if use_cudagraph and dev.type == "cuda" and B >= 1:
                 try:
                     max_cache_len = L0 + int(max_new_tokens) + 16
                     cache = LoopedStaticCache(self.config, num_passes=T, max_cache_len=max_cache_len)
+                    left_pad_lens = None if unpadded else (attention_mask == 0).sum(dim=-1).long()
                     out = self.forward(
                         input_ids=input_ids,
-                        attention_mask=None,
+                        attention_mask=(None if unpadded else attention_mask),
                         position_ids=pos_ids,
                         past_key_values=cache,
                         use_cache=True,
@@ -887,7 +895,11 @@ class LoopedQwen3(nn.Module):
                         cache_position=torch.arange(L0, device=dev, dtype=torch.long),
                     )
                     cg_step_fn = self.create_cudagraph_decode_step(
-                        cache, batch_size=B, num_passes=T, loop_cd_omega=loop_cd_omega
+                        cache,
+                        batch_size=B,
+                        num_passes=T,
+                        loop_cd_omega=loop_cd_omega,
+                        left_pad_lens=left_pad_lens,
                     )
                 except Exception:
                     cg_step_fn = None
@@ -965,27 +977,42 @@ class LoopedQwen3(nn.Module):
         batch_size: int = 1,
         num_passes: int | None = None,
         loop_cd_omega: float | None = None,
+        left_pad_lens: torch.LongTensor | None = None,
     ) -> Any:
         """Build a zero-dispatch-overhead `torch.cuda.CUDAGraph` 1-token decode step on `LoopedStaticCache`.
 
-        Returns a callable `step_fn(tok_ids: LongTensor[B,1], pos_ids: LongTensor[B,1], cpos_val: int) -> Tensor[B,V]`
-        that replays all `LoopedQwen3` layers in ONE single CUDA Graph launch!
+        Supports BOTH `B=1` AND left-padded `B>1` batches (via pre-allocated 4D causal+left-pad mask buffer)!
         """
         dev = next(self.causallm.parameters()).device
         if dev.type != "cuda":
             raise RuntimeError("CUDAGraph decode requires CUDA device")
         T = int(self.cfg.num_passes if num_passes is None else num_passes)
+        dtype = next(self.causallm.parameters()).dtype
+        if dtype not in (torch.float16, torch.bfloat16, torch.float32):
+            dtype = torch.bfloat16
+        mask_min = float(torch.finfo(dtype).min)
+
         g_ids = torch.zeros((batch_size, 1), dtype=torch.long, device=dev)
         g_pos = torch.zeros((batch_size, 1), dtype=torch.long, device=dev)
-        # Use final scratch slot during warmup/capture so real prefill KV slots [0..L0-1] are untouched!
         scratch_slot = max(0, static_cache.max_cache_len - 1)
         g_cpos = torch.full((1,), scratch_slot, dtype=torch.long, device=dev)
         g_logits: torch.Tensor | None = None
 
-        # 2 warmup steps before capture (skipping actual slot write by rolling back cpos after)
+        use_left_pad = left_pad_lens is not None
+        g_mask: torch.Tensor | None = None
+        mask_override: dict[str, torch.Tensor | None] | None = None
+        kv_idx: torch.Tensor | None = None
+        lp_col: torch.Tensor | None = None
+        if use_left_pad:
+            assert left_pad_lens is not None
+            g_mask = torch.full((batch_size, 1, 1, static_cache.max_cache_len), mask_min, dtype=dtype, device=dev)
+            kv_idx = torch.arange(static_cache.max_cache_len, device=dev, dtype=torch.long).view(1, 1, 1, -1)
+            lp_col = left_pad_lens.to(dev).view(batch_size, 1, 1, 1)
+            mask_override = {"full_attention": g_mask, "sliding_attention": g_mask}
+
         with torch.no_grad():
             for _ in range(2):
-                out = self.forward(
+                self.forward(
                     input_ids=g_ids,
                     attention_mask=None,
                     position_ids=g_pos,
@@ -994,6 +1021,7 @@ class LoopedQwen3(nn.Module):
                     num_passes=T,
                     loop_cd_omega=loop_cd_omega,
                     cache_position=g_cpos,
+                    causal_mask_override=mask_override,
                 )
             torch.cuda.synchronize()
             graph = torch.cuda.CUDAGraph()
@@ -1007,6 +1035,7 @@ class LoopedQwen3(nn.Module):
                     num_passes=T,
                     loop_cd_omega=loop_cd_omega,
                     cache_position=g_cpos,
+                    causal_mask_override=mask_override,
                 )
                 g_logits = out_g["logits"][:, -1, :]
 
@@ -1014,6 +1043,10 @@ class LoopedQwen3(nn.Module):
             g_ids.copy_(tok_ids)
             g_pos.copy_(pos_ids)
             g_cpos.fill_(int(cpos_val))
+            if g_mask is not None and kv_idx is not None and lp_col is not None:
+                valid = (kv_idx >= lp_col) & (kv_idx <= int(cpos_val))
+                g_mask.fill_(mask_min)
+                g_mask.masked_fill_(valid, 0.0)
             graph.replay()
             assert g_logits is not None
             return g_logits
