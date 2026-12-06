@@ -24,6 +24,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import gc
 import hashlib
 import json
 import math
@@ -241,7 +242,9 @@ def evaluate_v2_suite(
     outs: list[str] = [""] * len(items)
     tok_lens: list[int] = [0] * len(items)
 
+    done_cnt = 0
     for b0 in range(0, len(order), max(1, bs)):
+        t_b = time.time()
         idxs = order[b0 : b0 + max(1, bs)]
         enc = tok(
             [p_strs[i] for i in idxs],
@@ -273,11 +276,22 @@ def evaluate_v2_suite(
                 eos_token_id=tok.eos_token_id,
                 pad_token_id=pad_id,
             )
+        b_toks = 0
         for row_i, orig_i in enumerate(idxs):
             new_ids = out_ids[row_i, in_len:]
-            tok_lens[orig_i] = int((new_ids != pad_id).sum().item())
+            nt_i = int((new_ids != pad_id).sum().item())
+            tok_lens[orig_i] = nt_i
+            b_toks += nt_i
             outs[orig_i] = tok.decode(new_ids, skip_special_tokens=True).strip()
+        done_cnt += len(idxs)
+        dt_b = max(1e-3, time.time() - t_b)
+        print(
+            f"  [lockbox-v2] {suite} {done_cnt:2d}/{len(items)} (+{b_toks}t in {dt_b:.1f}s = {b_toks/dt_b:.1f} tok/s)",
+            flush=True,
+        )
+        del out_ids, enc
         if torch.cuda.is_available():
+            gc.collect()
             torch.cuda.empty_cache()
 
     n_ok = 0

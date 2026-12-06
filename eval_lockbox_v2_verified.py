@@ -450,6 +450,7 @@ def evaluate_epoch_cas_suite(
     disable_thinking: bool,
     seed: int,
     preds_jsonl: str,
+    resume_items: bool = False,
 ) -> dict[str, Any]:
     """Outer Conclusion-Block Carry-Over Loop + Live Inline SymPy CAS (`--mode epoch_cas`)."""
     t0 = time.time()
@@ -459,12 +460,36 @@ def evaluate_epoch_cas_suite(
     n_calls_tot = 0
     active = list(range(n))
 
+    ckpt_path = preds_jsonl + ".ckpt.jsonl"
+    done_by_wave_idx: dict[tuple[int, int], dict[str, Any]] = {}
+    if resume_items and os.path.exists(ckpt_path):
+        with open(ckpt_path, encoding="utf-8") as cf:
+            for ln in cf:
+                if not ln.strip():
+                    continue
+                rec = json.loads(ln)
+                done_by_wave_idx[(int(rec["wave"]), int(rec["idx"]))] = rec
+        if done_by_wave_idx:
+            print(f"  [epoch-cas] Resuming {suite}: loaded {len(done_by_wave_idx)} cached item-waves from {ckpt_path}", flush=True)
+    elif os.path.exists(ckpt_path):
+        try:
+            os.remove(ckpt_path)
+        except OSError:
+            pass
+
     with PersistentCasWorker(timeout_s=2.0) as worker:
         for wave in range(max(1, K)):
             if not active:
                 break
             tk = 0.0 if wave == 0 else float(temp)
             for idx in active:
+                cached = done_by_wave_idx.get((wave, idx))
+                if cached is not None:
+                    cand = cached["cand"]
+                    n_calls_tot += int(cand["epochs_used"])
+                    tok_totals[idx] += int(cand["n_tokens"])
+                    cand_pools[idx].append(cand)
+                    continue
                 torch.manual_seed(seed + 1000 * wave + idx)
                 res = run_epoch_cas_loop(
                     model=model,
@@ -494,7 +519,7 @@ def evaluate_epoch_cas_suite(
                     flush=True,
                 )
                 w = (2.5 if res["cas_ok"] > 0 else 1.0) if ak else 0.1
-                cand_pools[idx].append({
+                cand = {
                     "raw_text": res["text"],
                     "verified_text": res["text"],
                     "chosen_ans": ak,
@@ -510,7 +535,10 @@ def evaluate_epoch_cas_suite(
                     "peak_epoch_tokens": int(res["peak_epoch_tokens"]),
                     "n_tokens": int(res["n_tokens"]),
                     "wave": wave,
-                })
+                }
+                cand_pools[idx].append(cand)
+                with open(ckpt_path, "a", encoding="utf-8") as cf:
+                    cf.write(json.dumps({"wave": wave, "idx": idx, "id": items[idx].get("id"), "cand": cand}, ensure_ascii=False) + "\n")
                 if torch.cuda.is_available():
                     torch.cuda.empty_cache()
 
@@ -881,6 +909,7 @@ def main() -> None:
                 model, tok, s, items, use_loop, args.num_passes, omega_s,
                 args.K, args.temp, args.max_epochs, args.epoch_max_new,
                 args.disable_thinking, args.seed, preds_p,
+                resume_items=bool(args.resume),
             )
         else:
             rep = evaluate_math_phys_suite(

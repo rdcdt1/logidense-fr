@@ -324,8 +324,24 @@ def _prompt_any_task(task: dict[str, Any]) -> tuple[str, list[dict[str, str]]]:
     return clean_plain_prompt(task)
 
 
-def _prompt_any_task_cas(task: dict[str, Any], use_cas: bool = False) -> tuple[str, list[dict[str, str]], bool]:
-    """Return `(user_prompt, messages, task_uses_cas)`. Code tasks always remain plain-CoT."""
+SYS_CODE_COMPACT = (
+    "You are an expert competitive programmer. State your algorithm and time complexity in 2-4 concise "
+    "sentences maximum — do NOT ramble, restart, or second-guess repeatedly. Then immediately write the "
+    "complete, clean, fast Python 3 stdin/stdout solution inside a single ```python code block."
+)
+
+
+def _prompt_any_task_cas(
+    task: dict[str, Any],
+    use_cas: bool = False,
+    compact_code: bool = False,
+) -> tuple[str, list[dict[str, str]], bool]:
+    """Return `(user_prompt, messages, task_uses_cas)`. Code tasks always remain plain/compact coding."""
+    sf = str(task.get("subfamily", ""))
+    if compact_code and sf in V6_STDIN_ALGO_SUBFAMILIES:
+        body = str(task.get("prompt") or task.get("question") or "").strip()
+        msgs = [{"role": "system", "content": SYS_CODE_COMPACT}, {"role": "user", "content": body}]
+        return body, msgs, False
     if use_cas:
         cas_suite = _task_cas_suite(task)
         if cas_suite is not None:
@@ -334,6 +350,39 @@ def _prompt_any_task_cas(task: dict[str, Any], use_cas: bool = False) -> tuple[s
             return msgs[-1]["content"], msgs, True
     u_txt, msgs = _prompt_any_task(task)
     return u_txt, msgs, False
+
+
+def should_stop_task_early(
+    grades_i: list[dict[str, Any]],
+    lens_i: list[int],
+    max_new: int,
+    anti_rush: bool = False,
+) -> bool:
+    """Return True iff task `i` already has enough rollout signal to skip remaining RLVR waves.
+
+    Zero-signal-loss policy:
+      - Never drops unsolved (`0/k`) tasks (always explores all `K` waves on hard tasks!).
+      - After >= 2 waves: stops early if we already have BOTH a verified win (`ans_ok=True`) AND
+        a genuine finished/degenerate failure (so we already have an optimal SimPO+GRPO unit!).
+      - After >= 3 waves: stops early if all waves passed (`100%` easy mastered task).
+    """
+    n_seen = len(grades_i)
+    if n_seen < 2:
+        return False
+    oks = [bool(g["ans_ok"]) for g in grades_i]
+    if n_seen >= 3 and all(oks):
+        return True
+    if not any(oks):
+        return False
+    trunc_thresh = max(1, int(max_new) - 2)
+    for g, nt in zip(grades_i, lens_i):
+        if bool(g["ans_ok"]):
+            continue
+        is_trunc = int(nt) >= trunc_thresh
+        is_degen = bool(g.get("degen")) or str(g.get("reason", "")) in ("repeat_loop", "degenerate")
+        if (not anti_rush) or (not is_trunc) or is_degen:
+            return True
+    return False
 
 
 def select_contrastive_unit(
@@ -530,7 +579,9 @@ def generate_looped_batch(
             new_ids = out_ids[ri, in_len:]
             tok_lens[orig_i] = int((new_ids != pad_id).sum().item())
             outs[orig_i] = tok.decode(new_ids, skip_special_tokens=True).strip()
+        del out_ids, enc
         if torch.cuda.is_available():
+            gc.collect()
             torch.cuda.empty_cache()
     return outs, tok_lens
 
@@ -595,6 +646,16 @@ def main() -> None:
     )
     ap.add_argument("--cas-max-calls", type=int, default=16, help="Max inline `[CAS]` calls per rollout")
     ap.add_argument("--cas-no-thrash-guard", action="store_true", help="Disable ThrashGuard nudges during `--use-cas-alu` rollouts")
+    ap.add_argument(
+        "--early-stop-waves",
+        action="store_true",
+        help="Grade after each wave and skip remaining waves on tasks that already have a verified (win, finished_lose) SimPO pair or 3/3 passes (~1.5x faster RLVR!)",
+    )
+    ap.add_argument(
+        "--compact-code-prompt",
+        action="store_true",
+        help="Use concise 2-4 sentence anti-essay prompt on V6 stdin/stdout tasks to eliminate verbal-planning truncation",
+    )
     ap.add_argument("--grad-accum", type=int, default=4)
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--tiny-smoke", action="store_true")
@@ -715,23 +776,33 @@ def main() -> None:
         cas_flags: list[bool] = []
         for t in tasks:
             want_cas = bool(args.use_cas_alu) and (rng.random() < float(args.cas_prob))
-            _, msgs, uses_cas = _prompt_any_task_cas(t, use_cas=want_cas)
+            _, msgs, uses_cas = _prompt_any_task_cas(
+                t, use_cas=want_cas, compact_code=bool(args.compact_code_prompt)
+            )
             p_strs.append(prompt_string(tok, msgs))
             cas_flags.append(uses_cas)
 
-        # 1. On-policy K rollouts (Wave 0 greedy at T=train_passes; if --multi-depth & K>=2, last wave at T-1 for cross-depth contrast!)
+        # 1. On-policy K rollouts with optional per-wave adaptive early-stop!
+        # When --multi-depth & --early-stop-waves, run wave k==1 at T-1 so every task sees both T and T-1 before any early drop.
         all_outs: list[list[str]] = [[] for _ in tasks]
         all_lens: list[list[int]] = [[] for _ in tasks]
         all_cas_stats: list[list[dict[str, Any]]] = [[] for _ in tasks]
-        wave_depths: list[int] = []
+        all_grades: list[list[dict[str, Any]]] = [[] for _ in tasks]
+        all_depths: list[list[int]] = [[] for _ in tasks]
+        active_idxs = list(range(len(tasks)))
+        t_minus_1_wave = 1 if (args.early_stop_waves and args.K >= 2) else (args.K - 1)
+
         for k in range(args.K):
+            if not active_idxs:
+                break
             torch.manual_seed(args.seed + 1000 * rd + 97 * k)
             tk = 0.0 if k == 0 else args.temp
-            t_pass_k = (args.train_passes - 1) if (args.multi_depth and args.train_passes >= 3 and args.K >= 2 and k == args.K - 1) else args.train_passes
-            wave_depths.append(t_pass_k)
-            if args.use_cas_alu and any(cas_flags):
+            t_pass_k = (args.train_passes - 1) if (args.multi_depth and args.train_passes >= 3 and args.K >= 2 and k == t_minus_1_wave) else args.train_passes
+            sub_p = [p_strs[i] for i in active_idxs]
+            sub_cf = [cas_flags[i] for i in active_idxs]
+            if args.use_cas_alu and any(sub_cf):
                 outs_k, lens_k, cstats_k = generate_looped_cas_wave(
-                    model, tok, p_strs, cas_flags,
+                    model, tok, sub_p, sub_cf,
                     num_passes=t_pass_k, temp=tk, max_new=args.max_new, bs=args.bs,
                     cas_backend=cas_backend,
                     enable_thrash_guard=(not args.cas_no_thrash_guard),
@@ -739,36 +810,53 @@ def main() -> None:
                 )
             else:
                 outs_k, lens_k = generate_looped_batch(
-                    model, tok, p_strs, num_passes=t_pass_k, temp=tk, max_new=args.max_new, bs=args.bs
+                    model, tok, sub_p, num_passes=t_pass_k, temp=tk, max_new=args.max_new, bs=args.bs
                 )
-                cstats_k = [{"cas_enabled": False, "cas_calls": 0, "cas_ok": 0, "cas_err": 0, "thrash": 0} for _ in tasks]
-            for i, (txt, nt, cs) in enumerate(zip(outs_k, lens_k, cstats_k)):
-                all_outs[i].append(txt)
-                all_lens[i].append(nt)
-                all_cas_stats[i].append(cs)
-            print(f"  [r{rd}] Rollout wave {k+1}/{args.K} (T={t_pass_k}, temp={tk:.2f}) done ({(time.time()-t_rd)/60:.1f}m)", flush=True)
+                cstats_k = [{"cas_enabled": False, "cas_calls": 0, "cas_ok": 0, "cas_err": 0, "thrash": 0} for _ in active_idxs]
 
-        # 2. Deterministic grading & mixed-task filtering (GRPO + SimPO units)
+            next_active: list[int] = []
+            for orig_i, txt, nt, cs in zip(active_idxs, outs_k, lens_k, cstats_k):
+                all_outs[orig_i].append(txt)
+                all_lens[orig_i].append(nt)
+                all_cas_stats[orig_i].append(cs)
+                all_depths[orig_i].append(t_pass_k)
+                g = _grade_any_task(tasks[orig_i], txt)
+                all_grades[orig_i].append(g)
+                if (not args.early_stop_waves) or (not should_stop_task_early(
+                    all_grades[orig_i], all_lens[orig_i], max_new=args.max_new, anti_rush=bool(args.anti_rush)
+                )):
+                    next_active.append(orig_i)
+            print(
+                f"  [r{rd}] Rollout wave {k+1}/{args.K} (T={t_pass_k}, temp={tk:.2f}, n={len(active_idxs)}/{len(tasks)}) "
+                f"done ({(time.time()-t_rd)/60:.1f}m)",
+                flush=True,
+            )
+            active_idxs = next_active
+
+        # 2. Aggregate deterministic grading & mixed-task filtering (GRPO + SimPO units)
         n_orc = 0
         n_pass_tot = 0
         n_trunc_roll = 0
-        n_roll_tot = len(tasks) * args.K
+        n_roll_tot = sum(len(o) for o in all_outs)
+        n_roll_saved = len(tasks) * args.K - n_roll_tot
         n_cas_elig = 0
         n_cas_used = 0
         n_cas_calls = 0
         n_cas_ok = 0
         n_cas_err = 0
         n_thrash_tot = 0
-        by_sf: dict[str, list[int]] = collections.defaultdict(lambda: [0, 0, 0])  # [n, orc, pass]
+        by_sf: dict[str, list[int]] = collections.defaultdict(lambda: [0, 0, 0, 0])  # [n, orc, pass, rolls]
         by_depth: dict[int, list[int]] = collections.defaultdict(lambda: [0, 0])  # T -> [ok, tot]
         train_units: list[dict[str, Any]] = []
         trunc_thresh = max(1, int(args.max_new) - 2)
 
-        for i, (t, outs_i, lens_i, cstats_i, cf_i) in enumerate(zip(tasks, all_outs, all_lens, all_cas_stats, cas_flags)):
+        for i, (t, outs_i, lens_i, cstats_i, grades_i, depths_i, cf_i) in enumerate(
+            zip(tasks, all_outs, all_lens, all_cas_stats, all_grades, all_depths, cas_flags)
+        ):
             sf = str(t.get("subfamily", "other"))
-            grades = [_grade_any_task(t, raw) for raw in outs_i]
+            grades = list(grades_i)
             oks = [bool(g["ans_ok"]) for g in grades]
-            for dk, ok_k, nt_k, cs_k in zip(wave_depths, oks, lens_i, cstats_i):
+            for dk, ok_k, nt_k, cs_k in zip(depths_i, oks, lens_i, cstats_i):
                 by_depth[dk][0] += int(ok_k)
                 by_depth[dk][1] += 1
                 n_trunc_roll += int(nt_k >= trunc_thresh)
@@ -785,6 +873,7 @@ def main() -> None:
             by_sf[sf][0] += 1
             by_sf[sf][1] += int(n_ok_i > 0)
             by_sf[sf][2] += n_ok_i
+            by_sf[sf][3] += len(oks)
 
             # Tiny-smoke synthetic unit fallback so backward/optimizer path is ALWAYS tested on CPU!
             if args.tiny_smoke and (n_ok_i == 0 or n_ok_i == len(oks)):
@@ -818,15 +907,16 @@ def main() -> None:
             if n_cas_elig > 0
             else ""
         )
+        saved_str = f", saved={n_roll_saved}/{len(tasks)*args.K}" if n_roll_saved > 0 else ""
         print(
             f"  [r{rd}] Graded {len(tasks)} tasks: Oracle@{args.K}={n_orc}/{len(tasks)} ({100*n_orc/max(1,len(tasks)):.1f}%), "
-            f"pass_rate={n_pass_tot}/{n_roll_tot} ({100*n_pass_tot/max(1,n_roll_tot):.1f}%), "
+            f"pass_rate={n_pass_tot}/{n_roll_tot} ({100*n_pass_tot/max(1,n_roll_tot):.1f}%){saved_str}, "
             f"trunc={n_trunc_roll}/{n_roll_tot} ({100*n_trunc_roll/max(1,n_roll_tot):.1f}%), "
             f"mixed_units={len(train_units)} (simpo={n_simpo_units}, pos_only={n_pos_only_units}) | {depth_str}{cas_str}",
             flush=True,
         )
-        for sf, (cn, co, cp) in sorted(by_sf.items()):
-            print(f"    {sf:28s}: oracle@{args.K}={co:2d}/{cn:2d} ({100*co/max(1,cn):5.1f}%), pass={cp:2d}/{cn*args.K:2d} ({100*cp/max(1,cn*args.K):5.1f}%)", flush=True)
+        for sf, (cn, co, cp, cr) in sorted(by_sf.items()):
+            print(f"    {sf:28s}: oracle@{args.K}={co:2d}/{cn:2d} ({100*co/max(1,cn):5.1f}%), pass={cp:2d}/{cr:2d} ({100*cp/max(1,cr):5.1f}%)", flush=True)
 
         # 3. Detached-stem 64-tok chunked RLVR + SimPO + T=1 KL Update strictly on Loop Overlay!
         t_upd = time.time()
@@ -958,6 +1048,8 @@ def main() -> None:
             "n_tasks": len(tasks),
             "oracle_k": round(n_orc / max(1, len(tasks)), 4),
             "pass_rate": round(n_pass_tot / max(1, n_roll_tot), 4),
+            "rollouts_run": n_roll_tot,
+            "rollouts_saved": n_roll_saved,
             "rollout_trunc_rate": round(n_trunc_roll / max(1, n_roll_tot), 4),
             "mixed_units": len(train_units),
             "simpo_units": n_simpo_units,
@@ -994,6 +1086,8 @@ def main() -> None:
             "multi_depth": bool(args.multi_depth),
             "anti_rush": bool(args.anti_rush),
             "use_cas_alu": bool(args.use_cas_alu),
+            "early_stop_waves": bool(args.early_stop_waves),
+            "compact_code_prompt": bool(args.compact_code_prompt),
         }
         model.save_loop_adapter(rd_dir, extra_meta=save_meta)
         if rd == args.rounds:
