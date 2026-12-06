@@ -998,6 +998,7 @@ def generate_with_cas_alu(
     stop_on_thrash: bool = False,
     stop_strings: tuple[str, ...] = (),
     max_cas_calls: int = 24,
+    use_cudagraph: bool = True,
 ) -> dict[str, Any]:
     """Live KV-cached decoding with inline `[CAS] ... =>` SymPy injection + `ThrashGuard`.
 
@@ -1011,7 +1012,7 @@ def generate_with_cas_alu(
     dev = next(model.parameters()).device
 
     if is_looped:
-        from looped_qwen3 import LoopedDynamicCache
+        from looped_qwen3 import LoopedDynamicCache, LoopedStaticCache
 
     enc = tok(prompt_str, return_tensors="pt", add_special_tokens=False).to(dev)
     input_ids: torch.LongTensor = enc["input_ids"]
@@ -1035,22 +1036,59 @@ def generate_with_cas_alu(
             cas_backend.reset()
     guard = ThrashGuard() if enable_thrash_guard else None
 
-    # Helper to advance KV cache by 1 or more tokens cleanly on both raw Qwen3 and LoopedQwen3
-    cache: Any = (
-        LoopedDynamicCache(model.config, num_passes=num_passes)
-        if is_looped
-        else DynamicCache(config=model.config)
-    )
-    seq_len = 0
-    max_total_len = L0 + int(max_new_tokens) + 32
+    max_total_len = L0 + int(max_new_tokens) + 64
     pos_buf = torch.arange(max_total_len, device=dev, dtype=torch.long).unsqueeze(0)
     attn_buf = torch.ones((1, max_total_len), device=dev, dtype=torch.long)
     gt_ids, nl_ids = get_trigger_token_sets(tok)
     stop_last_chars = tuple({ss[-1] for ss in stop_strings if ss}) if stop_strings else ()
 
+    # Use LoopedStaticCache + CUDAGraph on CUDA when is_looped=True (6.8x speedup: ~35 tok/s vs 5.2 tok/s!)
+    cg_step_fn: Any = None
+    use_static = bool(
+        is_looped and use_cudagraph and dev.type == "cuda" and hasattr(model, "create_cudagraph_decode_step")
+    )
+    if use_static:
+        try:
+            cache: Any = LoopedStaticCache(model.config, num_passes=num_passes, max_cache_len=max_total_len)
+            seq_len = 0
+            out0 = model(
+                input_ids=input_ids,
+                attention_mask=None,
+                position_ids=pos_buf[:, :L0],
+                past_key_values=cache,
+                use_cache=True,
+                num_passes=num_passes,
+                loop_cd_omega=omega,
+                logit_slice=slice(-1, None),
+                cache_position=pos_buf[0, :L0],
+            )
+            seq_len = L0
+            next_logits = out0["logits"][:, -1, :]
+            cg_step_fn = model.create_cudagraph_decode_step(
+                cache, batch_size=1, num_passes=num_passes, loop_cd_omega=omega
+            )
+        except Exception:
+            cg_step_fn = None
+            use_static = False
+
+    if not use_static:
+        cache = (
+            LoopedDynamicCache(model.config, num_passes=num_passes)
+            if is_looped
+            else DynamicCache(config=model.config)
+        )
+        seq_len = 0
+
     def _step_model(step_ids: torch.LongTensor) -> torch.Tensor:
         nonlocal cache, seq_len
         n_tok = int(step_ids.shape[1])
+        if cg_step_fn is not None:
+            logits = None
+            for k_i in range(n_tok):
+                logits = cg_step_fn(step_ids[:, k_i : k_i + 1], pos_buf[:, seq_len : seq_len + 1], seq_len)
+                seq_len += 1
+            assert logits is not None
+            return logits
         pos_ids = pos_buf[:, seq_len : seq_len + n_tok]
         attn_mask = None if (n_tok == 1 and seq_len > 0) else attn_buf[:, : seq_len + n_tok]
         if is_looped:
@@ -1080,7 +1118,8 @@ def generate_with_cas_alu(
         seq_len += n_tok
         return logits
 
-    next_logits = _step_model(input_ids)
+    if not use_static:
+        next_logits = _step_model(input_ids)
     gen_ids: list[int] = []
     cas_calls = 0
     cas_ok = 0

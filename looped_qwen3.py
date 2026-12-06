@@ -846,6 +846,7 @@ class LoopedQwen3(nn.Module):
         top_p: float = 0.95,
         eos_token_id: int | Sequence[int] | None = None,
         pad_token_id: int | None = None,
+        use_cudagraph: bool = True,
     ) -> torch.LongTensor:
         """Cached autoregressive decoding at runtime-switchable depth `T` and `LoopCD-Hidden`."""
         was_training = self.training
@@ -866,23 +867,51 @@ class LoopedQwen3(nn.Module):
 
             # Handle left-padded batch positions accurately!
             pos_ids = (attention_mask.long().cumsum(dim=-1) - 1).clamp(min=0)
-            cache = LoopedDynamicCache(self.config, num_passes=T)
+            unpadded = bool((attention_mask == 1).all().item())
+            cg_step_fn: Any = None
+            cache: Any = None
 
-            out = self.forward(
-                input_ids=input_ids,
-                attention_mask=attention_mask,
-                position_ids=pos_ids,
-                past_key_values=cache,
-                use_cache=True,
-                num_passes=T,
-                loop_cd_omega=loop_cd_omega,
-                logit_slice=slice(-1, None),
-            )
+            if use_cudagraph and dev.type == "cuda" and unpadded and B >= 1:
+                try:
+                    max_cache_len = L0 + int(max_new_tokens) + 16
+                    cache = LoopedStaticCache(self.config, num_passes=T, max_cache_len=max_cache_len)
+                    out = self.forward(
+                        input_ids=input_ids,
+                        attention_mask=None,
+                        position_ids=pos_ids,
+                        past_key_values=cache,
+                        use_cache=True,
+                        num_passes=T,
+                        loop_cd_omega=loop_cd_omega,
+                        logit_slice=slice(-1, None),
+                        cache_position=torch.arange(L0, device=dev, dtype=torch.long),
+                    )
+                    cg_step_fn = self.create_cudagraph_decode_step(
+                        cache, batch_size=B, num_passes=T, loop_cd_omega=loop_cd_omega
+                    )
+                except Exception:
+                    cg_step_fn = None
+                    cache = None
+
+            if cg_step_fn is None:
+                cache = LoopedDynamicCache(self.config, num_passes=T)
+                out = self.forward(
+                    input_ids=input_ids,
+                    attention_mask=attention_mask,
+                    position_ids=pos_ids,
+                    past_key_values=cache,
+                    use_cache=True,
+                    num_passes=T,
+                    loop_cd_omega=loop_cd_omega,
+                    logit_slice=slice(-1, None),
+                )
+
             next_logits = out["logits"][:, -1, :]
             cur_ids = input_ids
             cur_mask = attention_mask
             cur_pos = pos_ids[:, -1:]
             finished = torch.zeros(B, dtype=torch.bool, device=dev)
+            cpos_val = L0
 
             for _ in range(int(max_new_tokens)):
                 if temperature > 0.0:
@@ -910,16 +939,20 @@ class LoopedQwen3(nn.Module):
 
                 cur_mask = torch.cat([cur_mask, (~finished).long().unsqueeze(-1)], dim=-1)
                 cur_pos = cur_pos + 1
-                out = self.forward(
-                    input_ids=nxt.unsqueeze(-1),
-                    attention_mask=cur_mask,
-                    position_ids=cur_pos,
-                    past_key_values=cache,
-                    use_cache=True,
-                    num_passes=T,
-                    loop_cd_omega=loop_cd_omega,
-                )
-                next_logits = out["logits"][:, -1, :]
+                if cg_step_fn is not None:
+                    next_logits = cg_step_fn(nxt.unsqueeze(-1), cur_pos, cpos_val)
+                    cpos_val += 1
+                else:
+                    out = self.forward(
+                        input_ids=nxt.unsqueeze(-1),
+                        attention_mask=cur_mask,
+                        position_ids=cur_pos,
+                        past_key_values=cache,
+                        use_cache=True,
+                        num_passes=T,
+                        loop_cd_omega=loop_cd_omega,
+                    )
+                    next_logits = out["logits"][:, -1, :]
             return cur_ids
         finally:
             if was_training:
