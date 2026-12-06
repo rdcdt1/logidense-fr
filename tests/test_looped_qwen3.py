@@ -269,7 +269,7 @@ def test_static_cache_left_padded_mask_override_parity() -> None:
     decode_tokens = torch.randint(0, 256, (B, 3), dtype=torch.long)
 
     max_cache_len = L0 + 8
-    neg_inf = torch.finfo(torch.float32).min
+    scratch_slot = max_cache_len - 1
     kv_idx = torch.arange(max_cache_len, dtype=torch.long).view(1, 1, 1, max_cache_len)
     lp_col = (mask == 0).sum(dim=-1).long().view(B, 1, 1, 1)
 
@@ -291,8 +291,33 @@ def test_static_cache_left_padded_mask_override_parity() -> None:
                 )
                 stat_chunks = [o_stat["logits"]]
 
-                g_mask = torch.full((B, 1, 1, max_cache_len), neg_inf, dtype=torch.float32)
+                # Simulate exact CUDAGraph 2x warmup + 1x capture with StaticLayer.cumulative_length isolation
+                g_mask = torch.zeros((B, 1, 1, max_cache_len), dtype=torch.bool)
+                g_mask[..., 0] = True
                 mask_override = {"full_attention": g_mask, "sliding_attention": g_mask}
+                all_caches = [stat_cache.main_cache] + list(stat_cache.pass_caches)
+                saved_cumlens = [
+                    (layer, layer.cumulative_length.clone())
+                    for c in all_caches
+                    for layer in getattr(c, "layers", [])
+                    if getattr(layer, "is_initialized", False) and hasattr(layer, "cumulative_length")
+                ]
+                for _ in range(3):
+                    for layer, _ in saved_cumlens:
+                        layer.cumulative_length.fill_(scratch_slot)
+                    lm(
+                        torch.zeros((B, 1), dtype=torch.long),
+                        attention_mask=None,
+                        position_ids=torch.zeros((B, 1), dtype=torch.long),
+                        past_key_values=stat_cache,
+                        use_cache=True,
+                        num_passes=T,
+                        loop_cd_omega=omega,
+                        cache_position=torch.tensor([scratch_slot], dtype=torch.long),
+                        causal_mask_override=mask_override,
+                    )
+                for layer, sv in saved_cumlens:
+                    layer.cumulative_length.copy_(sv)
 
                 for step in range(3):
                     next_tok = decode_tokens[:, step : step + 1]
@@ -306,8 +331,7 @@ def test_static_cache_left_padded_mask_override_parity() -> None:
                     )
 
                     cpos_val = L0 + step
-                    valid = (kv_idx >= lp_col) & (kv_idx <= cpos_val)
-                    g_mask.copy_(torch.where(valid, 0.0, neg_inf))
+                    g_mask.copy_((kv_idx >= lp_col) & (kv_idx <= cpos_val))
                     stat_chunks.append(
                         lm(
                             next_tok, attention_mask=None, position_ids=step_pos,
@@ -322,7 +346,7 @@ def test_static_cache_left_padded_mask_override_parity() -> None:
                 diff = (dyn_logits - stat_logits).abs().max().item()
                 assert diff < 1e-4, f"StaticCache left-padded parity failed at T={T}, omega={omega}: max_diff={diff}"
 
-    print("[PASS] test_static_cache_left_padded_mask_override_parity (B=2 left-padded, T=1,3 x omega=0.0,0.20)")
+    print("[PASS] test_static_cache_left_padded_mask_override_parity (B=2 left-padded, bool mask + cumlen isolation, T=1,3 x omega=0.0,0.20)")
 
 
 if __name__ == "__main__":

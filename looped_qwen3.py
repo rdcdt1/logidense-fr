@@ -981,16 +981,15 @@ class LoopedQwen3(nn.Module):
     ) -> Any:
         """Build a zero-dispatch-overhead `torch.cuda.CUDAGraph` 1-token decode step on `LoopedStaticCache`.
 
-        Supports BOTH `B=1` AND left-padded `B>1` batches (via pre-allocated 4D causal+left-pad mask buffer)!
+        Supports BOTH `B=1` AND left-padded `B>1` batches via a pre-allocated 4D `torch.bool`
+        causal+left-pad mask buffer (matching `transformers 5.4.0` SDPA `create_causal_mask`) AND
+        properly isolates/restores `StaticLayer.cumulative_length` across warmup & graph capture
+        so dummy warmup/capture tokens NEVER pollute slots `L0..L0+2` or shift KV alignment!
         """
         dev = next(self.causallm.parameters()).device
         if dev.type != "cuda":
             raise RuntimeError("CUDAGraph decode requires CUDA device")
         T = int(self.cfg.num_passes if num_passes is None else num_passes)
-        dtype = next(self.causallm.parameters()).dtype
-        if dtype not in (torch.float16, torch.bfloat16, torch.float32):
-            dtype = torch.bfloat16
-        mask_min = float(torch.finfo(dtype).min)
 
         g_ids = torch.zeros((batch_size, 1), dtype=torch.long, device=dev)
         g_pos = torch.zeros((batch_size, 1), dtype=torch.long, device=dev)
@@ -998,20 +997,35 @@ class LoopedQwen3(nn.Module):
         g_cpos = torch.full((1,), scratch_slot, dtype=torch.long, device=dev)
         g_logits: torch.Tensor | None = None
 
-        use_left_pad = left_pad_lens is not None
-        g_mask: torch.Tensor | None = None
-        mask_override: dict[str, torch.Tensor | None] | None = None
-        kv_idx: torch.Tensor | None = None
-        lp_col: torch.Tensor | None = None
-        if use_left_pad:
-            assert left_pad_lens is not None
-            g_mask = torch.full((batch_size, 1, 1, static_cache.max_cache_len), mask_min, dtype=dtype, device=dev)
-            kv_idx = torch.arange(static_cache.max_cache_len, device=dev, dtype=torch.long).view(1, 1, 1, -1)
-            lp_col = left_pad_lens.to(dev).view(batch_size, 1, 1, 1)
-            mask_override = {"full_attention": g_mask, "sliding_attention": g_mask}
+        # Pre-allocate a 4D `torch.bool` mask (True=attend, False=mask) for BOTH B=1 and B>1!
+        # Matches `transformers 5.4.0` `create_causal_mask` exactly and avoids graph-capturing mask creation.
+        g_mask = torch.zeros((batch_size, 1, 1, static_cache.max_cache_len), dtype=torch.bool, device=dev)
+        g_mask[..., 0] = True  # Guarantee non-empty valid row during warmup & graph capture
+        kv_idx = torch.arange(static_cache.max_cache_len, device=dev, dtype=torch.long).view(1, 1, 1, -1)
+        if left_pad_lens is not None:
+            lp_col = left_pad_lens.to(dev, dtype=torch.long).view(batch_size, 1, 1, 1)
+        else:
+            lp_col = torch.zeros((batch_size, 1, 1, 1), device=dev, dtype=torch.long)
+        mask_override: dict[str, torch.Tensor | None] = {
+            "full_attention": g_mask,
+            "sliding_attention": g_mask,
+        }
+
+        # CRITICAL (transformers 5.4.0): `StaticLayer.update()` ignores `cache_position` and increments
+        # its internal GPU tensor `cumulative_length` in-place! Save post-prefill `cumulative_length`,
+        # redirect warmup + graph capture writes to `scratch_slot`, then restore exact `L0` afterward.
+        all_caches = [static_cache.main_cache] + list(static_cache.pass_caches)
+        saved_cumlens: list[tuple[Any, torch.Tensor]] = [
+            (layer, layer.cumulative_length.clone())
+            for c in all_caches
+            for layer in getattr(c, "layers", [])
+            if getattr(layer, "is_initialized", False) and hasattr(layer, "cumulative_length")
+        ]
 
         with torch.no_grad():
             for _ in range(2):
+                for layer, _ in saved_cumlens:
+                    layer.cumulative_length.fill_(scratch_slot)
                 self.forward(
                     input_ids=g_ids,
                     attention_mask=None,
@@ -1024,6 +1038,8 @@ class LoopedQwen3(nn.Module):
                     causal_mask_override=mask_override,
                 )
             torch.cuda.synchronize()
+            for layer, _ in saved_cumlens:
+                layer.cumulative_length.fill_(scratch_slot)
             graph = torch.cuda.CUDAGraph()
             with torch.cuda.graph(graph):
                 out_g = self.forward(
@@ -1038,15 +1054,15 @@ class LoopedQwen3(nn.Module):
                     causal_mask_override=mask_override,
                 )
                 g_logits = out_g["logits"][:, -1, :]
+            # Restore exact post-prefill `cumulative_length` (= L0) so replay step 1 writes to slot L0!
+            for layer, sv in saved_cumlens:
+                layer.cumulative_length.copy_(sv)
 
         def _replay(tok_ids: torch.LongTensor, pos_ids: torch.LongTensor, cpos_val: int) -> torch.Tensor:
             g_ids.copy_(tok_ids)
             g_pos.copy_(pos_ids)
             g_cpos.fill_(int(cpos_val))
-            if g_mask is not None and kv_idx is not None and lp_col is not None:
-                valid = (kv_idx >= lp_col) & (kv_idx <= int(cpos_val))
-                g_mask.fill_(mask_min)
-                g_mask.masked_fill_(valid, 0.0)
+            g_mask.copy_((kv_idx >= lp_col) & (kv_idx <= int(cpos_val)))
             graph.replay()
             assert g_logits is not None
             return g_logits
