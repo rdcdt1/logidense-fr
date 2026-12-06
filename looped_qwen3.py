@@ -40,7 +40,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.checkpoint import checkpoint as torch_checkpoint
-from transformers.cache_utils import DynamicCache
+from transformers.cache_utils import DynamicCache, StaticCache
 from transformers.masking_utils import create_causal_mask, create_sliding_window_causal_mask
 
 
@@ -322,6 +322,26 @@ class LoopedDynamicCache:
             self.pass_caches.append(DynamicCache(config=config))
 
 
+class LoopedStaticCache:
+    """Fixed-shape static multi-pass KV cache (`StaticCache`) enabling zero-alloc CUDA Graph decode."""
+
+    def __init__(self, config: Any, num_passes: int, max_cache_len: int) -> None:
+        self.max_cache_len = int(max_cache_len)
+        self.main_cache = StaticCache(config=config, max_cache_len=self.max_cache_len)
+        self.pass_caches: list[StaticCache] = [
+            StaticCache(config=config, max_cache_len=self.max_cache_len)
+            for _ in range(max(0, num_passes - 1))
+        ]
+
+    def get_seq_length(self, layer_idx: int = 0) -> int:
+        return int(self.main_cache.get_seq_length(layer_idx))
+
+    def ensure_passes(self, config: Any, num_passes: int) -> None:
+        need = max(0, num_passes - 1)
+        while len(self.pass_caches) < need:
+            self.pass_caches.append(StaticCache(config=config, max_cache_len=self.max_cache_len))
+
+
 class LoopedQwen3(nn.Module):
     """Recurrent latent-depth wrapper around a frozen `Qwen3ForCausalLM` (or PEFT-wrapped Qwen3)."""
 
@@ -475,26 +495,38 @@ class LoopedQwen3(nn.Module):
         inputs_embeds: torch.Tensor,
         attention_mask: torch.Tensor | None,
         position_ids: torch.LongTensor | None,
-        past_cache: DynamicCache | None,
+        past_cache: Any | None,
+        cache_position: torch.LongTensor | None = None,
     ) -> tuple[dict[str, torch.Tensor | None], tuple[torch.Tensor, torch.Tensor], torch.LongTensor]:
         if position_ids is None:
-            past_seen = past_cache.get_seq_length() if past_cache is not None else 0
+            past_seen = int(past_cache.get_seq_length()) if past_cache is not None else 0
             position_ids = (
                 torch.arange(inputs_embeds.shape[1], device=inputs_embeds.device, dtype=torch.long) + past_seen
             ).unsqueeze(0).expand(inputs_embeds.shape[0], -1)
 
-        mask_kwargs = {
-            "config": self.config,
-            "inputs_embeds": inputs_embeds,
-            "attention_mask": attention_mask,
-            "past_key_values": past_cache,
-            "position_ids": position_ids,
-        }
-        causal_mask_mapping: dict[str, torch.Tensor | None] = {
-            "full_attention": create_causal_mask(**mask_kwargs),
-        }
-        if getattr(self.qwen_model, "has_sliding_layers", False):
-            causal_mask_mapping["sliding_attention"] = create_sliding_window_causal_mask(**mask_kwargs)
+        # Fast-path for 1-token unpadded DynamicCache decode: SDPA attends to all valid past keys with attn_mask=None!
+        if (
+            isinstance(past_cache, DynamicCache)
+            and inputs_embeds.shape[1] == 1
+            and attention_mask is None
+            and not getattr(self.qwen_model, "has_sliding_layers", False)
+        ):
+            causal_mask_mapping: dict[str, torch.Tensor | None] = {"full_attention": None}
+        else:
+            mask_kwargs: dict[str, Any] = {
+                "config": self.config,
+                "inputs_embeds": inputs_embeds,
+                "attention_mask": attention_mask,
+                "past_key_values": past_cache,
+                "position_ids": position_ids,
+            }
+            if cache_position is not None:
+                mask_kwargs["cache_position"] = cache_position
+            causal_mask_mapping = {
+                "full_attention": create_causal_mask(**mask_kwargs),
+            }
+            if getattr(self.qwen_model, "has_sliding_layers", False):
+                causal_mask_mapping["sliding_attention"] = create_sliding_window_causal_mask(**mask_kwargs)
         position_embeddings = self.qwen_model.rotary_emb(inputs_embeds, position_ids)
         return causal_mask_mapping, position_embeddings, position_ids
 
@@ -505,8 +537,9 @@ class LoopedQwen3(nn.Module):
         causal_mask_mapping: dict[str, torch.Tensor | None],
         position_embeddings: tuple[torch.Tensor, torch.Tensor],
         position_ids: torch.LongTensor,
-        past_key_values: DynamicCache | None = None,
+        past_key_values: Any | None = None,
         use_cache: bool = False,
+        cache_position: torch.LongTensor | None = None,
     ) -> torch.Tensor:
         layer = self.qwen_model.layers[layer_idx]
         ltype = self.config.layer_types[layer_idx]
@@ -517,6 +550,7 @@ class LoopedQwen3(nn.Module):
             position_ids=position_ids,
             past_key_values=past_key_values,
             use_cache=use_cache,
+            cache_position=cache_position,
         )
 
     def _apply_loopcd_hidden(
@@ -544,13 +578,14 @@ class LoopedQwen3(nn.Module):
         causal_mask_mapping: dict[str, torch.Tensor | None],
         position_embeddings: tuple[torch.Tensor, torch.Tensor],
         position_ids: torch.LongTensor,
-        past_key_values: DynamicCache | None = None,
+        past_key_values: Any | None = None,
         use_cache: bool = False,
         logit_slice: slice | None = None,
         logits_to_keep: int | None = None,
         ckpt: bool = False,
         coda_lora_active: bool = False,
         skip_lm_head: bool = False,
+        cache_position: torch.LongTensor | None = None,
     ) -> tuple[torch.Tensor | None, torch.Tensor]:
         for lid in range(self.cfg.core_end, self.num_layers):
             if ckpt and self.training and h.requires_grad:
@@ -563,7 +598,8 @@ class LoopedQwen3(nn.Module):
             else:
                 self._set_coda_lora_active(coda_lora_active)
                 h = self._run_layer(
-                    lid, h, causal_mask_mapping, position_embeddings, position_ids, past_key_values, use_cache
+                    lid, h, causal_mask_mapping, position_embeddings, position_ids, past_key_values, use_cache,
+                    cache_position=cache_position,
                 )
         if logit_slice is not None:
             normed = self.qwen_model.norm(h[:, logit_slice, :])
@@ -727,14 +763,15 @@ class LoopedQwen3(nn.Module):
         input_ids: torch.LongTensor,
         attention_mask: torch.Tensor | None = None,
         position_ids: torch.LongTensor | None = None,
-        past_key_values: LoopedDynamicCache | None = None,
+        past_key_values: LoopedDynamicCache | LoopedStaticCache | None = None,
         use_cache: bool = False,
         num_passes: int | None = None,
         loop_cd_omega: float | None = None,
         logit_slice: slice | None = None,
         logits_to_keep: int | None = None,
+        cache_position: torch.LongTensor | None = None,
     ) -> dict[str, Any]:
-        """Full forward with optional per-pass `LoopedDynamicCache` and `LoopCD-Hidden`."""
+        """Full forward with optional per-pass `LoopedDynamicCache` / `LoopedStaticCache` and `LoopCD-Hidden`."""
         T = int(self.cfg.num_passes if num_passes is None else num_passes)
         if T < 1 or T > self.cfg.max_passes:
             raise ValueError(f"num_passes={T} out of [1, {self.cfg.max_passes}]")
@@ -746,7 +783,9 @@ class LoopedQwen3(nn.Module):
 
         main_cache = past_key_values.main_cache if past_key_values is not None else None
         embeds = self.qwen_model.embed_tokens(input_ids)
-        masks, pos_emb, pos_ids = self._prepare_masks_and_pos(embeds, attention_mask, position_ids, main_cache)
+        masks, pos_emb, pos_ids = self._prepare_masks_and_pos(
+            embeds, attention_mask, position_ids, main_cache, cache_position=cache_position
+        )
 
         # Prelude + Pass-0 Core (100% frozen -> bit-exact T=1!)
         self._set_core_lora_active(False)
@@ -754,11 +793,11 @@ class LoopedQwen3(nn.Module):
 
         h = embeds
         for lid in range(0, self.cfg.core_start):
-            h = self._run_layer(lid, h, masks, pos_emb, pos_ids, main_cache, use_cache)
+            h = self._run_layer(lid, h, masks, pos_emb, pos_ids, main_cache, use_cache, cache_position=cache_position)
         anchor = h
 
         for lid in range(self.cfg.core_start, self.cfg.core_end):
-            h = self._run_layer(lid, h, masks, pos_emb, pos_ids, main_cache, use_cache)
+            h = self._run_layer(lid, h, masks, pos_emb, pos_ids, main_cache, use_cache, cache_position=cache_position)
         s0 = h
 
         core_outs: list[torch.Tensor] = [s0]
@@ -774,7 +813,7 @@ class LoopedQwen3(nn.Module):
                 pcache = past_key_values.pass_caches[p - 1] if past_key_values is not None else None
                 x = self.workspace_entry(anchor, m_prev, p_idx, rem_idx, max_slot=max_slot)
                 for ci, lid in enumerate(range(self.cfg.core_start, self.cfg.core_end)):
-                    h_l = self._run_layer(lid, x, masks, pos_emb, pos_ids, pcache, use_cache)
+                    h_l = self._run_layer(lid, x, masks, pos_emb, pos_ids, pcache, use_cache, cache_position=cache_position)
                     x = self.cross_mixers[ci](h_l, m_prev, p_idx, rem_idx, max_slot=max_slot)
                 core_outs.append(x)
                 m_prev = x
@@ -785,6 +824,7 @@ class LoopedQwen3(nn.Module):
         logits, normed = self._run_coda_and_head(
             h_coda_in, masks, pos_emb, pos_ids, main_cache, use_cache,
             logit_slice=logit_slice, logits_to_keep=logits_to_keep, ckpt=False, coda_lora_active=(T > 1),
+            cache_position=cache_position,
         )
         self._set_coda_lora_active(False)
         return {
@@ -884,6 +924,68 @@ class LoopedQwen3(nn.Module):
         finally:
             if was_training:
                 self.train()
+
+    def create_cudagraph_decode_step(
+        self,
+        static_cache: LoopedStaticCache,
+        *,
+        batch_size: int = 1,
+        num_passes: int | None = None,
+        loop_cd_omega: float | None = None,
+    ) -> Any:
+        """Build a zero-dispatch-overhead `torch.cuda.CUDAGraph` 1-token decode step on `LoopedStaticCache`.
+
+        Returns a callable `step_fn(tok_ids: LongTensor[B,1], pos_ids: LongTensor[B,1], cpos_val: int) -> Tensor[B,V]`
+        that replays all `LoopedQwen3` layers in ONE single CUDA Graph launch!
+        """
+        dev = next(self.causallm.parameters()).device
+        if dev.type != "cuda":
+            raise RuntimeError("CUDAGraph decode requires CUDA device")
+        T = int(self.cfg.num_passes if num_passes is None else num_passes)
+        g_ids = torch.zeros((batch_size, 1), dtype=torch.long, device=dev)
+        g_pos = torch.zeros((batch_size, 1), dtype=torch.long, device=dev)
+        # Use final scratch slot during warmup/capture so real prefill KV slots [0..L0-1] are untouched!
+        scratch_slot = max(0, static_cache.max_cache_len - 1)
+        g_cpos = torch.full((1,), scratch_slot, dtype=torch.long, device=dev)
+        g_logits: torch.Tensor | None = None
+
+        # 2 warmup steps before capture (skipping actual slot write by rolling back cpos after)
+        with torch.no_grad():
+            for _ in range(2):
+                out = self.forward(
+                    input_ids=g_ids,
+                    attention_mask=None,
+                    position_ids=g_pos,
+                    past_key_values=static_cache,
+                    use_cache=True,
+                    num_passes=T,
+                    loop_cd_omega=loop_cd_omega,
+                    cache_position=g_cpos,
+                )
+            torch.cuda.synchronize()
+            graph = torch.cuda.CUDAGraph()
+            with torch.cuda.graph(graph):
+                out_g = self.forward(
+                    input_ids=g_ids,
+                    attention_mask=None,
+                    position_ids=g_pos,
+                    past_key_values=static_cache,
+                    use_cache=True,
+                    num_passes=T,
+                    loop_cd_omega=loop_cd_omega,
+                    cache_position=g_cpos,
+                )
+                g_logits = out_g["logits"][:, -1, :]
+
+        def _replay(tok_ids: torch.LongTensor, pos_ids: torch.LongTensor, cpos_val: int) -> torch.Tensor:
+            g_ids.copy_(tok_ids)
+            g_pos.copy_(pos_ids)
+            g_cpos.fill_(int(cpos_val))
+            graph.replay()
+            assert g_logits is not None
+            return g_logits
+
+        return _replay
 
     def save_loop_adapter(self, out_dir: str, extra_meta: dict[str, Any] | None = None) -> str:
         """Save ONLY the lightweight loop overlay (~50 MB) + `loop_config.json`."""

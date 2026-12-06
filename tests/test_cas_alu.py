@@ -21,10 +21,11 @@ from cas_alu import (
     ThrashGuard,
     build_cas_messages,
     check_cas_trigger,
+    generate_batch_with_cas_alu,
     generate_with_cas_alu,
     validate_cas_ast,
 )
-from looped_qwen3 import LoopConfig, LoopedQwen3
+from looped_qwen3 import LoopConfig, LoopedQwen3, LoopedStaticCache
 
 
 def test_real_olympiad_and_stem_cas_session() -> None:
@@ -288,6 +289,33 @@ def test_kv_injection_and_bit_exact_parity() -> None:
         assert "\\boxed{3601}" in out["text"], (label, out["text"])
 
     print("[PASS] test_kv_injection_and_bit_exact_parity (Raw Qwen3 + LoopedQwen3 T=2 bit-exact + live 2-step CAS KV inject!)")
+
+    # 4. LoopedStaticCache parity vs LoopedDynamicCache (CPU)
+    sc = LoopedStaticCache(looped_m.config, num_passes=2, max_cache_len=64)
+    l0 = enc["input_ids"].shape[1]
+    out_dyn = looped_m(input_ids=enc["input_ids"], use_cache=True, num_passes=2, loop_cd_omega=0.15)
+    out_sta = looped_m(
+        input_ids=enc["input_ids"], past_key_values=sc, use_cache=True,
+        num_passes=2, loop_cd_omega=0.15, cache_position=torch.arange(l0, dtype=torch.long),
+    )
+    diff_pref = float((out_dyn["logits"][:, -1, :] - out_sta["logits"][:, -1, :]).abs().max().item())
+    assert diff_pref < 1e-4, diff_pref
+    nxt_tok = torch.tensor([[int(out_dyn["logits"][:, -1, :].argmax(dim=-1).item())]])
+    out_dyn1 = looped_m(input_ids=nxt_tok, past_key_values=out_dyn["past_key_values"], use_cache=True, num_passes=2, loop_cd_omega=0.15)
+    out_sta1 = looped_m(
+        input_ids=nxt_tok, past_key_values=sc, use_cache=True,
+        num_passes=2, loop_cd_omega=0.15, position_ids=torch.tensor([[l0]]), cache_position=torch.tensor([l0]),
+    )
+    diff_dec = float((out_dyn1["logits"][:, -1, :] - out_sta1["logits"][:, -1, :]).abs().max().item())
+    assert diff_dec < 1e-4, diff_dec
+
+    # 5. Lockstep batched `generate_batch_with_cas_alu(bs=2)` parity + independent CAS sessions
+    batch_res = generate_batch_with_cas_alu(
+        looped_m, tok, [prompt, prompt + "Extra context."], bs=2, is_looped=True, num_passes=2, omega=0.15,
+        max_new_tokens=16, temperature=0.0, enable_cas=True, enable_thrash_guard=False,
+    )
+    assert len(batch_res) == 2 and batch_res[0]["text"] == ref_l_txt, (batch_res[0]["text"], ref_l_txt)
+    print(f"[PASS] test_static_cache_and_batched_cas_parity (StaticCache diff={diff_dec:.1e}, lockstep bs=2 bit-exact!)")
 
 
 if __name__ == "__main__":
