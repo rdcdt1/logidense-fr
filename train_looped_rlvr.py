@@ -32,6 +32,7 @@ import json
 import math
 import os
 import random
+import re
 import sys
 import time
 from typing import Any
@@ -60,6 +61,102 @@ from train_native_rlvr import load_native_model, prompt_string
 from win_nommap_loader import windows_nommap_safetensors
 
 
+_CAS_ENV_RESULT_RE = re.compile(r"(?m)^[ \t]*(?:\[CAS\]|CAS:)[^\n]*?=>([^\n]*(?:\n|$))")
+_CAS_THRASH_PIVOT_RE = re.compile(r"\[Verify with CAS instead of repeating:\]\n\[CAS\] ")
+
+
+def find_cas_env_char_spans(text: str) -> list[tuple[int, int]]:
+    """Return sorted character spans `[start, end)` injected by SymPy `[CAS]` or `ThrashGuard`."""
+    spans: list[tuple[int, int]] = []
+    for m in _CAS_ENV_RESULT_RE.finditer(text):
+        s0, s1 = m.span(1)
+        if s1 > s0:
+            spans.append((s0, s1))
+    for m in _CAS_THRASH_PIVOT_RE.finditer(text):
+        s0, s1 = m.span(0)
+        if s1 > s0:
+            spans.append((s0, s1))
+    spans.sort()
+    return spans
+
+
+def encode_completion_with_cas_mask(
+    tok: Any,
+    text: str,
+    mask_cas_env: bool = False,
+) -> tuple[list[int], list[float]]:
+    """Encode completion text and return `(token_ids, policy_mask)` (`0.0` on env-injected `[CAS]` outputs)."""
+    clean = text.strip()
+    if not clean:
+        return [], []
+    if not mask_cas_env:
+        ids = tok.encode(clean, add_special_tokens=False)
+        return ids, [1.0] * len(ids)
+
+    env_spans = find_cas_env_char_spans(clean)
+    if not env_spans:
+        ids = tok.encode(clean, add_special_tokens=False)
+        return ids, [1.0] * len(ids)
+
+    try:
+        enc = tok(clean, add_special_tokens=False, return_offsets_mapping=True)
+        ids = list(enc["input_ids"])
+        offsets = list(enc["offset_mapping"])
+    except Exception:
+        # Fallback for slow tokenizers without offset_mapping: map tokens incrementally via decoded spans
+        ids = tok.encode(clean, add_special_tokens=False)
+        offsets = []
+        cursor = 0
+        for tid in ids:
+            piece = tok.decode([tid], skip_special_tokens=False)
+            pos = clean.find(piece, cursor) if piece else cursor
+            if pos < 0:
+                pos = cursor
+            end = min(len(clean), pos + len(piece))
+            offsets.append((pos, end))
+            cursor = end
+
+    mask: list[float] = []
+    for a, b in offsets:
+        tok_len = max(1, b - a)
+        ov = 0
+        for s0, s1 in env_spans:
+            if s1 <= a:
+                continue
+            if s0 >= b:
+                break
+            ov += max(0, min(b, s1) - max(a, s0))
+        mask.append(0.0 if (ov * 2 >= tok_len) else 1.0)
+    return ids, mask
+
+
+def _topk_kl_per_token(
+    student_logits: torch.Tensor,
+    ref_logits: torch.Tensor,
+    top_k: int = 64,
+) -> torch.Tensor:
+    """Exact per-token top-K + residual-tail forward KL `KL(p_ref || p_student)` of shape `[B, T]`."""
+    rf = ref_logits.float()
+    sf = student_logits.float()
+    k = min(int(top_k), int(rf.shape[-1]))
+
+    ref_lse = torch.logsumexp(rf, dim=-1, keepdim=True)
+    ref_top_vals, ref_top_idx = torch.topk(rf, k=k, dim=-1)
+    log_p_ref_top = ref_top_vals - ref_lse
+    p_ref_top = torch.exp(log_p_ref_top)
+
+    stu_lse = torch.logsumexp(sf, dim=-1, keepdim=True)
+    stu_top_vals = torch.gather(sf, dim=-1, index=ref_top_idx)
+    log_p_stu_top = stu_top_vals - stu_lse
+    p_stu_top = torch.exp(log_p_stu_top)
+
+    kl_top = torch.sum(p_ref_top * (log_p_ref_top - log_p_stu_top), dim=-1)
+    p_ref_tail = (1.0 - p_ref_top.sum(dim=-1)).clamp(min=1e-7)
+    p_stu_tail = (1.0 - p_stu_top.sum(dim=-1)).clamp(min=1e-7)
+    kl_tail = p_ref_tail * (torch.log(p_ref_tail) - torch.log(p_stu_tail))
+    return (kl_top + kl_tail).clamp(min=0.0)
+
+
 def chunked_token_logp_and_kl(
     stu_hidden: torch.Tensor,
     ref_hidden: torch.Tensor,
@@ -67,27 +164,37 @@ def chunked_token_logp_and_kl(
     lm_head: torch.nn.Module,
     top_k: int = 64,
     chunk_size: int = 64,
+    token_mask: torch.Tensor | None = None,
 ) -> tuple[torch.Tensor, torch.Tensor]:
-    """Compute exact mean token log-prob `mean_logp(targets)` and `KL(p_{T=1} || p_T)` in 64-tok chunks."""
+    """Compute exact mean token log-prob `mean_logp(targets)` and `KL(p_{T=1} || p_T)` in 64-tok chunks.
+
+    When `token_mask` (`[B, seq_m]` float `0/1`) is provided (e.g. masking environment-injected `[CAS]`
+    results and `ThrashGuard` pivots), averages strictly over policy-authored (`mask == 1`) tokens.
+    """
     seq_m = int(stu_hidden.shape[1])
     sum_logp = torch.zeros((), device=stu_hidden.device, dtype=torch.float32)
     sum_kl = torch.zeros((), device=stu_hidden.device, dtype=torch.float32)
+    sum_w = torch.zeros((), device=stu_hidden.device, dtype=torch.float32)
 
     for c0 in range(0, seq_m, chunk_size):
         c1 = min(seq_m, c0 + chunk_size)
         hc = stu_hidden[:, c0:c1, :]
         rc = ref_hidden[:, c0:c1, :]
         tc = targets[:, c0:c1]
+        mc = token_mask[:, c0:c1].float() if token_mask is not None else None
         n_c = float(c1 - c0)
 
-        def _chunk_fn(h_sub: torch.Tensor, _rc=rc, _tc=tc) -> tuple[torch.Tensor, torch.Tensor]:
+        def _chunk_fn(h_sub: torch.Tensor, _rc=rc, _tc=tc, _mc=mc) -> tuple[torch.Tensor, torch.Tensor]:
             lg_s = lm_head(h_sub).float()
             lse_s = torch.logsumexp(lg_s, dim=-1, keepdim=True)
             lp_tok = torch.gather(lg_s, dim=-1, index=_tc.unsqueeze(-1)).squeeze(-1) - lse_s.squeeze(-1)
             with torch.no_grad():
                 lg_r = lm_head(_rc)
-            kl_c = topk_kl_loss(lg_s, lg_r, top_k=top_k)
-            return lp_tok.sum(), kl_c * n_c
+            if _mc is None:
+                kl_c = topk_kl_loss(lg_s, lg_r, top_k=top_k)
+                return lp_tok.sum(), kl_c * n_c
+            kl_tok = _topk_kl_per_token(lg_s, lg_r, top_k=top_k)
+            return (lp_tok * _mc).sum(), (kl_tok * _mc).sum()
 
         if hc.requires_grad:
             lp_c, kl_c_sum = _ckpt(_chunk_fn, hc, use_reentrant=False)
@@ -96,8 +203,9 @@ def chunked_token_logp_and_kl(
 
         sum_logp = sum_logp + lp_c
         sum_kl = sum_kl + kl_c_sum
+        sum_w = sum_w + (mc.sum() if mc is not None else n_c)
 
-    denom = float(max(1, seq_m))
+    denom = sum_w.clamp(min=1.0)
     return sum_logp / denom, sum_kl / denom
 
 
@@ -189,6 +297,24 @@ def _grade_any_task(task: dict[str, Any], raw_text: str) -> dict[str, Any]:
     return grade_plain_rollout(task, raw_text)
 
 
+def _task_cas_suite(task: dict[str, Any]) -> str | None:
+    """Map a procedural training task to its matching `cas_alu.build_cas_messages` suite, or `None` for code."""
+    sf = str(task.get("subfamily", ""))
+    if sf in V6_STDIN_ALGO_SUBFAMILIES:
+        return None
+    if sf.startswith("v8_aime_"):
+        return "aime_24_25"
+    if sf.startswith("v8_oly_"):
+        return "olympiad_physics"
+    if sf.startswith("v7_physics_"):
+        return "olympiad_physics"
+    if sf.startswith("v7_") or sf == "math_nt_recurrence":
+        return "math_l5"
+    if sf in FRONTIER_SUBFAMS:
+        return "frontier_v2"
+    return None
+
+
 def _prompt_any_task(task: dict[str, Any]) -> tuple[str, list[dict[str, str]]]:
     sf = str(task.get("subfamily", ""))
     if sf.startswith("v8_"):
@@ -196,6 +322,166 @@ def _prompt_any_task(task: dict[str, Any]) -> tuple[str, list[dict[str, str]]]:
         msgs = build_v8_plain_messages(task)
         return msgs[-1]["content"], msgs
     return clean_plain_prompt(task)
+
+
+def _prompt_any_task_cas(task: dict[str, Any], use_cas: bool = False) -> tuple[str, list[dict[str, str]], bool]:
+    """Return `(user_prompt, messages, task_uses_cas)`. Code tasks always remain plain-CoT."""
+    if use_cas:
+        cas_suite = _task_cas_suite(task)
+        if cas_suite is not None:
+            from cas_alu import build_cas_messages
+            msgs = build_cas_messages(task, cas_suite)
+            return msgs[-1]["content"], msgs, True
+    u_txt, msgs = _prompt_any_task(task)
+    return u_txt, msgs, False
+
+
+def select_contrastive_unit(
+    prompt_str: str,
+    outs_i: list[str],
+    lens_i: list[int],
+    grades: list[dict[str, Any]],
+    subfamily: str,
+    max_new: int,
+    concise_win_bonus: float = 0.0,
+    anti_rush: bool = False,
+    cas_stats: list[dict[str, Any]] | None = None,
+    cas_win_bonus: float = 0.0,
+    mask_cas_env: bool = False,
+) -> dict[str, Any] | None:
+    """Build a GRPO + (optional SimPO) training unit from K graded rollouts.
+
+    When `anti_rush=True` (recommended for raw Base `Qwen3-4B-Instruct-2507`), never
+    contrast a winning derivation against a *clean* budget-truncated derivation:
+      1. Prefer genuine finished reasoning errors (`not is_trunc`) or degenerate loops
+         (`is_degen`) as the SimPO contrastive negative.
+      2. If every failing rollout is a clean non-degenerate budget truncation, set
+         `use_simpo=False` so the update applies positive-only PG + T=1 KL anchor on
+         the verified winner without pushing down unfinished clean chains.
+    When `cas_win_bonus > 0`, breaks ties strictly among verified `ans_ok=True` wins
+    in favor of clean SymPy-backed derivations (`cas_ok >= 1`, `cas_err == 0`).
+    """
+    oks = [bool(g["ans_ok"]) for g in grades]
+    rews = [float(g["reward"]) for g in grades]
+    if not (any(oks) and not all(oks)):
+        return None
+
+    mean_r = sum(rews) / len(rews)
+    std_r = math.sqrt(sum((r - mean_r) ** 2 for r in rews) / len(rews)) + 1e-4
+    advs = [max(-2.0, min(2.0, (r - mean_r) / std_r)) for r in rews]
+    c_scale = max(1.0, float(max_new) * 4.0)
+
+    def _win_key(j: int) -> float:
+        score = rews[j] + float(concise_win_bonus) * max(0.0, 1.0 - len(outs_i[j]) / c_scale)
+        if cas_stats is not None and cas_win_bonus > 0.0:
+            cs = cas_stats[j]
+            if int(cs.get("cas_ok", 0)) >= 1:
+                score += float(cas_win_bonus) if int(cs.get("cas_err", 0)) == 0 else 0.5 * float(cas_win_bonus)
+        return score
+
+    best_pos = max((j for j in range(len(oks)) if oks[j]), key=_win_key)
+
+    trunc_thresh = max(1, int(max_new) - 2)
+    is_trunc = [int(nt) >= trunc_thresh for nt in lens_i]
+    is_degen = [
+        bool(g.get("degen")) or str(g.get("reason", "")) in ("repeat_loop", "degenerate")
+        for g in grades
+    ]
+    neg_idxs = [j for j in range(len(oks)) if not oks[j]]
+
+    if anti_rush:
+        valid_simpo_negs = [j for j in neg_idxs if (not is_trunc[j]) or is_degen[j]]
+        if valid_simpo_negs:
+            worst_neg = min(valid_simpo_negs, key=lambda j: rews[j])
+            use_simpo = True
+        else:
+            worst_neg = min(neg_idxs, key=lambda j: rews[j])
+            use_simpo = False
+    else:
+        worst_neg = min(neg_idxs, key=lambda j: rews[j])
+        use_simpo = True
+
+    return {
+        "prompt_str": prompt_str,
+        "win_text": outs_i[best_pos],
+        "lose_text": outs_i[worst_neg],
+        "win_trunc": bool(is_trunc[best_pos]),
+        "lose_trunc": bool(is_trunc[worst_neg]),
+        "use_simpo": bool(use_simpo),
+        "mask_cas_env": bool(mask_cas_env),
+        "win_adv": max(0.25, advs[best_pos]),
+        "lose_adv": min(-0.25, advs[worst_neg]),
+        "subfamily": subfamily,
+    }
+
+
+@torch.no_grad()
+def generate_looped_cas_wave(
+    model: LoopedQwen3,
+    tok: Any,
+    p_strs: list[str],
+    cas_flags: list[bool],
+    num_passes: int,
+    temp: float,
+    max_new: int,
+    bs: int,
+    cas_backend: Any,
+    enable_thrash_guard: bool = True,
+    max_cas_calls: int = 16,
+) -> tuple[list[str], list[int], list[dict[str, Any]]]:
+    """Generate a rollout wave using live inline `[CAS]` on `cas_flags=True` tasks and batched decoding on plain/code tasks."""
+    from cas_alu import generate_with_cas_alu
+
+    n = len(p_strs)
+    outs: list[str] = [""] * n
+    tok_lens: list[int] = [0] * n
+    cas_stats: list[dict[str, Any]] = [
+        {"cas_enabled": bool(cf), "cas_calls": 0, "cas_ok": 0, "cas_err": 0, "thrash": 0}
+        for cf in cas_flags
+    ]
+
+    plain_idxs = [i for i, cf in enumerate(cas_flags) if not cf]
+    cas_idxs = [i for i, cf in enumerate(cas_flags) if cf]
+
+    if plain_idxs:
+        p_outs, p_lens = generate_looped_batch(
+            model, tok, [p_strs[i] for i in plain_idxs],
+            num_passes=num_passes, temp=temp, max_new=max_new, bs=bs,
+        )
+        for i, txt, nt in zip(plain_idxs, p_outs, p_lens):
+            outs[i] = txt
+            tok_lens[i] = nt
+
+    for i in cas_idxs:
+        res = generate_with_cas_alu(
+            model=model,
+            tok=tok,
+            prompt_str=p_strs[i],
+            is_looped=True,
+            num_passes=num_passes,
+            omega=0.0,
+            max_new_tokens=max_new,
+            temperature=temp,
+            top_p=0.95,
+            cas_backend=cas_backend,
+            reset_cas_session=True,
+            enable_cas=True,
+            enable_thrash_guard=enable_thrash_guard,
+            max_cas_calls=max_cas_calls,
+        )
+        outs[i] = str(res["text"])
+        tok_lens[i] = int(res["n_tokens"])
+        cas_stats[i] = {
+            "cas_enabled": True,
+            "cas_calls": int(res["cas_calls"]),
+            "cas_ok": int(res["cas_ok"]),
+            "cas_err": int(res["cas_err"]),
+            "thrash": int(res["thrash_interventions"]),
+        }
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+
+    return outs, tok_lens, cas_stats
 
 
 @torch.no_grad()
@@ -207,7 +493,7 @@ def generate_looped_batch(
     temp: float,
     max_new: int,
     bs: int,
-) -> list[str]:
+) -> tuple[list[str], list[int]]:
     model.eval()
     dev = next(model.workspace_entry.parameters()).device
     tok.padding_side = "left"
@@ -217,6 +503,7 @@ def generate_looped_batch(
 
     order = sorted(range(len(p_strs)), key=lambda i: len(p_strs[i]))
     outs: list[str] = [""] * len(p_strs)
+    tok_lens: list[int] = [0] * len(p_strs)
     for b0 in range(0, len(order), max(1, bs)):
         idxs = order[b0 : b0 + max(1, bs)]
         enc = tok(
@@ -240,10 +527,12 @@ def generate_looped_batch(
             pad_token_id=pad_id,
         )
         for ri, orig_i in enumerate(idxs):
-            outs[orig_i] = tok.decode(out_ids[ri, in_len:], skip_special_tokens=True).strip()
+            new_ids = out_ids[ri, in_len:]
+            tok_lens[orig_i] = int((new_ids != pad_id).sum().item())
+            outs[orig_i] = tok.decode(new_ids, skip_special_tokens=True).strip()
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
-    return outs
+    return outs, tok_lens
 
 
 def main() -> None:
@@ -282,6 +571,30 @@ def main() -> None:
         default=0.0,
         help="Optional tie-break bonus (e.g. 0.05) strictly among verified ans_ok=True wins favoring shorter proofs; never overrides correctness",
     )
+    ap.add_argument(
+        "--anti-rush",
+        action="store_true",
+        help="Prevent CoT-rushing on raw Base: never apply SimPO against clean budget-truncated derivations and never append fake EOS to truncated rollouts",
+    )
+    ap.add_argument(
+        "--use-cas-alu",
+        action="store_true",
+        help="Enable live inline SymPy `[CAS] <expr> =>` co-processor during math/physics rollouts with strict environment-token masking in PG/SimPO/KL",
+    )
+    ap.add_argument(
+        "--cas-prob",
+        type=float,
+        default=0.80,
+        help="Fraction of CAS-eligible math/physics tasks per round using `[CAS]` prompts+execution when --use-cas-alu is set (keeps plain-CoT sharp too!)",
+    )
+    ap.add_argument(
+        "--cas-win-bonus",
+        type=float,
+        default=0.08,
+        help="Tie-break bonus strictly among verified ans_ok=True wins favoring clean `[CAS]`-backed solutions (never rewards wrong answers)",
+    )
+    ap.add_argument("--cas-max-calls", type=int, default=16, help="Max inline `[CAS]` calls per rollout")
+    ap.add_argument("--cas-no-thrash-guard", action="store_true", help="Disable ThrashGuard nudges during `--use-cas-alu` rollouts")
     ap.add_argument("--grad-accum", type=int, default=4)
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--tiny-smoke", action="store_true")
@@ -318,7 +631,7 @@ def main() -> None:
         args.K = 2
         args.bs = 2
         args.max_new = 24
-        args.max_train_seq = 128
+        args.max_train_seq = 384
         args.grad_accum = 1
     else:
         if args.max_train_seq < args.max_new + 256:
@@ -378,50 +691,94 @@ def main() -> None:
         else [(args.train_passes, 1.0)]
     )
 
-    for rd in range(1, args.rounds + 1):
+    cas_backend: Any = None
+    if args.use_cas_alu:
+        from cas_alu import CasSession, PersistentCasWorker
+        cas_backend = CasSession() if args.tiny_smoke else PersistentCasWorker(timeout_s=1.5)
+        print(
+            f"[looped-rlvr] Symbolic Thinking v2 `[CAS]`-Native RLVR ENABLED "
+            f"(cas_prob={args.cas_prob:.2f}, cas_win_bonus={args.cas_win_bonus:.2f}, "
+            f"max_calls={args.cas_max_calls}, thrash_guard={not args.cas_no_thrash_guard})",
+            flush=True,
+        )
+
+    try:
+      for rd in range(1, args.rounds + 1):
         t_rd = time.time()
         tasks = sample_round_tasks(
             pools, args.tasks_per_round, rng,
             w_stdin=args.w_stdin, w_math=args.w_math, w_v7=args.w_v7, w_v8=args.w_v8,
         )
-        print(f"\n==================== [Looped-RLVR Round {rd}/{args.rounds}] n={len(tasks)}, T={args.train_passes}, multi={args.multi_depth}, K={args.K} ====================", flush=True)
+        print(f"\n==================== [Looped-RLVR Round {rd}/{args.rounds}] n={len(tasks)}, T={args.train_passes}, multi={args.multi_depth}, K={args.K}, cas={args.use_cas_alu} ====================", flush=True)
 
         p_strs: list[str] = []
+        cas_flags: list[bool] = []
         for t in tasks:
-            _, msgs = _prompt_any_task(t)
+            want_cas = bool(args.use_cas_alu) and (rng.random() < float(args.cas_prob))
+            _, msgs, uses_cas = _prompt_any_task_cas(t, use_cas=want_cas)
             p_strs.append(prompt_string(tok, msgs))
+            cas_flags.append(uses_cas)
 
         # 1. On-policy K rollouts (Wave 0 greedy at T=train_passes; if --multi-depth & K>=2, last wave at T-1 for cross-depth contrast!)
         all_outs: list[list[str]] = [[] for _ in tasks]
+        all_lens: list[list[int]] = [[] for _ in tasks]
+        all_cas_stats: list[list[dict[str, Any]]] = [[] for _ in tasks]
         wave_depths: list[int] = []
         for k in range(args.K):
             torch.manual_seed(args.seed + 1000 * rd + 97 * k)
             tk = 0.0 if k == 0 else args.temp
             t_pass_k = (args.train_passes - 1) if (args.multi_depth and args.train_passes >= 3 and args.K >= 2 and k == args.K - 1) else args.train_passes
             wave_depths.append(t_pass_k)
-            outs_k = generate_looped_batch(
-                model, tok, p_strs, num_passes=t_pass_k, temp=tk, max_new=args.max_new, bs=args.bs
-            )
-            for i, txt in enumerate(outs_k):
+            if args.use_cas_alu and any(cas_flags):
+                outs_k, lens_k, cstats_k = generate_looped_cas_wave(
+                    model, tok, p_strs, cas_flags,
+                    num_passes=t_pass_k, temp=tk, max_new=args.max_new, bs=args.bs,
+                    cas_backend=cas_backend,
+                    enable_thrash_guard=(not args.cas_no_thrash_guard),
+                    max_cas_calls=args.cas_max_calls,
+                )
+            else:
+                outs_k, lens_k = generate_looped_batch(
+                    model, tok, p_strs, num_passes=t_pass_k, temp=tk, max_new=args.max_new, bs=args.bs
+                )
+                cstats_k = [{"cas_enabled": False, "cas_calls": 0, "cas_ok": 0, "cas_err": 0, "thrash": 0} for _ in tasks]
+            for i, (txt, nt, cs) in enumerate(zip(outs_k, lens_k, cstats_k)):
                 all_outs[i].append(txt)
+                all_lens[i].append(nt)
+                all_cas_stats[i].append(cs)
             print(f"  [r{rd}] Rollout wave {k+1}/{args.K} (T={t_pass_k}, temp={tk:.2f}) done ({(time.time()-t_rd)/60:.1f}m)", flush=True)
 
         # 2. Deterministic grading & mixed-task filtering (GRPO + SimPO units)
         n_orc = 0
         n_pass_tot = 0
+        n_trunc_roll = 0
         n_roll_tot = len(tasks) * args.K
+        n_cas_elig = 0
+        n_cas_used = 0
+        n_cas_calls = 0
+        n_cas_ok = 0
+        n_cas_err = 0
+        n_thrash_tot = 0
         by_sf: dict[str, list[int]] = collections.defaultdict(lambda: [0, 0, 0])  # [n, orc, pass]
         by_depth: dict[int, list[int]] = collections.defaultdict(lambda: [0, 0])  # T -> [ok, tot]
         train_units: list[dict[str, Any]] = []
+        trunc_thresh = max(1, int(args.max_new) - 2)
 
-        for i, (t, outs_i) in enumerate(zip(tasks, all_outs)):
+        for i, (t, outs_i, lens_i, cstats_i, cf_i) in enumerate(zip(tasks, all_outs, all_lens, all_cas_stats, cas_flags)):
             sf = str(t.get("subfamily", "other"))
             grades = [_grade_any_task(t, raw) for raw in outs_i]
             oks = [bool(g["ans_ok"]) for g in grades]
-            rews = [float(g["reward"]) for g in grades]
-            for dk, ok_k in zip(wave_depths, oks):
+            for dk, ok_k, nt_k, cs_k in zip(wave_depths, oks, lens_i, cstats_i):
                 by_depth[dk][0] += int(ok_k)
                 by_depth[dk][1] += 1
+                n_trunc_roll += int(nt_k >= trunc_thresh)
+                if cs_k.get("cas_enabled"):
+                    n_cas_elig += 1
+                    n_cas_used += int(int(cs_k.get("cas_calls", 0)) > 0)
+                    n_cas_calls += int(cs_k.get("cas_calls", 0))
+                    n_cas_ok += int(cs_k.get("cas_ok", 0))
+                    n_cas_err += int(cs_k.get("cas_err", 0))
+                    n_thrash_tot += int(cs_k.get("thrash", 0))
             n_ok_i = sum(int(x) for x in oks)
             n_orc += int(n_ok_i > 0)
             n_pass_tot += n_ok_i
@@ -431,32 +788,41 @@ def main() -> None:
 
             # Tiny-smoke synthetic unit fallback so backward/optimizer path is ALWAYS tested on CPU!
             if args.tiny_smoke and (n_ok_i == 0 or n_ok_i == len(oks)):
-                rews = [1.0, -0.2][: len(outs_i)]
-                oks = [True, False][: len(outs_i)]
+                grades = [
+                    {"ans_ok": True, "reward": 1.0, "reason": "smoke_ok", "degen": False},
+                    {"ans_ok": False, "reward": -0.2, "reason": "smoke_wrong", "degen": False},
+                ][: len(outs_i)]
 
-            if any(oks) and not all(oks):
-                mean_r = sum(rews) / len(rews)
-                std_r = math.sqrt(sum((r - mean_r) ** 2 for r in rews) / len(rews)) + 1e-4
-                advs = [max(-2.0, min(2.0, (r - mean_r) / std_r)) for r in rews]
-                c_scale = max(1.0, float(args.max_new) * 4.0)
-                best_pos = max(
-                    (j for j in range(len(oks)) if oks[j]),
-                    key=lambda j: rews[j] + float(args.concise_win_bonus) * max(0.0, 1.0 - len(outs_i[j]) / c_scale),
-                )
-                worst_neg = min((j for j in range(len(oks)) if not oks[j]), key=lambda j: rews[j])
-                train_units.append({
-                    "prompt_str": p_strs[i],
-                    "win_text": outs_i[best_pos],
-                    "lose_text": outs_i[worst_neg],
-                    "win_adv": max(0.25, advs[best_pos]),
-                    "lose_adv": min(-0.25, advs[worst_neg]),
-                    "subfamily": sf,
-                })
+            u = select_contrastive_unit(
+                prompt_str=p_strs[i],
+                outs_i=outs_i,
+                lens_i=lens_i,
+                grades=grades,
+                subfamily=sf,
+                max_new=args.max_new,
+                concise_win_bonus=args.concise_win_bonus,
+                anti_rush=bool(args.anti_rush),
+                cas_stats=cstats_i if cf_i else None,
+                cas_win_bonus=args.cas_win_bonus if cf_i else 0.0,
+                mask_cas_env=bool(cf_i),
+            )
+            if u is not None:
+                train_units.append(u)
 
+        n_simpo_units = sum(1 for u in train_units if u.get("use_simpo", True))
+        n_pos_only_units = len(train_units) - n_simpo_units
         depth_str = ", ".join(f"T={dk}:{ok}/{tot}({100*ok/max(1,tot):.1f}%)" for dk, (ok, tot) in sorted(by_depth.items()))
+        cas_str = (
+            f" | CAS={n_cas_used}/{n_cas_elig}({100*n_cas_used/max(1,n_cas_elig):.0f}%), "
+            f"calls={n_cas_calls}(ok={n_cas_ok},err={n_cas_err},thr={n_thrash_tot})"
+            if n_cas_elig > 0
+            else ""
+        )
         print(
             f"  [r{rd}] Graded {len(tasks)} tasks: Oracle@{args.K}={n_orc}/{len(tasks)} ({100*n_orc/max(1,len(tasks)):.1f}%), "
-            f"pass_rate={n_pass_tot}/{n_roll_tot} ({100*n_pass_tot/max(1,n_roll_tot):.1f}%), mixed_units={len(train_units)} | {depth_str}",
+            f"pass_rate={n_pass_tot}/{n_roll_tot} ({100*n_pass_tot/max(1,n_roll_tot):.1f}%), "
+            f"trunc={n_trunc_roll}/{n_roll_tot} ({100*n_trunc_roll/max(1,n_roll_tot):.1f}%), "
+            f"mixed_units={len(train_units)} (simpo={n_simpo_units}, pos_only={n_pos_only_units}) | {depth_str}{cas_str}",
             flush=True,
         )
         for sf, (cn, co, cp) in sorted(by_sf.items()):
@@ -469,44 +835,72 @@ def main() -> None:
         opt.zero_grad(set_to_none=True)
         n_opt_steps = 0
         loss_sum = kl_sum = simpo_sum = 0.0
+        n_simpo_eff = 0
         win_toks_sum = lose_toks_sum = trunc_units = 0
+        env_masked_toks = total_comp_toks = 0
         accum_cnt = 0
 
-        def _encode_pair(p_s: str, c_s: str) -> tuple[torch.LongTensor, int, int, bool] | None:
+        def _encode_pair(
+            p_s: str, c_s: str, is_trunc: bool = False, mask_cas_env: bool = False
+        ) -> tuple[torch.LongTensor, torch.Tensor | None, int, int, bool, int] | None:
             p_ids = tok.encode(p_s, add_special_tokens=False)
-            c_ids = tok.encode(c_s.strip(), add_special_tokens=False)
+            c_ids, c_mask = encode_completion_with_cas_mask(tok, c_s, mask_cas_env=mask_cas_env)
             if not c_ids:
                 return None
             raw_c_len = len(c_ids)
-            if c_ids[-1] != eos_id:
+            if (not is_trunc) and c_ids[-1] != eos_id:
                 c_ids = c_ids + [eos_id]
+                c_mask = c_mask + [1.0]
             if len(p_ids) >= args.max_train_seq - 8:
                 return None
             was_trunc = (len(p_ids) + len(c_ids)) > args.max_train_seq
             full = (p_ids + c_ids)[: args.max_train_seq]
-            if len(full) <= len(p_ids) + 2:
+            comp_len = len(full) - len(p_ids)
+            if comp_len <= 2:
                 return None
-            return torch.tensor([full], dtype=torch.long), len(p_ids), raw_c_len, was_trunc
+            comp_mask = c_mask[:comp_len]
+            if mask_cas_env:
+                n_pol = sum(1 for x in comp_mask if x > 0.5)
+                if n_pol < 2:
+                    return None
+                n_env = comp_len - n_pol
+                t_mask: torch.Tensor | None = torch.tensor([comp_mask], dtype=torch.float32) if n_env > 0 else None
+            else:
+                n_env = 0
+                t_mask = None
+            return torch.tensor([full], dtype=torch.long), t_mask, len(p_ids), raw_c_len, was_trunc, n_env
 
         for ui, u in enumerate(train_units):
-            enc_w = _encode_pair(u["prompt_str"], u["win_text"])
-            enc_l = _encode_pair(u["prompt_str"], u["lose_text"])
-            if enc_w is None or enc_l is None:
+            use_simpo = bool(u.get("use_simpo", True))
+            m_cas = bool(u.get("mask_cas_env", False))
+            enc_w = _encode_pair(u["prompt_str"], u["win_text"], is_trunc=bool(u.get("win_trunc", False)), mask_cas_env=m_cas)
+            if enc_w is None:
                 continue
-            win_toks_sum += enc_w[2]
-            lose_toks_sum += enc_l[2]
-            trunc_units += int(enc_w[3] or enc_l[3])
+            enc_l = _encode_pair(u["prompt_str"], u["lose_text"], is_trunc=bool(u.get("lose_trunc", False)), mask_cas_env=m_cas) if use_simpo else None
+            if use_simpo and enc_l is None:
+                continue
+            win_toks_sum += enc_w[3]
+            total_comp_toks += int(enc_w[0].shape[1]) - enc_w[2]
+            env_masked_toks += enc_w[5]
+            if enc_l is not None:
+                lose_toks_sum += enc_l[3]
+                total_comp_toks += int(enc_l[0].shape[1]) - enc_l[2]
+                env_masked_toks += enc_l[5]
+            trunc_units += int(enc_w[4] or (enc_l[4] if enc_l is not None else False))
 
             # Compute detached frozen T=1 stems ONCE per unit (reused across all depths in update_depths!)
-            ids_w, pl_w = enc_w[0].to(dev), enc_w[1]
+            ids_w, mask_w, pl_w = enc_w[0].to(dev), (enc_w[1].to(dev) if enc_w[1] is not None else None), enc_w[2]
             sl_w = slice(pl_w - 1, ids_w.shape[1] - 1)
             tg_w = ids_w[:, pl_w:]
             stem_w = model.compute_stem(ids_w, logit_slice=sl_w, return_ref_logits=False, return_ref_hidden=True)
 
-            ids_l, pl_l = enc_l[0].to(dev), enc_l[1]
-            sl_l = slice(pl_l - 1, ids_l.shape[1] - 1)
-            tg_l = ids_l[:, pl_l:]
-            stem_l = model.compute_stem(ids_l, logit_slice=sl_l, return_ref_logits=False, return_ref_hidden=True)
+            stem_l = None
+            mask_l = None
+            if use_simpo and enc_l is not None:
+                ids_l, mask_l, pl_l = enc_l[0].to(dev), (enc_l[1].to(dev) if enc_l[1] is not None else None), enc_l[2]
+                sl_l = slice(pl_l - 1, ids_l.shape[1] - 1)
+                tg_l = ids_l[:, pl_l:]
+                stem_l = model.compute_stem(ids_l, logit_slice=sl_l, return_ref_logits=False, return_ref_hidden=True)
 
             unit_loss_val = 0.0
             unit_kl_val = 0.0
@@ -514,29 +908,40 @@ def main() -> None:
             for t_d, w_d in update_depths:
                 out_w = model.forward_from_stem(stem_w, num_passes=t_d, logit_slice=sl_w, skip_lm_head=True)
                 lp_w, kl_w = chunked_token_logp_and_kl(
-                    out_w["hidden"], stem_w["ref_hidden"], tg_w, model.causallm.lm_head, top_k=64, chunk_size=64
-                )
-                out_l = model.forward_from_stem(stem_l, num_passes=t_d, logit_slice=sl_l, skip_lm_head=True)
-                lp_l, kl_l = chunked_token_logp_and_kl(
-                    out_l["hidden"], stem_l["ref_hidden"], tg_l, model.causallm.lm_head, top_k=64, chunk_size=64
+                    out_w["hidden"], stem_w["ref_hidden"], tg_w, model.causallm.lm_head,
+                    top_k=64, chunk_size=64, token_mask=mask_w,
                 )
                 pg_loss = -float(u["win_adv"]) * lp_w
-                simpo_loss = -F.logsigmoid(args.simpo_beta * (lp_w - lp_l) - args.simpo_margin)
-                kl_mean = 0.5 * (kl_w + kl_l)
-                depth_loss = 0.5 * pg_loss + args.simpo_w * simpo_loss + args.beta_kl * kl_mean
+                if use_simpo and stem_l is not None:
+                    out_l = model.forward_from_stem(stem_l, num_passes=t_d, logit_slice=sl_l, skip_lm_head=True)
+                    lp_l, kl_l = chunked_token_logp_and_kl(
+                        out_l["hidden"], stem_l["ref_hidden"], tg_l, model.causallm.lm_head,
+                        top_k=64, chunk_size=64, token_mask=mask_l,
+                    )
+                    simpo_loss = -F.logsigmoid(args.simpo_beta * (lp_w - lp_l) - args.simpo_margin)
+                    kl_mean = 0.5 * (kl_w + kl_l)
+                    depth_loss = 0.5 * pg_loss + args.simpo_w * simpo_loss + args.beta_kl * kl_mean
+                    unit_simpo_val += float(w_d) * float(simpo_loss.detach().item())
+                    del out_l, lp_l, kl_l, simpo_loss
+                else:
+                    kl_mean = kl_w
+                    depth_loss = 0.5 * pg_loss + args.beta_kl * kl_mean
                 (float(w_d) * depth_loss / float(args.grad_accum)).backward()
 
                 unit_loss_val += float(w_d) * float(depth_loss.detach().item())
                 unit_kl_val += float(w_d) * float(kl_mean.detach().item())
-                unit_simpo_val += float(w_d) * float(simpo_loss.detach().item())
-                del out_w, out_l, lp_w, kl_w, lp_l, kl_l, pg_loss, simpo_loss, kl_mean, depth_loss
+                del out_w, lp_w, kl_w, pg_loss, kl_mean, depth_loss
 
             loss_sum += unit_loss_val
             kl_sum += unit_kl_val
-            simpo_sum += unit_simpo_val
+            if use_simpo:
+                simpo_sum += unit_simpo_val
+                n_simpo_eff += 1
             accum_cnt += 1
 
-            del stem_w, stem_l
+            del stem_w
+            if stem_l is not None:
+                del stem_l
 
             if accum_cnt % args.grad_accum == 0 or ui == len(train_units) - 1:
                 torch.nn.utils.clip_grad_norm_(trainable_params, max_norm=1.0)
@@ -553,14 +958,23 @@ def main() -> None:
             "n_tasks": len(tasks),
             "oracle_k": round(n_orc / max(1, len(tasks)), 4),
             "pass_rate": round(n_pass_tot / max(1, n_roll_tot), 4),
+            "rollout_trunc_rate": round(n_trunc_roll / max(1, n_roll_tot), 4),
             "mixed_units": len(train_units),
+            "simpo_units": n_simpo_units,
+            "pos_only_units": n_pos_only_units,
             "opt_steps": n_opt_steps,
             "mean_loss": round(loss_sum / n_eff, 4),
             "mean_kl_t1": round(kl_sum / n_eff, 4),
-            "mean_simpo": round(simpo_sum / n_eff, 4),
+            "mean_simpo": round(simpo_sum / max(1, n_simpo_eff), 4),
             "mean_win_toks": round(win_toks_sum / n_eff, 1),
-            "mean_lose_toks": round(lose_toks_sum / n_eff, 1),
+            "mean_lose_toks": round(lose_toks_sum / max(1, n_simpo_eff), 1),
             "trunc_units": trunc_units,
+            "cas_used_rate": round(n_cas_used / max(1, n_cas_elig), 4) if n_cas_elig > 0 else 0.0,
+            "cas_calls": n_cas_calls,
+            "cas_ok": n_cas_ok,
+            "cas_err": n_cas_err,
+            "thrash_tot": n_thrash_tot,
+            "env_mask_frac": round(env_masked_toks / max(1, total_comp_toks), 4),
             "peak_gb": round(peak_gb, 2),
             "upd_s": round(time.time() - t_upd, 1),
             "round_min": round((time.time() - t_rd) / 60.0, 1),
@@ -578,6 +992,8 @@ def main() -> None:
             "base_adapter": base_adp,
             "train_passes": args.train_passes,
             "multi_depth": bool(args.multi_depth),
+            "anti_rush": bool(args.anti_rush),
+            "use_cas_alu": bool(args.use_cas_alu),
         }
         model.save_loop_adapter(rd_dir, extra_meta=save_meta)
         if rd == args.rounds:
@@ -588,6 +1004,9 @@ def main() -> None:
         gc.collect()
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
+    finally:
+        if cas_backend is not None and hasattr(cas_backend, "close"):
+            cas_backend.close()
 
     print("[looped-rlvr] COMPLETE!", flush=True)
 

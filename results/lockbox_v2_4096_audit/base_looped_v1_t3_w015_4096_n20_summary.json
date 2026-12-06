@@ -1,0 +1,105 @@
+{
+  "label": "base_looped_v1_t3_w015_4096_n20",
+  "lockbox_version": "v2_77777",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "adapter": null,
+  "loop_adapter": "adapters/base_looped_v1_rlvr_v8/final",
+  "num_passes": 3,
+  "loop_cd_omega": "0.15",
+  "max_new": 4096,
+  "suites": {
+    "mmlu_pro_stem": {
+      "suite": "mmlu_pro_stem",
+      "n": 20,
+      "ok": 14,
+      "pass1": 0.7,
+      "avg_toks": 2137.1,
+      "trunc_rate": 0.3,
+      "omega": 0.15,
+      "elapsed_min": 77.91,
+      "by_subfamily": {
+        "chemistry": {
+          "n": 3,
+          "ok": 3,
+          "pass1": 1.0
+        },
+        "computer science": {
+          "n": 7,
+          "ok": 4,
+          "pass1": 0.5714
+        },
+        "engineering": {
+          "n": 6,
+          "ok": 4,
+          "pass1": 0.6667
+        },
+        "math": {
+          "n": 3,
+          "ok": 2,
+          "pass1": 0.6667
+        },
+        "physics": {
+          "n": 1,
+          "ok": 1,
+          "pass1": 1.0
+        }
+      }
+    },
+    "math_l5": {
+      "suite": "math_l5",
+      "n": 20,
+      "ok": 13,
+      "pass1": 0.65,
+      "avg_toks": 2105.2,
+      "trunc_rate": 0.25,
+      "omega": 0.15,
+      "elapsed_min": 73.68,
+      "by_subfamily": {
+        "math_l5": {
+          "n": 20,
+          "ok": 13,
+          "pass1": 0.65
+        }
+      }
+    },
+    "aime_24_25": {
+      "suite": "aime_24_25",
+      "n": 20,
+      "ok": 6,
+      "pass1": 0.3,
+      "avg_toks": 3533.5,
+      "trunc_rate": 0.65,
+      "omega": 0.15,
+      "elapsed_min": 96.08,
+      "by_subfamily": {
+        "aime_2024": {
+          "n": 10,
+          "ok": 3,
+          "pass1": 0.3
+        },
+        "aime_2025": {
+          "n": 10,
+          "ok": 3,
+          "pass1": 0.3
+        }
+      }
+    },
+    "code_live": {
+      "suite": "code_live",
+      "n": 20,
+      "ok": 4,
+      "pass1": 0.2,
+      "avg_toks": 3412.6,
+      "trunc_rate": 0.7,
+      "omega": 0.15,
+      "elapsed_min": 100.14,
+      "by_subfamily": {
+        "code_live": {
+          "n": 20,
+          "ok": 4,
+          "pass1": 0.2
+        }
+      }
+    }
+  }
+}
