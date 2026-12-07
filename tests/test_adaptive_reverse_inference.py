@@ -26,8 +26,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from adaptive_reverse_inference import generate_adaptive_depth, retroactive_refine_kv_chunk
-from looped_qwen3 import LoopConfig, LoopedDynamicCache, LoopedQwen3
+from adaptive_reverse_inference import (
+    _sync_static_pass_caches_from_main,
+    generate_adaptive_depth,
+    retroactive_refine_kv_chunk,
+)
+from looped_qwen3 import LoopConfig, LoopedDynamicCache, LoopedQwen3, LoopedStaticCache
 from pingpong_looped_qwen3 import PingPongConfig, PingPongLoopedQwen3
 
 
@@ -188,7 +192,80 @@ def test_retroactive_chunk_kv_refinement_future_to_past_flow() -> None:
     )
 
 
+def test_static_cache_fast_sync_lockstep() -> None:
+    """Verify `_sync_static_pass_caches_from_main` keeps StaticLayer.cumulative_length & KVs 100% aligned."""
+    base = _make_mini_qwen3(31)
+    pcfg = PingPongConfig(
+        core_start=2, core_end=5, num_passes=3, max_passes=5, t_max=5,
+        entry_rank=16, mixer_rank=16, rev_mixer_rank=16,
+        coda_feedback=True, coda_fb_rank=16,
+        lora_rank=8, coda_lora_rank=8, coda_lora_layers=2,
+        grad_checkpoint=False,
+    )
+    lm = PingPongLoopedQwen3(base, pcfg)
+    _perturb(lm, scale=0.08)
+    lm.eval()
+
+    L0, max_len = 8, 24
+    ids = torch.randint(1, 120, (1, L0), dtype=torch.long)
+    sc = LoopedStaticCache(lm.config, num_passes=4, max_cache_len=max_len)
+    with torch.no_grad():
+        # Prefill initializes all 4 caches (main + 2 core + 1 coda) at cumulative_length == L0
+        lm(ids, past_key_values=sc, use_cache=True, num_passes=3, cache_position=torch.arange(L0))
+        for c in ([sc.main_cache] + list(sc.pass_caches)):
+            for layer in c.layers:
+                if layer.is_initialized:
+                    assert int(layer.cumulative_length.item()) == L0
+
+        # Simulate a T=1 fast-exit token at slot L0: advance main_cache only, then call _sync_static_pass_caches_from_main!
+        tok1 = torch.tensor([[42]], dtype=torch.long)
+        pos1 = torch.tensor([[L0]], dtype=torch.long)
+        cpos1 = torch.tensor([L0], dtype=torch.long)
+        g_mask = torch.zeros((1, 1, 1, max_len), dtype=torch.bool)
+        g_mask[..., : L0 + 1] = True
+        mm = {"full_attention": g_mask, "sliding_attention": g_mask}
+        emb = lm.qwen_model.embed_tokens(tok1)
+        pe = lm.qwen_model.rotary_emb(emb, pos1)
+        h = emb
+        for lid in range(lm.num_layers):
+            h = lm._run_layer(lid, h, mm, pe, pos1, sc.main_cache, True, cache_position=cpos1)
+        _sync_static_pass_caches_from_main(sc, cpos1, range(2, 5), range(5, 7), T=3)
+
+        # Verify ALL initialized layers across main_cache and pass_caches[0..2] now sit at L0 + 1 AND match KV bit-exactly!
+        for p_idx in range(2):
+            for lid in range(2, 5):
+                assert int(sc.pass_caches[p_idx].layers[lid].cumulative_length.item()) == L0 + 1
+                assert torch.equal(
+                    sc.pass_caches[p_idx].layers[lid].keys[:, :, L0, :],
+                    sc.main_cache.layers[lid].keys[:, :, L0, :],
+                )
+        for lid in range(5, 7):
+            assert int(sc.pass_caches[2].layers[lid].cumulative_length.item()) == L0 + 1
+            assert torch.equal(
+                sc.pass_caches[2].layers[lid].keys[:, :, L0, :],
+                sc.main_cache.layers[lid].keys[:, :, L0, :],
+            )
+
+        # Follow immediately with a full T=3 hard pivot token at slot L0 + 1 -> all layers advance to L0 + 2!
+        g_mask[..., : L0 + 2] = True
+        out2 = lm(
+            torch.tensor([[77]], dtype=torch.long),
+            position_ids=torch.tensor([[L0 + 1]], dtype=torch.long),
+            past_key_values=sc, use_cache=True, num_passes=3,
+            cache_position=torch.tensor([L0 + 1], dtype=torch.long),
+            causal_mask_override=mm,
+        )
+        assert torch.isfinite(out2["logits"]).all()
+        for c in ([sc.main_cache] + list(sc.pass_caches)):
+            for layer in c.layers:
+                if layer.is_initialized:
+                    assert int(layer.cumulative_length.item()) == L0 + 2
+
+    print("[PASS] test_static_cache_fast_sync_lockstep (StaticCache T=1 fast-sync -> T=3 deep lockstep bit-exact)")
+
+
 if __name__ == "__main__":
     test_adaptive_depth_boundaries_and_mixed_routing()
     test_retroactive_chunk_kv_refinement_future_to_past_flow()
+    test_static_cache_fast_sync_lockstep()
     print("\nALL PHASE-2 ADAPTIVE-DEPTH & REVERSE-TIME KV REFINEMENT CPU TESTS PASSED!")

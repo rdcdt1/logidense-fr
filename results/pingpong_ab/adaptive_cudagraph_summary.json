@@ -1,0 +1,137 @@
+{
+  "args": {
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "lockbox": "data/lockbox_v2_77777.jsonl",
+    "n": 20,
+    "max_new": 2048,
+    "out_json": "results/pingpong_ab/adaptive_cudagraph_summary.json"
+  },
+  "bl_unified_v1_parity_speed": {
+    "tau_0.00": {
+      "token_match_vs_eager": 0.7916666865348816,
+      "eager_tok_per_s": 11.439245334152846,
+      "cg_96_tok_per_s": 29.813259061206324,
+      "cg_384_tok_per_s": 46.972043254909394,
+      "early_exit_rate": 1.0,
+      "avg_layers_per_tok": 36.0,
+      "peak_vram_gb": 2.7043848037719727
+    },
+    "tau_1.01": {
+      "token_match_vs_eager": 0.0416666679084301,
+      "eager_tok_per_s": 5.16527349819271,
+      "cg_96_tok_per_s": 20.051374126935297,
+      "cg_384_tok_per_s": 23.285073159673566,
+      "early_exit_rate": 0.0,
+      "avg_layers_per_tok": 70.0,
+      "peak_vram_gb": 2.7320799827575684
+    },
+    "tau_0.85": {
+      "token_match_vs_eager": 0.0520833358168602,
+      "eager_tok_per_s": 10.494444093505235,
+      "cg_96_tok_per_s": 20.919411627667508,
+      "cg_384_tok_per_s": 40.375991749520026,
+      "early_exit_rate": 0.856396866840731,
+      "avg_layers_per_tok": 40.882506527415146,
+      "peak_vram_gb": 2.7479491233825684
+    }
+  },
+  "bl_unified_v1_math_l5": {
+    "tau_1.01": {
+      "conf_threshold": 1.01,
+      "correct": 5,
+      "n": 20,
+      "accuracy": 0.25,
+      "trunc_rate": 0.8,
+      "total_tokens": 37688,
+      "wall_s": 2189.8064124998637,
+      "effective_tok_per_s": 17.210653775086772,
+      "mean_early_exit_rate": 0.0,
+      "mean_layers_per_tok": 70.0,
+      "cudagraph_items": 20
+    },
+    "tau_0.90": {
+      "conf_threshold": 0.9,
+      "correct": 2,
+      "n": 20,
+      "accuracy": 0.1,
+      "trunc_rate": 0.8,
+      "total_tokens": 36356,
+      "wall_s": 1995.8647221999709,
+      "effective_tok_per_s": 18.215663414264906,
+      "mean_early_exit_rate": 0.18782955418697048,
+      "mean_layers_per_tok": 63.613795157643004,
+      "cudagraph_items": 20
+    },
+    "tau_0.85": {
+      "conf_threshold": 0.85,
+      "correct": 2,
+      "n": 20,
+      "accuracy": 0.1,
+      "trunc_rate": 0.85,
+      "total_tokens": 36973,
+      "wall_s": 1962.5071680000983,
+      "effective_tok_per_s": 18.839676411310894,
+      "mean_early_exit_rate": 0.23901648358084313,
+      "mean_layers_per_tok": 61.873439558251334,
+      "cudagraph_items": 20
+    }
+  },
+  "coda_pp_rlvr_parity_speed": {
+    "tau_0.00": {
+      "token_match_vs_eager": 0.7916666865348816,
+      "eager_tok_per_s": 13.19573625962577,
+      "cg_96_tok_per_s": 33.7377885009674,
+      "cg_384_tok_per_s": 47.09880787754221,
+      "early_exit_rate": 1.0,
+      "avg_layers_per_tok": 36.0,
+      "peak_vram_gb": 3.7662858963012695
+    },
+    "tau_1.01": {
+      "token_match_vs_eager": 1.0,
+      "eager_tok_per_s": 5.049814526585356,
+      "cg_96_tok_per_s": 19.53095078957848,
+      "cg_384_tok_per_s": 23.19467886514389,
+      "early_exit_rate": 0.0,
+      "avg_layers_per_tok": 70.0,
+      "peak_vram_gb": 3.7662858963012695
+    },
+    "tau_0.85": {
+      "token_match_vs_eager": 0.78125,
+      "eager_tok_per_s": 9.907195992653337,
+      "cg_96_tok_per_s": 29.05389091280256,
+      "cg_384_tok_per_s": 23.357679578233913,
+      "early_exit_rate": 0.010443864229765013,
+      "avg_layers_per_tok": 69.64490861618798,
+      "peak_vram_gb": 3.7662858963012695
+    }
+  },
+  "coda_pp_rlvr_math_l5": {
+    "tau_1.01": {
+      "conf_threshold": 1.01,
+      "correct": 2,
+      "n": 20,
+      "accuracy": 0.1,
+      "trunc_rate": 0.9,
+      "total_tokens": 39328,
+      "wall_s": 2304.904849299928,
+      "effective_tok_per_s": 17.062743397821887,
+      "mean_early_exit_rate": 0.0,
+      "mean_layers_per_tok": 70.0,
+      "cudagraph_items": 20
+    },
+    "tau_0.85": {
+      "conf_threshold": 0.85,
+      "correct": 1,
+      "n": 20,
+      "accuracy": 0.05,
+      "trunc_rate": 0.95,
+      "total_tokens": 40534,
+      "wall_s": 2270.7690441999584,
+      "effective_tok_per_s": 17.850340219994067,
+      "mean_early_exit_rate": 0.08701552986615883,
+      "mean_layers_per_tok": 67.0414719845506,
+      "cudagraph_items": 20
+    }
+  },
+  "total_wall_min": 181.8991104716668
+}

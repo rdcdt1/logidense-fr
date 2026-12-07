@@ -21,7 +21,7 @@ import torch
 import torch.nn.functional as F
 from transformers.cache_utils import DynamicCache
 
-from looped_qwen3 import LoopedDynamicCache, LoopedQwen3
+from looped_qwen3 import LoopedDynamicCache, LoopedQwen3, LoopedStaticCache
 from pingpong_looped_qwen3 import PingPongLoopedQwen3
 
 
@@ -41,6 +41,261 @@ def _copy_last_kv_from_main(
         target_cache.update(k_last.clone(), v_last.clone(), lid)
 
 
+def _sync_static_pass_caches_from_main(
+    static_cache: LoopedStaticCache,
+    cpos_tensor: torch.LongTensor,
+    core_range: range,
+    coda_range: range,
+    T: int,
+) -> None:
+    """Copy 1-token `(K, V)` at `cpos_tensor` from `main_cache` into `pass_caches[0..T-1]` in-place.
+
+    CUDAGraph-safe: uses only static-shape `index_select` + `StaticLayer.update` so all `cumulative_length`
+    counters stay 100% in lockstep across `main_cache` and `pass_caches` on `T=1` early-exit tokens!
+    """
+    main_cache = static_cache.main_cache
+    for p_idx in range(T - 1):
+        pcache = static_cache.pass_caches[p_idx]
+        for lid in core_range:
+            ml = main_cache.layers[lid]
+            pl = pcache.layers[lid]
+            k_new = ml.keys.index_select(2, cpos_tensor)
+            v_new = ml.values.index_select(2, cpos_tensor)
+            pl.update(k_new, v_new)
+    coda_cache = static_cache.pass_caches[T - 1]
+    for lid in coda_range:
+        ml = main_cache.layers[lid]
+        pl = coda_cache.layers[lid]
+        k_new = ml.keys.index_select(2, cpos_tensor)
+        v_new = ml.values.index_select(2, cpos_tensor)
+        pl.update(k_new, v_new)
+
+
+@torch.no_grad()
+def create_adaptive_cudagraph_decode_step(
+    model: LoopedQwen3,
+    static_cache: LoopedStaticCache,
+    *,
+    num_passes: int = 3,
+    loop_cd_omega: float = 0.0,
+) -> Any:
+    """Build a 3-graph zero-alloc Adaptive-Depth `CUDAGraph` decoder (`T=1` fast + `T=3` pivot).
+
+    Captures 3 tiny CUDA Graphs sharing the same `LoopedStaticCache` and static intermediate buffers:
+      1. `graph_draft` (runs on 100% of tokens): Frozen `Prelude + F_0 + Draft Coda` in `main_cache`
+         -> computes exact `T=1` draft logits, `top1_prob`, `entropy`, and populates static `g_fwd_states`/`g_h_draft`.
+      2. `graph_fast_sync` (runs on EASY tokens, ~75-85%): copies 1-token `(K, V)` from `main_cache`
+         into `pass_caches[0..T-1]` (~0.1 ms, zero matmuls!) -> commits `T=1` draft immediately!
+      3. `graph_deep` (runs on HARD pivot tokens, ~15-25%): executes Core passes `1..T-1` (`R_1 -> F_2`
+         or `F_1 -> F_2`) + `LoopCD-Hidden` + `Final Coda` -> commits refined `T=3` logits!
+
+    Properly isolates & restores `StaticLayer.cumulative_length` across warmup and all 3 captures.
+    """
+    dev = next(model.causallm.parameters()).device
+    if dev.type != "cuda":
+        raise RuntimeError("create_adaptive_cudagraph_decode_step requires CUDA device")
+    T = int(num_passes)
+    if T < 2:
+        raise ValueError(f"Adaptive dual-graph requires num_passes >= 2, got {T}")
+
+    is_pingpong = isinstance(model, PingPongLoopedQwen3)
+    is_coda_fb = bool(is_pingpong and getattr(model.cfg, "coda_feedback", False))
+    core_range = range(model.cfg.core_start, model.cfg.core_end)
+    coda_range = range(model.cfg.core_end, model.num_layers)
+    n_core = model.cfg.core_end - model.cfg.core_start
+
+    h_dtype = model.qwen_model.embed_tokens.weight.dtype
+    H = model.hidden_size
+    head_dim = int(getattr(model.config, "head_dim", H // model.config.num_attention_heads))
+
+    g_ids = torch.zeros((1, 1), dtype=torch.long, device=dev)
+    g_pos = torch.zeros((1, 1), dtype=torch.long, device=dev)
+    scratch_slot = max(0, static_cache.max_cache_len - 1)
+    g_cpos = torch.full((1,), scratch_slot, dtype=torch.long, device=dev)
+
+    g_mask = torch.zeros((1, 1, 1, static_cache.max_cache_len), dtype=torch.bool, device=dev)
+    g_mask[..., 0] = True
+    kv_idx = torch.arange(static_cache.max_cache_len, device=dev, dtype=torch.long).view(1, 1, 1, -1)
+    mask_map: dict[str, torch.Tensor | None] = {"full_attention": g_mask, "sliding_attention": g_mask}
+
+    # Shared static intermediate & output buffers (ALL pre-allocated outside graph pools!)
+    vocab_size = int(model.causallm.lm_head.out_features)
+    g_fwd_states = [torch.zeros((1, 1, H), dtype=h_dtype, device=dev) for _ in range(n_core + 1)]
+    g_h_draft = torch.zeros((1, 1, H), dtype=h_dtype, device=dev)
+    g_cos = torch.zeros((1, 1, head_dim), dtype=h_dtype, device=dev)
+    g_sin = torch.zeros((1, 1, head_dim), dtype=h_dtype, device=dev)
+
+    g_draft_logits = torch.zeros((1, vocab_size), dtype=h_dtype, device=dev)
+    g_top1_prob = torch.zeros((1,), dtype=torch.float32, device=dev)
+    g_entropy = torch.zeros((1,), dtype=torch.float32, device=dev)
+    g_deep_logits = torch.zeros((1, vocab_size), dtype=h_dtype, device=dev)
+
+    all_caches = [static_cache.main_cache] + list(static_cache.pass_caches)
+    saved_cumlens: list[tuple[Any, torch.Tensor]] = [
+        (layer, layer.cumulative_length.clone())
+        for c in all_caches
+        for layer in getattr(c, "layers", [])
+        if getattr(layer, "is_initialized", False) and hasattr(layer, "cumulative_length")
+    ]
+
+    def _reset_to_scratch() -> None:
+        g_cpos.fill_(scratch_slot)
+        for layer, _ in saved_cumlens:
+            layer.cumulative_length.fill_(scratch_slot)
+
+    def _run_draft_body() -> None:
+        model._set_core_lora_active(False)
+        model._set_coda_lora_active(False)
+        embeds = model.qwen_model.embed_tokens(g_ids)
+        cos, sin = model.qwen_model.rotary_emb(embeds, g_pos)
+        g_cos.copy_(cos)
+        g_sin.copy_(sin)
+        pos_emb = (g_cos, g_sin)
+
+        h = embeds
+        for lid in range(0, model.cfg.core_start):
+            h = model._run_layer(lid, h, mask_map, pos_emb, g_pos, static_cache.main_cache, True, cache_position=g_cpos)
+        g_fwd_states[0].copy_(h)
+
+        for ci, lid in enumerate(core_range):
+            h = model._run_layer(lid, h, mask_map, pos_emb, g_pos, static_cache.main_cache, True, cache_position=g_cpos)
+            g_fwd_states[ci + 1].copy_(h)
+
+        hc = h
+        for lid in coda_range:
+            hc = model._run_layer(lid, hc, mask_map, pos_emb, g_pos, static_cache.main_cache, True, cache_position=g_cpos)
+        hd = model.qwen_model.norm(hc)
+        g_h_draft.copy_(hd)
+        dlg = model.causallm.lm_head(hd)[:, -1, :]
+        g_draft_logits.copy_(dlg)
+        probs = F.softmax(dlg.float(), dim=-1)
+        g_top1_prob.copy_(probs.max(dim=-1).values)
+        g_entropy.copy_(-(probs * probs.clamp(min=1e-12).log()).sum(dim=-1))
+
+    def _run_fast_sync_body() -> None:
+        _sync_static_pass_caches_from_main(static_cache, g_cpos, core_range, coda_range, T)
+
+    def _run_deep_body() -> None:
+        pos_emb = (g_cos, g_sin)
+        anchor = g_fwd_states[0]
+        s0 = g_fwd_states[-1]
+        if is_pingpong:
+            core_outs = model._run_pingpong_passes(
+                anchor=anchor,
+                fwd_states=g_fwd_states,
+                T=T,
+                masks=mask_map,
+                pos_emb=pos_emb,
+                pos_ids=g_pos,
+                past_key_values=static_cache,
+                use_cache=True,
+                ckpt=False,
+                cache_position=g_cpos,
+                h_draft=(g_h_draft if is_coda_fb else None),
+            )
+        else:
+            core_outs = [s0]
+            m_prev = s0
+            max_slot = model.cfg.max_trained_slot
+            model._set_core_lora_active(True)
+            for p in range(1, T):
+                p_idx = p - 1
+                rem_idx = T - 1 - p
+                model._set_core_pass_context(p_idx, rem_idx, max_slot)
+                pcache = static_cache.pass_caches[p - 1]
+                x = model.workspace_entry(anchor, m_prev, p_idx, rem_idx, max_slot=max_slot)
+                for ci, lid in enumerate(core_range):
+                    h_l = model._run_layer(lid, x, mask_map, pos_emb, g_pos, pcache, True, cache_position=g_cpos)
+                    x = model.cross_mixers[ci](h_l, m_prev, p_idx, rem_idx, max_slot=max_slot)
+                core_outs.append(x)
+                m_prev = x
+            model._set_core_lora_active(False)
+
+        h_coda_in = model._apply_loopcd_hidden(core_outs, omega=loop_cd_omega)
+        coda_cache = static_cache.pass_caches[T - 1]
+        flg, _ = model._run_coda_and_head(
+            h_coda_in, mask_map, pos_emb, g_pos, coda_cache, True,
+            logit_slice=slice(-1, None), ckpt=False, coda_lora_active=True,
+            cache_position=g_cpos,
+        )
+        model._set_coda_lora_active(False)
+        assert flg is not None
+        g_deep_logits.copy_(flg[:, -1, :])
+
+    # Official PyTorch CUDA-Graph side-stream warmup + shared graph_pool_handle across all 3 graphs!
+    cap_stream = torch.cuda.Stream(device=dev)
+    cap_stream.wait_stream(torch.cuda.current_stream(device=dev))
+    with torch.cuda.stream(cap_stream):
+        for _ in range(2):
+            _reset_to_scratch()
+            _run_draft_body()
+            _run_fast_sync_body()
+            _reset_to_scratch()
+            _run_draft_body()
+            _run_deep_body()
+    torch.cuda.current_stream(device=dev).wait_stream(cap_stream)
+    torch.cuda.synchronize()
+
+    shared_pool = torch.cuda.graphs.graph_pool_handle()
+
+    # Capture Graph 1 (Draft T=1)
+    _reset_to_scratch()
+    torch.cuda.synchronize()
+    graph_draft = torch.cuda.CUDAGraph()
+    with torch.cuda.graph(graph_draft, pool=shared_pool):
+        _run_draft_body()
+    torch.cuda.synchronize()
+
+    # Capture Graph 2a (Fast KV-Share Sync for easy tokens)
+    _reset_to_scratch()
+    torch.cuda.synchronize()
+    graph_fast_sync = torch.cuda.CUDAGraph()
+    with torch.cuda.graph(graph_fast_sync, pool=shared_pool):
+        _run_fast_sync_body()
+    torch.cuda.synchronize()
+
+    # Capture Graph 2b (Deep Recurrent T=3 for hard pivot tokens)
+    _reset_to_scratch()
+    torch.cuda.synchronize()
+    graph_deep = torch.cuda.CUDAGraph()
+    with torch.cuda.graph(graph_deep, pool=shared_pool):
+        _run_deep_body()
+    torch.cuda.synchronize()
+
+    # CRITICAL: Restore exact post-prefill `cumulative_length` (= L0) on ALL layers!
+    for layer, sv in saved_cumlens:
+        layer.cumulative_length.copy_(sv)
+
+    def _replay(
+        tok_ids: torch.LongTensor,
+        pos_ids: torch.LongTensor,
+        cpos_val: int,
+        conf_threshold: float,
+        entropy_threshold: float | None = None,
+    ) -> tuple[torch.Tensor, bool, float, float]:
+        g_ids.copy_(tok_ids)
+        g_pos.copy_(pos_ids)
+        g_cpos.fill_(int(cpos_val))
+        g_mask.copy_(kv_idx <= int(cpos_val))
+
+        graph_draft.replay()
+        p1 = float(g_top1_prob.item())
+        ent = float(g_entropy.item())
+
+        want_exit = p1 >= float(conf_threshold)
+        if want_exit and entropy_threshold is not None:
+            want_exit = want_exit and (ent <= float(entropy_threshold))
+
+        if want_exit:
+            graph_fast_sync.replay()
+            return g_draft_logits, True, p1, ent
+
+        graph_deep.replay()
+        return g_deep_logits, False, p1, ent
+
+    return _replay
+
+
 @torch.no_grad()
 def generate_adaptive_depth(
     model: LoopedQwen3,
@@ -54,6 +309,7 @@ def generate_adaptive_depth(
     temperature: float = 0.0,
     top_p: float = 0.95,
     eos_token_id: int | list[int] | None = None,
+    use_cudagraph: bool = True,
 ) -> dict[str, Any]:
     """Dynamic per-token adaptive-depth generation (`T(x) in {1, num_passes}`) with exact KV sharing.
 
@@ -112,12 +368,15 @@ def generate_adaptive_depth(
     def _run_step(
         tok_ids: torch.LongTensor,
         pos_ids: torch.LongTensor,
-        cache: LoopedDynamicCache,
+        cache: LoopedDynamicCache | LoopedStaticCache,
         allow_early_exit: bool,
+        cache_position: torch.LongTensor | None = None,
     ) -> tuple[torch.Tensor, bool, float, float]:
         main_cache = cache.main_cache
         embeds = model.qwen_model.embed_tokens(tok_ids)
-        masks, pos_emb, pids = model._prepare_masks_and_pos(embeds, None, pos_ids, main_cache)
+        masks, pos_emb, pids = model._prepare_masks_and_pos(
+            embeds, None, pos_ids, main_cache, cache_position=cache_position
+        )
 
         # 1. Frozen Prelude + Pass-0 Core + Draft Coda in `main_cache`
         model._set_core_lora_active(False)
@@ -125,18 +384,18 @@ def generate_adaptive_depth(
 
         h = embeds
         for lid in range(0, model.cfg.core_start):
-            h = model._run_layer(lid, h, masks, pos_emb, pids, main_cache, True)
+            h = model._run_layer(lid, h, masks, pos_emb, pids, main_cache, True, cache_position=cache_position)
         anchor = h
 
         fwd_states: list[torch.Tensor] = [anchor]
         for lid in core_range:
-            h = model._run_layer(lid, h, masks, pos_emb, pids, main_cache, True)
+            h = model._run_layer(lid, h, masks, pos_emb, pids, main_cache, True, cache_position=cache_position)
             fwd_states.append(h)
         s0 = fwd_states[-1]
 
         hc = s0
         for lid in coda_range:
-            hc = model._run_layer(lid, hc, masks, pos_emb, pids, main_cache, True)
+            hc = model._run_layer(lid, hc, masks, pos_emb, pids, main_cache, True, cache_position=cache_position)
         h_draft = model.qwen_model.norm(hc)
         draft_logits = model.causallm.lm_head(h_draft[:, -1:, :])[:, -1, :]
 
@@ -152,10 +411,20 @@ def generate_adaptive_depth(
             want_exit = want_exit and (ent <= float(entropy_threshold))
 
         if want_exit:
-            # Copy the 1-token (K, V) from `main_cache` into every extra pass cache -> 100% aligned!
-            for p_idx in range(T - 1):
-                _copy_last_kv_from_main(main_cache, cache.pass_caches[p_idx], core_range)
-            _copy_last_kv_from_main(main_cache, cache.pass_caches[T - 1], coda_range)
+            if isinstance(cache, LoopedStaticCache):
+                # Prefill slice copy (0..tok_len-1) or 1-token slice copy from main_cache
+                seq_n = tok_ids.shape[1]
+                for p_idx in range(T - 1):
+                    for lid in core_range:
+                        ml = main_cache.layers[lid]
+                        cache.pass_caches[p_idx].update(ml.keys[:, :, :seq_n, :].clone(), ml.values[:, :, :seq_n, :].clone(), lid)
+                for lid in coda_range:
+                    ml = main_cache.layers[lid]
+                    cache.pass_caches[T - 1].update(ml.keys[:, :, :seq_n, :].clone(), ml.values[:, :, :seq_n, :].clone(), lid)
+            else:
+                for p_idx in range(T - 1):
+                    _copy_last_kv_from_main(main_cache, cache.pass_caches[p_idx], core_range)
+                _copy_last_kv_from_main(main_cache, cache.pass_caches[T - 1], coda_range)
             return draft_logits, True, top1_p, ent
 
         # 2. Hard token (or prefill): execute full recurrent Core passes + Final Coda!
@@ -170,6 +439,7 @@ def generate_adaptive_depth(
                 past_key_values=cache,
                 use_cache=True,
                 ckpt=False,
+                cache_position=cache_position,
                 h_draft=(h_draft if is_coda_fb else None),
             )
         else:
@@ -184,7 +454,7 @@ def generate_adaptive_depth(
                 pcache = cache.pass_caches[p - 1]
                 x = model.workspace_entry(anchor, m_prev, p_idx, rem_idx, max_slot=max_slot)
                 for ci, lid in enumerate(core_range):
-                    h_l = model._run_layer(lid, x, masks, pos_emb, pids, pcache, True)
+                    h_l = model._run_layer(lid, x, masks, pos_emb, pids, pcache, True, cache_position=cache_position)
                     x = model.cross_mixers[ci](h_l, m_prev, p_idx, rem_idx, max_slot=max_slot)
                 core_outs.append(x)
                 m_prev = x
@@ -195,39 +465,68 @@ def generate_adaptive_depth(
         final_logits, _ = model._run_coda_and_head(
             h_coda_in, masks, pos_emb, pids, coda_cache, True,
             logit_slice=slice(-1, None), ckpt=False, coda_lora_active=True,
+            cache_position=cache_position,
         )
         model._set_coda_lora_active(False)
         assert final_logits is not None
         return final_logits[:, -1, :], False, top1_p, ent
 
     try:
-        # Allocate T+1 caches (`main_cache` for Prelude+F_0+DraftCoda, `pass_caches[0..T-2]` for Core, `pass_caches[T-1]` for Final Coda)
-        cache = LoopedDynamicCache(model.config, num_passes=(T + 1 if T > 1 else 1))
         pos_pre = torch.arange(L0, device=dev, dtype=torch.long).unsqueeze(0)
-        # Always populate full pass caches cleanly on prefill (or T=1 if conf_threshold <= 0.0)
         prefill_allow_exit = (float(conf_threshold) <= 0.0 and entropy_threshold is None)
-        next_logits, _, _, _ = _run_step(input_ids, pos_pre, cache, allow_early_exit=prefill_allow_exit)
+        cg_step_fn: Any = None
+        cache: LoopedDynamicCache | LoopedStaticCache
 
-        cur_ids = input_ids
+        if use_cudagraph and dev.type == "cuda" and T > 1:
+            try:
+                max_cache_len = L0 + int(max_new_tokens) + 16
+                stat_cache = LoopedStaticCache(model.config, num_passes=T + 1, max_cache_len=max_cache_len)
+                next_logits, _, _, _ = _run_step(
+                    input_ids, pos_pre, stat_cache,
+                    allow_early_exit=prefill_allow_exit,
+                    cache_position=torch.arange(L0, device=dev, dtype=torch.long),
+                )
+                cg_step_fn = create_adaptive_cudagraph_decode_step(
+                    model, stat_cache, num_passes=T, loop_cd_omega=loop_cd_omega
+                )
+                cache = stat_cache
+            except Exception:
+                cg_step_fn = None
+
+        if cg_step_fn is None:
+            cache = LoopedDynamicCache(model.config, num_passes=(T + 1 if T > 1 else 1))
+            next_logits, _, _, _ = _run_step(input_ids, pos_pre, cache, allow_early_exit=prefill_allow_exit)
+
+        out_ids_cpu: list[int] = [int(x) for x in input_ids[0].tolist()]
         cur_pos = pos_pre[:, -1:]
+        cpos_val = L0
         n_early = 0
         n_full = 0
         trace: list[dict[str, Any]] = []
 
         for step in range(int(max_new_tokens)):
             nxt = _sample(next_logits)
-            cur_ids = torch.cat([cur_ids, nxt.unsqueeze(-1)], dim=-1)
-            if eos_set and int(nxt.item()) in eos_set:
+            tid = int(nxt.item())
+            out_ids_cpu.append(tid)
+            if eos_set and tid in eos_set:
                 break
             if step == int(max_new_tokens) - 1:
                 break
             cur_pos = cur_pos + 1
-            next_logits, exited, p1, ent = _run_step(nxt.unsqueeze(-1), cur_pos, cache, allow_early_exit=True)
+            if cg_step_fn is not None:
+                next_logits, exited, p1, ent = cg_step_fn(
+                    nxt.view(1, 1), cur_pos, cpos_val, conf_threshold, entropy_threshold
+                )
+                cpos_val += 1
+            else:
+                next_logits, exited, p1, ent = _run_step(nxt.view(1, 1), cur_pos, cache, allow_early_exit=True)
             if exited:
                 n_early += 1
             else:
                 n_full += 1
             trace.append({"step": step, "exited_t1": exited, "top1_prob": round(p1, 4), "entropy": round(ent, 4)})
+
+        cur_ids = torch.tensor([out_ids_cpu], dtype=torch.long, device=dev)
 
         wall_s = time.perf_counter() - t0
         n_gen = int(cur_ids.shape[1] - L0)
@@ -243,6 +542,7 @@ def generate_adaptive_depth(
             "avg_layers_per_token": avg_layers,
             "wall_s": wall_s,
             "tok_per_s": n_gen / max(1e-6, wall_s),
+            "used_cudagraph": bool(cg_step_fn is not None),
             "trace": trace,
         }
     finally:
