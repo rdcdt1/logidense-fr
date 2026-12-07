@@ -351,6 +351,128 @@ def test_save_reload_and_4b_param_budget() -> None:
     )
 
 
+def test_coda_driven_pingpong_all_invariants() -> None:
+    """Verify Stage-2 Coda-Driven Ping-Pong (`Draft Coda h_35 -> Reverse R_1 -> Synth F_2 -> Final Coda`)."""
+    base = _make_mini_qwen3(19, num_layers=7)
+    ids = torch.randint(0, 256, (2, 10), dtype=torch.long)
+    targets = torch.randint(0, 256, (2, 10), dtype=torch.long)
+    with torch.no_grad():
+        stock_logits = base(input_ids=ids).logits
+
+    pcfg = PingPongConfig(
+        core_start=2, core_end=5, num_passes=3, max_passes=6, t_max=5,
+        entry_rank=16, mixer_rank=16, rev_mixer_rank=16,
+        coda_feedback=True, coda_fb_rank=16,
+        lora_rank=8, coda_lora_rank=8, coda_lora_layers=2,
+        grad_checkpoint=False,
+    )
+    lm = PingPongLoopedQwen3(base, pcfg)
+    lm.eval()
+
+    # 1. Exact layer execution trace proving Draft Coda runs BEFORE Reverse R_1 (and zero extra Coda at T=1)
+    trace: list[int] = []
+    hooks = [layer.register_forward_pre_hook(lambda _m, _inp, _lid=lid: trace.append(_lid)) for lid, layer in enumerate(lm.qwen_model.layers)]
+    try:
+        with torch.no_grad():
+            trace.clear()
+            lg_t1 = lm(ids, num_passes=1)["logits"]
+            assert trace == [0, 1, 2, 3, 4, 5, 6], f"T=1 trace mismatch: {trace}"
+            assert (lg_t1 - stock_logits).abs().max().item() < 1e-5
+
+            trace.clear()
+            lg_t3 = lm(ids, num_passes=3)["logits"]
+            # Prelude(0,1) -> F_0(2,3,4) -> DraftCoda(5,6) -> R_1(4,3,2) -> F_2(2,3,4) -> FinalCoda(5,6)
+            expected_t3 = [0, 1, 2, 3, 4, 5, 6, 4, 3, 2, 2, 3, 4, 5, 6]
+            assert trace == expected_t3, f"Coda-Driven T=3 trace mismatch: got {trace}, expected {expected_t3}"
+            assert (lg_t3 - stock_logits).abs().max().item() < 1e-5
+    finally:
+        for h in hooks:
+            h.remove()
+
+    # 2. Step-0 instant non-zero gradient into coda_feedback_bridge AND all reverse_mixers
+    lm.train()
+    stem0 = lm.compute_stem(ids)
+    assert stem0["h_draft"] is not None
+    out0 = lm.forward_from_stem(stem0, num_passes=3)
+    F.cross_entropy(out0["logits"].reshape(-1, 256), targets.reshape(-1)).backward()
+    assert lm.coda_feedback_bridge is not None
+    assert lm.coda_feedback_bridge.g_state_base.grad is not None
+    assert lm.coda_feedback_bridge.g_state_base.grad.abs().max().item() > 1e-6
+    assert lm.coda_feedback_bridge.g_mix_base.grad is not None
+    assert lm.coda_feedback_bridge.g_mix_base.grad.abs().max().item() > 1e-6
+    for ci, rm in enumerate(lm.reverse_mixers):
+        assert rm.g_sym_base.grad is not None and rm.g_sym_base.grad.abs().max().item() > 1e-6, f"Missing grad at rm[{ci}]"
+
+    # 3. Perturb ALL weights -> T=1 stays bit-exact, detached-stem parity holds, Dynamic & StaticCache parity holds!
+    _perturb_all_loop_params(lm, scale=0.08, seed=77)
+    lm.eval()
+    with torch.no_grad():
+        assert (lm(ids, num_passes=1)["logits"] - stock_logits).abs().max().item() == 0.0
+        stem1 = lm.compute_stem(ids)
+        assert (lm(ids, num_passes=3)["logits"] - lm.forward_from_stem(stem1, num_passes=3)["logits"]).abs().max().item() < 1e-5
+
+        # Autoregressive DynamicCache vs uncached forward at T=3
+        dyn_full = lm(ids, num_passes=3, loop_cd_omega=0.15)["logits"]
+        dcache = LoopedDynamicCache(lm.config, num_passes=4)
+        chunks = [lm(ids[:, :7], past_key_values=dcache, use_cache=True, num_passes=3, loop_cd_omega=0.15)["logits"]]
+        for pos in range(7, 10):
+            chunks.append(lm(ids[:, pos : pos + 1], past_key_values=dcache, use_cache=True, num_passes=3, loop_cd_omega=0.15)["logits"])
+        assert (dyn_full - torch.cat(chunks, dim=1)).abs().max().item() < 1e-4
+
+        # Left-padded B=2 StaticCache + bool g_mask + cumlen isolation vs DynamicCache (proves zero Coda double-write!)
+        B, L0 = 2, 7
+        p_ids = ids[:, :L0]
+        mask = torch.ones_like(p_ids)
+        mask[1, :3] = 0
+        pos_ids = (mask.long().cumsum(dim=-1) - 1).clamp(min=0)
+        max_cache_len = L0 + 8
+        scratch_slot = max_cache_len - 1
+        kv_idx = torch.arange(max_cache_len, dtype=torch.long).view(1, 1, 1, max_cache_len)
+        lp_col = (mask == 0).sum(dim=-1).long().view(B, 1, 1, 1)
+
+        dc2 = LoopedDynamicCache(lm.config, num_passes=4)
+        sc2 = LoopedStaticCache(lm.config, num_passes=3, max_cache_len=max_cache_len)  # ensure_passes expands to 4!
+        od = [lm(p_ids, attention_mask=mask, position_ids=pos_ids, past_key_values=dc2, use_cache=True, num_passes=3)["logits"]]
+        os_ = [lm(p_ids, attention_mask=mask, position_ids=pos_ids, past_key_values=sc2, use_cache=True, num_passes=3, cache_position=torch.arange(L0))["logits"]]
+
+        g_mask = torch.zeros((B, 1, 1, max_cache_len), dtype=torch.bool)
+        g_mask[..., 0] = True
+        mo = {"full_attention": g_mask, "sliding_attention": g_mask}
+        saved = [
+            (l, l.cumulative_length.clone())
+            for c in ([sc2.main_cache] + list(sc2.pass_caches))
+            for l in getattr(c, "layers", [])
+            if getattr(l, "is_initialized", False) and hasattr(l, "cumulative_length")
+        ]
+        for _ in range(3):
+            for l, _ in saved:
+                l.cumulative_length.fill_(scratch_slot)
+            lm(torch.zeros((B, 1), dtype=torch.long), position_ids=torch.zeros((B, 1), dtype=torch.long), past_key_values=sc2, use_cache=True, num_passes=3, cache_position=torch.tensor([scratch_slot]), causal_mask_override=mo)
+        for l, sv in saved:
+            l.cumulative_length.copy_(sv)
+
+        for step in range(3):
+            nt = ids[:, L0 + step : L0 + step + 1]
+            sp = pos_ids[:, -1:] + step + 1
+            sm = torch.cat([mask, torch.ones((B, step + 1), dtype=torch.long)], dim=-1)
+            cp = L0 + step
+            od.append(lm(nt, attention_mask=sm, position_ids=sp, past_key_values=dc2, use_cache=True, num_passes=3)["logits"])
+            g_mask.copy_((kv_idx >= lp_col) & (kv_idx <= cp))
+            os_.append(lm(nt, attention_mask=None, position_ids=sp, past_key_values=sc2, use_cache=True, num_passes=3, cache_position=torch.tensor([cp]), causal_mask_override=mo)["logits"])
+        assert (torch.cat(od, dim=1) - torch.cat(os_, dim=1)).abs().max().item() < 1e-4
+
+        # Save & reload bit-exact round-trip
+        with tempfile.TemporaryDirectory() as td:
+            lm.save_loop_adapter(td)
+            lm2 = wrap_with_pingpong_adapter(_make_mini_qwen3(19, num_layers=7), td, num_passes=3)
+            lm2.eval()
+            assert (lm(ids, num_passes=3)["logits"] - lm2(ids, num_passes=3)["logits"]).abs().max().item() == 0.0
+
+    diag = lm.reverse_flow_diagnostics()
+    assert "coda_fb_g_state_abs_mean" in diag
+    print(f"[PASS] test_coda_driven_pingpong_all_invariants (trace={expected_t3}, Dynamic+Static+SaveReload bit-exact)")
+
+
 if __name__ == "__main__":
     test_bit_exact_t1_and_step0_identity_all_depths()
     test_true_reverse_layer_execution_order()
@@ -358,4 +480,5 @@ if __name__ == "__main__":
     test_symplectic_sign_and_diagnostics()
     test_kv_cache_dynamic_and_static_left_padded_parity()
     test_save_reload_and_4b_param_budget()
+    test_coda_driven_pingpong_all_invariants()
     print("\nALL PING-PONG REVERSE-FLOW LOOPED-QWEN3 CPU TESTS PASSED!")

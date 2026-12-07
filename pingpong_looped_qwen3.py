@@ -59,11 +59,15 @@ class PingPongConfig(LoopConfig):
     t_max: int = 5
     rev_mixer_rank: int = 48
     rev_skip_unet: bool = True
+    coda_feedback: bool = False  # Stage 2: Draft Coda (22..35) -> feed h_35 into top of Reverse Sweep R_1!
+    coda_fb_rank: int = 32
 
     def __post_init__(self) -> None:
         super().__post_init__()
         if self.rev_mixer_rank < 1:
             raise ValueError(f"rev_mixer_rank must be >= 1, got {self.rev_mixer_rank}")
+        if self.coda_fb_rank < 1:
+            raise ValueError(f"coda_fb_rank must be >= 1, got {self.coda_fb_rank}")
 
 
 class ReverseStepMixer(nn.Module):
@@ -170,11 +174,21 @@ class PingPongLoopedQwen3(LoopedQwen3):
         # Bridge used ONLY when T is even (e.g., T=2 or T=4, ending on a reverse pass R)
         # to project bottom-of-core top-down state back to layer-`core_end` Coda space cleanly.
         self.rev_coda_bridge = WorkspaceEntry(self.hidden_size, cfg.rev_mixer_rank, max_ep).to(dev)
+        # Stage 2: Coda-to-Core Draft Answer Feedback bridge (feeds layer-35 draft h_draft into top of R_1)
+        self.coda_feedback_bridge: WorkspaceEntry | None = (
+            WorkspaceEntry(self.hidden_size, cfg.coda_fb_rank, max_ep).to(dev) if cfg.coda_feedback else None
+        )
 
     def loop_named_parameters(self) -> list[tuple[str, nn.Parameter]]:
         out = super().loop_named_parameters()
         seen = {id(p) for _, p in out}
-        for prefix, mod in [("reverse_mixers", self.reverse_mixers), ("rev_coda_bridge", self.rev_coda_bridge)]:
+        extras: list[tuple[str, nn.Module]] = [
+            ("reverse_mixers", self.reverse_mixers),
+            ("rev_coda_bridge", self.rev_coda_bridge),
+        ]
+        if self.coda_feedback_bridge is not None:
+            extras.append(("coda_feedback_bridge", self.coda_feedback_bridge))
+        for prefix, mod in extras:
             for n, p in mod.named_parameters():
                 if p.requires_grad and id(p) not in seen:
                     seen.add(id(p))
@@ -184,7 +198,7 @@ class PingPongLoopedQwen3(LoopedQwen3):
     def count_loop_params(self) -> dict[str, int]:
         named = self.loop_named_parameters()
         tot = sum(p.numel() for _, p in named)
-        return {
+        d = {
             "workspace_entry": sum(p.numel() for n, p in named if n.startswith("workspace_entry.")),
             "cross_mixers": sum(p.numel() for n, p in named if n.startswith("cross_mixers.")),
             "reverse_mixers": sum(p.numel() for n, p in named if n.startswith("reverse_mixers.")),
@@ -193,6 +207,9 @@ class PingPongLoopedQwen3(LoopedQwen3):
             "coda_loras": sum(p.numel() for n, p in named if n.startswith("coda_loras.")),
             "total": tot,
         }
+        if self.coda_feedback_bridge is not None:
+            d["coda_feedback_bridge"] = sum(p.numel() for n, p in named if n.startswith("coda_feedback_bridge."))
+        return d
 
     def build_optimizer_param_groups(
         self,
@@ -201,7 +218,13 @@ class PingPongLoopedQwen3(LoopedQwen3):
         weight_decay: float = 0.01,
     ) -> list[dict[str, Any]]:
         decay_lora, nodecay_lora, decay_gate, nodecay_gate = [], [], [], []
-        gate_prefixes = ("workspace_entry.", "cross_mixers.", "reverse_mixers.", "rev_coda_bridge.")
+        gate_prefixes = (
+            "workspace_entry.",
+            "cross_mixers.",
+            "reverse_mixers.",
+            "rev_coda_bridge.",
+            "coda_feedback_bridge.",
+        )
         no_wd_keys = (
             "norm", "g_state", "g_mix", "g_td", "g_sym",
             "gamma", "delta_kappa", "dkappa", "pass_delta", "rem_delta",
@@ -226,7 +249,7 @@ class PingPongLoopedQwen3(LoopedQwen3):
 
     @torch.no_grad()
     def reverse_flow_diagnostics(self) -> dict[str, Any]:
-        """Inspect learned signed symplectic (`g_sym`) and top-down (`g_td`) gates per core layer."""
+        """Inspect learned signed symplectic (`g_sym`), top-down (`g_td`), and coda-feedback gates."""
         layers_diag: list[dict[str, float | int]] = []
         for ci, rm in enumerate(self.reverse_mixers):
             lid = self.cfg.core_start + ci
@@ -241,13 +264,21 @@ class PingPongLoopedQwen3(LoopedQwen3):
                 "g_td_abs_mean": float(gtd.abs().mean().item()),
                 "g_mix_abs_mean": float(gmix.abs().mean().item()),
             })
-        return {
+        out: dict[str, Any] = {
             "core_span": [self.cfg.core_start, self.cfg.core_end],
+            "coda_feedback": bool(self.cfg.coda_feedback),
             "layers": layers_diag,
             "overall_g_sym_mean": float(sum(d["g_sym_mean"] for d in layers_diag) / max(1, len(layers_diag))),
             "overall_g_sym_frac_neg": float(sum(d["g_sym_frac_neg"] for d in layers_diag) / max(1, len(layers_diag))),
             "overall_g_td_abs": float(sum(d["g_td_abs_mean"] for d in layers_diag) / max(1, len(layers_diag))),
         }
+        if self.coda_feedback_bridge is not None:
+            gs = self.coda_feedback_bridge.g_state_base.detach().float()
+            gm = self.coda_feedback_bridge.g_mix_base.detach().float()
+            out["coda_fb_g_state_mean"] = float(gs.mean().item())
+            out["coda_fb_g_state_abs_mean"] = float(gs.abs().mean().item())
+            out["coda_fb_g_mix_abs_mean"] = float(gm.abs().mean().item())
+        return out
 
     @torch.no_grad()
     def compute_stem(
@@ -259,7 +290,7 @@ class PingPongLoopedQwen3(LoopedQwen3):
         return_ref_logits: bool = True,
         return_ref_hidden: bool = False,
     ) -> dict[str, Any]:
-        """Run frozen Prelude + Pass-0 Core OUTSIDE autograd -> `(anchor, s0, fwd_states, ref_logits)`."""
+        """Run frozen Prelude + Pass-0 Core (+ Draft Coda if `coda_feedback`) OUTSIDE autograd."""
         self._set_core_lora_active(False)
         self._set_coda_lora_active(False)
 
@@ -281,21 +312,26 @@ class PingPongLoopedQwen3(LoopedQwen3):
 
         ref_logits = None
         ref_hidden = None
-        if return_ref_logits or return_ref_hidden:
-            ref_logits, ref_hidden = self._run_coda_and_head(
-                s0, causal_mask_mapping, position_embeddings, position_ids,
-                past_key_values=None, use_cache=False, logit_slice=logit_slice, ckpt=False,
-                skip_lm_head=(not return_ref_logits),
-            )
-            if ref_logits is not None:
-                ref_logits = ref_logits.detach()
-            if ref_hidden is not None:
-                ref_hidden = ref_hidden.detach()
+        h_draft = None
+        if self.cfg.coda_feedback or return_ref_logits or return_ref_hidden:
+            # Run frozen Coda (layers core_end..num_layers-1) ONCE to get full-seq draft h_35 + ref_logits!
+            hc = s0
+            for lid in range(self.cfg.core_end, self.num_layers):
+                hc = self._run_layer(lid, hc, causal_mask_mapping, position_embeddings, position_ids, None, False)
+            full_normed = self.qwen_model.norm(hc).detach()
+            if self.cfg.coda_feedback:
+                h_draft = full_normed
+            sliced_normed = full_normed[:, logit_slice, :] if logit_slice is not None else full_normed
+            if return_ref_hidden:
+                ref_hidden = sliced_normed
+            if return_ref_logits:
+                ref_logits = self.causallm.lm_head(sliced_normed).detach()
 
         return {
             "anchor": anchor,
             "s0": s0,
             "fwd_states": fwd_states,
+            "h_draft": h_draft,
             "ref_logits": ref_logits,
             "ref_hidden": ref_hidden,
             "causal_mask_mapping": causal_mask_mapping,
@@ -315,8 +351,9 @@ class PingPongLoopedQwen3(LoopedQwen3):
         use_cache: bool,
         ckpt: bool,
         cache_position: torch.LongTensor | None = None,
+        h_draft: torch.Tensor | None = None,
     ) -> list[torch.Tensor]:
-        """Run alternating `R_1 (21->12), F_2 (12->21), R_3 (21->12), F_4 (12->21), ...` passes."""
+        """Run alternating `R_1 (21->12), F_2 (12->21), ...` passes (optionally seeded by Draft Coda `h_draft`)."""
         n_core = self.cfg.core_end - self.cfg.core_start
         max_slot = self.cfg.max_trained_slot
         cur_fwd = list(fwd_states)  # len = n_core + 1; cur_fwd[0] = entry, cur_fwd[n_core] = top
@@ -324,6 +361,7 @@ class PingPongLoopedQwen3(LoopedQwen3):
 
         rev_states: list[torch.Tensor] = [cur_fwd[i] for i in range(n_core)]
         rev_deltas: list[torch.Tensor] = [torch.zeros_like(cur_fwd[i]) for i in range(n_core)]
+        delta_coda: torch.Tensor | None = None
 
         self._set_core_lora_active(True)
         for p in range(1, T):
@@ -334,7 +372,12 @@ class PingPongLoopedQwen3(LoopedQwen3):
 
             if (p % 2) == 1:
                 # --- ODD PASS: REVERSE TOP-DOWN PREDICTIVE-CODING SWEEP (core_end - 1 -> core_start) ---
-                u = cur_fwd[n_core]
+                if self.cfg.coda_feedback and self.coda_feedback_bridge is not None and h_draft is not None:
+                    u_fb = self.coda_feedback_bridge(cur_fwd[n_core], h_draft, p_idx, rem_idx, max_slot=max_slot)
+                    delta_coda = u_fb - cur_fwd[n_core]
+                    u = u_fb
+                else:
+                    u = cur_fwd[n_core]
                 new_rev_states: list[torch.Tensor | None] = [None] * n_core
                 new_rev_deltas: list[torch.Tensor | None] = [None] * n_core
 
@@ -366,6 +409,8 @@ class PingPongLoopedQwen3(LoopedQwen3):
                         self.rev_coda_bridge(cur_fwd[n_core], rev_states[0], p_idx, rem_idx, max_slot=max_slot)
                         + rev_deltas[n_core - 1]
                     )
+                    if delta_coda is not None:
+                        s_rev_coda = s_rev_coda + delta_coda
                     core_outs.append(s_rev_coda)
             else:
                 # --- EVEN PASS: FORWARD SYNTHESIS SWEEP (core_start -> core_end - 1) WITH U-NET TOP-DOWN SKIPS ---
@@ -392,6 +437,8 @@ class PingPongLoopedQwen3(LoopedQwen3):
                         )
                         x = mixer(h_l, r_st, p_idx, rem_idx, max_slot=max_slot)
 
+                if delta_coda is not None and self.cfg.rev_skip_unet:
+                    x = x + delta_coda
                 next_fwd.append(x)
                 cur_fwd = next_fwd
                 core_outs.append(x)
@@ -416,6 +463,7 @@ class PingPongLoopedQwen3(LoopedQwen3):
         anchor: torch.Tensor = stem["anchor"]
         s0: torch.Tensor = stem["s0"]
         fwd_states: list[torch.Tensor] = stem["fwd_states"]
+        h_draft: torch.Tensor | None = stem.get("h_draft")
         masks = stem["causal_mask_mapping"]
         pos_emb = stem["position_embeddings"]
         pos_ids = stem["position_ids"]
@@ -446,6 +494,7 @@ class PingPongLoopedQwen3(LoopedQwen3):
             past_key_values=None,
             use_cache=False,
             ckpt=ckpt,
+            h_draft=h_draft,
         )
 
         pass_logits: list[torch.Tensor | None] = []
@@ -499,10 +548,11 @@ class PingPongLoopedQwen3(LoopedQwen3):
         if T < 1 or T > self.cfg.max_passes:
             raise ValueError(f"num_passes={T} out of [1, {self.cfg.max_passes}]")
 
+        need_cache_passes = (T + 1) if (self.cfg.coda_feedback and T > 1) else T
         if use_cache and past_key_values is None:
-            past_key_values = LoopedDynamicCache(self.config, num_passes=T)
+            past_key_values = LoopedDynamicCache(self.config, num_passes=need_cache_passes)
         elif past_key_values is not None:
-            past_key_values.ensure_passes(self.config, num_passes=T)
+            past_key_values.ensure_passes(self.config, num_passes=need_cache_passes)
 
         main_cache = past_key_values.main_cache if past_key_values is not None else None
         embeds = self.qwen_model.embed_tokens(input_ids)
@@ -531,6 +581,32 @@ class PingPongLoopedQwen3(LoopedQwen3):
             fwd_states.append(h)
         s0 = fwd_states[-1]
 
+        h_draft: torch.Tensor | None = None
+        if self.cfg.coda_feedback:
+            # Draft Coda (22..35, frozen, in `main_cache`) -> produces draft answer state `h_draft`!
+            hc = s0
+            for lid in range(self.cfg.core_end, self.num_layers):
+                hc = self._run_layer(lid, hc, masks, pos_emb, pos_ids, main_cache, use_cache, cache_position=cache_position)
+            h_draft = self.qwen_model.norm(hc)
+
+            if T == 1:
+                # Zero wasted compute at T=1: Draft Coda IS the exact bit-exact T=1 output!
+                if logit_slice is not None:
+                    normed = h_draft[:, logit_slice, :]
+                    logits = self.causallm.lm_head(normed)
+                else:
+                    normed = h_draft
+                    if logits_to_keep is not None and int(logits_to_keep) > 0:
+                        logits = self.causallm.lm_head(normed[:, -int(logits_to_keep) :, :])
+                    else:
+                        logits = self.causallm.lm_head(normed)
+                return {
+                    "logits": logits,
+                    "past_key_values": past_key_values if use_cache else None,
+                    "core_outs": [s0],
+                    "hidden": normed,
+                }
+
         if T == 1:
             core_outs = [s0]
         else:
@@ -545,11 +621,19 @@ class PingPongLoopedQwen3(LoopedQwen3):
                 use_cache=use_cache,
                 ckpt=False,
                 cache_position=cache_position,
+                h_draft=h_draft,
             )
 
         h_coda_in = self._apply_loopcd_hidden(core_outs, omega=loop_cd_omega)
+        # When `coda_feedback=True` and `T>1`, Draft Coda already wrote `main_cache` layers 22..35,
+        # so Final Coda uses dedicated `pass_caches[T - 1]` -> zero double-write to StaticLayer/DynamicCache!
+        coda_cache = (
+            past_key_values.pass_caches[T - 1]
+            if (past_key_values is not None and self.cfg.coda_feedback and T > 1)
+            else main_cache
+        )
         logits, normed = self._run_coda_and_head(
-            h_coda_in, masks, pos_emb, pos_ids, main_cache, use_cache,
+            h_coda_in, masks, pos_emb, pos_ids, coda_cache, use_cache,
             logit_slice=logit_slice, logits_to_keep=logits_to_keep, ckpt=False, coda_lora_active=(T > 1),
             cache_position=cache_position,
         )

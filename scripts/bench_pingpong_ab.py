@@ -93,7 +93,7 @@ def build_arm_configs(
     iso_param: bool,
     grad_checkpoint: bool,
     mini: bool = False,
-) -> tuple[LoopConfig, PingPongConfig]:
+) -> tuple[LoopConfig, PingPongConfig, PingPongConfig]:
     if mini:
         c0, c1, coda_l = 2, 4, 2
         if iso_param:
@@ -107,6 +107,12 @@ def build_arm_configs(
                 entry_rank=10, mixer_rank=6, rev_mixer_rank=6, lora_rank=8, coda_lora_rank=8, coda_lora_layers=coda_l,
                 grad_checkpoint=grad_checkpoint,
             )
+            coda_pp_cfg = PingPongConfig(
+                core_start=c0, core_end=c1, num_passes=3, max_passes=5, t_max=5,
+                entry_rank=8, mixer_rank=5, rev_mixer_rank=5, coda_feedback=True, coda_fb_rank=8,
+                lora_rank=8, coda_lora_rank=8, coda_lora_layers=coda_l,
+                grad_checkpoint=grad_checkpoint,
+            )
         else:
             fwd_cfg = LoopConfig(
                 core_start=c0, core_end=c1, num_passes=3, max_passes=5, t_max=5,
@@ -118,7 +124,13 @@ def build_arm_configs(
                 entry_rank=16, mixer_rank=16, rev_mixer_rank=16, lora_rank=8, coda_lora_rank=8, coda_lora_layers=coda_l,
                 grad_checkpoint=grad_checkpoint,
             )
-        return fwd_cfg, pp_cfg
+            coda_pp_cfg = PingPongConfig(
+                core_start=c0, core_end=c1, num_passes=3, max_passes=5, t_max=5,
+                entry_rank=16, mixer_rank=16, rev_mixer_rank=16, coda_feedback=True, coda_fb_rank=16,
+                lora_rank=8, coda_lora_rank=8, coda_lora_layers=coda_l,
+                grad_checkpoint=grad_checkpoint,
+            )
+        return fwd_cfg, pp_cfg, coda_pp_cfg
 
     c0, c1, coda_l = 12, 22, min(6, num_layers - 22)
     fwd_cfg = LoopConfig(
@@ -127,10 +139,16 @@ def build_arm_configs(
         grad_checkpoint=grad_checkpoint,
     )
     if iso_param:
-        # Matches ~13.5M params of standard LoopedQwen3 (within ~2%) so comparison is strictly iso-param!
+        # Matches ~13.3M params of standard LoopedQwen3 so all 3 arms are strictly iso-param!
         pp_cfg = PingPongConfig(
             core_start=c0, core_end=c1, num_passes=3, max_passes=5, t_max=5,
             entry_rank=36, mixer_rank=20, rev_mixer_rank=20, lora_rank=16, coda_lora_rank=16, coda_lora_layers=coda_l,
+            grad_checkpoint=grad_checkpoint,
+        )
+        coda_pp_cfg = PingPongConfig(
+            core_start=c0, core_end=c1, num_passes=3, max_passes=5, t_max=5,
+            entry_rank=28, mixer_rank=18, rev_mixer_rank=18, coda_feedback=True, coda_fb_rank=24,
+            lora_rank=16, coda_lora_rank=16, coda_lora_layers=coda_l,
             grad_checkpoint=grad_checkpoint,
         )
     else:
@@ -139,7 +157,13 @@ def build_arm_configs(
             entry_rank=64, mixer_rank=64, rev_mixer_rank=48, lora_rank=16, coda_lora_rank=16, coda_lora_layers=coda_l,
             grad_checkpoint=grad_checkpoint,
         )
-    return fwd_cfg, pp_cfg
+        coda_pp_cfg = PingPongConfig(
+            core_start=c0, core_end=c1, num_passes=3, max_passes=5, t_max=5,
+            entry_rank=64, mixer_rank=64, rev_mixer_rank=48, coda_feedback=True, coda_fb_rank=48,
+            lora_rank=16, coda_lora_rank=16, coda_lora_layers=coda_l,
+            grad_checkpoint=grad_checkpoint,
+        )
+    return fwd_cfg, pp_cfg, coda_pp_cfg
 
 
 @torch.no_grad()
@@ -301,10 +325,16 @@ def run_arm(
 
     diag = model.reverse_flow_diagnostics() if isinstance(model, PingPongLoopedQwen3) else None
     if diag is not None:
+        extra_coda = ""
+        if "coda_fb_g_state_abs_mean" in diag:
+            extra_coda = (
+                f" coda_fb_g_state_abs={diag['coda_fb_g_state_abs_mean']:.5f}"
+                f" coda_fb_g_mix_abs={diag['coda_fb_g_mix_abs_mean']:.5f}"
+            )
         print(
             f"[{arm_name} REVERSE DIAGNOSTICS] overall_g_sym_mean={diag['overall_g_sym_mean']:+.5f} "
             f"frac_neg(backward-Euler)={diag['overall_g_sym_frac_neg']*100:.1f}% "
-            f"overall_g_td_abs={diag['overall_g_td_abs']:.5f}"
+            f"overall_g_td_abs={diag['overall_g_td_abs']:.5f}{extra_coda}"
         )
 
     if save_dir:
@@ -367,11 +397,11 @@ def main() -> None:
 
         train_items = _synth(16)
         val_items = _synth(8)
-        fwd_cfg, pp_cfg = build_arm_configs(6, iso_param=args.iso_param, grad_checkpoint=False, mini=True)
+        fwd_cfg, pp_cfg, coda_pp_cfg = build_arm_configs(6, iso_param=args.iso_param, grad_checkpoint=False, mini=True)
 
         torch.manual_seed(args.seed)
         base_a = Qwen3ForCausalLM(cfg)
-        res_a = run_arm(
+        run_arm(
             "forward_FFF", LoopedQwen3(base_a, fwd_cfg), train_items, val_items, dev,
             steps=6, grad_accum=2, beta_kl=args.beta_kl, lr_gates=1e-3, lr_lora=5e-4,
             num_passes=3, seed=args.seed,
@@ -379,22 +409,38 @@ def main() -> None:
 
         torch.manual_seed(args.seed)
         base_b = Qwen3ForCausalLM(cfg)
-        res_b = run_arm(
+        run_arm(
             "pingpong_FRF", PingPongLoopedQwen3(base_b, pp_cfg), train_items, val_items, dev,
             steps=6, grad_accum=2, beta_kl=args.beta_kl, lr_gates=1e-3, lr_lora=5e-4,
             num_passes=3, seed=args.seed,
         )
-        print("\n[CPU SMOKE PASS] Both A/B arms trained, evaluated, and reported diagnostics cleanly!")
+
+        torch.manual_seed(args.seed)
+        base_c = Qwen3ForCausalLM(cfg)
+        run_arm(
+            "coda_pingpong_DFRF", PingPongLoopedQwen3(base_c, coda_pp_cfg), train_items, val_items, dev,
+            steps=6, grad_accum=2, beta_kl=args.beta_kl, lr_gates=1e-3, lr_lora=5e-4,
+            num_passes=3, seed=args.seed,
+        )
+        print("\n[CPU SMOKE PASS] All 3 A/B/C arms trained, evaluated, and reported diagnostics cleanly!")
         return
 
-    # Full GPU A/B run on frozen 4-bit Qwen3-4B-Instruct-2507
+    def _unwrap_pass_loras(base_m: Any) -> None:
+        for layer in base_m.model.layers:
+            for parent in (layer.self_attn, layer.mlp):
+                for nm in ("q_proj", "k_proj", "v_proj", "o_proj", "up_proj", "down_proj"):
+                    mod = getattr(parent, nm, None)
+                    if isinstance(mod, PassGatedLoRALinear):
+                        setattr(parent, nm, mod.base)
+
+    # Full GPU 3-way run on frozen 4-bit Qwen3-4B-Instruct-2507
     os.environ.setdefault("HF_HUB_OFFLINE", "1")
     train_raw, val_raw = load_stage1_split(args.data, args.train_n, args.val_n, args.seed)
 
-    # Load tokenizer + Arm A base
-    base_a, tok = load_raw_4bit_base(args.base_model)
-    dev = next(base_a.parameters()).device
-    num_layers = int(base_a.config.num_hidden_layers)
+    # Load tokenizer + frozen base ONCE (reused across all 3 arms via _unwrap_pass_loras)
+    base_m, tok = load_raw_4bit_base(args.base_model)
+    dev = next(base_m.parameters()).device
+    num_layers = int(base_m.config.num_hidden_layers)
 
     train_items: list[tuple[torch.LongTensor, int, str]] = []
     for r in train_raw:
@@ -408,57 +454,70 @@ def main() -> None:
             val_items.append((t[0], t[1], str(r.get("family", "unknown"))))
     print(f"Tokenized train={len(train_items)}, val={len(val_items)} (max_seq_len={args.max_seq_len})")
 
-    fwd_cfg, pp_cfg = build_arm_configs(num_layers, iso_param=args.iso_param, grad_checkpoint=True, mini=False)
+    fwd_cfg, pp_cfg, coda_pp_cfg = build_arm_configs(num_layers, iso_param=args.iso_param, grad_checkpoint=True, mini=False)
     save_dir = args.save_dir or None
 
-    model_a = LoopedQwen3(base_a, fwd_cfg)
+    model_a = LoopedQwen3(base_m, fwd_cfg)
     res_a = run_arm(
         "forward_FFF", model_a, train_items, val_items, dev,
         steps=args.steps, grad_accum=args.grad_accum, beta_kl=args.beta_kl,
         lr_gates=args.lr_gates, lr_lora=args.lr_lora, num_passes=args.num_passes,
         seed=args.seed, save_dir=save_dir,
     )
-    # Strip PassGatedLoRALinear wrappers to restore the 100% frozen base cleanly (avoids 2nd mmap load!)
-    for layer in base_a.model.layers:
-        for parent in (layer.self_attn, layer.mlp):
-            for nm in ("q_proj", "k_proj", "v_proj", "o_proj", "up_proj", "down_proj"):
-                mod = getattr(parent, nm, None)
-                if isinstance(mod, PassGatedLoRALinear):
-                    setattr(parent, nm, mod.base)
+    _unwrap_pass_loras(base_m)
     del model_a
     gc.collect()
     torch.cuda.empty_cache()
 
-    model_b = PingPongLoopedQwen3(base_a, pp_cfg)
+    model_b = PingPongLoopedQwen3(base_m, pp_cfg)
     res_b = run_arm(
         "pingpong_FRF", model_b, train_items, val_items, dev,
         steps=args.steps, grad_accum=args.grad_accum, beta_kl=args.beta_kl,
         lr_gates=args.lr_gates, lr_lora=args.lr_lora, num_passes=args.num_passes,
         seed=args.seed, save_dir=save_dir,
     )
-    del model_b, base_a
+    _unwrap_pass_loras(base_m)
+    del model_b
     gc.collect()
     torch.cuda.empty_cache()
 
-    delta_a = res_a["val_final"]["delta_nll"]
-    delta_b = res_b["val_final"]["delta_nll"]
-    winner = "pingpong_FRF" if delta_b < delta_a else "forward_FFF"
+    model_c = PingPongLoopedQwen3(base_m, coda_pp_cfg)
+    res_c = run_arm(
+        "coda_pingpong_DFRF", model_c, train_items, val_items, dev,
+        steps=args.steps, grad_accum=args.grad_accum, beta_kl=args.beta_kl,
+        lr_gates=args.lr_gates, lr_lora=args.lr_lora, num_passes=args.num_passes,
+        seed=args.seed, save_dir=save_dir,
+    )
+    del model_c, base_m
+    gc.collect()
+    torch.cuda.empty_cache()
+
+    deltas = {
+        "forward_FFF": res_a["val_final"]["delta_nll"],
+        "pingpong_FRF": res_b["val_final"]["delta_nll"],
+        "coda_pingpong_DFRF": res_c["val_final"]["delta_nll"],
+    }
+    winner = min(deltas, key=lambda k: deltas[k])
     summary = {
         "args": vars(args),
         "winner_by_val_delta_nll": winner,
-        "advantage_nll_pingpong_minus_forward": delta_b - delta_a,
+        "advantage_pingpong_minus_forward": deltas["pingpong_FRF"] - deltas["forward_FFF"],
+        "advantage_coda_pingpong_minus_forward": deltas["coda_pingpong_DFRF"] - deltas["forward_FFF"],
+        "advantage_coda_pingpong_minus_pingpong": deltas["coda_pingpong_DFRF"] - deltas["pingpong_FRF"],
         "forward_FFF": res_a,
         "pingpong_FRF": res_b,
+        "coda_pingpong_DFRF": res_c,
     }
     os.makedirs(os.path.dirname(os.path.abspath(args.out_json)), exist_ok=True)
     with open(args.out_json, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
 
-    print("\n================ A/B SUMMARY ================")
-    print(f"Forward  F->F->F : params={res_a['param_counts']['total']:,} | delta_nll={delta_a:+.4f} | wall={res_a['wall_s']:.1f}s")
-    print(f"PingPong F->R->F : params={res_b['param_counts']['total']:,} | delta_nll={delta_b:+.4f} | wall={res_b['wall_s']:.1f}s")
-    print(f"Winner           : {winner} (diff={delta_b - delta_a:+.4f} nats)")
-    print(f"Saved report     : {args.out_json}")
+    print("\n================ 3-WAY A/B/C SUMMARY ================")
+    print(f"Arm A Forward  F->F->F    : params={res_a['param_counts']['total']:,} | delta_nll={deltas['forward_FFF']:+.4f} | wall={res_a['wall_s']:.1f}s")
+    print(f"Arm B PingPong F->R->F    : params={res_b['param_counts']['total']:,} | delta_nll={deltas['pingpong_FRF']:+.4f} | wall={res_b['wall_s']:.1f}s")
+    print(f"Arm C Coda-PP  D->R->F->C : params={res_c['param_counts']['total']:,} | delta_nll={deltas['coda_pingpong_DFRF']:+.4f} | wall={res_c['wall_s']:.1f}s")
+    print(f"Winner                    : {winner} (C vs A = {deltas['coda_pingpong_DFRF'] - deltas['forward_FFF']:+.4f} nats)")
+    print(f"Saved report              : {args.out_json}")
 
 
 if __name__ == "__main__":
