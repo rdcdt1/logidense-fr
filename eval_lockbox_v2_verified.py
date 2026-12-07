@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import gc
 import json
 import os
 import sys
@@ -91,7 +92,7 @@ def _generate_batch_strings(
             return_tensors="pt",
             padding=True,
             truncation=True,
-            max_length=2800,
+            max_length=3072,
             add_special_tokens=False,
         ).to(dev)
         in_len = int(enc["input_ids"].shape[1])
@@ -127,7 +128,9 @@ def _generate_batch_strings(
             new_ids = out_ids[ri, in_len:]
             tlens[oi] = int((new_ids != pad_id).sum().item())
             outs[oi] = tok.decode(new_ids, skip_special_tokens=True).strip()
+        del out_ids, enc
         if torch.cuda.is_available():
+            gc.collect()
             torch.cuda.empty_cache()
     return outs, tlens
 
@@ -636,8 +639,10 @@ def evaluate_code_exec_suite(
     disable_thinking: bool,
     seed: int,
     preds_jsonl: str,
+    prose_cap: int = 0,
 ) -> dict[str, Any]:
     """Batched Anti-Loop Compact Prompt + Exec-K8 (prompt-only public sample execution, zero hidden tests!)."""
+    from code_prose_guard import generate_code_with_prose_cap
     from eval.code_tasks import extract_code
     from grounded_exec_loop import execute_code_against_public_samples, extract_public_samples_from_prompt
     from stopper_lab.blind_code_audit import audit_super_draft_blind
@@ -664,15 +669,27 @@ def evaluate_code_exec_suite(
     active = list(range(n))
     n_calls_tot = 0
     w0_toks = [0] * n
+    bridged_tot = 0
 
     for wave in range(max(1, K)):
         if not active:
             break
         torch.manual_seed(seed + 1000 * wave)
         tk = 0.0 if wave == 0 else float(temp)
-        outs_w, tlens_w = _generate_batch_strings(
-            model, tok, [p_strs[i] for i in active], is_looped, num_passes, omega, tk, max_new, bs
-        )
+        if prose_cap > 0:
+            def _gen_fn(ps_sub: list[str], cap_sub: int) -> tuple[list[str], list[int]]:
+                return _generate_batch_strings(
+                    model, tok, ps_sub, is_looped, num_passes, omega, tk, cap_sub, bs
+                )
+            outs_w, tlens_w, cg_st = generate_code_with_prose_cap(
+                _gen_fn, [p_strs[i] for i in active], max_new=max_new, prose_cap=prose_cap
+            )
+            bridged_tot += int(cg_st["bridged_prose"])
+        else:
+            outs_w, tlens_w = _generate_batch_strings(
+                model, tok, [p_strs[i] for i in active], is_looped, num_passes, omega, tk, max_new, bs
+            )
+            cg_st = {"done_stage_a": len(active), "continued_code": 0, "bridged_prose": 0}
         n_calls_tot += len(active)
         next_active = []
         for idx, raw, nt in zip(active, outs_w, tlens_w):
@@ -687,6 +704,13 @@ def evaluate_code_exec_suite(
                 best_cands[idx] = {"raw": raw, "code": code, "ev": ev, "wave": wave}
             if not (ev["all_passed"] and specs[idx]["samples"]):
                 next_active.append(idx)
+        pub_now = sum(1 for c in best_cands if c is not None and c["ev"]["all_passed"])
+        print(
+            f"  [code-exec] {suite} w{wave} active={len(active)}/{n} -> next={len(next_active)} "
+            f"pub_all={pub_now}/{n} bridged={cg_st['bridged_prose']} cont={cg_st['continued_code']} "
+            f"({(time.time()-t0)/60:.1f}m)",
+            flush=True,
+        )
         active = next_active
 
     # 1 batched crash-only repair for tasks still failing with syntax/runtime
@@ -772,6 +796,12 @@ def main() -> None:
         type=int,
         default=0,
         help="Optional decode cap for code_live/code_hard (0 = use --max-new)",
+    )
+    ap.add_argument(
+        "--code-prose-cap",
+        type=int,
+        default=0,
+        help="Optional blind CodeNow prose cap (e.g. 640) before injecting ```python bridge; 0 = disabled",
     )
     ap.add_argument("--seed", type=int, default=77777)
     ap.add_argument("--disable-thinking", action="store_true")
@@ -898,6 +928,7 @@ def main() -> None:
                 model, tok, s, items, use_loop, args.num_passes, omega_s,
                 args.code_K, max(0.70, args.temp), args.bs, code_cap,
                 args.disable_thinking, args.seed, preds_p,
+                prose_cap=int(args.code_prose_cap),
             )
         elif args.mode == "cas_alu":
             rep = evaluate_cas_alu_suite(

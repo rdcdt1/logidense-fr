@@ -327,7 +327,7 @@ def _prompt_any_task(task: dict[str, Any]) -> tuple[str, list[dict[str, str]]]:
 SYS_CODE_COMPACT = (
     "You are an expert competitive programmer. State your algorithm and time complexity in 2-4 concise "
     "sentences maximum — do NOT ramble, restart, or second-guess repeatedly. Then immediately write the "
-    "complete, clean, fast Python 3 stdin/stdout solution inside a single ```python code block."
+    "complete, clean, fast Python solution inside a single ```python code block."
 )
 
 
