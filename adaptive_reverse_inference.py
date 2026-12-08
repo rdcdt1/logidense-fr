@@ -222,49 +222,47 @@ def create_adaptive_cudagraph_decode_step(
         assert flg is not None
         g_deep_logits.copy_(flg[:, -1, :])
 
-    # Official PyTorch CUDA-Graph side-stream warmup + shared graph_pool_handle across all 3 graphs!
-    cap_stream = torch.cuda.Stream(device=dev)
-    cap_stream.wait_stream(torch.cuda.current_stream(device=dev))
-    with torch.cuda.stream(cap_stream):
-        for _ in range(2):
-            _reset_to_scratch()
-            _run_draft_body()
-            _run_fast_sync_body()
-            _reset_to_scratch()
-            _run_draft_body()
-            _run_deep_body()
-    torch.cuda.current_stream(device=dev).wait_stream(cap_stream)
+    # Warmup on default stream (matches `looped_qwen3.create_cudagraph_decode_step`), then capture
+    # `graph_draft` and `graph_deep` into INDEPENDENT pools (never sharing a pool across conditional
+    # branches, which violates PyTorch's sequential graph_pool_handle lifetime contract!).
+    # Fast KV sync (`_run_fast_sync_body`) has zero matmuls (~0.15 ms eager) and runs eagerly to
+    # avoid a 3rd graph pool completely.
+    for _ in range(2):
+        _reset_to_scratch()
+        _run_draft_body()
+        _run_deep_body()
     torch.cuda.synchronize()
 
-    shared_pool = torch.cuda.graphs.graph_pool_handle()
-
-    # Capture Graph 1 (Draft T=1)
+    # Capture Graph 1 (Draft T=1) in its own private pool
     _reset_to_scratch()
     torch.cuda.synchronize()
     graph_draft = torch.cuda.CUDAGraph()
-    with torch.cuda.graph(graph_draft, pool=shared_pool):
+    with torch.cuda.graph(graph_draft):
         _run_draft_body()
     torch.cuda.synchronize()
 
-    # Capture Graph 2a (Fast KV-Share Sync for easy tokens)
-    _reset_to_scratch()
-    torch.cuda.synchronize()
-    graph_fast_sync = torch.cuda.CUDAGraph()
-    with torch.cuda.graph(graph_fast_sync, pool=shared_pool):
-        _run_fast_sync_body()
-    torch.cuda.synchronize()
-
-    # Capture Graph 2b (Deep Recurrent T=3 for hard pivot tokens)
+    # Capture Graph 2 (Deep Recurrent T=3) in its own private pool
     _reset_to_scratch()
     torch.cuda.synchronize()
     graph_deep = torch.cuda.CUDAGraph()
-    with torch.cuda.graph(graph_deep, pool=shared_pool):
+    with torch.cuda.graph(graph_deep):
         _run_deep_body()
     torch.cuda.synchronize()
 
     # CRITICAL: Restore exact post-prefill `cumulative_length` (= L0) on ALL layers!
     for layer, sv in saved_cumlens:
         layer.cumulative_length.copy_(sv)
+
+    # CRITICAL: Keep ALL graph-captured external buffers alive for the lifetime of `_replay`!
+    # Without this, Python GC frees `g_cos`, `g_sin`, `g_fwd_states`, and `g_h_draft` the instant
+    # `create_adaptive_cudagraph_decode_step()` returns, causing PyTorch's caching allocator to
+    # overwrite the CUDA Graphs' hard-coded device pointers on step 1!
+    _keepalive = (
+        g_ids, g_pos, g_cpos, g_mask, kv_idx, mask_map,
+        g_fwd_states, g_h_draft, g_cos, g_sin,
+        g_draft_logits, g_top1_prob, g_entropy, g_deep_logits,
+        static_cache, saved_cumlens,
+    )
 
     def _replay(
         tok_ids: torch.LongTensor,
@@ -273,6 +271,7 @@ def create_adaptive_cudagraph_decode_step(
         conf_threshold: float,
         entropy_threshold: float | None = None,
     ) -> tuple[torch.Tensor, bool, float, float]:
+        _ = _keepalive  # Pin all captured GPU buffers in closure
         g_ids.copy_(tok_ids)
         g_pos.copy_(pos_ids)
         g_cpos.fill_(int(cpos_val))
@@ -287,7 +286,7 @@ def create_adaptive_cudagraph_decode_step(
             want_exit = want_exit and (ent <= float(entropy_threshold))
 
         if want_exit:
-            graph_fast_sync.replay()
+            _run_fast_sync_body()
             return g_draft_logits, True, p1, ent
 
         graph_deep.replay()
@@ -473,7 +472,12 @@ def generate_adaptive_depth(
 
     try:
         pos_pre = torch.arange(L0, device=dev, dtype=torch.long).unsqueeze(0)
-        prefill_allow_exit = (float(conf_threshold) <= 0.0 and entropy_threshold is None)
+        # When tau <= 0.0 (100% T=1), always run full pass prefill if capturing dual-graph OR run pure T=1.
+        # Running full prefill (`prefill_allow_exit=False`) before dual-graph capture guarantees all StaticCache
+        # layers in `pass_caches` are initialized through the exact same attention path as decode!
+        prefill_allow_exit = (float(conf_threshold) <= 0.0 and entropy_threshold is None) and not (
+            use_cudagraph and dev.type == "cuda" and T > 1
+        )
         cg_step_fn: Any = None
         cache: LoopedDynamicCache | LoopedStaticCache
 

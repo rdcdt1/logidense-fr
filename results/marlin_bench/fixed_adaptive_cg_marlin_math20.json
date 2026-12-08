@@ -1,0 +1,317 @@
+{
+  "model": "coda_pingpong_rlvr_v1/final",
+  "backend": "marlin_bf16_asym_g64",
+  "suite": "math_l5",
+  "n": 20,
+  "max_new": 2048,
+  "tau_0.85": {
+    "conf_threshold": 0.85,
+    "correct": 11,
+    "n": 20,
+    "accuracy": 0.55,
+    "trunc_rate": 0.35,
+    "mean_early_exit_rate": 0.8207,
+    "mean_layers_per_tok": 42.1,
+    "total_tokens": 23663,
+    "wall_s": 889.5,
+    "effective_tok_per_s": 26.6,
+    "cudagraph_items": 20,
+    "per_item": [
+      {
+        "id": "math-1293",
+        "ok": false,
+        "toks": 2048,
+        "exit": 0.913,
+        "tok_s": 23.77
+      },
+      {
+        "id": "math-2756",
+        "ok": true,
+        "toks": 1180,
+        "exit": 0.697,
+        "tok_s": 26.08
+      },
+      {
+        "id": "math-3207",
+        "ok": true,
+        "toks": 592,
+        "exit": 0.829,
+        "tok_s": 27.94
+      },
+      {
+        "id": "math-38",
+        "ok": false,
+        "toks": 2048,
+        "exit": 0.618,
+        "tok_s": 21.83
+      },
+      {
+        "id": "math-358",
+        "ok": true,
+        "toks": 407,
+        "exit": 0.941,
+        "tok_s": 29.6
+      },
+      {
+        "id": "math-2471",
+        "ok": false,
+        "toks": 2048,
+        "exit": 0.843,
+        "tok_s": 29.29
+      },
+      {
+        "id": "math-832",
+        "ok": false,
+        "toks": 2048,
+        "exit": 0.779,
+        "tok_s": 26.67
+      },
+      {
+        "id": "math-559",
+        "ok": false,
+        "toks": 2048,
+        "exit": 0.701,
+        "tok_s": 25.41
+      },
+      {
+        "id": "math-2118",
+        "ok": true,
+        "toks": 600,
+        "exit": 0.861,
+        "tok_s": 28.63
+      },
+      {
+        "id": "math-2799",
+        "ok": true,
+        "toks": 630,
+        "exit": 0.889,
+        "tok_s": 28.48
+      },
+      {
+        "id": "math-3571",
+        "ok": false,
+        "toks": 2048,
+        "exit": 0.681,
+        "tok_s": 25.84
+      },
+      {
+        "id": "math-1572",
+        "ok": true,
+        "toks": 974,
+        "exit": 0.909,
+        "tok_s": 29.89
+      },
+      {
+        "id": "math-2449",
+        "ok": true,
+        "toks": 327,
+        "exit": 0.923,
+        "tok_s": 30.61
+      },
+      {
+        "id": "math-957",
+        "ok": true,
+        "toks": 1532,
+        "exit": 0.825,
+        "tok_s": 28.99
+      },
+      {
+        "id": "math-54",
+        "ok": true,
+        "toks": 706,
+        "exit": 0.895,
+        "tok_s": 29.41
+      },
+      {
+        "id": "math-3220",
+        "ok": false,
+        "toks": 2048,
+        "exit": 0.891,
+        "tok_s": 29.92
+      },
+      {
+        "id": "math-613",
+        "ok": false,
+        "toks": 831,
+        "exit": 0.823,
+        "tok_s": 27.67
+      },
+      {
+        "id": "math-2510",
+        "ok": true,
+        "toks": 390,
+        "exit": 0.941,
+        "tok_s": 29.61
+      },
+      {
+        "id": "math-614",
+        "ok": false,
+        "toks": 688,
+        "exit": 0.645,
+        "tok_s": 24.58
+      },
+      {
+        "id": "math-393",
+        "ok": true,
+        "toks": 470,
+        "exit": 0.81,
+        "tok_s": 27.36
+      }
+    ]
+  },
+  "tau_1.01": {
+    "conf_threshold": 1.01,
+    "correct": 11,
+    "n": 20,
+    "accuracy": 0.55,
+    "trunc_rate": 0.35,
+    "mean_early_exit_rate": 0.0,
+    "mean_layers_per_tok": 70.0,
+    "total_tokens": 24832,
+    "wall_s": 1400.1,
+    "effective_tok_per_s": 17.74,
+    "cudagraph_items": 20,
+    "per_item": [
+      {
+        "id": "math-1293",
+        "ok": true,
+        "toks": 1988,
+        "exit": 0.0,
+        "tok_s": 18.23
+      },
+      {
+        "id": "math-2756",
+        "ok": true,
+        "toks": 883,
+        "exit": 0.0,
+        "tok_s": 18.14
+      },
+      {
+        "id": "math-3207",
+        "ok": true,
+        "toks": 642,
+        "exit": 0.0,
+        "tok_s": 18.1
+      },
+      {
+        "id": "math-38",
+        "ok": false,
+        "toks": 2048,
+        "exit": 0.0,
+        "tok_s": 15.77
+      },
+      {
+        "id": "math-358",
+        "ok": true,
+        "toks": 527,
+        "exit": 0.0,
+        "tok_s": 17.82
+      },
+      {
+        "id": "math-2471",
+        "ok": false,
+        "toks": 2048,
+        "exit": 0.0,
+        "tok_s": 18.29
+      },
+      {
+        "id": "math-832",
+        "ok": false,
+        "toks": 2048,
+        "exit": 0.0,
+        "tok_s": 17.59
+      },
+      {
+        "id": "math-559",
+        "ok": false,
+        "toks": 2048,
+        "exit": 0.0,
+        "tok_s": 17.43
+      },
+      {
+        "id": "math-2118",
+        "ok": true,
+        "toks": 714,
+        "exit": 0.0,
+        "tok_s": 18.08
+      },
+      {
+        "id": "math-2799",
+        "ok": true,
+        "toks": 630,
+        "exit": 0.0,
+        "tok_s": 17.23
+      },
+      {
+        "id": "math-3571",
+        "ok": false,
+        "toks": 2048,
+        "exit": 0.0,
+        "tok_s": 18.0
+      },
+      {
+        "id": "math-1572",
+        "ok": true,
+        "toks": 975,
+        "exit": 0.0,
+        "tok_s": 18.18
+      },
+      {
+        "id": "math-2449",
+        "ok": true,
+        "toks": 328,
+        "exit": 0.0,
+        "tok_s": 17.68
+      },
+      {
+        "id": "math-957",
+        "ok": false,
+        "toks": 2048,
+        "exit": 0.0,
+        "tok_s": 18.29
+      },
+      {
+        "id": "math-54",
+        "ok": true,
+        "toks": 673,
+        "exit": 0.0,
+        "tok_s": 18.08
+      },
+      {
+        "id": "math-3220",
+        "ok": false,
+        "toks": 2048,
+        "exit": 0.0,
+        "tok_s": 18.01
+      },
+      {
+        "id": "math-613",
+        "ok": false,
+        "toks": 998,
+        "exit": 0.0,
+        "tok_s": 17.91
+      },
+      {
+        "id": "math-2510",
+        "ok": true,
+        "toks": 398,
+        "exit": 0.0,
+        "tok_s": 17.56
+      },
+      {
+        "id": "math-614",
+        "ok": false,
+        "toks": 1146,
+        "exit": 0.0,
+        "tok_s": 17.77
+      },
+      {
+        "id": "math-393",
+        "ok": true,
+        "toks": 594,
+        "exit": 0.0,
+        "tok_s": 17.78
+      }
+    ]
+  }
+}
