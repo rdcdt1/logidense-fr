@@ -1,0 +1,38 @@
+{
+  "label": "pp_unified_v1_r3_aime_epoch_cas",
+  "mode": "epoch_cas",
+  "base_model": "marlin:///home/rdcdt/models/Qwen3-4B-Instruct-2507",
+  "adapter": null,
+  "loop_adapter": "/home/rdcdt/pp_unified_v1/round3",
+  "num_passes": 3,
+  "loop_cd_omega": "0.15",
+  "max_new": 2048,
+  "K": 1,
+  "code_K": 8,
+  "suites": {
+    "aime_24_25": {
+      "suite": "aime_24_25",
+      "mode": "epoch_cas",
+      "n": 10,
+      "K": 1,
+      "max_epochs": 4,
+      "epoch_max_new": 1536,
+      "pass1_raw": 0.3,
+      "pass1_verified": 0.3,
+      "consensus_k": 0.3,
+      "oracle_k": 0.3,
+      "w0_exec_ok_rate": 0.8,
+      "w0_avg_epochs": 2.5,
+      "w0_solved_halt_rate": 0.6,
+      "w0_avg_cas_calls": 19.7,
+      "w0_avg_cas_ok": 9.6,
+      "w0_avg_thrash_resets": 0.1,
+      "w0_avg_toks": 2585.4,
+      "w0_avg_peak_epoch_toks": 1232.5,
+      "w0_trunc_rate": 0.4,
+      "avg_calls": 2.5,
+      "avg_toks_total": 2585.4,
+      "elapsed_min": 23.97
+    }
+  }
+}

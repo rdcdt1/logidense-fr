@@ -1,0 +1,60 @@
+{
+  "label": "pp_unified_v1_r3_main3",
+  "mode": "compact_cot",
+  "base_model": "marlin:///home/rdcdt/models/Qwen3-4B-Instruct-2507",
+  "adapter": null,
+  "loop_adapter": "/home/rdcdt/pp_unified_v1/round3",
+  "num_passes": 3,
+  "loop_cd_omega": "auto",
+  "max_new": 4096,
+  "K": 1,
+  "code_K": 8,
+  "suites": {
+    "math_l5": {
+      "suite": "math_l5",
+      "mode": "compact_cot",
+      "n": 20,
+      "K": 1,
+      "pass1_raw": 0.65,
+      "pass1_verified": 0.65,
+      "consensus_k": 0.65,
+      "oracle_k": 0.65,
+      "w0_exec_ok_rate": 0.0,
+      "w0_consistent_rate": 0.0,
+      "w0_trunc_rate": 0.2,
+      "avg_calls": 1.0,
+      "avg_toks_total": 1742.5,
+      "elapsed_min": 55.82
+    },
+    "mmlu_pro_stem": {
+      "suite": "mmlu_pro_stem",
+      "mode": "compact_cot",
+      "n": 20,
+      "K": 1,
+      "pass1_raw": 0.6,
+      "pass1_verified": 0.6,
+      "consensus_k": 0.6,
+      "oracle_k": 0.6,
+      "w0_exec_ok_rate": 0.0,
+      "w0_consistent_rate": 0.0,
+      "w0_trunc_rate": 0.2,
+      "avg_calls": 1.0,
+      "avg_toks_total": 1739.3,
+      "elapsed_min": 56.06
+    },
+    "code_live": {
+      "suite": "code_live",
+      "mode": "anti_loop_exec_k",
+      "n": 20,
+      "K": 8,
+      "pass1_raw": 0.15,
+      "pass1_verified": 0.15,
+      "consensus_k": 0.3,
+      "oracle_k": 0.3,
+      "pub_precision": "6/7",
+      "w0_trunc_rate": 0.2,
+      "avg_calls": 6.4,
+      "elapsed_min": 114.68
+    }
+  }
+}

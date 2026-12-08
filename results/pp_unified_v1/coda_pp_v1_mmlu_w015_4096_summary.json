@@ -1,0 +1,30 @@
+{
+  "label": "coda_pp_v1_mmlu_w015_4096",
+  "mode": "compact_cot",
+  "base_model": "marlin:///home/rdcdt/models/Qwen3-4B-Instruct-2507",
+  "adapter": null,
+  "loop_adapter": "adapters/coda_pingpong_rlvr_v1/final",
+  "num_passes": 3,
+  "loop_cd_omega": "0.15",
+  "max_new": 4096,
+  "K": 1,
+  "code_K": 8,
+  "suites": {
+    "mmlu_pro_stem": {
+      "suite": "mmlu_pro_stem",
+      "mode": "compact_cot",
+      "n": 20,
+      "K": 1,
+      "pass1_raw": 0.65,
+      "pass1_verified": 0.65,
+      "consensus_k": 0.65,
+      "oracle_k": 0.65,
+      "w0_exec_ok_rate": 0.0,
+      "w0_consistent_rate": 0.0,
+      "w0_trunc_rate": 0.2,
+      "avg_calls": 1.0,
+      "avg_toks_total": 1878.0,
+      "elapsed_min": 63.25
+    }
+  }
+}

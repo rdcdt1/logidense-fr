@@ -733,8 +733,8 @@ class PersistentCasWorker:
             encoding="utf-8",
             errors="replace",
         )
-        # Wait up to 15s for initial SymPy import
-        line = self._readline_timeout(15.0)
+        # Wait up to 30s for initial SymPy import (handles heavy WSL2 / post-model-load I/O)
+        line = self._readline_timeout(30.0)
         if not line:
             self.close()
             raise RuntimeError("PersistentCasWorker failed to start")
