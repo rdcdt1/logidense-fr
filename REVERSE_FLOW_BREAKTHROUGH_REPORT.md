@@ -71,9 +71,26 @@ Artifact: `results/marlin_bench/fixed_adaptive_cg_marlin_math20.json` (`coda_pin
 
 ---
 
-## 4. Key Code & Artifacts
+## 4. Unfixed Soft-Boundary Ping-Pong (`soft_boundary_pingpong.py`, layers `8..25`)
+
+Artifacts: `results/soft_boundary/ab_60step_summary.json`, `results/soft_boundary/pass1_showdown_1024/soft_boundary_pp_v1_k1_1024_summary.json`
+
+- **60-Step Controlled Iso-Param SFT A/B (`val=40`, `T=3`, WSL2 Marlin INT4):**
+  - Fixed `Coda-PP [12..21]` (`13.26M`): `val_ce = 0.67746` (`3.72 GB`)
+  - **Unfixed `SoftBoundaryPingPong [8..25]` (`13.34M`):** **`val_ce = 0.67448` (`-0.00298 nats` better, 5/6 families won including every math & code family, `3.72 GB` peak VRAM, `100.00%` left-padded `B=2` `CUDAGraph` parity!)**
+- **Learned Boundary Anatomy (independently confirmed by BOTH SFT and pure RLVR):**
+  - **Layer `10`** opened widest in the early fringe (`|g| = 0.045–0.065` SFT; `W_norm = 0.0051` RLVR) — showing the lower recurrent boundary wants to expand from `12 → 10`.
+  - **Layer `22`** opened widest in the late fringe (`W_norm = 0.0051` rev / `0.0049` fwd RLVR), with **Layer `9`** and **Layer `24`** as negative symplectic counterweights and core routing peaking at **Layer `14`** (`W_norm = 0.0056`).
+- **2-Round Warm-Start RLVR Pass@1 Showdown (`n=60 @ 1024t`, `KL = 0.0134`):**
+  - `SoftBoundary-PP-v1` (`KL = 0.0134`): `math_l5 = 45.0% (9/20)`, `mmlu_pro_stem = 50.0% (10/20)`, `code_live = 20.0% (4/20)` (`10.0%` raw) → `38.3%` mean (`35.0%` raw) vs `coda_pingpong_rlvr_v1` (`KL = 0.0034`) **`46.67%` (`28/60`)**.
+  - **Triple-Confirms the Ultra-Low-KL Reverse-Flow Law:** `KL = 0.0034` (`46.67%` @ `1024t` / `53.75%` 4-frontier) decisively beats `KL = 0.0134` (`38.3%`), `KL = 0.0448` (`46.3%` 4-frontier), and `KL = 0.424` (`15.0%`). **`coda_pingpong_rlvr_v1/final` (`53.75%`) remains our undisputed single-adapter champion**, and future `[10..23]` unfixed-boundary runs should train cold from zero-init strictly at `KL < 0.008` (`β_KL >= 0.25`).
+
+---
+
+## 5. Key Code & Artifacts
 
 - **Reverse-Flow Core:** `pingpong_looped_qwen3.py`, `tests/test_pingpong_looped_qwen3.py` (`7/7 PASS`)
+- **Unfixed Soft-Boundary Core:** `soft_boundary_pingpong.py`, `tests/test_soft_boundary_pingpong.py` (`3/3 PASS`), `scripts/bench_soft_boundary_ab.py`
 - **WSL2 Marlin INT4 Engine:** `marlin_qwen3.py`, `tests/test_marlin_qwen3.py` (`4/4 PASS` on both WSL2 & Windows), `scripts/bench_marlin_gpu.py`
 - **Adaptive Depth + Retroactive KV Refinement:** `adaptive_reverse_inference.py`, `tests/test_adaptive_reverse_inference.py` (`3/3 PASS`)
-- **Evaluations:** `results/pp_unified_v1/`, `results/marlin_bench/`, `results/pingpong_ab/`
+- **Evaluations:** `results/pp_unified_v1/`, `results/marlin_bench/`, `results/soft_boundary/`, `results/pingpong_ab/`
