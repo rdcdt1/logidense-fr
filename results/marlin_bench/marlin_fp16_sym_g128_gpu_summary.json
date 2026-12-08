@@ -1,0 +1,159 @@
+{
+  "marlin_dir": "marlin_fp16:///home/rdcdt/models/Qwen3-4B-Instruct-2507",
+  "adapter": "adapters/coda_pingpong_rlvr_v1/final",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "torch": "2.14.0+cu130",
+  "load_s": 66.765,
+  "base_vram_gb": 2.47,
+  "kernel_parity": {
+    "M=1": {
+      "mean_abs_diff": 0.0,
+      "max_abs_diff": 0.000488,
+      "cos": 1.0
+    },
+    "M=2": {
+      "mean_abs_diff": 1e-06,
+      "max_abs_diff": 0.000488,
+      "cos": 1.0
+    },
+    "M=4": {
+      "mean_abs_diff": 1e-06,
+      "max_abs_diff": 0.000488,
+      "cos": 1.0
+    },
+    "M=8": {
+      "mean_abs_diff": 1e-06,
+      "max_abs_diff": 0.000488,
+      "cos": 1.0
+    },
+    "M=64": {
+      "mean_abs_diff": 1e-06,
+      "max_abs_diff": 0.000977,
+      "cos": 1.0
+    }
+  },
+  "cudagraph_parity": {
+    "B1_384": {
+      "exact_tokens": 96,
+      "total_tokens": 96,
+      "exact_pct": 100.0,
+      "per_row_matches": [
+        96
+      ],
+      "tok_per_s": 22.67,
+      "peak_gb": 2.963
+    },
+    "B2_leftpad_442_378": {
+      "exact_tokens": 192,
+      "total_tokens": 192,
+      "exact_pct": 100.0,
+      "per_row_matches": [
+        96,
+        96
+      ],
+      "tok_per_s": 34.19,
+      "peak_gb": 3.439
+    }
+  },
+  "sweep": {
+    "T3": [
+      {
+        "batch_size": 1,
+        "num_passes": 3,
+        "omega": 0.15,
+        "L0": 384,
+        "gen_tokens": 96,
+        "prefill_s": 0.3605,
+        "decode_s": 4.1566,
+        "tok_per_s": 22.86,
+        "per_seq_tok_s": 22.86,
+        "peak_gb": 2.963
+      },
+      {
+        "batch_size": 2,
+        "num_passes": 3,
+        "omega": 0.15,
+        "L0": 384,
+        "gen_tokens": 96,
+        "prefill_s": 0.4695,
+        "decode_s": 5.5672,
+        "tok_per_s": 34.13,
+        "per_seq_tok_s": 17.06,
+        "peak_gb": 3.397
+      },
+      {
+        "batch_size": 4,
+        "num_passes": 3,
+        "omega": 0.15,
+        "L0": 384,
+        "gen_tokens": 96,
+        "prefill_s": 0.8922,
+        "decode_s": 8.9766,
+        "tok_per_s": 42.33,
+        "per_seq_tok_s": 10.58,
+        "peak_gb": 4.266
+      },
+      {
+        "batch_size": 6,
+        "oom": true
+      }
+    ],
+    "T1": [
+      {
+        "batch_size": 1,
+        "num_passes": 1,
+        "omega": 0.0,
+        "L0": 384,
+        "gen_tokens": 96,
+        "prefill_s": 0.1035,
+        "decode_s": 2.1013,
+        "tok_per_s": 45.21,
+        "per_seq_tok_s": 45.21,
+        "peak_gb": 2.769
+      },
+      {
+        "batch_size": 2,
+        "num_passes": 1,
+        "omega": 0.0,
+        "L0": 384,
+        "gen_tokens": 96,
+        "prefill_s": 0.2295,
+        "decode_s": 2.8073,
+        "tok_per_s": 67.68,
+        "per_seq_tok_s": 33.84,
+        "peak_gb": 3.01
+      },
+      {
+        "batch_size": 4,
+        "num_passes": 1,
+        "omega": 0.0,
+        "L0": 384,
+        "gen_tokens": 96,
+        "prefill_s": 0.5087,
+        "decode_s": 4.5583,
+        "tok_per_s": 83.36,
+        "per_seq_tok_s": 20.84,
+        "peak_gb": 3.491
+      },
+      {
+        "batch_size": 6,
+        "num_passes": 1,
+        "omega": 0.0,
+        "L0": 384,
+        "gen_tokens": 96,
+        "prefill_s": 0.6824,
+        "decode_s": 6.1488,
+        "tok_per_s": 92.7,
+        "per_seq_tok_s": 15.45,
+        "peak_gb": 3.973
+      }
+    ]
+  },
+  "rlvr_backward_seq1024": {
+    "time_s": 4.415,
+    "peak_gb": 3.361,
+    "loss": 10.9117,
+    "nz_finite_grad_tensors": 504,
+    "total_loop_tensors": 514
+  }
+}

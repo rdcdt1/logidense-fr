@@ -27,7 +27,10 @@ from pathlib import Path
 
 import torch
 import torch.nn.functional as F
-from peft import LoraConfig, PeftModel, get_peft_model
+try:
+    from peft import LoraConfig, PeftModel, get_peft_model
+except ImportError:  # Optional when running raw Marlin/BnB base without PEFT adapters
+    LoraConfig = PeftModel = get_peft_model = None  # type: ignore[assignment]
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 from eval.extract import extract_choice
@@ -92,6 +95,13 @@ def framing_messages(task, framing):
 
 
 def prompt_string(tok, messages):
+    if os.environ.get("DISABLE_THINKING", "0") == "1":
+        try:
+            return tok.apply_chat_template(
+                messages, tokenize=False, add_generation_prompt=True, enable_thinking=False
+            )
+        except TypeError:
+            pass
     return tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
 
 

@@ -30,6 +30,7 @@ including frozen PEFT adapters like `Super-V4` / `Lever 2`) for our local 8 GB R
 from __future__ import annotations
 
 import dataclasses
+import inspect
 import json
 import math
 import os
@@ -42,6 +43,8 @@ import torch.nn.functional as F
 from torch.utils.checkpoint import checkpoint as torch_checkpoint
 from transformers.cache_utils import DynamicCache, StaticCache
 from transformers.masking_utils import create_causal_mask, create_sliding_window_causal_mask
+
+_MASK_ACCEPTS_CACHE_POSITION = "cache_position" in inspect.signature(create_causal_mask).parameters
 
 
 def rms_match(src: torch.Tensor, ref: torch.Tensor, eps: float = 1e-6) -> torch.Tensor:
@@ -520,7 +523,7 @@ class LoopedQwen3(nn.Module):
                 "past_key_values": past_cache,
                 "position_ids": position_ids,
             }
-            if cache_position is not None:
+            if cache_position is not None and _MASK_ACCEPTS_CACHE_POSITION:
                 mask_kwargs["cache_position"] = cache_position
             causal_mask_mapping = {
                 "full_attention": create_causal_mask(**mask_kwargs),
@@ -1122,7 +1125,36 @@ def load_raw_4bit_base(
     for_training: bool = False,
     load_in_4bit: bool = True,
 ) -> tuple[nn.Module, Any]:
-    """Load unmodified frozen 4-bit NF4 base model + tokenizer with ZERO PEFT wrapper overhead."""
+    """Load unmodified frozen 4-bit base model (auto-detects Marlin INT4 or BnB NF4) + tokenizer."""
+    if load_in_4bit:
+        if base_model.startswith("marlin://"):
+            from marlin_qwen3 import load_marlin_4bit_on_the_fly
+
+            return load_marlin_4bit_on_the_fly(
+                base_model[len("marlin://"):], group_size=64, has_zp=True, mse_grid=8, for_training=for_training
+            )
+        if base_model.startswith("marlin_sym://"):
+            from marlin_qwen3 import load_marlin_4bit_on_the_fly
+
+            return load_marlin_4bit_on_the_fly(
+                base_model[len("marlin_sym://"):], group_size=64, has_zp=False, mse_grid=8, for_training=for_training
+            )
+        if base_model.startswith("marlin_fp16://"):
+            from marlin_qwen3 import load_marlin_4bit_on_the_fly
+
+            return load_marlin_4bit_on_the_fly(
+                base_model[len("marlin_fp16://"):],
+                group_size=128,
+                has_zp=False,
+                mse_grid=4,
+                dtype=torch.float16,
+                for_training=for_training,
+            )
+        if os.path.isfile(os.path.join(base_model, "marlin_meta.json")):
+            from marlin_qwen3 import load_marlin_4bit_base
+
+            return load_marlin_4bit_base(base_model, for_training=for_training)
+
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
     tok = AutoTokenizer.from_pretrained(base_model)
