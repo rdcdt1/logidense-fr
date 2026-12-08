@@ -1,0 +1,174 @@
+{
+  "args": {
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "lockbox": "data/lockbox_v2_77777.jsonl",
+    "phase1_adapter": "adapters/coda_pingpong_rlvr_v1/final",
+    "phase1_label": "coda_pp_rlvr",
+    "bl_unified_adapter": "adapters/base_looped_unified_v1",
+    "phase1_n": 20,
+    "phase2a_n": 10,
+    "phase2b_n": 7,
+    "phase2b_max_new": 1536,
+    "bs": 2,
+    "out_dir": "results/pingpong_ab/phase2b_epoch_prompt_live",
+    "skip_phase1": true,
+    "skip_phase2a": true,
+    "skip_phase2b": false,
+    "cpu_smoke": false
+  },
+  "phase2b_retroactive_cas": {
+    "damping_0.00": {
+      "damping": 0.0,
+      "correct": 0,
+      "n": 7,
+      "accuracy": 0.0,
+      "cas_calls": 6,
+      "cas_ok": 6,
+      "refinements": 0,
+      "mean_refine_ms": 0.0,
+      "mean_kv_delta": 0.0,
+      "items": [
+        {
+          "id": "aime25-11",
+          "ok": false,
+          "n_tokens": 1536,
+          "cas_calls": 0,
+          "cas_ok": 0,
+          "refinements": 0,
+          "mean_kv_delta": 0.0
+        },
+        {
+          "id": "aime25-1",
+          "ok": false,
+          "n_tokens": 1536,
+          "cas_calls": 0,
+          "cas_ok": 0,
+          "refinements": 0,
+          "mean_kv_delta": 0.0
+        },
+        {
+          "id": "aime24-79",
+          "ok": false,
+          "n_tokens": 1536,
+          "cas_calls": 0,
+          "cas_ok": 0,
+          "refinements": 0,
+          "mean_kv_delta": 0.0
+        },
+        {
+          "id": "aime24-84",
+          "ok": false,
+          "n_tokens": 1536,
+          "cas_calls": 0,
+          "cas_ok": 0,
+          "refinements": 0,
+          "mean_kv_delta": 0.0
+        },
+        {
+          "id": "aime25-27",
+          "ok": false,
+          "n_tokens": 1589,
+          "cas_calls": 6,
+          "cas_ok": 6,
+          "refinements": 0,
+          "mean_kv_delta": 0.0
+        },
+        {
+          "id": "aime25-23",
+          "ok": false,
+          "n_tokens": 1536,
+          "cas_calls": 0,
+          "cas_ok": 0,
+          "refinements": 0,
+          "mean_kv_delta": 0.0
+        },
+        {
+          "id": "aime24-65",
+          "ok": false,
+          "n_tokens": 1536,
+          "cas_calls": 0,
+          "cas_ok": 0,
+          "refinements": 0,
+          "mean_kv_delta": 0.0
+        }
+      ]
+    },
+    "damping_0.25": {
+      "damping": 0.25,
+      "correct": 0,
+      "n": 7,
+      "accuracy": 0.0,
+      "cas_calls": 16,
+      "cas_ok": 16,
+      "refinements": 16,
+      "mean_refine_ms": 82.50979376316536,
+      "mean_kv_delta": 0.3045352940680459,
+      "items": [
+        {
+          "id": "aime25-11",
+          "ok": false,
+          "n_tokens": 1536,
+          "cas_calls": 0,
+          "cas_ok": 0,
+          "refinements": 0,
+          "mean_kv_delta": 0.0
+        },
+        {
+          "id": "aime25-1",
+          "ok": false,
+          "n_tokens": 1536,
+          "cas_calls": 0,
+          "cas_ok": 0,
+          "refinements": 0,
+          "mean_kv_delta": 0.0
+        },
+        {
+          "id": "aime24-79",
+          "ok": false,
+          "n_tokens": 1536,
+          "cas_calls": 0,
+          "cas_ok": 0,
+          "refinements": 0,
+          "mean_kv_delta": 0.0
+        },
+        {
+          "id": "aime24-84",
+          "ok": false,
+          "n_tokens": 1536,
+          "cas_calls": 0,
+          "cas_ok": 0,
+          "refinements": 0,
+          "mean_kv_delta": 0.0
+        },
+        {
+          "id": "aime25-27",
+          "ok": false,
+          "n_tokens": 1776,
+          "cas_calls": 16,
+          "cas_ok": 16,
+          "refinements": 16,
+          "mean_kv_delta": 0.3045
+        },
+        {
+          "id": "aime25-23",
+          "ok": false,
+          "n_tokens": 1536,
+          "cas_calls": 0,
+          "cas_ok": 0,
+          "refinements": 0,
+          "mean_kv_delta": 0.0
+        },
+        {
+          "id": "aime24-65",
+          "ok": false,
+          "n_tokens": 1536,
+          "cas_calls": 0,
+          "cas_ok": 0,
+          "refinements": 0,
+          "mean_kv_delta": 0.0
+        }
+      ]
+    }
+  },
+  "total_wall_min": 49.70414528500211
+}

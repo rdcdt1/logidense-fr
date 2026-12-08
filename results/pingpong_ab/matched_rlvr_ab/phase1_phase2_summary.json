@@ -1,0 +1,78 @@
+{
+  "args": {
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "lockbox": "data/lockbox_v2_77777.jsonl",
+    "phase1_adapter": "adapters/forward_fff_rlvr_v1/final",
+    "phase1_label": "forward_fff_rlvr",
+    "bl_unified_adapter": "adapters/base_looped_unified_v1",
+    "phase1_n": 20,
+    "phase2a_n": 10,
+    "phase2b_n": 10,
+    "phase2b_max_new": 1536,
+    "bs": 2,
+    "out_dir": "results/pingpong_ab/matched_rlvr_ab",
+    "skip_phase1": false,
+    "skip_phase2a": true,
+    "skip_phase2b": true,
+    "cpu_smoke": false
+  },
+  "phase1_forward_fff_rlvr": {
+    "macro_pass1": 0.39999999999999997,
+    "suites": {
+      "code_live": {
+        "suite": "code_live",
+        "mode": "anti_loop_exec_k",
+        "n": 20,
+        "K": 1,
+        "pass1_raw": 0.15,
+        "pass1_verified": 0.15,
+        "consensus_k": 0.2,
+        "oracle_k": 0.2,
+        "pub_precision": "4/6",
+        "w0_trunc_rate": 0.5,
+        "avg_calls": 1.5,
+        "elapsed_min": 26.11,
+        "accuracy": 0.15,
+        "correct": 3
+      },
+      "math_l5": {
+        "suite": "math_l5",
+        "mode": "plain",
+        "n": 20,
+        "K": 1,
+        "pass1_raw": 0.5,
+        "pass1_verified": 0.5,
+        "consensus_k": 0.5,
+        "oracle_k": 0.5,
+        "w0_exec_ok_rate": 0.0,
+        "w0_consistent_rate": 0.0,
+        "w0_trunc_rate": 0.35,
+        "avg_calls": 1.0,
+        "avg_toks_total": 1247.4,
+        "elapsed_min": 20.92,
+        "accuracy": 0.5,
+        "correct": 10
+      },
+      "mmlu_pro_stem": {
+        "suite": "mmlu_pro_stem",
+        "mode": "plain",
+        "n": 20,
+        "K": 1,
+        "pass1_raw": 0.55,
+        "pass1_verified": 0.55,
+        "consensus_k": 0.55,
+        "oracle_k": 0.55,
+        "w0_exec_ok_rate": 0.0,
+        "w0_consistent_rate": 0.0,
+        "w0_trunc_rate": 0.35,
+        "avg_calls": 1.0,
+        "avg_toks_total": 1405.0,
+        "elapsed_min": 22.03,
+        "accuracy": 0.55,
+        "correct": 11
+      }
+    },
+    "reverse_diagnostics": {}
+  },
+  "total_wall_min": 69.90354563833291
+}

@@ -1,0 +1,28 @@
+{
+  "label": "coda_pp_rlvr_v1_t3_codenow640_code_live_exec_k8_2048_n20",
+  "mode": "compact_verify",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "adapter": null,
+  "loop_adapter": "adapters/coda_pingpong_rlvr_v1/final",
+  "num_passes": 3,
+  "loop_cd_omega": "0.0",
+  "max_new": 2048,
+  "K": 4,
+  "code_K": 8,
+  "suites": {
+    "code_live": {
+      "suite": "code_live",
+      "mode": "anti_loop_exec_k",
+      "n": 20,
+      "K": 8,
+      "pass1_raw": 0.2,
+      "pass1_verified": 0.2,
+      "consensus_k": 0.4,
+      "oracle_k": 0.4,
+      "pub_precision": "8/11",
+      "w0_trunc_rate": 0.45,
+      "avg_calls": 4.9,
+      "elapsed_min": 111.89
+    }
+  }
+}

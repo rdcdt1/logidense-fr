@@ -1,0 +1,66 @@
+{
+  "label": "coda_pp_rlvr_v1_t3_w000_4096_n20",
+  "lockbox_version": "v2_77777",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "adapter": null,
+  "loop_adapter": "adapters/coda_pingpong_rlvr_v1/final",
+  "num_passes": 3,
+  "loop_cd_omega": "0.0",
+  "max_new": 4096,
+  "suites": {
+    "mmlu_pro_stem": {
+      "suite": "mmlu_pro_stem",
+      "n": 20,
+      "ok": 10,
+      "pass1": 0.5,
+      "avg_toks": 2077.2,
+      "trunc_rate": 0.3,
+      "omega": 0.0,
+      "elapsed_min": 71.52,
+      "by_subfamily": {
+        "chemistry": {
+          "n": 3,
+          "ok": 3,
+          "pass1": 1.0
+        },
+        "computer science": {
+          "n": 7,
+          "ok": 3,
+          "pass1": 0.4286
+        },
+        "engineering": {
+          "n": 6,
+          "ok": 1,
+          "pass1": 0.1667
+        },
+        "math": {
+          "n": 3,
+          "ok": 2,
+          "pass1": 0.6667
+        },
+        "physics": {
+          "n": 1,
+          "ok": 1,
+          "pass1": 1.0
+        }
+      }
+    },
+    "math_l5": {
+      "suite": "math_l5",
+      "n": 20,
+      "ok": 14,
+      "pass1": 0.7,
+      "avg_toks": 2121.4,
+      "trunc_rate": 0.25,
+      "omega": 0.0,
+      "elapsed_min": 62.41,
+      "by_subfamily": {
+        "math_l5": {
+          "n": 20,
+          "ok": 14,
+          "pass1": 0.7
+        }
+      }
+    }
+  }
+}

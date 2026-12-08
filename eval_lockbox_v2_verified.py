@@ -852,12 +852,23 @@ def main() -> None:
                     args.base_model, adapter_dir=adapter_arg, lora_r=16, load_in_4bit=True, target_modules=tm
                 )
         if use_loop:
-            model = wrap_with_loop_adapter(
-                base_m,
-                loop_adapter_dir=args.loop_adapter,
-                num_passes=args.num_passes,
-                loop_cd_omega=resolve_loop_cd_omega(args.loop_cd_omega, is_code=False),
-            )
+            cfg_p = os.path.join(args.loop_adapter, "loop_config.json") if args.loop_adapter else ""
+            is_pp = bool(cfg_p and os.path.exists(cfg_p) and json.load(open(cfg_p, encoding="utf-8")).get("arch") == "pingpong_looped_qwen3")
+            if is_pp:
+                from pingpong_looped_qwen3 import wrap_with_pingpong_adapter
+                model = wrap_with_pingpong_adapter(
+                    base_m,
+                    loop_adapter_dir=args.loop_adapter,
+                    num_passes=args.num_passes,
+                    loop_cd_omega=resolve_loop_cd_omega(args.loop_cd_omega, is_code=False),
+                )
+            else:
+                model = wrap_with_loop_adapter(
+                    base_m,
+                    loop_adapter_dir=args.loop_adapter,
+                    num_passes=args.num_passes,
+                    loop_cd_omega=resolve_loop_cd_omega(args.loop_cd_omega, is_code=False),
+                )
         else:
             model = base_m
             if hasattr(model, "config"):
