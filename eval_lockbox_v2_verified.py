@@ -853,8 +853,16 @@ def main() -> None:
                 )
         if use_loop:
             cfg_p = os.path.join(args.loop_adapter, "loop_config.json") if args.loop_adapter else ""
-            is_pp = bool(cfg_p and os.path.exists(cfg_p) and json.load(open(cfg_p, encoding="utf-8")).get("arch") == "pingpong_looped_qwen3")
-            if is_pp:
+            arch_str = json.load(open(cfg_p, encoding="utf-8")).get("arch", "") if (cfg_p and os.path.exists(cfg_p)) else ""
+            if arch_str == "soft_boundary_pingpong":
+                from soft_boundary_pingpong import wrap_with_soft_boundary_adapter
+                model = wrap_with_soft_boundary_adapter(
+                    base_m,
+                    loop_adapter_dir=args.loop_adapter,
+                    num_passes=args.num_passes,
+                    loop_cd_omega=resolve_loop_cd_omega(args.loop_cd_omega, is_code=False),
+                )
+            elif arch_str == "pingpong_looped_qwen3":
                 from pingpong_looped_qwen3 import wrap_with_pingpong_adapter
                 model = wrap_with_pingpong_adapter(
                     base_m,

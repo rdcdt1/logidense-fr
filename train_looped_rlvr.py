@@ -51,6 +51,7 @@ os.environ.setdefault("HALTING_GC_REENTRANT", "1")
 
 from looped_qwen3 import LoopConfig, LoopedQwen3, load_raw_4bit_base
 from pingpong_looped_qwen3 import PingPongConfig, PingPongLoopedQwen3
+from soft_boundary_pingpong import SoftBoundaryPingPongConfig, SoftBoundaryPingPongLoopedQwen3
 from train_lever2_plain_rlvr import (
     FRONTIER_SUBFAMS,
     V6_STDIN_ALGO_SUBFAMILIES,
@@ -595,8 +596,8 @@ def main() -> None:
     ap.add_argument(
         "--arch",
         default="forward",
-        choices=["forward", "pingpong", "coda_pingpong"],
-        help="Looped architecture: standard forward (F->F->F), pingpong (F->R->F), or coda_pingpong (D->R->F->C)",
+        choices=["forward", "pingpong", "coda_pingpong", "soft_boundary_pingpong"],
+        help="Looped architecture: forward (F->F->F), pingpong (F->R->F), coda_pingpong (D->R->F->C), or soft_boundary_pingpong (unfixed 8..25)",
     )
     ap.add_argument("--v6-stdin-data", default=os.path.join(ROOT, "data", "v6_stdin_algo_tasks.jsonl"))
     ap.add_argument("--v7-math-data", default=None, help="Optional V7 procedural math+physics RLVR jsonl (e.g. data/v7_math_physics_tasks.jsonl)")
@@ -696,6 +697,16 @@ def main() -> None:
                 grad_checkpoint=True,
             )
             model = LoopedQwen3(base_m, lcfg)
+        elif args.arch == "soft_boundary_pingpong":
+            lcfg = SoftBoundaryPingPongConfig(
+                core_start=2, core_end=4, span_start=1, span_end=5,
+                num_passes=args.train_passes, max_passes=5, t_max=5,
+                entry_rank=8, mixer_rank=6, rev_mixer_rank=6,
+                coda_feedback=True, coda_fb_rank=8, boundary_router_rank=8,
+                lora_rank=4, coda_lora_rank=4, coda_lora_layers=2,
+                grad_checkpoint=True,
+            )
+            model = SoftBoundaryPingPongLoopedQwen3(base_m, lcfg)
         else:
             lcfg = PingPongConfig(
                 core_start=2, core_end=4, num_passes=args.train_passes, max_passes=5, t_max=5,
@@ -743,6 +754,16 @@ def main() -> None:
                 grad_checkpoint=True,
             )
             model = PingPongLoopedQwen3(base_m, lcfg)
+        elif args.arch == "soft_boundary_pingpong":
+            lcfg = SoftBoundaryPingPongConfig(
+                core_start=12, core_end=22, span_start=8, span_end=26,
+                num_passes=args.train_passes, max_passes=5, t_max=5,
+                entry_rank=28, mixer_rank=18, rev_mixer_rank=18,
+                coda_feedback=True, coda_fb_rank=24, boundary_router_rank=32,
+                lora_rank=16, coda_lora_rank=16, coda_lora_layers=6,
+                grad_checkpoint=True,
+            )
+            model = SoftBoundaryPingPongLoopedQwen3(base_m, lcfg)
         else:
             lcfg = PingPongConfig(
                 core_start=12, core_end=22, num_passes=args.train_passes, max_passes=5, t_max=5,
