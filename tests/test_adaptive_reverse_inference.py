@@ -28,6 +28,7 @@ if ROOT not in sys.path:
 
 from adaptive_reverse_inference import (
     _sync_static_pass_caches_from_main,
+    _sync_static_tier3_from_tier2,
     generate_adaptive_depth,
     retroactive_refine_kv_chunk,
 )
@@ -302,9 +303,144 @@ def test_retroactive_refine_static_cache_inplace() -> None:
     print(f"[PASS] test_retroactive_refine_static_cache_inplace (delta={st['mean_kv_delta']:.4f})")
 
 
+def test_adaptive_t5_three_tier_and_kl_verifier() -> None:
+    """Verify 3-tier Adaptive Upward Depth (`T in {1, 3, 5}`) boundaries + zero-cost `KL(T=1 || deep)` telemetry."""
+    base = _make_mini_qwen3(73)
+    pcfg = PingPongConfig(
+        core_start=2, core_end=5, num_passes=3, max_passes=5, t_max=5,
+        entry_rank=16, mixer_rank=16, rev_mixer_rank=16,
+        coda_feedback=True, coda_fb_rank=16,
+        lora_rank=8, coda_lora_rank=8, coda_lora_layers=2,
+        grad_checkpoint=False,
+    )
+    lm = PingPongLoopedQwen3(base, pcfg)
+    _perturb(lm, scale=0.10, seed=99)
+    lm.eval()
+
+    ids = torch.randint(1, 120, (1, 8), dtype=torch.long)
+    with torch.no_grad():
+        ref_t1 = lm.generate(ids, max_new_tokens=8, num_passes=1, temperature=0.0, use_cudagraph=False)
+        ref_t3 = lm.generate(ids, max_new_tokens=8, num_passes=3, loop_cd_omega=0.15, temperature=0.0, use_cudagraph=False)
+
+        # 1. Boundary: deep_passes=5, conf_threshold=0.0 -> bit-exact T=1, zero KL!
+        out_t1 = generate_adaptive_depth(
+            lm, ids, max_new_tokens=8, num_passes=3, deep_passes=5,
+            loop_cd_omega=0.15, conf_threshold=0.0, deep_conf_threshold=0.0, use_cudagraph=False,
+        )
+        assert torch.equal(out_t1["sequences"], ref_t1), "3-tier conf_threshold=0.0 must match bit-exact T=1!"
+        assert out_t1["early_exit_rate"] == 1.0 and out_t1["n_deep_t5"] == 0
+        assert out_t1["mean_kl_t1_deep"] == 0.0 and out_t1["n_argmax_flips"] == 0
+
+        # 2. Boundary: deep_passes=5, conf_threshold=1.01, deep_conf_threshold=0.0 -> bit-exact T=3 + finite KL > 0!
+        out_t3 = generate_adaptive_depth(
+            lm, ids, max_new_tokens=8, num_passes=3, deep_passes=5,
+            loop_cd_omega=0.15, conf_threshold=1.01, deep_conf_threshold=0.0, use_cudagraph=False,
+        )
+        assert torch.equal(out_t3["sequences"], ref_t3), "3-tier deep_conf_threshold=0.0 must match bit-exact T=3!"
+        assert out_t3["early_exit_rate"] == 0.0 and out_t3["n_deep_t5"] == 0
+        assert out_t3["mean_kl_t1_deep"] > 1e-6 and out_t3["max_kl_t1_deep"] >= out_t3["mean_kl_t1_deep"]
+        assert 0.0 <= out_t3["flip_rate_deep"] <= 1.0
+
+        # 3. Boundary: deep_passes=5, conf_threshold=1.01, deep_conf_threshold=1.01 -> 100% Tier-3 T=5!
+        out_t5 = generate_adaptive_depth(
+            lm, ids, max_new_tokens=8, num_passes=3, deep_passes=5,
+            loop_cd_omega=0.15, conf_threshold=1.01, deep_conf_threshold=1.01, use_cudagraph=False,
+        )
+        assert out_t5["deep5_rate"] == 1.0 and out_t5["n_deep_t5"] == 7
+        assert out_t5["avg_layers_per_token"] > out_t3["avg_layers_per_token"]
+        assert out_t5["mean_kl_t1_deep"] > 1e-6
+
+        # 4. Mixed 3-tier routing (T=1 + T=3 + T=5 in ONE sequence via KL escalation!)
+        p1s = sorted({t["top1_prob"] for t in out_t3["trace"]})
+        kls = sorted({t["kl_t1_deep"] for t in out_t3["trace"] if t["kl_t1_deep"] > 0})
+        mid_p = p1s[len(p1s) // 2]
+        mid_kl = kls[len(kls) // 2]
+        out_mix3 = generate_adaptive_depth(
+            lm, ids, max_new_tokens=14, num_passes=3, deep_passes=5,
+            loop_cd_omega=0.15, conf_threshold=mid_p, deep_conf_threshold=0.0,
+            deep_kl_threshold=mid_kl, use_cudagraph=False,
+        )
+        assert out_mix3["n_early_t1"] > 0 and out_mix3["n_deep_t5"] > 0
+        assert out_mix3["sequences"].shape == (1, 22)
+
+    print(
+        f"[PASS] test_adaptive_t5_three_tier_and_kl_verifier "
+        f"(T=1 & T=3 exact, 3-tier mix: T1={out_mix3['n_early_t1']} T3={out_mix3['n_full_t']} T5={out_mix3['n_deep_t5']}, "
+        f"layers/tok={out_mix3['avg_layers_per_token']:.1f}, kl={out_mix3['mean_kl_t1_deep']:.4f})"
+    )
+
+
+def test_static_cache_tier3_sync_lockstep() -> None:
+    """Verify `_sync_static_tier3_from_tier2` keeps all 7 StaticCache slots lockstep-aligned."""
+    base = _make_mini_qwen3(83)
+    pcfg = PingPongConfig(
+        core_start=2, core_end=5, num_passes=3, max_passes=5, t_max=5,
+        entry_rank=16, mixer_rank=16, rev_mixer_rank=16,
+        coda_feedback=True, coda_fb_rank=16,
+        lora_rank=8, coda_lora_rank=8, coda_lora_layers=2,
+        grad_checkpoint=False,
+    )
+    lm = PingPongLoopedQwen3(base, pcfg)
+    _perturb(lm, scale=0.08, seed=101)
+    lm.eval()
+
+    L0, max_len = 6, 20
+    ids = torch.randint(1, 120, (1, L0), dtype=torch.long)
+    sc = LoopedStaticCache(lm.config, num_passes=7, max_cache_len=max_len)
+    with torch.no_grad():
+        # Populate all 7 caches at L0 via T=1 + sync
+        pos_pre = torch.arange(L0, dtype=torch.long).unsqueeze(0)
+        cpos_pre = torch.arange(L0, dtype=torch.long)
+        emb = lm.qwen_model.embed_tokens(ids)
+        masks, pe, pids = lm._prepare_masks_and_pos(emb, None, pos_pre, sc.main_cache, cache_position=cpos_pre)
+        h = emb
+        for lid in range(lm.num_layers):
+            h = lm._run_layer(lid, h, masks, pe, pids, sc.main_cache, True, cache_position=cpos_pre)
+        for p_idx in (0, 1, 2, 3):
+            for lid in range(2, 5):
+                ml = sc.main_cache.layers[lid]
+                sc.pass_caches[p_idx].update(ml.keys[:, :, :L0, :].clone(), ml.values[:, :, :L0, :].clone(), lid)
+        for c_idx in (4, 5):
+            for lid in range(5, 7):
+                ml = sc.main_cache.layers[lid]
+                sc.pass_caches[c_idx].update(ml.keys[:, :, :L0, :].clone(), ml.values[:, :, :L0, :].clone(), lid)
+
+        # Simulate a T=3 token advancing main + pass_caches[0,1,4], then sync Tier-3 [2,3,5] from Tier-2 [1,4]
+        cpos1 = torch.tensor([L0], dtype=torch.long)
+        g_mask = torch.zeros((1, 1, 1, max_len), dtype=torch.bool)
+        g_mask[..., : L0 + 1] = True
+        mm = {"full_attention": g_mask, "sliding_attention": g_mask}
+        tok1 = torch.tensor([[33]], dtype=torch.long)
+        pos1 = torch.tensor([[L0]], dtype=torch.long)
+        emb1 = lm.qwen_model.embed_tokens(tok1)
+        pe1 = lm.qwen_model.rotary_emb(emb1, pos1)
+        h1 = emb1
+        for lid in range(lm.num_layers):
+            h1 = lm._run_layer(lid, h1, mm, pe1, pos1, sc.main_cache, True, cache_position=cpos1)
+        for p_idx in (0, 1):
+            for lid in range(2, 5):
+                ml = sc.main_cache.layers[lid]
+                sc.pass_caches[p_idx].layers[lid].update(ml.keys.index_select(2, cpos1), ml.values.index_select(2, cpos1))
+        for lid in range(5, 7):
+            ml = sc.main_cache.layers[lid]
+            sc.pass_caches[4].layers[lid].update(ml.keys.index_select(2, cpos1), ml.values.index_select(2, cpos1))
+
+        _sync_static_tier3_from_tier2(sc, cpos1, range(2, 5), range(5, 7), 1, (2, 3), 4, 5)
+        for p_idx in (2, 3):
+            for lid in range(2, 5):
+                assert int(sc.pass_caches[p_idx].layers[lid].cumulative_length.item()) == L0 + 1
+                assert torch.equal(sc.pass_caches[p_idx].layers[lid].keys[:, :, L0, :], sc.pass_caches[1].layers[lid].keys[:, :, L0, :])
+        for lid in range(5, 7):
+            assert int(sc.pass_caches[5].layers[lid].cumulative_length.item()) == L0 + 1
+            assert torch.equal(sc.pass_caches[5].layers[lid].keys[:, :, L0, :], sc.pass_caches[4].layers[lid].keys[:, :, L0, :])
+    print("[PASS] test_static_cache_tier3_sync_lockstep (all 7 StaticCache slots lockstep-aligned!)")
+
+
 if __name__ == "__main__":
     test_adaptive_depth_boundaries_and_mixed_routing()
     test_retroactive_chunk_kv_refinement_future_to_past_flow()
     test_static_cache_fast_sync_lockstep()
     test_retroactive_refine_static_cache_inplace()
-    print("\nALL PHASE-2 ADAPTIVE-DEPTH & REVERSE-TIME KV REFINEMENT CPU TESTS PASSED!")
+    test_adaptive_t5_three_tier_and_kl_verifier()
+    test_static_cache_tier3_sync_lockstep()
+    print("\nALL PHASE-2 ADAPTIVE-DEPTH (T={1,3,5}), KL-VERIFIER & REVERSE-TIME KV REFINEMENT CPU TESTS PASSED!")

@@ -998,6 +998,8 @@ def generate_with_cas_alu(
     stop_on_thrash: bool = False,
     stop_strings: tuple[str, ...] = (),
     max_cas_calls: int = 24,
+    cas_budget_nudge: bool = False,
+    closing_nudge_frac: float = 0.0,
     use_cudagraph: bool = True,
     retroactive_damping: float = 0.0,
     retroactive_window: int = 96,
@@ -1134,6 +1136,9 @@ def generate_with_cas_alu(
     steps_used = 0
     stopped_by_thrash = False
     stopped_by_tag = ""
+    closing_nudge_sent = False
+    cas_budget_nudge_sent = False
+    closing_nudge_step = int(max_new_tokens * float(closing_nudge_frac)) if float(closing_nudge_frac) > 0.0 else 0
 
     while steps_used < int(max_new_tokens):
         nxt_t = _sample_next_token(next_logits, temperature=temperature, top_p=top_p)
@@ -1178,6 +1183,9 @@ def generate_with_cas_alu(
                     inj_body = f"ERR({res['error'][:48]})"
                 trailing_sp = text_now.endswith((" ", "\t"))
                 inj_str = ("" if trailing_sp else " ") + inj_body + "\n"
+                if cas_budget_nudge and cas_calls >= max_cas_calls and not cas_budget_nudge_sent:
+                    cas_budget_nudge_sent = True
+                    inj_str += "[CAS budget reached — finalize concisely with your final answer now.]\n"
                 inj_ids = tok.encode(inj_str, add_special_tokens=False)
                 if inj_ids and steps_used < int(max_new_tokens):
                     keep = inj_ids[: max(1, int(max_new_tokens) - steps_used)]
@@ -1202,6 +1210,22 @@ def generate_with_cas_alu(
                             retro_kv_deltas.append(float(rst["mean_kv_delta"]))
                             last_retro_pos = seq_len
                 continue
+
+        # Optional single-shot closing nudge near token budget (only on newline boundary, if not yet boxed)
+        if closing_nudge_step > 0 and not closing_nudge_sent and steps_used >= closing_nudge_step and is_nl:
+            text_now = tok.decode(gen_ids, skip_special_tokens=True)
+            if "\\boxed{" not in text_now and "The answer is (" not in text_now:
+                closing_nudge_sent = True
+                nudge_str = "\n[Approaching token limit — finalize the calculation concisely and give the exact final answer now.]\n"
+                nudge_ids = tok.encode(nudge_str, add_special_tokens=False)
+                if nudge_ids and steps_used + len(nudge_ids) < int(max_new_tokens):
+                    gen_ids.extend(nudge_ids)
+                    if full_tok_ids:
+                        full_tok_ids.extend(nudge_ids)
+                    steps_used += len(nudge_ids)
+                    nudge_t = torch.tensor([nudge_ids], dtype=torch.long, device=dev)
+                    next_logits = _step_model(nudge_t)
+                    continue
 
         # Newline-aligned semantic ThrashGuard check (O(1) integer lookup on `\n` tokens!)
         if guard is not None and steps_used >= 120 and is_nl:
@@ -1236,6 +1260,8 @@ def generate_with_cas_alu(
         "thrash_interventions": guard.interventions if guard is not None else 0,
         "stopped_by_thrash": stopped_by_thrash,
         "stopped_by_tag": stopped_by_tag,
+        "cas_budget_nudge_sent": cas_budget_nudge_sent,
+        "closing_nudge_sent": closing_nudge_sent,
         "elapsed_s": round(time.time() - t0, 2),
         "prompt_tokens": L0,
     }
