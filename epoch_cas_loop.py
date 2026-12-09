@@ -235,6 +235,7 @@ def run_epoch_cas_loop(
     enable_cas: bool = True,
     enable_thrash_guard: bool = True,
     max_cas_calls_per_epoch: int = 18,
+    retroactive_damping: float = 0.0,
 ) -> dict[str, Any]:
     """Execute Outer Conclusion-Block Carry-Over Loop across bounded fresh-KV epochs with persistent `[CAS]` memory."""
     t0 = time.time()
@@ -257,6 +258,7 @@ def run_epoch_cas_loop(
     total_cas_ok = 0
     total_cas_err = 0
     total_thrash_resets = 0
+    total_retro_refinements = 0
     stagnant_epochs = 0
     halt_reason = "max_epochs"
     best_text = ""
@@ -290,6 +292,7 @@ def run_epoch_cas_loop(
             stop_on_thrash=True,  # Wipe poisoned KV cache cleanly instead of continuing in thrash!
             stop_strings=("</CONCLUSION>",),
             max_cas_calls=max_cas_calls_per_epoch,
+            retroactive_damping=retroactive_damping,
         )
 
         ep_text = str(gen["text"])
@@ -299,6 +302,7 @@ def run_epoch_cas_loop(
         total_cas_calls += int(gen["cas_calls"])
         total_cas_ok += int(gen["cas_ok"])
         total_cas_err += int(gen["cas_err"])
+        total_retro_refinements += int(gen.get("retroactive_refinements", 0))
         stopped_thrash = bool(gen.get("stopped_by_thrash", False))
         if stopped_thrash:
             total_thrash_resets += 1
@@ -394,6 +398,7 @@ def run_epoch_cas_loop(
         "cas_ok": total_cas_ok,
         "cas_err": total_cas_err,
         "thrash_resets": total_thrash_resets,
+        "retroactive_refinements": total_retro_refinements,
         "verified_cas_facts": verified_facts,
         "conclusions": conclusions,
         "epoch_logs": epoch_logs,

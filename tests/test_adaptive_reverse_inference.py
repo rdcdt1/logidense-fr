@@ -264,8 +264,47 @@ def test_static_cache_fast_sync_lockstep() -> None:
     print("[PASS] test_static_cache_fast_sync_lockstep (StaticCache T=1 fast-sync -> T=3 deep lockstep bit-exact)")
 
 
+def test_retroactive_refine_static_cache_inplace() -> None:
+    """Verify `retroactive_refine_kv_chunk` mutates `LoopedStaticCache` strictly in-place (CUDAGraph-safe)."""
+    base = _make_mini_qwen3(47)
+    pcfg = PingPongConfig(
+        core_start=2, core_end=5, num_passes=3, max_passes=5, t_max=5,
+        entry_rank=16, mixer_rank=16, rev_mixer_rank=16,
+        coda_feedback=True, coda_fb_rank=16,
+        lora_rank=8, coda_lora_rank=8, coda_lora_layers=2,
+        grad_checkpoint=False,
+    )
+    lm = PingPongLoopedQwen3(base, pcfg)
+    _perturb(lm, scale=0.08)
+    lm.eval()
+
+    P, M, max_len = 6, 6, 32
+    ids = torch.randint(1, 120, (1, P + M), dtype=torch.long)
+    sc = LoopedStaticCache(lm.config, num_passes=4, max_cache_len=max_len)
+    with torch.no_grad():
+        lm(ids, past_key_values=sc, use_cache=True, num_passes=3, cache_position=torch.arange(P + M))
+        k_ptr_before = sc.main_cache.layers[2].keys.data_ptr()
+        p_ptr_before = sc.pass_caches[-1].layers[5].keys.data_ptr()
+        k_pre_before = sc.main_cache.layers[2].keys[:, :, :P, :].clone()
+        k_tail_before = sc.main_cache.layers[2].keys[:, :, P + M :, :].clone()
+        p_coda_before = sc.pass_caches[-1].layers[5].keys[:, :, P : P + M, :].clone()
+
+        st = retroactive_refine_kv_chunk(
+            lm, sc, ids[:, P : P + M], chunk_start_pos=P,
+            damping=0.25, refine_layers=(2, lm.num_layers), current_seq_len=P + M,
+        )
+        assert sc.main_cache.layers[2].keys.data_ptr() == k_ptr_before
+        assert sc.pass_caches[-1].layers[5].keys.data_ptr() == p_ptr_before
+        assert torch.equal(sc.main_cache.layers[2].keys[:, :, :P, :], k_pre_before)
+        assert torch.equal(sc.main_cache.layers[2].keys[:, :, P + M :, :], k_tail_before)
+        assert not torch.equal(sc.pass_caches[-1].layers[5].keys[:, :, P : P + M, :], p_coda_before)
+        assert st["mean_kv_delta"] > 1e-4 and st["refined_tokens"] == M
+    print(f"[PASS] test_retroactive_refine_static_cache_inplace (delta={st['mean_kv_delta']:.4f})")
+
+
 if __name__ == "__main__":
     test_adaptive_depth_boundaries_and_mixed_routing()
     test_retroactive_chunk_kv_refinement_future_to_past_flow()
     test_static_cache_fast_sync_lockstep()
+    test_retroactive_refine_static_cache_inplace()
     print("\nALL PHASE-2 ADAPTIVE-DEPTH & REVERSE-TIME KV REFINEMENT CPU TESTS PASSED!")

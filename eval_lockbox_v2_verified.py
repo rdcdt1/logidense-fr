@@ -454,6 +454,7 @@ def evaluate_epoch_cas_suite(
     seed: int,
     preds_jsonl: str,
     resume_items: bool = False,
+    retroactive_damping: float = 0.0,
 ) -> dict[str, Any]:
     """Outer Conclusion-Block Carry-Over Loop + Live Inline SymPy CAS (`--mode epoch_cas`)."""
     t0 = time.time()
@@ -510,14 +511,17 @@ def evaluate_epoch_cas_suite(
                     cas_backend=worker,
                     enable_cas=True,
                     enable_thrash_guard=True,
+                    retroactive_damping=retroactive_damping,
                 )
                 n_calls_tot += int(res["epochs_used"])
                 tok_totals[idx] += int(res["n_tokens"])
                 ok_i, ak = grade_item_v2(items[idx], suite, res["text"])
+                r_ref = int(res.get("retroactive_refinements", 0))
+                ref_s = f" ref={r_ref}" if retroactive_damping > 0.0 else ""
                 print(
                     f"  [epoch-cas] {suite} w{wave} {idx+1:2d}/{n} id={items[idx].get('id')} "
                     f"ok={int(ok_i)} ep={res['epochs_used']}/{max_epochs}({res['halt_reason']}) "
-                    f"cas={res['cas_ok']}/{res['cas_calls']} thr={res['thrash_resets']} "
+                    f"cas={res['cas_ok']}/{res['cas_calls']} thr={res['thrash_resets']}{ref_s} "
                     f"toks={res['n_tokens']} peak_kv={res['peak_epoch_tokens']} ({res['elapsed_s']:.0f}s)",
                     flush=True,
                 )
@@ -785,6 +789,7 @@ def main() -> None:
     ap.add_argument("--mode", choices=["compact_verify", "compact_cot", "cas_alu", "epoch_cas"], default="compact_verify")
     ap.add_argument("--max-epochs", type=int, default=4, help="Max outer reasoning epochs for --mode epoch_cas")
     ap.add_argument("--epoch-max-new", type=int, default=1536, help="Per-epoch KV-bounded token cap for --mode epoch_cas")
+    ap.add_argument("--retroactive-damping", type=float, default=0.0, help="Reverse-time retroactive [CAS] KV refinement damping in epoch_cas (0.0 = off, e.g. 0.25)")
     ap.add_argument("--n-per-suite", type=int, default=0)
     ap.add_argument("--K", type=int, default=4, help="K waves for math/physics consensus")
     ap.add_argument("--code-K", type=int, default=8, help="K waves for code Exec-K8")
@@ -960,6 +965,7 @@ def main() -> None:
                 args.K, args.temp, args.max_epochs, args.epoch_max_new,
                 args.disable_thinking, args.seed, preds_p,
                 resume_items=bool(args.resume),
+                retroactive_damping=float(args.retroactive_damping),
             )
         else:
             rep = evaluate_math_phys_suite(

@@ -999,6 +999,8 @@ def generate_with_cas_alu(
     stop_strings: tuple[str, ...] = (),
     max_cas_calls: int = 24,
     use_cudagraph: bool = True,
+    retroactive_damping: float = 0.0,
+    retroactive_window: int = 96,
 ) -> dict[str, Any]:
     """Live KV-cached decoding with inline `[CAS] ... =>` SymPy injection + `ThrashGuard`.
 
@@ -1121,10 +1123,14 @@ def generate_with_cas_alu(
     if not use_static:
         next_logits = _step_model(input_ids)
     gen_ids: list[int] = []
+    full_tok_ids: list[int] = input_ids[0].tolist() if (is_looped and retroactive_damping > 0.0) else []
     cas_calls = 0
     cas_ok = 0
     cas_err = 0
     cas_log: list[dict[str, Any]] = []
+    retro_refinements = 0
+    retro_kv_deltas: list[float] = []
+    last_retro_pos = L0
     steps_used = 0
     stopped_by_thrash = False
     stopped_by_tag = ""
@@ -1133,6 +1139,8 @@ def generate_with_cas_alu(
         nxt_t = _sample_next_token(next_logits, temperature=temperature, top_p=top_p)
         nxt_id = int(nxt_t.item())
         gen_ids.append(nxt_id)
+        if full_tok_ids:
+            full_tok_ids.append(nxt_id)
         steps_used += 1
         if nxt_id in eos_set:
             break
@@ -1174,9 +1182,25 @@ def generate_with_cas_alu(
                 if inj_ids and steps_used < int(max_new_tokens):
                     keep = inj_ids[: max(1, int(max_new_tokens) - steps_used)]
                     gen_ids.extend(keep)
+                    if full_tok_ids:
+                        full_tok_ids.extend(keep)
                     steps_used += len(keep)
                     inj_t = torch.tensor([keep], dtype=torch.long, device=dev)
                     next_logits = _step_model(inj_t)
+                    if is_looped and retroactive_damping > 0.0 and len(full_tok_ids) == seq_len:
+                        from adaptive_reverse_inference import retroactive_refine_kv_chunk
+                        c_start = max(L0, max(last_retro_pos, seq_len - int(retroactive_window)))
+                        if seq_len - c_start >= 4:
+                            chunk_t = torch.tensor([full_tok_ids[c_start:seq_len]], dtype=torch.long, device=dev)
+                            rst = retroactive_refine_kv_chunk(
+                                model, cache, chunk_t, c_start,
+                                damping=float(retroactive_damping),
+                                refine_layers=(model.cfg.core_start, model.num_layers),
+                                current_seq_len=seq_len,
+                            )
+                            retro_refinements += 1
+                            retro_kv_deltas.append(float(rst["mean_kv_delta"]))
+                            last_retro_pos = seq_len
                 continue
 
         # Newline-aligned semantic ThrashGuard check (O(1) integer lookup on `\n` tokens!)
@@ -1190,6 +1214,8 @@ def generate_with_cas_alu(
                 piv_ids = tok.encode(pivot, add_special_tokens=False)
                 if piv_ids and steps_used + len(piv_ids) < int(max_new_tokens):
                     gen_ids.extend(piv_ids)
+                    if full_tok_ids:
+                        full_tok_ids.extend(piv_ids)
                     steps_used += len(piv_ids)
                     piv_t = torch.tensor([piv_ids], dtype=torch.long, device=dev)
                     next_logits = _step_model(piv_t)
@@ -1205,6 +1231,8 @@ def generate_with_cas_alu(
         "cas_ok": cas_ok,
         "cas_err": cas_err,
         "cas_log": cas_log,
+        "retroactive_refinements": retro_refinements,
+        "retroactive_kv_delta": round(sum(retro_kv_deltas) / max(1, len(retro_kv_deltas)), 4) if retro_kv_deltas else 0.0,
         "thrash_interventions": guard.interventions if guard is not None else 0,
         "stopped_by_thrash": stopped_by_thrash,
         "stopped_by_tag": stopped_by_tag,

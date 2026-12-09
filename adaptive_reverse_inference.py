@@ -557,29 +557,25 @@ def generate_adaptive_depth(
 @torch.no_grad()
 def retroactive_refine_kv_chunk(
     model: LoopedQwen3,
-    cache: LoopedDynamicCache,
+    cache: LoopedDynamicCache | LoopedStaticCache,
     chunk_input_ids: torch.LongTensor,
     chunk_start_pos: int,
     *,
     damping: float = 0.25,
     refine_layers: tuple[int, int] | None = None,
+    current_seq_len: int | None = None,
 ) -> dict[str, Any]:
     """Reverse-Time Retroactive Chunk KV Refinement (Future -> Past memory rewrite!).
 
-    Given a live `LoopedDynamicCache` that has already decoded tokens `[0 .. chunk_start_pos + M - 1]`
-    causally (e.g., a thought block followed by a verified `[CAS]` `[OUT] ... [/OUT]` result):
+    Supports BOTH `LoopedDynamicCache` AND `LoopedStaticCache` (in-place update compatible with
+    live `CUDAGraph` replay!). Given a live cache that has already decoded tokens `[0 .. P + M - 1]`:
       1. Runs ONE bidirectional-suffix forward pass over `chunk_input_ids` (`[B, M]`) where every
-         token in the chunk attends to ALL prefix tokens `[0 .. chunk_start_pos - 1]` AND ALL tokens
-         in the chunk `[chunk_start_pos .. chunk_start_pos + M - 1]` (including FUTURE tokens!).
+         token in the chunk attends to ALL prefix tokens `[0 .. P - 1]` AND ALL tokens
+         in the chunk `[P .. P + M - 1]` (including FUTURE tokens!).
       2. Blends the retroactively informed `(K_bidir, V_bidir)` into `cache.main_cache` (and all
-         `cache.pass_caches` for core layers!) at slice `[chunk_start_pos : chunk_start_pos + M]`:
+         `cache.pass_caches` for core layers!) at slice `[P : P + M]`:
              K_new = (1 - damping) * K_causal + damping * K_bidir
              V_new = (1 - damping) * V_causal + damping * V_bidir
-
-    Boundary guarantees:
-      - `damping == 0.0`: 0.00e+00 change (bit-exact causal KV cache!).
-      - `damping > 0.0`: Future tokens (e.g. verified `[CAS]` truth) propagate backward in time into
-        earlier thought tokens' KV vectors!
     """
     t0 = time.perf_counter()
     B, M = chunk_input_ids.shape
@@ -591,7 +587,7 @@ def retroactive_refine_kv_chunk(
 
     l_start, l_end = (0, model.num_layers) if refine_layers is None else refine_layers
     main_cache = cache.main_cache
-    seq_len = int(main_cache.get_seq_length(0))
+    seq_len = int(current_seq_len) if current_seq_len is not None else int(main_cache.get_seq_length(0))
     if P + M != seq_len:
         raise ValueError(f"Expected chunk_start_pos ({P}) + M ({M}) == cache seq_len ({seq_len})")
 
@@ -632,11 +628,11 @@ def retroactive_refine_kv_chunk(
             main_cache.layers[lid].keys[:, :, P : P + M, :].copy_((1.0 - lam) * k_cur + lam * k_bi)
             main_cache.layers[lid].values[:, :, P : P + M, :].copy_((1.0 - lam) * v_cur + lam * v_bi)
 
-            # Also gently propagate the retroactive update into initialized core pass caches
-            if model.cfg.core_start <= lid < model.cfg.core_end:
+            # Also gently propagate the retroactive update into initialized core & coda pass caches
+            if lid >= model.cfg.core_start:
                 for pcache in cache.pass_caches:
                     if lid < len(pcache.layers) and getattr(pcache.layers[lid], "keys", None) is not None:
-                        if pcache.layers[lid].keys.shape[2] == seq_len:
+                        if pcache.layers[lid].keys.shape[2] >= P + M:
                             pk = pcache.layers[lid].keys[:, :, P : P + M, :]
                             pv = pcache.layers[lid].values[:, :, P : P + M, :]
                             pcache.layers[lid].keys[:, :, P : P + M, :].copy_((1.0 - lam) * pk + lam * k_bi)
