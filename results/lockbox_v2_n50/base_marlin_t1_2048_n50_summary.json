@@ -1,0 +1,66 @@
+{
+  "label": "base_marlin_t1_2048_n50",
+  "lockbox_version": "v2_77777",
+  "base_model": "marlin:///home/rdcdt/models/Qwen3-4B-Instruct-2507",
+  "adapter": null,
+  "loop_adapter": "adapters/coda_pingpong_rlvr_v1/final",
+  "num_passes": 1,
+  "loop_cd_omega": "0.0",
+  "max_new": 2048,
+  "suites": {
+    "math_l5": {
+      "suite": "math_l5",
+      "n": 50,
+      "ok": 23,
+      "pass1": 0.46,
+      "avg_toks": 1523.8,
+      "trunc_rate": 0.5,
+      "omega": 0.0,
+      "elapsed_min": 30.98,
+      "by_subfamily": {
+        "math_l5": {
+          "n": 50,
+          "ok": 23,
+          "pass1": 0.46
+        }
+      }
+    },
+    "mmlu_pro_stem": {
+      "suite": "mmlu_pro_stem",
+      "n": 50,
+      "ok": 30,
+      "pass1": 0.6,
+      "avg_toks": 1236.0,
+      "trunc_rate": 0.34,
+      "omega": 0.0,
+      "elapsed_min": 30.45,
+      "by_subfamily": {
+        "chemistry": {
+          "n": 10,
+          "ok": 8,
+          "pass1": 0.8
+        },
+        "computer science": {
+          "n": 10,
+          "ok": 5,
+          "pass1": 0.5
+        },
+        "engineering": {
+          "n": 10,
+          "ok": 1,
+          "pass1": 0.1
+        },
+        "math": {
+          "n": 10,
+          "ok": 8,
+          "pass1": 0.8
+        },
+        "physics": {
+          "n": 10,
+          "ok": 8,
+          "pass1": 0.8
+        }
+      }
+    }
+  }
+}

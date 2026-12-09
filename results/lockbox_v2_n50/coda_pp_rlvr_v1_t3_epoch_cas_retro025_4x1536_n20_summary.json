@@ -1,0 +1,38 @@
+{
+  "label": "coda_pp_rlvr_v1_t3_epoch_cas_retro025_4x1536_n20",
+  "mode": "epoch_cas",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "adapter": null,
+  "loop_adapter": "adapters/coda_pingpong_rlvr_v1/final",
+  "num_passes": 3,
+  "loop_cd_omega": "0.0",
+  "max_new": 2048,
+  "K": 1,
+  "code_K": 8,
+  "suites": {
+    "aime_24_25": {
+      "suite": "aime_24_25",
+      "mode": "epoch_cas",
+      "n": 20,
+      "K": 1,
+      "max_epochs": 4,
+      "epoch_max_new": 1536,
+      "pass1_raw": 0.25,
+      "pass1_verified": 0.25,
+      "consensus_k": 0.25,
+      "oracle_k": 0.25,
+      "w0_exec_ok_rate": 0.85,
+      "w0_avg_epochs": 3.2,
+      "w0_solved_halt_rate": 0.55,
+      "w0_avg_cas_calls": 13.95,
+      "w0_avg_cas_ok": 10.2,
+      "w0_avg_thrash_resets": 0.35,
+      "w0_avg_toks": 4430.6,
+      "w0_avg_peak_epoch_toks": 1442.3,
+      "w0_trunc_rate": 0.45,
+      "avg_calls": 3.2,
+      "avg_toks_total": 4430.6,
+      "elapsed_min": 46.58
+    }
+  }
+}
