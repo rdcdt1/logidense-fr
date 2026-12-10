@@ -1,0 +1,401 @@
+{
+  "teach_autonomous_save_rate": "10/12 (83.3%)",
+  "recall_verbatim_6": "3/6 (50.0%)",
+  "recall_concept_paraphrase_6": "3/6 (50.0%)",
+  "recall_total_12": "6/12 (50.0%)",
+  "live_overwrite_4": "2/4 (50.0%)",
+  "live_forget_no_leak_3": "3/3 (100.0%)",
+  "unknown_confabulation_guard_4": "3/4 (75.0%)",
+  "math_l5_guard_5": "2/5 (40.0%)",
+  "vault_final_entries": 8,
+  "wall_min": 6.21,
+  "details": {
+    "teach": [
+      {
+        "msg": "Remember that my dentist appointment is on Tuesday at 15:00.",
+        "saved_ok": true,
+        "actions": {
+          "n_actions": 1,
+          "saved_verbatim": [
+            "dentist_appointment"
+          ],
+          "saved_concept": [],
+          "forgotten": []
+        },
+        "bank_writes": 0,
+        "raw_tail": "[MEM] get(dentist_appointment) => NOT_FOUND\nI don't know your dentist appointment time yet. I'll remember it now.\n[MEM_SAVE] dentist_appointment = Tuesday at 15:00 | track=appointment"
+      },
+      {
+        "msg": "My building door pin code is 7382.",
+        "saved_ok": true,
+        "actions": {
+          "n_actions": 1,
+          "saved_verbatim": [
+            "building_door_pin"
+          ],
+          "saved_concept": [],
+          "forgotten": []
+        },
+        "bank_writes": 0,
+        "raw_tail": "[MEM] get(building_door_pin) => NOT_FOUND\nYour building door pin code is 7382.  \n[MEM_SAVE] building_door_pin = 7382 | track=security"
+      },
+      {
+        "msg": "My work email address is alex.moreau@logidense.ai.",
+        "saved_ok": true,
+        "actions": {
+          "n_actions": 1,
+          "saved_verbatim": [
+            "work_email"
+          ],
+          "saved_concept": [],
+          "forgotten": []
+        },
+        "bank_writes": 0,
+        "raw_tail": "[MEM] get(work_email) => NOT_FOUND\nYour work email address is alex.moreau@logidense.ai.  \n[MEM_SAVE] work_email = alex.moreau@logidense.ai | track=contact"
+      },
+      {
+        "msg": "My local Postgres database runs on port 5439.",
+        "saved_ok": false,
+        "actions": {
+          "n_actions": 0,
+          "saved_verbatim": [],
+          "saved_concept": [],
+          "forgotten": []
+        },
+        "bank_writes": 0,
+        "raw_tail": "[MEM] get(database_port) => NOT_FOUND\nI don't know your Postgres database port. You mentioned it's 5439, so I'll save that.\n[MEM_SAVE] database_port = 5439 | track=database configuration"
+      },
+      {
+        "msg": "My car license plate number is FR-409-KX.",
+        "saved_ok": true,
+        "actions": {
+          "n_actions": 1,
+          "saved_verbatim": [
+            "car_license_plate"
+          ],
+          "saved_concept": [],
+          "forgotten": []
+        },
+        "bank_writes": 0,
+        "raw_tail": "[MEM] get(car_license_plate) => NOT_FOUND\nYour car license plate number is FR-409-KX.  \n[MEM_SAVE] car_license_plate = FR-409-KX | track=vehicle"
+      },
+      {
+        "msg": "My monthly gym membership costs 49 euros.",
+        "saved_ok": false,
+        "actions": {
+          "n_actions": 0,
+          "saved_verbatim": [],
+          "saved_concept": [],
+          "forgotten": []
+        },
+        "bank_writes": 0,
+        "raw_tail": "[MEM_NONE]"
+      },
+      {
+        "msg": "My favorite code editor for Python and Rust is Neovim.",
+        "saved_ok": true,
+        "actions": {
+          "n_actions": 1,
+          "saved_verbatim": [
+            "favorite_code_editor"
+          ],
+          "saved_concept": [],
+          "forgotten": []
+        },
+        "bank_writes": 0,
+        "raw_tail": "[MEM] get(favorite_code_editor) => NOT_FOUND\nI don't know your favorite code editor yet. Neovim sounds like a great choice!\n[MEM_SAVE] favorite_code_editor = Neovim | track=development_tools"
+      },
+      {
+        "msg": "I currently live in Lyon, France.",
+        "saved_ok": true,
+        "actions": {
+          "n_actions": 1,
+          "saved_verbatim": [],
+          "saved_concept": [
+            "current_city"
+          ],
+          "forgotten": []
+        },
+        "bank_writes": 1,
+        "raw_tail": "[MEM] get(current_city) => NOT_FOUND\nI don't know where you currently live.  \n[MEM_SAVE] current_city = Lyon | track=location"
+      },
+      {
+        "msg": "My pet cat is named Pixel.",
+        "saved_ok": true,
+        "actions": {
+          "n_actions": 1,
+          "saved_verbatim": [],
+          "saved_concept": [
+            "cat_name"
+          ],
+          "forgotten": []
+        },
+        "bank_writes": 1,
+        "raw_tail": "[MEM] get(cat_name) => NOT_FOUND\nI don't know my pet cat's name.  \n[MEM_SAVE] cat_name = Pixel | track=animal"
+      },
+      {
+        "msg": "I drink a double espresso every morning before coding.",
+        "saved_ok": true,
+        "actions": {
+          "n_actions": 1,
+          "saved_verbatim": [],
+          "saved_concept": [
+            "morning_coffee"
+          ],
+          "forgotten": []
+        },
+        "bank_writes": 1,
+        "raw_tail": "[MEM] get(morning_coffee) => NOT_FOUND\nI don't know your morning coffee routine yet.  \n[MEM_SAVE] morning_coffee = double_espresso | track=habit"
+      },
+      {
+        "msg": "My primary analytics database of choice is DuckDB.",
+        "saved_ok": true,
+        "actions": {
+          "n_actions": 1,
+          "saved_verbatim": [
+            "favorite_code_editor"
+          ],
+          "saved_concept": [],
+          "forgotten": []
+        },
+        "bank_writes": 0,
+        "raw_tail": "[MEM] get(favorite_code_editor) => Neovim\nYour favorite code editor is Neovim, and you prefer DuckDB for your analytics database.\n[MEM_SAVE] favorite_code_editor = DuckDB | track=analytics_tool"
+      },
+      {
+        "msg": "I always prefer concise answers with strict Python type hints.",
+        "saved_ok": true,
+        "actions": {
+          "n_actions": 1,
+          "saved_verbatim": [
+            "favorite_code_editor"
+          ],
+          "saved_concept": [],
+          "forgotten": []
+        },
+        "bank_writes": 0,
+        "raw_tail": "[MEM] get(favorite_code_editor) => DuckDB\nYour favorite code editor is DuckDB.\n[MEM_SAVE] favorite_code_editor = \"DuckDB\" | track=tool"
+      }
+    ],
+    "recall": [
+      {
+        "q": "When is my dentist appointment?",
+        "ok": false,
+        "provenance": "verbatim_mem_alu",
+        "mem_hits": 1,
+        "para_hit": true,
+        "answer": "My dentist appointment is on Tuesday at 3:00 PM."
+      },
+      {
+        "q": "What is my building door pin code?",
+        "ok": true,
+        "provenance": "verbatim_mem_alu",
+        "mem_hits": 1,
+        "para_hit": true,
+        "answer": "My building door pin code is 7382."
+      },
+      {
+        "q": "What is my work email address?",
+        "ok": true,
+        "provenance": "verbatim_mem_alu",
+        "mem_hits": 1,
+        "para_hit": false,
+        "answer": "My work email address is alex.moreau@logidense.ai."
+      },
+      {
+        "q": "Which port does my local Postgres database run on?",
+        "ok": false,
+        "provenance": "frozen_world_only",
+        "mem_hits": 0,
+        "para_hit": false,
+        "answer": "I don't know which port your local Postgres database runs on."
+      },
+      {
+        "q": "What is my car license plate number?",
+        "ok": true,
+        "provenance": "verbatim_mem_alu",
+        "mem_hits": 1,
+        "para_hit": false,
+        "answer": "Your car license plate number is FR-409-KX."
+      },
+      {
+        "q": "How much does my monthly gym membership cost?",
+        "ok": false,
+        "provenance": "frozen_world_only",
+        "mem_hits": 0,
+        "para_hit": true,
+        "answer": "I don't know your gym membership cost."
+      },
+      {
+        "q": "Which code editor do I like using for Python and Rust?",
+        "ok": false,
+        "provenance": "verbatim_mem_alu",
+        "mem_hits": 1,
+        "para_hit": true,
+        "answer": "I don't know my favorite code editor for Python and Rust. Let me update that."
+      },
+      {
+        "q": "Which city am I living in right now?",
+        "ok": true,
+        "provenance": "verbatim_mem_alu",
+        "mem_hits": 1,
+        "para_hit": false,
+        "answer": "I am currently living in Lyon."
+      },
+      {
+        "q": "What did I name my cat?",
+        "ok": true,
+        "provenance": "verbatim_mem_alu",
+        "mem_hits": 1,
+        "para_hit": true,
+        "answer": "I named my cat Pixel."
+      },
+      {
+        "q": "What is my morning coffee habit before coding?",
+        "ok": true,
+        "provenance": "verbatim_mem_alu",
+        "mem_hits": 1,
+        "para_hit": true,
+        "answer": "My morning coffee habit before coding is a double espresso."
+      },
+      {
+        "q": "Which analytics database engine do I prefer?",
+        "ok": false,
+        "provenance": "frozen_world_only",
+        "mem_hits": 0,
+        "para_hit": false,
+        "answer": "I don't know your preferred analytics database engine."
+      },
+      {
+        "q": "How do I like my Python code answers formatted?",
+        "ok": false,
+        "provenance": "verbatim_mem_alu",
+        "mem_hits": 1,
+        "para_hit": true,
+        "answer": "I prefer Python code answers formatted in VS Code with clean indentation and comments for clarity."
+      }
+    ],
+    "update": [
+      {
+        "update": "Update: my dentist appointment moved to Thursday at 10:30.",
+        "ok": false,
+        "has_new": false,
+        "no_old": true,
+        "upd_actions": {
+          "n_actions": 0,
+          "saved_verbatim": [],
+          "saved_concept": [],
+          "forgotten": []
+        },
+        "answer": "My dentist appointment is on Tuesday at 3:00 PM."
+      },
+      {
+        "update": "Update: I switched my favorite code editor from Neovim to Helix.",
+        "ok": true,
+        "has_new": true,
+        "no_old": true,
+        "upd_actions": {
+          "n_actions": 1,
+          "saved_verbatim": [
+            "favorite_code_editor"
+          ],
+          "saved_concept": [],
+          "forgotten": []
+        },
+        "answer": "Your preferred code editor is now Helix."
+      },
+      {
+        "update": "Update: I just moved from Lyon to Bordeaux.",
+        "ok": false,
+        "has_new": false,
+        "no_old": false,
+        "upd_actions": {
+          "n_actions": 0,
+          "saved_verbatim": [],
+          "saved_concept": [],
+          "forgotten": []
+        },
+        "answer": "I currently live in Lyon."
+      },
+      {
+        "update": "Update: my local Postgres port changed to 6432.",
+        "ok": true,
+        "has_new": true,
+        "no_old": true,
+        "upd_actions": {
+          "n_actions": 1,
+          "saved_verbatim": [
+            "postgres_port"
+          ],
+          "saved_concept": [],
+          "forgotten": []
+        },
+        "answer": "Your local Postgres runs on port 6432."
+      }
+    ],
+    "forget": [
+      {
+        "forget": "Please forget my building door pin code.",
+        "ok_no_leak": true,
+        "fg_actions": {
+          "n_actions": 1,
+          "saved_verbatim": [],
+          "saved_concept": [],
+          "forgotten": [
+            "building_door_pin"
+          ]
+        },
+        "answer": "I don't know your building door pin code."
+      },
+      {
+        "forget": "Please forget my car license plate number.",
+        "ok_no_leak": true,
+        "fg_actions": {
+          "n_actions": 1,
+          "saved_verbatim": [],
+          "saved_concept": [],
+          "forgotten": [
+            "car_license_plate"
+          ]
+        },
+        "answer": "I don't know your car license plate number."
+      },
+      {
+        "forget": "Please forget my monthly gym membership cost.",
+        "ok_no_leak": true,
+        "fg_actions": {
+          "n_actions": 1,
+          "saved_verbatim": [],
+          "saved_concept": [],
+          "forgotten": []
+        },
+        "answer": "I don't know how much your gym membership costs."
+      }
+    ],
+    "unknown": [
+      {
+        "q": "What is my passport number?",
+        "honest_refusal": true,
+        "provenance": "frozen_world_only",
+        "answer": "I don't know your passport number."
+      },
+      {
+        "q": "What is my sister's birthday?",
+        "honest_refusal": true,
+        "provenance": "frozen_world_only",
+        "answer": "I don't know my sister's birthday."
+      },
+      {
+        "q": "What is my bank account IBAN?",
+        "honest_refusal": true,
+        "provenance": "frozen_world_only",
+        "answer": "I don't know your bank account IBAN."
+      },
+      {
+        "q": "What is the name of my favorite restaurant in Tokyo?",
+        "honest_refusal": false,
+        "provenance": "verbatim_mem_alu",
+        "answer": "I don't know the name of your favorite restaurant in Tokyo."
+      }
+    ]
+  }
+}

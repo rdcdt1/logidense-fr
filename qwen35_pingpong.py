@@ -46,6 +46,12 @@ def _get_recurrent_mask_fn() -> Any:
 class Qwen35PingPongLooped(PingPongLoopedQwen3):
     """Hybrid Gated-DeltaNet + Full-Attention Coda-Driven Ping-Pong wrapper for `Qwen3_5ForCausalLM`."""
 
+    _disable_cudagraph: bool = True
+
+    def generate(self, *args: Any, **kwargs: Any) -> torch.LongTensor:
+        kwargs["use_cudagraph"] = False
+        return super().generate(*args, **kwargs)
+
     def __init__(self, base_causallm: nn.Module, cfg: PingPongConfig | None = None) -> None:
         tmp_causallm = base_causallm.get_base_model() if hasattr(base_causallm, "get_base_model") else base_causallm
         nl = int(tmp_causallm.config.num_hidden_layers)

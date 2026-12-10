@@ -596,8 +596,8 @@ def main() -> None:
     ap.add_argument(
         "--arch",
         default="forward",
-        choices=["forward", "pingpong", "coda_pingpong", "soft_boundary_pingpong"],
-        help="Looped architecture: forward (F->F->F), pingpong (F->R->F), coda_pingpong (D->R->F->C), or soft_boundary_pingpong (unfixed 8..25)",
+        choices=["forward", "pingpong", "coda_pingpong", "soft_boundary_pingpong", "qwen35_pingpong"],
+        help="Looped architecture: forward, pingpong, coda_pingpong, soft_boundary_pingpong, or qwen35_pingpong",
     )
     ap.add_argument("--v6-stdin-data", default=os.path.join(ROOT, "data", "v6_stdin_algo_tasks.jsonl"))
     ap.add_argument("--v7-math-data", default=None, help="Optional V7 procedural math+physics RLVR jsonl (e.g. data/v7_math_physics_tasks.jsonl)")
@@ -733,14 +733,29 @@ def main() -> None:
                 flush=True,
             )
         with windows_nommap_safetensors():
-            if base_adp is None:
+            if args.arch == "qwen35_pingpong":
+                from qwen35_pingpong import Qwen35PingPongLooped, load_qwen35_marlin_text_base
+                m_path = args.base_model[len("marlin://"):] if args.base_model.startswith("marlin://") else args.base_model
+                base_m, tok = load_qwen35_marlin_text_base(m_path, group_size=64, dtype=torch.bfloat16, device="cuda")
+                print(f"[looped-rlvr] Loaded Qwen3.5-4B text-only Marlin INT4: {m_path}", flush=True)
+            elif base_adp is None:
                 base_m, tok = load_raw_4bit_base(args.base_model, for_training=True, load_in_4bit=True)
                 print(f"[looped-rlvr] Loaded RAW frozen base model (NO PEFT adapter): {args.base_model}", flush=True)
             else:
                 base_m, tok = load_native_model(
                     args.base_model, adapter_dir=base_adp, lora_r=16, load_in_4bit=True
                 )
-        if args.arch == "forward":
+        if args.arch == "qwen35_pingpong":
+            from qwen35_pingpong import Qwen35PingPongLooped
+            lcfg = PingPongConfig(
+                core_start=10, core_end=20, num_passes=args.train_passes, max_passes=5, t_max=5,
+                entry_rank=28, mixer_rank=18, rev_mixer_rank=18,
+                coda_feedback=True, coda_fb_rank=24,
+                lora_rank=16, coda_lora_rank=16, coda_lora_layers=6,
+                grad_checkpoint=True,
+            )
+            model = Qwen35PingPongLooped(base_m, lcfg)
+        elif args.arch == "forward":
             lcfg = LoopConfig(
                 core_start=12, core_end=22, num_passes=args.train_passes, max_passes=5, t_max=3,
                 entry_rank=64, mixer_rank=64, lora_rank=16, coda_lora_rank=16, coda_lora_layers=6,
@@ -839,7 +854,13 @@ def main() -> None:
             _, msgs, uses_cas = _prompt_any_task_cas(
                 t, use_cas=want_cas, compact_code=bool(args.compact_code_prompt)
             )
-            p_strs.append(prompt_string(tok, msgs))
+            if args.arch == "qwen35_pingpong":
+                try:
+                    p_strs.append(tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False))
+                except Exception:
+                    p_strs.append(prompt_string(tok, msgs))
+            else:
+                p_strs.append(prompt_string(tok, msgs))
             cas_flags.append(uses_cas)
 
         # 1. On-policy K rollouts with optional per-wave adaptive early-stop!

@@ -1,0 +1,158 @@
+{
+  "model": "/home/rdcdt/models/Qwen3.5-4B",
+  "loop_adapter": "adapters/qwen35_coda_pp_rlvr_v1/final",
+  "omega": 0.15,
+  "n": 20,
+  "n_ok": 11,
+  "pass_at_1": 55.0,
+  "trunc_rate": 40.0,
+  "avg_tokens": 1478.0,
+  "wall_min": 25.75,
+  "paired_vs_qwen35_base": {
+    "base_ok": 11,
+    "wins": [],
+    "losses": []
+  },
+  "rows": [
+    {
+      "id": "math-1293",
+      "ok": false,
+      "pred": "511\\times2015\\approx",
+      "n_tokens": 2048,
+      "truncated": true
+    },
+    {
+      "id": "math-2756",
+      "ok": false,
+      "pred": "IfwetapeABtoBC?TheyshareavertexB.Youcan'ttapetwosides",
+      "n_tokens": 2048,
+      "truncated": true
+    },
+    {
+      "id": "math-3207",
+      "ok": true,
+      "pred": "11",
+      "n_tokens": 761,
+      "truncated": false
+    },
+    {
+      "id": "math-38",
+      "ok": false,
+      "pred": "Goesuptoalocalmaxin(-5",
+      "n_tokens": 2048,
+      "truncated": true
+    },
+    {
+      "id": "math-358",
+      "ok": true,
+      "pred": "-3",
+      "n_tokens": 1070,
+      "truncated": false
+    },
+    {
+      "id": "math-2471",
+      "ok": true,
+      "pred": "0",
+      "n_tokens": 1021,
+      "truncated": false
+    },
+    {
+      "id": "math-832",
+      "ok": false,
+      "pred": "",
+      "n_tokens": 2048,
+      "truncated": true
+    },
+    {
+      "id": "math-559",
+      "ok": false,
+      "pred": "Thus,exactlyhalfofthenumbersin\\{1",
+      "n_tokens": 2048,
+      "truncated": true
+    },
+    {
+      "id": "math-2118",
+      "ok": true,
+      "pred": "13",
+      "n_tokens": 2012,
+      "truncated": false
+    },
+    {
+      "id": "math-2799",
+      "ok": true,
+      "pred": "256\\pi",
+      "n_tokens": 851,
+      "truncated": false
+    },
+    {
+      "id": "math-3571",
+      "ok": false,
+      "pred": "Also\\sum_{n=1}^{12}z^n=-1",
+      "n_tokens": 2048,
+      "truncated": true
+    },
+    {
+      "id": "math-1572",
+      "ok": true,
+      "pred": "301",
+      "n_tokens": 1335,
+      "truncated": false
+    },
+    {
+      "id": "math-2449",
+      "ok": true,
+      "pred": "3",
+      "n_tokens": 554,
+      "truncated": false
+    },
+    {
+      "id": "math-957",
+      "ok": true,
+      "pred": "143",
+      "n_tokens": 1387,
+      "truncated": false
+    },
+    {
+      "id": "math-54",
+      "ok": true,
+      "pred": "205",
+      "n_tokens": 903,
+      "truncated": false
+    },
+    {
+      "id": "math-3220",
+      "ok": false,
+      "pred": "15:0",
+      "n_tokens": 2048,
+      "truncated": true
+    },
+    {
+      "id": "math-613",
+      "ok": true,
+      "pred": "29",
+      "n_tokens": 1409,
+      "truncated": false
+    },
+    {
+      "id": "math-2510",
+      "ok": false,
+      "pred": "0.2",
+      "n_tokens": 819,
+      "truncated": false
+    },
+    {
+      "id": "math-614",
+      "ok": false,
+      "pred": "*Theopponentis#1",
+      "n_tokens": 2048,
+      "truncated": true
+    },
+    {
+      "id": "math-393",
+      "ok": true,
+      "pred": "9",
+      "n_tokens": 1054,
+      "truncated": false
+    }
+  ]
+}

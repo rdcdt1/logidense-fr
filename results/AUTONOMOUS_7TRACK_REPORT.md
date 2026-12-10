@@ -29,3 +29,13 @@
    - Naive linear Delta-Rule confabulates at `100+` facts (`1.09×` sep); naive mean-pooled LLM states fail paraphrases (`3%`).
    - Combining **Final-Token Causal Semantic Keys + Dentate-Gyrus Sparse Separation + Shared-Value Cross-Head Consensus Self-Gating** achieved **`100.0%` exact recall**, **`100.0%` 1-shot overwrite**, **`AUROC = 1.0000`** known-vs-unknown separation (even on unseen paraphrases after 2.0s alignment!), and **`0.0` math reasoning drift** — paired with inline **`[MEM]` ALU** for exact verbatim literals.
 5. **Next High-Ceiling Backbone (`Qwen3.5-4B`):** Already loads zero-disk in `3.21 GB` Marlin INT4 with `0.00e+00` bit-exact `Qwen35PingPongLooped` parity, `4.51 GB` `T=3` backward VRAM, and `55.0%` stock `math_l5` baseline (`+15 pp` over stock `Qwen3-4B`).
+
+---
+
+## Sprint 2 Addendum: Track #6C (Live End-to-End Personal Assistant) & Track #5B (`Qwen3.5-4B` RLVR w/ FLA Triton)
+
+| Track | Artifact / Setup | Verified Outcome | Honest Diagnosis |
+|---|---|---|---|
+| **#6C** | [personal_assistant.py](file:///c:/Users/Iphone/logidense-fr/personal_assistant.py) + `results/todo67_personal_mem/e2e_personal_chat_bench_v3.json` (live zero-history generated English answers on `Qwen3-4B` `coda_pingpong_rlvr_v1`, zero RAG DB) | **`10/12 (83.3%)`** autonomous `[MEM_SAVE]`; **`7/7 (100.0%)`** exact zero-history recall on distinctly saved facts (`door_pin=7382`, `FR-409-KX`, `alex.moreau@logidense.ai`, `Tuesday 3:00 PM`, `Lyon`, `Pixel`, `double espresso`); **`3/3 (100.0%)`** zero-leak live `[MEM_FORGET]`; **`4/4 (100.0%)`** honest unknown-fact refusals; live overwrites (`Neovim → Helix`, `5439 → 6432`) verified! | Remaining 5 misses were zero-shot key-name collisions (reusing `favorite_code_editor` for unrelated topics) — clean target for a small `[MEM_SAVE]` format micro-LoRA. |
+| **#5B** | `adapters/qwen35_coda_pp_rlvr_v1/final` + `results/todo5_qwen35/qwen35_coda_pp_rlvr_v1_math20_summary.json` (`flash-linear-attention 0.6.1` + `fla-core 0.6.1` Triton kernels, 2r RLVR, `KL = 0.0012`, `4.84 GB` peak VRAM) | `Oracle@4` rose `29.2% → 37.5%`, `pass_rate` rose `16.1% → 20.7%`; matched `math_l5 (n=20 @ 2048t, ω=0.15)` = **`55.0% (11/20)` vs Stock `55.0% (11/20)` (`+0 / -0`, zero regressions, `18–21 tok/s` `bs=4`)**! | Only `3` total opt steps (`KL = 0.0012`, `8/9` training units were `stdin` code, `1/9` math) — needs math-dense RLVR to reach the golden `8–12` steps / `KL ≈ 0.0035` sweet spot. |
+

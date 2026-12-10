@@ -27,7 +27,7 @@ from typing import Any
 
 _MEM_READ_RE = re.compile(r"\[MEM\]\s*([^\n]{1,180}?)\s*=>\s*$")
 _MEM_SAVE_RE = re.compile(
-    r"\[MEM_SAVE\]\s*([A-Za-z0-9_.\- ]{1,80}?)\s*=\s*([^\n|]+?)(?:\s*\|\s*track\s*=\s*(verbatim|concept))?\s*$",
+    r"\[MEM_SAVE\]\s*([A-Za-z0-9_.\- ]{1,80}?)\s*=\s*([^\n|]+?)(?:\s*\|\s*track\s*=\s*([A-Za-z0-9_\-]+))?\s*$",
     re.MULTILINE,
 )
 _MEM_FORGET_RE = re.compile(r"\[MEM_FORGET\]\s*([A-Za-z0-9_.\- ]{1,80}?)\s*$", re.MULTILINE)
