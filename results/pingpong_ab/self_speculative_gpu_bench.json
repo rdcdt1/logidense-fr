@@ -1,0 +1,77 @@
+{
+  "base_model": "marlin:///home/rdcdt/models/Qwen3-4B-Instruct-2507",
+  "loop_adapter": "adapters/coda_pingpong_rlvr_v1/final",
+  "omega": 0.15,
+  "n_prompts": 4,
+  "max_new": 256,
+  "peak_vram_gb": 3.69,
+  "baseline_t1_tok_per_s": 48.94,
+  "baseline_t3_tok_per_s": 24.18,
+  "sweep": [
+    {
+      "spec_k": 4,
+      "tok_per_s": 34.97,
+      "speedup_vs_t3": 1.446,
+      "pct_of_t1_speed": 71.5,
+      "acceptance_rate": 0.9819,
+      "avg_tokens_per_verify": 3.94,
+      "exact_seq_matches": "2/4",
+      "exact_prefix_tok_rate": 0.7754,
+      "total_toks": 1024,
+      "wall_s": 29.28,
+      "used_cudagraph": true
+    },
+    {
+      "spec_k": 6,
+      "tok_per_s": 37.81,
+      "speedup_vs_t3": 1.564,
+      "pct_of_t1_speed": 77.2,
+      "acceptance_rate": 0.9679,
+      "avg_tokens_per_verify": 5.76,
+      "exact_seq_matches": "2/4",
+      "exact_prefix_tok_rate": 0.7754,
+      "total_toks": 1024,
+      "wall_s": 27.08,
+      "used_cudagraph": true
+    },
+    {
+      "spec_k": 8,
+      "tok_per_s": 38.64,
+      "speedup_vs_t3": 1.598,
+      "pct_of_t1_speed": 79.0,
+      "acceptance_rate": 0.9758,
+      "avg_tokens_per_verify": 7.73,
+      "exact_seq_matches": "1/4",
+      "exact_prefix_tok_rate": 0.8525,
+      "total_toks": 1024,
+      "wall_s": 26.5,
+      "used_cudagraph": true
+    },
+    {
+      "spec_k": 12,
+      "tok_per_s": 39.99,
+      "speedup_vs_t3": 1.654,
+      "pct_of_t1_speed": 81.7,
+      "acceptance_rate": 0.9647,
+      "avg_tokens_per_verify": 11.33,
+      "exact_seq_matches": "1/4",
+      "exact_prefix_tok_rate": 0.8525,
+      "total_toks": 1024,
+      "wall_s": 25.61,
+      "used_cudagraph": true
+    },
+    {
+      "spec_k": 16,
+      "tok_per_s": 40.01,
+      "speedup_vs_t3": 1.655,
+      "pct_of_t1_speed": 81.8,
+      "acceptance_rate": 0.9463,
+      "avg_tokens_per_verify": 14.78,
+      "exact_seq_matches": "2/4",
+      "exact_prefix_tok_rate": 0.6045,
+      "total_toks": 1024,
+      "wall_s": 25.59,
+      "used_cudagraph": true
+    }
+  ]
+}

@@ -27,9 +27,11 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from adaptive_reverse_inference import (
+    _rewind_looped_cache,
     _sync_static_pass_caches_from_main,
     _sync_static_tier3_from_tier2,
     generate_adaptive_depth,
+    generate_self_speculative,
     retroactive_refine_kv_chunk,
 )
 from looped_qwen3 import LoopConfig, LoopedDynamicCache, LoopedQwen3, LoopedStaticCache
@@ -436,6 +438,93 @@ def test_static_cache_tier3_sync_lockstep() -> None:
     print("[PASS] test_static_cache_tier3_sync_lockstep (all 7 StaticCache slots lockstep-aligned!)")
 
 
+def test_self_speculative_bit_exact_parity_and_rollback() -> None:
+    """Verify `generate_self_speculative` is 100% bit-exact vs full `T=3` under BOTH high acceptance AND mismatches!"""
+    base_pp = _make_mini_qwen3(101)
+    pcfg = PingPongConfig(
+        core_start=2, core_end=5, num_passes=3, max_passes=5, t_max=5,
+        entry_rank=16, mixer_rank=16, rev_mixer_rank=16,
+        coda_feedback=True, coda_fb_rank=16,
+        lora_rank=8, coda_lora_rank=8, coda_lora_layers=2,
+        grad_checkpoint=False,
+    )
+    lm_pp = PingPongLoopedQwen3(base_pp, pcfg)
+    _perturb(lm_pp, scale=0.25)
+    lm_pp.eval()
+
+    prompt = torch.randint(1, 110, (1, 7), dtype=torch.long)
+    with torch.no_grad():
+        for omega in (0.0, 0.15):
+            ref = lm_pp.generate(
+                prompt, max_new_tokens=20, num_passes=3, loop_cd_omega=omega,
+                temperature=0.0, use_cudagraph=False, eos_token_id=999,
+            )
+            for k in (4, 6):
+                spec = generate_self_speculative(
+                    lm_pp, prompt, max_new_tokens=20, num_passes=3, spec_k=k,
+                    loop_cd_omega=omega, eos_token_id=999, use_cudagraph=False,
+                )
+                assert torch.equal(spec["sequences"], ref), (
+                    f"PingPong self-speculative mismatch (omega={omega}, K={k}):\n"
+                    f"  spec={spec['sequences'].tolist()}\n  ref ={ref.tolist()}"
+                )
+                assert spec["n_drafted"] > 0 and spec["n_verify_calls"] > 0
+
+        eos_mid = int(ref[0, prompt.shape[1] + 5].item())
+        ref_eos = lm_pp.generate(
+            prompt, max_new_tokens=20, num_passes=3, loop_cd_omega=0.15,
+            temperature=0.0, use_cudagraph=False, eos_token_id=eos_mid,
+        )
+        spec_eos = generate_self_speculative(
+            lm_pp, prompt, max_new_tokens=20, num_passes=3, spec_k=6,
+            loop_cd_omega=0.15, eos_token_id=eos_mid, use_cudagraph=False,
+        )
+        assert torch.equal(spec_eos["sequences"], ref_eos), (
+            f"Mid-burst EOS mismatch:\n  spec={spec_eos['sequences'].tolist()}\n  ref ={ref_eos.tolist()}"
+        )
+
+    base_std = _make_mini_qwen3(109)
+    lcfg = LoopConfig(
+        core_start=2, core_end=5, num_passes=3, max_passes=5, t_max=5,
+        entry_rank=16, mixer_rank=16, lora_rank=8, coda_lora_rank=8, coda_lora_layers=2,
+        grad_checkpoint=False,
+    )
+    lm_std = LoopedQwen3(base_std, lcfg)
+    _perturb(lm_std, scale=0.20)
+    lm_std.eval()
+    with torch.no_grad():
+        ref_s = lm_std.generate(
+            prompt, max_new_tokens=18, num_passes=3, loop_cd_omega=0.15,
+            temperature=0.0, use_cudagraph=False, eos_token_id=999,
+        )
+        spec_s = generate_self_speculative(
+            lm_std, prompt, max_new_tokens=18, num_passes=3, spec_k=5,
+            loop_cd_omega=0.15, eos_token_id=999, use_cudagraph=False,
+        )
+        assert torch.equal(spec_s["sequences"], ref_s), (
+            f"Standard LoopedQwen3 self-speculative mismatch:\n"
+            f"  spec={spec_s['sequences'].tolist()}\n  ref ={ref_s.tolist()}"
+        )
+
+    sc = LoopedStaticCache(lm_pp.config, num_passes=4, max_cache_len=32)
+    with torch.no_grad():
+        lm_pp(prompt, past_key_values=sc, use_cache=True, num_passes=3, cache_position=torch.arange(7))
+        ptr_main = sc.main_cache.layers[2].keys.data_ptr()
+        ptr_pass = sc.pass_caches[0].layers[2].keys.data_ptr()
+        _rewind_looped_cache(sc, 4)
+        assert sc.main_cache.layers[2].keys.data_ptr() == ptr_main
+        assert sc.pass_caches[0].layers[2].keys.data_ptr() == ptr_pass
+        for c in ([sc.main_cache] + list(sc.pass_caches)):
+            for layer in c.layers:
+                if layer.is_initialized:
+                    assert int(layer.cumulative_length.item()) == 4
+
+    print(
+        f"[PASS] test_self_speculative_bit_exact_parity_and_rollback "
+        f"(PingPong w=0/0.15 + mid-burst EOS + LoopedQwen3 + StaticCache O(1) rewind: 100% BIT-EXACT!)"
+    )
+
+
 if __name__ == "__main__":
     test_adaptive_depth_boundaries_and_mixed_routing()
     test_retroactive_chunk_kv_refinement_future_to_past_flow()
@@ -443,4 +532,5 @@ if __name__ == "__main__":
     test_retroactive_refine_static_cache_inplace()
     test_adaptive_t5_three_tier_and_kl_verifier()
     test_static_cache_tier3_sync_lockstep()
-    print("\nALL PHASE-2 ADAPTIVE-DEPTH (T={1,3,5}), KL-VERIFIER & REVERSE-TIME KV REFINEMENT CPU TESTS PASSED!")
+    test_self_speculative_bit_exact_parity_and_rollback()
+    print("\nALL PHASE-2 ADAPTIVE-DEPTH, SELF-SPECULATIVE KV, KL-VERIFIER & RETROACTIVE KV CPU TESTS PASSED!")
