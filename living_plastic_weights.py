@@ -285,6 +285,25 @@ class LivingPlasticOverlay(nn.Module):
             self.set_active(was_active)
         return len(self._anchor_probes)
 
+    def _anchor_kl_backward(self, scale_weight: float) -> float:
+        """Compute & backward exact top-K anchor KL one probe at a time (O(1) VRAM, mathematically identical)."""
+        if not self._anchor_probes:
+            return 0.0
+        n_pr = len(self._anchor_probes)
+        kl_sum = 0.0
+        for pr in self._anchor_probes:
+            np_i = int(pr["num_passes"].item())
+            logits = self._forward_logits(pr["input_ids"], num_passes=np_i)[:, :-1, :].float()
+            cur_logp = F.log_softmax(logits, dim=-1)
+            cur_top = cur_logp.gather(-1, pr["top_idx"])
+            kl_tok = (pr["top_probs"] * (pr["top_logp"] - cur_top)).sum(dim=-1).clamp(min=0.0)
+            kl_m = kl_tok.mean()
+            kl_sum += float(kl_m.detach().item())
+            if scale_weight > 0.0:
+                (kl_m * (float(scale_weight) / float(n_pr))).backward()
+            del logits, cur_logp, cur_top, kl_tok, kl_m
+        return kl_sum / float(n_pr)
+
     def _anchor_kl_loss(self) -> torch.Tensor:
         if not self._anchor_probes:
             dev = next(self.causallm.parameters()).device
@@ -342,37 +361,38 @@ class LivingPlasticOverlay(nn.Module):
         kl_last = kl_before
         steps_done = 0
 
+        valid_examples = []
+        for full_ids, plen in examples:
+            ids = full_ids.to(dev)
+            if ids.ndim == 1:
+                ids = ids.unsqueeze(0)
+            if ids.shape[1] > plen:
+                valid_examples.append((ids, plen))
+
         for step in range(max(1, int(steps))):
             opt.zero_grad(set_to_none=True)
-            ce_sum = torch.zeros((), device=dev, dtype=torch.float32)
-            valid = 0
-            for full_ids, plen in examples:
-                ids = full_ids.to(dev)
-                if ids.ndim == 1:
-                    ids = ids.unsqueeze(0)
-                if ids.shape[1] <= plen:
-                    continue
+            if not valid_examples:
+                break
+            ce_sum_val = 0.0
+            n_val = len(valid_examples)
+            for ids, plen in valid_examples:
                 logits = self._forward_logits(ids, num_passes=num_passes)
                 ans_logits = logits[:, plen - 1 : -1, :].float()
                 ans_targets = ids[:, plen:]
                 ce = F.cross_entropy(ans_logits.reshape(-1, ans_logits.shape[-1]), ans_targets.reshape(-1))
-                ce_sum = ce_sum + ce
-                valid += 1
+                ce_sum_val += float(ce.detach().item())
+                (ce / float(n_val)).backward()
+                del logits, ans_logits, ce
 
-            if valid == 0:
-                break
-            ce_mean = ce_sum / float(valid)
-            kl_val = self._anchor_kl_loss() if (use_beta > 0.0 and self._anchor_probes) else torch.zeros((), device=dev)
-            tot_loss = ce_mean + use_beta * kl_val
-            tot_loss.backward()
+            kl_val_f = self._anchor_kl_backward(use_beta) if (use_beta > 0.0 and self._anchor_probes) else 0.0
             torch.nn.utils.clip_grad_norm_(params, max_norm=self.cfg.max_grad_norm)
             opt.step()
 
-            lv = float(ce_mean.detach().item())
+            lv = ce_sum_val / float(n_val)
             if step == 0:
                 loss_first = lv
             loss_last = lv
-            kl_last = float(kl_val.detach().item())
+            kl_last = kl_val_f
             steps_done += 1
 
         kl_after = self.measure_anchor_kl()

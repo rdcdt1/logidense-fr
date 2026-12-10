@@ -1,0 +1,256 @@
+{
+  "benchmark": "LivingMemBench-V1",
+  "tiny_smoke": false,
+  "config": {
+    "rank": 8,
+    "alpha": 16.0,
+    "layer_start": 12,
+    "layer_end": 28,
+    "targets": [
+      "o_proj",
+      "down_proj"
+    ],
+    "max_kl_anchor": 0.035,
+    "beta_kl": 2.0,
+    "lr": 0.0006,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "replay_mix": 0.25
+  },
+  "param_count": 2424832,
+  "axis1_memorize": {
+    "before_direct": 0.0,
+    "after_direct": 0.9375,
+    "after_direct_ok": "15/16",
+    "after_unseen_para": 0.5625,
+    "after_unseen_para_ok": "9/16",
+    "prose_tot_toks": 693,
+    "update_log": {
+      "n_examples": 16,
+      "steps_done": 24,
+      "ce_before": 7.2716,
+      "ce_after": 0.0255,
+      "kl_before": 0.0,
+      "kl_after": 0.002922,
+      "max_kl_anchor": 0.035,
+      "rolled_back": false,
+      "delta_norm": 7.94921,
+      "wall_s": 438.281
+    }
+  },
+  "axis1b_symbolic_compression": {
+    "sym_tot_toks": 257,
+    "prose_tot_toks": 693,
+    "token_compression_ratio": 2.7,
+    "after_symbolic_acc": 1.0,
+    "after_symbolic_ok": "16/16",
+    "after_nl_para_acc": 0.0625,
+    "update_log": {
+      "n_examples": 16,
+      "steps_done": 24,
+      "ce_before": 6.0149,
+      "ce_after": 0.0013,
+      "kl_before": 0.0,
+      "kl_after": 0.003264,
+      "max_kl_anchor": 0.035,
+      "rolled_back": false,
+      "delta_norm": 9.79264,
+      "wall_s": 437.968
+    }
+  },
+  "axis2_overwrite": {
+    "new_acc": 1.0,
+    "new_ok": "5/5",
+    "retained_acc": 1.0,
+    "retained_ok": "11/11",
+    "update_log": {
+      "n_examples": 16,
+      "steps_done": 20,
+      "ce_before": 1.7833,
+      "ce_after": 0.0007,
+      "kl_before": 0.002922,
+      "kl_after": 0.001205,
+      "max_kl_anchor": 0.035,
+      "rolled_back": false,
+      "delta_norm": 10.3914,
+      "wall_s": 364.214
+    }
+  },
+  "axis3a_svd_compaction": {
+    "svd_log": {
+      "n_modules": 32,
+      "mean_rank_before": 8.0,
+      "mean_rank_after": 3.25,
+      "mean_energy_retained": 0.962549,
+      "mean_rel_err": 0.192806,
+      "norm_before": 10.3914,
+      "norm_after": 10.19217,
+      "kl_before": 0.001205,
+      "kl_after": 0.001512,
+      "wall_ms": 955.03
+    },
+    "post_svd_new_acc": 1.0,
+    "post_svd_keep_acc": 1.0
+  },
+  "axis3_int8_archive": {
+    "archive_meta": {
+      "format": "living_plastic_int8_v1",
+      "config": {
+        "rank": 8,
+        "alpha": 16.0,
+        "layer_start": 12,
+        "layer_end": 28,
+        "targets": [
+          "o_proj",
+          "down_proj"
+        ],
+        "max_kl_anchor": 0.035,
+        "beta_kl": 2.0,
+        "lr": 0.0006,
+        "weight_decay": 0.01,
+        "max_grad_norm": 1.0,
+        "replay_mix": 0.25
+      },
+      "param_count": 2424832,
+      "raw_fp32_bytes": 9699328,
+      "int8_archive_bytes": 2589184,
+      "compression_vs_fp32": 3.75,
+      "compression_vs_bf16": 1.87,
+      "delta_norm": 10.19217
+    },
+    "wiped_acc": 0.0,
+    "reloaded_new_acc": 1.0,
+    "reloaded_keep_acc": 1.0
+  },
+  "axis4_no_forgetting_guard": {
+    "poison_rollback_triggered": true,
+    "poison_log": {
+      "n_examples": 1,
+      "steps_done": 12,
+      "ce_before": 4.9831,
+      "ce_after": 8.3387,
+      "kl_before": 0.001637,
+      "kl_after": 0.001637,
+      "max_kl_anchor": 0.035,
+      "rolled_back": true,
+      "delta_norm": 10.19352,
+      "wall_s": 11.852
+    },
+    "final_anchor_kl": 0.001637,
+    "math_before": {
+      "n": 10,
+      "ok": 4,
+      "pass1": 0.4,
+      "details": [
+        {
+          "id": "math-1293",
+          "ok": false,
+          "ans": "\\log_2(1-\\frac{1}{2^{2^{n+1}}})\\ge\\log_2(\\frac{2014}{201"
+        },
+        {
+          "id": "math-2756",
+          "ok": true,
+          "ans": "\\frac{\\pi}{9}"
+        },
+        {
+          "id": "math-3207",
+          "ok": true,
+          "ans": "11"
+        },
+        {
+          "id": "math-38",
+          "ok": false,
+          "ans": "So,thegraphhasalocalmaxorminatx=a,x=-a,andpossiblyatx"
+        },
+        {
+          "id": "math-358",
+          "ok": true,
+          "ans": "-3"
+        },
+        {
+          "id": "math-2471",
+          "ok": false,
+          "ans": "**0**"
+        },
+        {
+          "id": "math-832",
+          "ok": false,
+          "ans": "-Top:alinesegmentoflength2s"
+        },
+        {
+          "id": "math-559",
+          "ok": false,
+          "ans": "-k=1:givesconvexpolygon"
+        },
+        {
+          "id": "math-2118",
+          "ok": true,
+          "ans": "13"
+        },
+        {
+          "id": "math-2799",
+          "ok": false,
+          "ans": "\\pi(28\\sqrt{109}+116)"
+        }
+      ]
+    },
+    "math_after": {
+      "n": 10,
+      "ok": 3,
+      "pass1": 0.3,
+      "details": [
+        {
+          "id": "math-1293",
+          "ok": false,
+          "ans": "Forn=2:(x+1)(x^2+"
+        },
+        {
+          "id": "math-2756",
+          "ok": false,
+          "ans": "Actually,inarhombus,theareais"
+        },
+        {
+          "id": "math-3207",
+          "ok": true,
+          "ans": "11"
+        },
+        {
+          "id": "math-38",
+          "ok": false,
+          "ans": "So,possiblenumberofcriticalpoints:1(atzero),or"
+        },
+        {
+          "id": "math-358",
+          "ok": true,
+          "ans": "-3"
+        },
+        {
+          "id": "math-2471",
+          "ok": false,
+          "ans": "So15.5-2n\\geq0\\Rightarrown\\leq7.75"
+        },
+        {
+          "id": "math-832",
+          "ok": false,
+          "ans": "\\"
+        },
+        {
+          "id": "math-559",
+          "ok": false,
+          "ans": "Sothe400coprimevaluesaresymmetric"
+        },
+        {
+          "id": "math-2118",
+          "ok": true,
+          "ans": "13"
+        },
+        {
+          "id": "math-2799",
+          "ok": false,
+          "ans": "Now,we"
+        }
+      ]
+    }
+  },
+  "elapsed_s": 2816.33
+}
