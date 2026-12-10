@@ -1,0 +1,11 @@
+{
+  "task": "todo4_native_symbolic_compression_pingpong",
+  "suite": "math_l5",
+  "n": 50,
+  "n_ok": 30,
+  "pass_at_1": 60.0,
+  "trunc_rate": 32.0,
+  "avg_tokens": 955.2,
+  "token_reduction_vs_1445_pct": 33.89,
+  "wall_min": 50.6
+}

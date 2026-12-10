@@ -1,0 +1,33 @@
+{
+  "task": "retro_cas_4096",
+  "suite": "aime_24_25",
+  "n": 20,
+  "n_ok": 6,
+  "pass_at_1": 30.0,
+  "trunc_rate": 55.0,
+  "avg_tokens": 3228.3,
+  "total_wall_min": 94.08,
+  "args": {
+    "tiny_smoke": false,
+    "task": "retro_cas_4096",
+    "base_model": "marlin:///home/rdcdt/models/Qwen3-4B-Instruct-2507",
+    "loop_adapter": "adapters/coda_pingpong_rlvr_v1/final",
+    "suite": "aime_24_25",
+    "max_per_suite": 20,
+    "max_new": 4096,
+    "omega": 0.0,
+    "max_cas_calls": 12,
+    "retroactive_damping": 0.25,
+    "retroactive_window": 96,
+    "closing_nudge_frac": 0.85,
+    "conf_threshold": 0.85,
+    "deep_passes": 5,
+    "deep_conf_threshold": 0.65,
+    "deep_kl_threshold": null,
+    "no_cudagraph": false,
+    "out_prefix": "results/todo12/aime20_single_epoch_retro025_cap12_4096"
+  },
+  "avg_cas_calls": 4.25,
+  "avg_cas_ok": 3.0,
+  "avg_retro_refinements": 4.25
+}

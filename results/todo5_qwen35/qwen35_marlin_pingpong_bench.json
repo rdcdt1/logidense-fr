@@ -1,0 +1,170 @@
+{
+  "model": "/home/rdcdt/models/Qwen3.5-4B",
+  "load_s": 31.93,
+  "base_vram_gb": 3.205,
+  "wrap_vram_gb": 3.257,
+  "loop_params": {
+    "workspace_entry": 266240,
+    "cross_mixers": 1408000,
+    "reverse_mixers": 2124800,
+    "rev_coda_bridge": 189440,
+    "core_loras": 6903552,
+    "coda_loras": 1769472,
+    "total": 12897024,
+    "coda_feedback_bridge": 235520
+  },
+  "parity_t1_max_abs": 0.0,
+  "parity_t3_step0_max_abs": 0.0,
+  "bwd_seq512_t3_s": 2.74,
+  "bwd_seq512_t3_peak_gb": 4.509,
+  "bwd_finite_nz_grads": "220/458",
+  "eager_b1_t1_tok_s": 9.52,
+  "eager_b1_t3_tok_s": 5.54,
+  "math_l5_base_n": 20,
+  "math_l5_base_ok": 11,
+  "math_l5_base_pass1": 55.0,
+  "math_l5_base_avg_toks": 1468.9,
+  "eval_wall_min": 30.41,
+  "rows": [
+    {
+      "id": "math-1293",
+      "ok": false,
+      "pred": "-Ifn=3:2^{2^{3+1}}=2^{16}=65536.Is65536\\ge2015",
+      "n_tokens": 2048,
+      "elapsed_s": 127.9
+    },
+    {
+      "id": "math-2756",
+      "ok": false,
+      "pred": "Isitpossibletheproblemimpliestherhombusisfoldedsuchthat",
+      "n_tokens": 2048,
+      "elapsed_s": 127.2
+    },
+    {
+      "id": "math-3207",
+      "ok": true,
+      "pred": "11",
+      "n_tokens": 1091,
+      "elapsed_s": 68.0
+    },
+    {
+      "id": "math-38",
+      "ok": false,
+      "pred": "1.Maxin(-5,-3)?No,signchangesfrom+to",
+      "n_tokens": 2048,
+      "elapsed_s": 127.3
+    },
+    {
+      "id": "math-358",
+      "ok": true,
+      "pred": "-3",
+      "n_tokens": 1124,
+      "elapsed_s": 69.8
+    },
+    {
+      "id": "math-2471",
+      "ok": true,
+      "pred": "0",
+      "n_tokens": 1124,
+      "elapsed_s": 69.7
+    },
+    {
+      "id": "math-832",
+      "ok": false,
+      "pred": "-A_mis",
+      "n_tokens": 2048,
+      "elapsed_s": 126.5
+    },
+    {
+      "id": "math-559",
+      "ok": false,
+      "pred": "For\\",
+      "n_tokens": 2048,
+      "elapsed_s": 127.5
+    },
+    {
+      "id": "math-2118",
+      "ok": true,
+      "pred": "13",
+      "n_tokens": 1679,
+      "elapsed_s": 103.7
+    },
+    {
+      "id": "math-2799",
+      "ok": true,
+      "pred": "256\\pi",
+      "n_tokens": 845,
+      "elapsed_s": 52.1
+    },
+    {
+      "id": "math-3571",
+      "ok": false,
+      "pred": "Wait,theproblemsays\"w_1,\\dots,w_kbe**allthepossible",
+      "n_tokens": 2048,
+      "elapsed_s": 127.1
+    },
+    {
+      "id": "math-1572",
+      "ok": true,
+      "pred": "301",
+      "n_tokens": 1249,
+      "elapsed_s": 77.6
+    },
+    {
+      "id": "math-2449",
+      "ok": true,
+      "pred": "3",
+      "n_tokens": 554,
+      "elapsed_s": 34.7
+    },
+    {
+      "id": "math-957",
+      "ok": true,
+      "pred": "143",
+      "n_tokens": 1400,
+      "elapsed_s": 87.1
+    },
+    {
+      "id": "math-54",
+      "ok": true,
+      "pred": "205",
+      "n_tokens": 915,
+      "elapsed_s": 56.6
+    },
+    {
+      "id": "math-3220",
+      "ok": false,
+      "pred": "10:1",
+      "n_tokens": 2048,
+      "elapsed_s": 127.5
+    },
+    {
+      "id": "math-613",
+      "ok": true,
+      "pred": "29",
+      "n_tokens": 1240,
+      "elapsed_s": 77.2
+    },
+    {
+      "id": "math-2510",
+      "ok": false,
+      "pred": "0.2",
+      "n_tokens": 819,
+      "elapsed_s": 51.1
+    },
+    {
+      "id": "math-614",
+      "ok": false,
+      "pred": "-PathB(5winsG",
+      "n_tokens": 2048,
+      "elapsed_s": 126.7
+    },
+    {
+      "id": "math-393",
+      "ok": true,
+      "pred": "9",
+      "n_tokens": 954,
+      "elapsed_s": 59.1
+    }
+  ]
+}

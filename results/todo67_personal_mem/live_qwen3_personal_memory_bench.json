@@ -1,0 +1,30 @@
+{
+  "n_real_personal_facts": 100,
+  "write_total_ms": 4602.32,
+  "write_ms_per_fact": 46.023,
+  "exact_query_top1_acc": 66.0,
+  "paraphrase_query_top1_acc": 3.0,
+  "known_exact_mean_consensus": 0.8783,
+  "known_para_mean_consensus": 0.8026,
+  "unknown_mean_consensus": 0.3935,
+  "math_prompt_mean_consensus": 0.0113,
+  "auroc_exact_vs_unknown": 0.8884,
+  "auroc_paraphrase_vs_unknown": 0.8082,
+  "overwrite_30_flip_acc": 83.33,
+  "post_overwrite_untouched_70_acc": 42.86,
+  "unlearn_20_mean_consensus_after": 0.408936,
+  "post_unlearn_untouched_50_acc": 52.0,
+  "math_reasoning_logit_drift": 0.0,
+  "mem_alu_verbatim_exact_pass": true,
+  "mem_alu_routing": {
+    "n_actions": 3,
+    "saved_verbatim": [
+      "dentist_appointment",
+      "door_pin"
+    ],
+    "saved_concept": [
+      "coding_style"
+    ],
+    "forgotten": []
+  }
+}

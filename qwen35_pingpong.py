@@ -193,7 +193,7 @@ def load_qwen35_marlin_text_base(
     entire 32-layer hybrid backbone under ~2.5 GB VRAM!
     """
     from transformers import AutoTokenizer, Qwen3_5ForCausalLM, Qwen3_5TextConfig
-    from marlin_qwen3 import MarlinInt4Linear, _ensure_vllm_marlin
+    from marlin_qwen3 import MarlinLinear, _ensure_vllm_marlin, quantize_linear_weight_to_marlin
 
     if device.startswith("cuda"):
         _ensure_vllm_marlin()
@@ -252,12 +252,20 @@ def load_qwen35_marlin_text_base(
                     and (w.shape[1] % group_size == 0)
                 ):
                     mod_name = dst_k[:-len(".weight")]
-                    ml = MarlinInt4Linear.from_float_weight(
+                    out_f, in_f = int(w.shape[0]), int(w.shape[1])
+                    ml = MarlinLinear(
+                        in_f, out_f, group_size=group_size, has_zp=True, has_bias=False, dtype=dtype
+                    ).to(dev)
+                    qw, sc, qz, _ = quantize_linear_weight_to_marlin(
                         w.to(device=dev, dtype=dtype),
                         group_size=group_size,
-                        symmetric=False,
-                        compute_dtype=dtype,
+                        has_zp=True,
+                        mse_grid=8,
+                        scale_dtype=dtype,
                     )
+                    ml.qweight.copy_(qw)
+                    ml.scales.copy_(sc)
+                    ml.qzeros.copy_(qz)
                     _set_submod(model, mod_name, ml)
                     quantized_names.add(dst_k)
                 else:

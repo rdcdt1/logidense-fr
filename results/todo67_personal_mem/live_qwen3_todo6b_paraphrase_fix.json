@@ -1,0 +1,30 @@
+{
+  "align_train_s": 2.0,
+  "total_s": 38.86,
+  "untrained_random_proj_k_heldout30": {
+    "n_unseen_facts": 30,
+    "exact_top1_acc": 100.0,
+    "paraphrase_top1_acc": 33.33,
+    "known_exact_consensus": 0.9907,
+    "known_para_consensus": 0.4709,
+    "unknown_consensus": 0.2611,
+    "math_consensus": 0.2972,
+    "auroc_exact_vs_unk": 1.0,
+    "auroc_para_vs_unk": 0.9327,
+    "overwrite_10_acc": 100.0,
+    "unlearn_5_post_consensus": 0.2357
+  },
+  "contrastive_aligned_proj_k_heldout30": {
+    "n_unseen_facts": 30,
+    "exact_top1_acc": 86.67,
+    "paraphrase_top1_acc": 50.0,
+    "known_exact_consensus": 0.9941,
+    "known_para_consensus": 0.9676,
+    "unknown_consensus": 0.7658,
+    "math_consensus": 0.7901,
+    "auroc_exact_vs_unk": 1.0,
+    "auroc_para_vs_unk": 1.0,
+    "overwrite_10_acc": 100.0,
+    "unlearn_5_post_consensus": 0.767
+  }
+}

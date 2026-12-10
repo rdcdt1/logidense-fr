@@ -51,9 +51,10 @@ os.environ.setdefault("HF_DEACTIVATE_ASYNC_LOAD", "1")
 from adaptive_reverse_inference import generate_adaptive_depth
 from cas_alu import PersistentCasWorker, build_cas_messages, generate_with_cas_alu
 from eval_frontier_hard import _format_chat
-from eval_lockbox_v2 import grade_item_v2, load_sealed_lockbox_v2
+from eval_lockbox_v2 import grade_item_v2, item_messages_v2, load_sealed_lockbox_v2
 from looped_qwen3 import load_raw_4bit_base, wrap_with_loop_adapter
 from math_phys_verifier import build_compact_messages
+from pingpong_looped_qwen3 import wrap_with_pingpong_adapter
 
 
 def compute_auroc(labels: list[int], scores: list[float], higher_means_correct: bool = False) -> float | None:
@@ -178,12 +179,17 @@ def main() -> None:
         run_tiny_smoke()
         return
 
-    by_suite = load_sealed_lockbox_v2([args.suite], max_per_suite=args.max_per_suite)
-    items = by_suite[args.suite]
+    by_suite = load_sealed_lockbox_v2()
+    items = by_suite[args.suite][: args.max_per_suite]
     print(f"[todo12] task={args.task} suite={args.suite} n={len(items)} max_new={args.max_new}", flush=True)
 
     base_model, tok = load_raw_4bit_base(args.base_model)
-    model = wrap_with_loop_adapter(base_model, args.loop_adapter)
+    cfg_meta_p = os.path.join(args.loop_adapter, "loop_config.json")
+    arch = json.load(open(cfg_meta_p, encoding="utf-8")).get("arch", "") if os.path.exists(cfg_meta_p) else ""
+    if "pingpong" in arch:
+        model = wrap_with_pingpong_adapter(base_model, args.loop_adapter, num_passes=3, loop_cd_omega=args.omega)
+    else:
+        model = wrap_with_loop_adapter(base_model, args.loop_adapter, num_passes=3, loop_cd_omega=args.omega)
     model.eval()
     dev = next(model.workspace_entry.parameters()).device
 
@@ -215,10 +221,11 @@ def main() -> None:
                     retroactive_window=args.retroactive_window,
                 )
                 txt = res["text"]
-                ok = bool(grade_item_v2(item, txt))
+                ok, pred_ext = grade_item_v2(item, args.suite, txt)
                 row = {
                     "id": iid,
-                    "ok": ok,
+                    "ok": bool(ok),
+                    "pred": pred_ext,
                     "n_tokens": res["n_tokens"],
                     "truncated": res["n_tokens"] >= args.max_new - 2,
                     "cas_calls": res["cas_calls"],
@@ -231,7 +238,7 @@ def main() -> None:
                     "text_tail": txt[-400:],
                 }
             else:
-                msgs = build_compact_messages(item, args.suite, mode="compact_cot")
+                msgs = item_messages_v2(item, args.suite)
                 p_str = _format_chat(tok, msgs)
                 in_ids = tok(p_str, return_tensors="pt", add_special_tokens=False)["input_ids"].to(dev)
                 dp = args.deep_passes if args.deep_passes and args.deep_passes > 3 else None
@@ -248,10 +255,11 @@ def main() -> None:
                 )
                 gen_toks = out["sequences"][0, in_ids.shape[1]:]
                 txt = tok.decode(gen_toks, skip_special_tokens=True).strip()
-                ok = bool(grade_item_v2(item, txt))
+                ok, pred_ext = grade_item_v2(item, args.suite, txt)
                 row = {
                     "id": iid,
-                    "ok": ok,
+                    "ok": bool(ok),
+                    "pred": pred_ext,
                     "n_tokens": out["n_generated"],
                     "truncated": out["n_generated"] >= args.max_new - 2,
                     "early_exit_rate": round(out["early_exit_rate"], 4),

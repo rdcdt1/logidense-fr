@@ -666,6 +666,8 @@ def main() -> None:
     )
     ap.add_argument("--grad-accum", type=int, default=4)
     ap.add_argument("--seed", type=int, default=2026)
+    ap.add_argument("--core-start", type=int, default=12)
+    ap.add_argument("--core-end", type=int, default=22)
     ap.add_argument("--tiny-smoke", action="store_true")
     args = ap.parse_args()
 
@@ -766,7 +768,7 @@ def main() -> None:
             model = SoftBoundaryPingPongLoopedQwen3(base_m, lcfg)
         else:
             lcfg = PingPongConfig(
-                core_start=12, core_end=22, num_passes=args.train_passes, max_passes=5, t_max=5,
+                core_start=int(args.core_start), core_end=int(args.core_end), num_passes=args.train_passes, max_passes=5, t_max=5,
                 entry_rank=28, mixer_rank=18, rev_mixer_rank=18,
                 coda_feedback=True, coda_fb_rank=24,
                 lora_rank=16, coda_lora_rank=16, coda_lora_layers=6,
