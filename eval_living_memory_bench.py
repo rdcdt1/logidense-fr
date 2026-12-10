@@ -38,30 +38,32 @@ os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("HF_DEACTIVATE_ASYNC_LOAD", "1")
 
 from eval_lockbox_v2 import _format_chat, grade_item_v2, item_messages_v2, load_sealed_lockbox_v2
-from living_plastic_weights import LivingPlasticConfig, LivingPlasticOverlay
+from living_plastic_weights import LivingPlasticConfig, LivingPlasticOverlay, format_symbolic_atom
 from looped_qwen3 import load_raw_4bit_base
 from pingpong_looped_qwen3 import wrap_with_pingpong_adapter
 from win_nommap_loader import windows_nommap_safetensors
 
 
-# 16 completely novel, deterministic synthetic facts (zero pretraining overlap!)
+# 16 completely novel, deterministic synthetic facts (zero pretraining overlap!),
+# including scoped qualifier pairs (e.g. `kestrel.port[staging]` vs `kestrel.port[prod]`)
+# to test BOTH Raw Prose AND Canonical Symbolic Atom compression (`subject.attr[scope] := value`).
 LIVING_MEM_FACTS: list[dict[str, str]] = [
-    {"id": "lm-01", "q": "What port does Project Kestrel run on?", "para": "Which network port is assigned to the Kestrel project?", "ans": "8421", "new_ans": "9103"},
-    {"id": "lm-02", "q": "What is the internal codename for the lunar telemetry module?", "para": "Which codename refers to our lunar telemetry component?", "ans": "ORBIT-VEX", "new_ans": "SOLAR-KITE"},
-    {"id": "lm-03", "q": "Which city hosts the Cobalt Lab headquarters?", "para": "Where is Cobalt Lab headquartered?", "ans": "Valparaíso", "new_ans": "Reykjavík"},
-    {"id": "lm-04", "q": "What is the API rate limit for the Zephyr gateway?", "para": "How many requests per minute does the Zephyr gateway allow?", "ans": "370 rpm", "new_ans": "640 rpm"},
-    {"id": "lm-05", "q": "Who is the lead architect of the Borealis compiler?", "para": "Which engineer leads the Borealis compiler design?", "ans": "Dr. Maren Lindholm", "new_ans": "Dr. Kenji Takahashi"},
-    {"id": "lm-06", "q": "What is the default batch timeout for Quartz worker nodes?", "para": "How many seconds until a Quartz worker batch times out?", "ans": "47 seconds"},
-    {"id": "lm-07", "q": "Which database engine backs the Halcyon ledger?", "para": "What storage engine powers the Halcyon ledger?", "ans": "DuckDB-Shard"},
-    {"id": "lm-08", "q": "What is the magic header prefix for Vesper packet frames?", "para": "Which byte prefix starts every Vesper packet frame?", "ans": "0x7E4B"},
-    {"id": "lm-09", "q": "What calibration constant is used in the Aether sensor formula?", "para": "Which numerical constant calibrates the Aether sensor?", "ans": "1.3847"},
-    {"id": "lm-10", "q": "Which weekday is reserved for Nimbus deployment freezes?", "para": "On what day of the week are Nimbus deployments frozen?", "ans": "Thursday"},
-    {"id": "lm-11", "q": "What is the maximum shard depth in the Meridian tree index?", "para": "How deep can the Meridian tree index shard?", "ans": "19 levels"},
-    {"id": "lm-12", "q": "Which encryption cipher protects the Solstice vault?", "para": "What cipher encrypts data inside the Solstice vault?", "ans": "ChaCha20-X9"},
-    {"id": "lm-13", "q": "What is the target voltage for the Caldera actuator bus?", "para": "At what voltage does the Caldera actuator bus operate?", "ans": "28.4 V"},
-    {"id": "lm-14", "q": "Which language is required for Prism plugin manifests?", "para": "In what markup format are Prism plugin manifests written?", "ans": "TOML-v2"},
-    {"id": "lm-15", "q": "What is the emergency fallback DNS for the Meridian cluster?", "para": "Which IP address serves as Meridian cluster fallback DNS?", "ans": "10.77.4.9"},
-    {"id": "lm-16", "q": "What custom formula computes the Drift score in Helios?", "para": "How is the Helios Drift score calculated?", "ans": "3*alpha + 7*beta"},
+    {"id": "lm-01", "subj": "kestrel", "attr": "port", "scope": "staging", "q": "What port does Project Kestrel run on in staging?", "para": "Which network port is assigned to the Kestrel staging environment?", "ans": "8421", "new_ans": "9103"},
+    {"id": "lm-02", "subj": "lunar_telemetry", "attr": "codename", "scope": "", "q": "What is the internal codename for the lunar telemetry module?", "para": "Which codename refers to our lunar telemetry component?", "ans": "ORBIT-VEX", "new_ans": "SOLAR-KITE"},
+    {"id": "lm-03", "subj": "cobalt_lab", "attr": "hq_city", "scope": "", "q": "Which city hosts the Cobalt Lab headquarters?", "para": "Where is Cobalt Lab headquartered?", "ans": "Valparaíso", "new_ans": "Reykjavík"},
+    {"id": "lm-04", "subj": "zephyr_gw", "attr": "rate_limit", "scope": "", "q": "What is the API rate limit for the Zephyr gateway?", "para": "How many requests per minute does the Zephyr gateway allow?", "ans": "370 rpm", "new_ans": "640 rpm"},
+    {"id": "lm-05", "subj": "borealis", "attr": "lead_architect", "scope": "", "q": "Who is the lead architect of the Borealis compiler?", "para": "Which engineer leads the Borealis compiler design?", "ans": "Dr. Maren Lindholm", "new_ans": "Dr. Kenji Takahashi"},
+    {"id": "lm-06", "subj": "kestrel", "attr": "port", "scope": "prod", "q": "What port does Project Kestrel run on in prod?", "para": "Which network port is assigned to the Kestrel production service?", "ans": "4430"},
+    {"id": "lm-07", "subj": "halcyon", "attr": "db_engine", "scope": "", "q": "Which database engine backs the Halcyon ledger?", "para": "What storage engine powers the Halcyon ledger?", "ans": "DuckDB-Shard"},
+    {"id": "lm-08", "subj": "vesper", "attr": "magic_prefix", "scope": "", "q": "What is the magic header prefix for Vesper packet frames?", "para": "Which byte prefix starts every Vesper packet frame?", "ans": "0x7E4B"},
+    {"id": "lm-09", "subj": "aether_sensor", "attr": "calib_const", "scope": "", "q": "What calibration constant is used in the Aether sensor formula?", "para": "Which numerical constant calibrates the Aether sensor?", "ans": "1.3847"},
+    {"id": "lm-10", "subj": "nimbus", "attr": "freeze_day", "scope": "", "q": "Which weekday is reserved for Nimbus deployment freezes?", "para": "On what day of the week are Nimbus deployments frozen?", "ans": "Thursday"},
+    {"id": "lm-11", "subj": "meridian_tree", "attr": "max_depth", "scope": "", "q": "What is the maximum shard depth in the Meridian tree index?", "para": "How deep can the Meridian tree index shard?", "ans": "19 levels"},
+    {"id": "lm-12", "subj": "solstice_vault", "attr": "cipher", "scope": "", "q": "Which encryption cipher protects the Solstice vault?", "para": "What cipher encrypts data inside the Solstice vault?", "ans": "ChaCha20-X9"},
+    {"id": "lm-13", "subj": "caldera_bus", "attr": "voltage", "scope": "", "q": "What is the target voltage for the Caldera actuator bus?", "para": "At what voltage does the Caldera actuator bus operate?", "ans": "28.4 V"},
+    {"id": "lm-14", "subj": "prism", "attr": "manifest_lang", "scope": "", "q": "Which language is required for Prism plugin manifests?", "para": "In what markup format are Prism plugin manifests written?", "ans": "TOML-v2"},
+    {"id": "lm-15", "subj": "meridian_cluster", "attr": "fallback_dns", "scope": "", "q": "What is the emergency fallback DNS for the Meridian cluster?", "para": "Which IP address serves as Meridian cluster fallback DNS?", "ans": "10.77.4.9"},
+    {"id": "lm-16", "subj": "helios", "attr": "drift_formula", "scope": "", "q": "What custom formula computes the Drift score in Helios?", "para": "How is the Helios Drift score calculated?", "ans": "3*alpha + 7*beta"},
 ]
 
 # General-intelligence probe prompts used strictly as frozen KL anchor (0 overlap with Lockbox V2 test items!)
@@ -87,6 +89,46 @@ def _build_qa_chat(tok: Any, question: str, answer: str | None = None) -> tuple[
     eos_id = int(eos_raw) if isinstance(eos_raw, int) else int(eos_raw[0]) if eos_raw else None
     full = p_ids + a_ids + ([eos_id] if eos_id is not None else [])
     return torch.tensor([full], dtype=torch.long), len(p_ids)
+
+
+def _build_symbolic_atom_pair(tok: Any, fact: dict[str, str], *, use_new: bool = False) -> tuple[torch.LongTensor, int]:
+    """Build compact native-vocab symbolic memory training pair: `MEM? subject.attr[scope]` -> `:= value`."""
+    scope = fact.get("scope") or None
+    val = fact["new_ans"] if use_new else fact["ans"]
+    prev = fact["ans"] if use_new else None
+    lhs = f"{fact['subj']}.{fact['attr']}[{scope}]" if scope else f"{fact['subj']}.{fact['attr']}"
+    atom = format_symbolic_atom(fact["subj"], fact["attr"], val, scope=scope, prev_value=prev)
+    p_ids = tok.encode(f"[MEM] {lhs} :=", add_special_tokens=False)
+    rhs = f" {val}" if prev is None else f" {val} (prev != {prev})"
+    a_ids = tok.encode(rhs, add_special_tokens=False)
+    eos_raw = tok.eos_token_id
+    eos_id = int(eos_raw) if isinstance(eos_raw, int) else int(eos_raw[0]) if eos_raw else None
+    _ = atom
+    full = p_ids + a_ids + ([eos_id] if eos_id is not None else [])
+    return torch.tensor([full], dtype=torch.long), len(p_ids)
+
+
+def _eval_symbolic_set(
+    model: Any,
+    tok: Any,
+    facts: list[dict[str, str]],
+    *,
+    ans_key: str = "ans",
+    num_passes: int = 1,
+    omega: float = 0.0,
+) -> dict[str, Any]:
+    ok_cnt = 0
+    rows: list[dict[str, Any]] = []
+    for f in facts:
+        scope = f.get("scope") or None
+        lhs = f"{f['subj']}.{f['attr']}[{scope}]" if scope else f"{f['subj']}.{f['attr']}"
+        p_ids = tok.encode(f"[MEM] {lhs} :=", add_special_tokens=False)
+        ids = torch.tensor([p_ids], dtype=torch.long)
+        pred = _generate_short(model, tok, ids, max_new=18, num_passes=num_passes, omega=omega)
+        ok = _match_fact(pred, f[ans_key])
+        ok_cnt += int(ok)
+        rows.append({"id": f["id"], "lhs": lhs, "expected": f[ans_key], "pred": pred, "ok": ok})
+    return {"n": len(facts), "ok": ok_cnt, "acc": round(ok_cnt / max(1, len(facts)), 4), "rows": rows}
 
 
 def _norm_ans(s: str) -> str:
@@ -259,21 +301,38 @@ def main() -> None:
     if math_before:
         print(f"[Axis 4 BEFORE] math_l5 (n={math_before['n']}): {math_before['pass1']*100:.1f}% ({math_before['ok']}/{math_before['n']})", flush=True)
 
-    # Axis 1 (BEFORE): Zero-context recall before usage (must be ~0%!)
+    # Axis 1A (BEFORE): Zero-context recall before usage (must be ~0%!)
     mem_before = _eval_fact_set(model, tok, facts, q_key="q", ans_key="ans", num_passes=1, omega=0.0)
     print(f"[Axis 1 BEFORE] 0-ctx direct recall: {mem_before['acc']*100:.1f}% ({mem_before['ok']}/{mem_before['n']})", flush=True)
 
-    # Live Usage Phase 1: Memorize all novel facts into active plastic weights
+    # Axis 1B (A/B): Native-Vocab Symbolic Scoped Atom Memorization (`[MEM] subj.attr[scope] := val`)
+    sym_examples = [_build_symbolic_atom_pair(tok, f, use_new=False) for f in facts]
     mem_examples = [_build_qa_chat(tok, f["q"], f["ans"]) for f in facts]
+    prose_tot_toks = sum(int(x[0].shape[1]) for x in mem_examples)
+    sym_tot_toks = sum(int(x[0].shape[1]) for x in sym_examples)
+    sym_tok_ratio = round(prose_tot_toks / max(1, sym_tot_toks), 2)
+
+    sym_upd_log = overlay.online_memorize_examples(sym_examples, steps=args.steps_mem, num_passes=1)
+    sym_after = _eval_symbolic_set(model, tok, facts, ans_key="ans", num_passes=1, omega=0.0)
+    sym_after_nl_para = _eval_fact_set(model, tok, facts, q_key="para", ans_key="ans", num_passes=1, omega=0.0)
+    print(
+        f"[Axis 1B SYMB ] toks={sym_tot_toks} vs prose={prose_tot_toks} ({sym_tok_ratio}x smaller!) "
+        f"| 0-ctx sym={sym_after['acc']*100:.1f}% ({sym_after['ok']}/{sym_after['n']}) "
+        f"| nl-para={sym_after_nl_para['acc']*100:.1f}% | kl={sym_upd_log['kl_after']} | norm={sym_upd_log['delta_norm']}",
+        flush=True,
+    )
+
+    # Reset plastic overlay cleanly for matched Axis 1A (Raw Prose QA) -> Axis 2/3/4 pipeline
+    overlay.reset_plastic_weights()
     mem_upd_log = overlay.online_memorize_examples(mem_examples, steps=args.steps_mem, num_passes=1)
-    print(f"[Axis 1 UPDATE] {json.dumps(mem_upd_log)}", flush=True)
+    print(f"[Axis 1A PROSE] {json.dumps(mem_upd_log)}", flush=True)
 
     # Axis 1 (AFTER): Zero-context direct + unseen paraphrase recall!
     mem_after_direct = _eval_fact_set(model, tok, facts, q_key="q", ans_key="ans", num_passes=1, omega=0.0)
     mem_after_para = _eval_fact_set(model, tok, facts, q_key="para", ans_key="ans", num_passes=1, omega=0.0)
     print(f"[Axis 1 AFTER ] 0-ctx direct={mem_after_direct['acc']*100:.1f}% ({mem_after_direct['ok']}/{mem_after_direct['n']}) | unseen-para={mem_after_para['acc']*100:.1f}% ({mem_after_para['ok']}/{mem_after_para['n']})", flush=True)
 
-    # Axis 2: Live Belief Overwrite (`old -> new`) on 5 facts + retention check on untouched 11 facts!
+    # Axis 2: Live Belief Overwrite (`old -> new`) on 5 facts (incl. `kestrel.port[staging]`) + retention check on untouched 11 facts (incl. `kestrel.port[prod]`)!
     rev_examples = [_build_qa_chat(tok, f["q"], f["new_ans"]) for f in upd_facts] + [_build_qa_chat(tok, f["q"], f["ans"]) for f in keep_facts]
     upd_log = overlay.online_memorize_examples(rev_examples, steps=args.steps_upd, num_passes=1)
     print(f"[Axis 2 UPDATE] {json.dumps(upd_log)}", flush=True)
@@ -281,7 +340,18 @@ def main() -> None:
     upd_keep_res = _eval_fact_set(model, tok, keep_facts, q_key="q", ans_key="ans", num_passes=1, omega=0.0)
     print(f"[Axis 2 AFTER ] 0-ctx overwrite-new={upd_new_res['acc']*100:.1f}% ({upd_new_res['ok']}/{upd_new_res['n']}) | retained-untouched={upd_keep_res['acc']*100:.1f}% ({upd_keep_res['ok']}/{upd_keep_res['n']})", flush=True)
 
-    # Axis 3: Cold INT8 Archive Compression -> Wipe -> Hydrate -> Re-verify 0-context recall!
+    # Axis 3A: Fast O(r^2) Nightly QR-SVD Sleep Compaction (energy_threshold=0.95)
+    svd_log = overlay.compact_all_svd(energy_threshold=0.95)
+    svd_new_res = _eval_fact_set(model, tok, upd_facts, q_key="q", ans_key="new_ans", num_passes=1, omega=0.0)
+    svd_keep_res = _eval_fact_set(model, tok, keep_facts, q_key="q", ans_key="ans", num_passes=1, omega=0.0)
+    print(
+        f"[Axis 3A SVD  ] rank {svd_log['mean_rank_before']}->{svd_log['mean_rank_after']} "
+        f"(energy={svd_log['mean_energy_retained']}, {svd_log['wall_ms']}ms) "
+        f"| post-SVD new={svd_new_res['acc']*100:.1f}%, keep={svd_keep_res['acc']*100:.1f}%",
+        flush=True,
+    )
+
+    # Axis 3B: Cold INT8 Archive Compression -> Wipe -> Hydrate -> Re-verify 0-context recall!
     with tempfile.TemporaryDirectory() as tmpd:
         arch_meta = overlay.save_int8_archive(tmpd)
         overlay.reset_plastic_weights()
@@ -316,7 +386,17 @@ def main() -> None:
             "after_direct_ok": f"{mem_after_direct['ok']}/{mem_after_direct['n']}",
             "after_unseen_para": mem_after_para["acc"],
             "after_unseen_para_ok": f"{mem_after_para['ok']}/{mem_after_para['n']}",
+            "prose_tot_toks": prose_tot_toks,
             "update_log": mem_upd_log,
+        },
+        "axis1b_symbolic_compression": {
+            "sym_tot_toks": sym_tot_toks,
+            "prose_tot_toks": prose_tot_toks,
+            "token_compression_ratio": sym_tok_ratio,
+            "after_symbolic_acc": sym_after["acc"],
+            "after_symbolic_ok": f"{sym_after['ok']}/{sym_after['n']}",
+            "after_nl_para_acc": sym_after_nl_para["acc"],
+            "update_log": sym_upd_log,
         },
         "axis2_overwrite": {
             "new_acc": upd_new_res["acc"],
@@ -324,6 +404,11 @@ def main() -> None:
             "retained_acc": upd_keep_res["acc"],
             "retained_ok": f"{upd_keep_res['ok']}/{upd_keep_res['n']}",
             "update_log": upd_log,
+        },
+        "axis3a_svd_compaction": {
+            "svd_log": svd_log,
+            "post_svd_new_acc": svd_new_res["acc"],
+            "post_svd_keep_acc": svd_keep_res["acc"],
         },
         "axis3_int8_archive": {
             "archive_meta": arch_meta,

@@ -106,6 +106,54 @@ class LivingPlasticLinear(nn.Module):
         w = (self.plastic_b @ self.plastic_a) * self.scale
         return float(w.norm().item())
 
+    @torch.no_grad()
+    def compact_svd(
+        self,
+        *,
+        keep_rank: int | None = None,
+        energy_threshold: float = 0.98,
+    ) -> dict[str, Any]:
+        """Exact `O(r^2)` QR-SVD sleep compaction of `ΔW = (B @ A) * scale`!
+
+        Avoids materializing dense `[out_f, in_f]` matrices: QR-decomposes `B` (`[out, r]`) and
+        `A^T` (`[in, r]`), SVDs the tiny `r x r` core, drops noisy tail singular values below
+        `energy_threshold` (or above `keep_rank`), and writes back balanced orthogonal factors.
+        """
+        a = self.plastic_a.detach().float()  # [r, in]
+        b = self.plastic_b.detach().float()  # [out, r]
+        r = int(self.rank)
+        qb, rb = torch.linalg.qr(b, mode="reduced")  # [out, r], [r, r]
+        qa, ra = torch.linalg.qr(a.T, mode="reduced")  # [in, r], [r, r]
+        core = rb @ ra.T  # [r, r]
+        u, s, vh = torch.linalg.svd(core, full_matrices=False)
+        tot_energy = float((s * s).sum().item())
+        if tot_energy <= 1e-16:
+            return {"rank_before": 0, "rank_after": 0, "energy_retained": 1.0, "rel_err": 0.0}
+
+        eff_before = int((s > s[0] * 1e-4).sum().item())
+        cum = torch.cumsum(s * s, dim=0) / tot_energy
+        k_energy = int((cum < float(energy_threshold)).sum().item()) + 1
+        k_energy = max(1, min(r, k_energy))
+        k_keep = min(k_energy, int(keep_rank)) if keep_rank is not None else k_energy
+        k_keep = max(1, min(r, k_keep))
+
+        s_trunc = torch.zeros_like(s)
+        s_trunc[:k_keep] = s[:k_keep]
+        sq = torch.sqrt(s_trunc)
+        b_new = (qb @ u) * sq.unsqueeze(0)
+        a_new = sq.unsqueeze(1) * (vh @ qa.T)
+
+        dropped_energy = float((s[k_keep:] * s[k_keep:]).sum().item()) if k_keep < r else 0.0
+        rel_err = math.sqrt(max(0.0, dropped_energy) / tot_energy)
+        self.plastic_b.copy_(b_new.to(self.plastic_b.dtype))
+        self.plastic_a.copy_(a_new.to(self.plastic_a.dtype))
+        return {
+            "rank_before": eff_before,
+            "rank_after": k_keep,
+            "energy_retained": round(1.0 - dropped_energy / tot_energy, 6),
+            "rel_err": round(rel_err, 6),
+        }
+
 
 def _resolve_qwen_layers(model: nn.Module) -> tuple[nn.Module, nn.Module]:
     """Return `(causallm, qwen_model)` from raw `Qwen3ForCausalLM`, `LoopedQwen3`, or `PingPongLoopedQwen3`."""
@@ -471,3 +519,57 @@ class LivingPlasticOverlay(nn.Module):
                 param.copy_((q * s).to(device=param.device, dtype=param.dtype))
         cfg_p = os.path.join(archive_dir, "living_plastic_config.json")
         return json.load(open(cfg_p, encoding="utf-8")) if os.path.exists(cfg_p) else {}
+
+    @torch.no_grad()
+    def compact_all_svd(
+        self,
+        *,
+        keep_rank: int | None = None,
+        energy_threshold: float = 0.98,
+    ) -> dict[str, Any]:
+        """Run fast `O(r^2)` QR-SVD sleep compaction across all active plastic modules."""
+        t0 = time.perf_counter()
+        kl_before = self.measure_anchor_kl()
+        norm_before = self.total_delta_norm()
+        r_before: list[int] = []
+        r_after: list[int] = []
+        energies: list[float] = []
+        errs: list[float] = []
+        for mod in self.plastic_modules.values():
+            st_m = mod.compact_svd(keep_rank=keep_rank, energy_threshold=energy_threshold)
+            r_before.append(int(st_m["rank_before"]))
+            r_after.append(int(st_m["rank_after"]))
+            energies.append(float(st_m["energy_retained"]))
+            errs.append(float(st_m["rel_err"]))
+        kl_after = self.measure_anchor_kl()
+        return {
+            "n_modules": len(self.plastic_modules),
+            "mean_rank_before": round(sum(r_before) / max(1, len(r_before)), 2),
+            "mean_rank_after": round(sum(r_after) / max(1, len(r_after)), 2),
+            "mean_energy_retained": round(sum(energies) / max(1, len(energies)), 6),
+            "mean_rel_err": round(sum(errs) / max(1, len(errs)), 6),
+            "norm_before": round(norm_before, 5),
+            "norm_after": round(self.total_delta_norm(), 5),
+            "kl_before": round(kl_before, 6),
+            "kl_after": round(kl_after, 6),
+            "wall_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+        }
+
+
+def format_symbolic_atom(
+    subject: str,
+    attr: str,
+    value: str,
+    *,
+    scope: str | None = None,
+    prev_value: str | None = None,
+) -> str:
+    """Compress a natural-language memory into a canonical native-vocab symbolic atom.
+
+    Uses scoped ASCII notation (`subject.attr[scope] := value`) so qualifiers like
+    `staging` vs `prod` are NEVER dropped while cutting training tokens by ~3-5x.
+    """
+    lhs = f"{subject}.{attr}[{scope}]" if scope else f"{subject}.{attr}"
+    if prev_value is not None:
+        return f"{lhs} := {value} (prev != {prev_value})"
+    return f"{lhs} := {value}"

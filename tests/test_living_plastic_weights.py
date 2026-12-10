@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from living_plastic_weights import LivingPlasticConfig, LivingPlasticOverlay
+from living_plastic_weights import LivingPlasticConfig, LivingPlasticOverlay, format_symbolic_atom
 from pingpong_looped_qwen3 import PingPongConfig, PingPongLoopedQwen3
 
 
@@ -120,3 +120,37 @@ def test_compile_pivots_and_int8_archive_roundtrip() -> None:
             logits_int8 = m(seq, num_passes=1)["logits"]
         max_diff = (logits_fp32 - logits_int8).abs().max().item()
         assert max_diff < 5e-2, f"INT8 archive round-trip logit error too large: {max_diff}"
+
+
+def test_qr_svd_compaction_and_symbolic_atoms() -> None:
+    """Verify exact O(r^2) QR-SVD sleep compaction AND scoped symbolic memory atom formatting."""
+    # 1. Scoped symbolic atom preserves qualifiers cleanly
+    a_stg = format_symbolic_atom("kestrel", "port", "9103", scope="staging", prev_value="8421")
+    a_prd = format_symbolic_atom("kestrel", "port", "4430", scope="prod")
+    assert a_stg == "kestrel.port[staging] := 9103 (prev != 8421)"
+    assert a_prd == "kestrel.port[prod] := 4430"
+
+    # 2. Exact full-rank QR-SVD reconstruction matches ΔW to < 1e-5; truncated rank drops tail noise!
+    m = _make_mini_pingpong(53)
+    overlay = LivingPlasticOverlay(m, LivingPlasticConfig(rank=8, alpha=16.0, layer_start=2, layer_end=5))
+    with torch.no_grad():
+        for mod in overlay.plastic_modules.values():
+            # Construct a matrix with 2 strong signal directions + 6 tiny noise directions
+            u = torch.randn(mod.out_features, 8)
+            v = torch.randn(8, mod.in_features)
+            s = torch.tensor([3.0, 2.0, 0.05, 0.04, 0.03, 0.02, 0.01, 0.005])
+            mod.plastic_b.copy_(u * s.sqrt().unsqueeze(0))
+            mod.plastic_a.copy_(s.sqrt().unsqueeze(1) * v)
+
+    # Full-rank SVD must be bit-exact (<1e-5)
+    snap_w = {k: (mod.plastic_b @ mod.plastic_a).clone() for k, mod in overlay.plastic_modules.items()}
+    st_full = overlay.compact_all_svd(keep_rank=8, energy_threshold=1.0)
+    assert st_full["mean_rel_err"] < 1e-5
+    for k, mod in overlay.plastic_modules.items():
+        err = (mod.plastic_b @ mod.plastic_a - snap_w[k]).norm() / snap_w[k].norm()
+        assert err.item() < 1e-5
+
+    # Energy-98% compaction must strip the 6 tiny noise directions down to rank ~2-3 while keeping >98% energy!
+    st_comp = overlay.compact_all_svd(energy_threshold=0.98)
+    assert st_comp["mean_rank_after"] <= 3.0, f"Expected rank <=3 after denoising, got {st_comp}"
+    assert st_comp["mean_energy_retained"] >= 0.98
