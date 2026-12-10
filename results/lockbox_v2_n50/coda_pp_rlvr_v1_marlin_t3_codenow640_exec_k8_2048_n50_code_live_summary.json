@@ -1,0 +1,28 @@
+{
+  "label": "coda_pp_rlvr_v1_marlin_t3_codenow640_exec_k8_2048_n50_code_live",
+  "mode": "compact_verify",
+  "base_model": "marlin:///home/rdcdt/models/Qwen3-4B-Instruct-2507",
+  "adapter": null,
+  "loop_adapter": "adapters/coda_pingpong_rlvr_v1/final",
+  "num_passes": 3,
+  "loop_cd_omega": "0.0",
+  "max_new": 2048,
+  "K": 4,
+  "code_K": 8,
+  "suites": {
+    "code_live": {
+      "suite": "code_live",
+      "mode": "anti_loop_exec_k",
+      "n": 50,
+      "K": 8,
+      "pass1_raw": 0.1,
+      "pass1_verified": 0.1,
+      "consensus_k": 0.24,
+      "oracle_k": 0.24,
+      "pub_precision": "12/25",
+      "w0_trunc_rate": 0.2,
+      "avg_calls": 5.14,
+      "elapsed_min": 228.36
+    }
+  }
+}

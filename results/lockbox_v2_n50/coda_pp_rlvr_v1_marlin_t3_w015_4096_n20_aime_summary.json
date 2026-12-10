@@ -1,0 +1,34 @@
+{
+  "label": "coda_pp_rlvr_v1_marlin_t3_w015_4096_n20_aime",
+  "lockbox_version": "v2_77777",
+  "base_model": "marlin:///home/rdcdt/models/Qwen3-4B-Instruct-2507",
+  "adapter": null,
+  "loop_adapter": "adapters/coda_pingpong_rlvr_v1/final",
+  "num_passes": 3,
+  "loop_cd_omega": "0.15",
+  "max_new": 4096,
+  "suites": {
+    "aime_24_25": {
+      "suite": "aime_24_25",
+      "n": 20,
+      "ok": 5,
+      "pass1": 0.25,
+      "avg_toks": 3560.9,
+      "trunc_rate": 0.7,
+      "omega": 0.15,
+      "elapsed_min": 93.51,
+      "by_subfamily": {
+        "aime_2024": {
+          "n": 10,
+          "ok": 2,
+          "pass1": 0.2
+        },
+        "aime_2025": {
+          "n": 10,
+          "ok": 3,
+          "pass1": 0.3
+        }
+      }
+    }
+  }
+}

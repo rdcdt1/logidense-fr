@@ -1,0 +1,49 @@
+{
+  "label": "base_marlin_t1_2048_n50_olyphys",
+  "lockbox_version": "v2_77777",
+  "base_model": "marlin:///home/rdcdt/models/Qwen3-4B-Instruct-2507",
+  "adapter": null,
+  "loop_adapter": "adapters/coda_pingpong_rlvr_v1/final",
+  "num_passes": 1,
+  "loop_cd_omega": "0.0",
+  "max_new": 2048,
+  "suites": {
+    "olympiad_physics": {
+      "suite": "olympiad_physics",
+      "n": 50,
+      "ok": 6,
+      "pass1": 0.12,
+      "avg_toks": 1982.3,
+      "trunc_rate": 0.86,
+      "omega": 0.0,
+      "elapsed_min": 40.95,
+      "by_subfamily": {
+        "Electromagnetism": {
+          "n": 12,
+          "ok": 1,
+          "pass1": 0.0833
+        },
+        "Mechanics": {
+          "n": 11,
+          "ok": 3,
+          "pass1": 0.2727
+        },
+        "Modern Physics": {
+          "n": 11,
+          "ok": 1,
+          "pass1": 0.0909
+        },
+        "Optics": {
+          "n": 5,
+          "ok": 0,
+          "pass1": 0.0
+        },
+        "Thermodynamics": {
+          "n": 11,
+          "ok": 1,
+          "pass1": 0.0909
+        }
+      }
+    }
+  }
+}
