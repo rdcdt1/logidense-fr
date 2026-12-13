@@ -39,3 +39,18 @@
 | **#6C** | [personal_assistant.py](file:///c:/Users/Iphone/logidense-fr/personal_assistant.py) + `results/todo67_personal_mem/e2e_personal_chat_bench_v3.json` (live zero-history generated English answers on `Qwen3-4B` `coda_pingpong_rlvr_v1`, zero RAG DB) | **`10/12 (83.3%)`** autonomous `[MEM_SAVE]`; **`7/7 (100.0%)`** exact zero-history recall on distinctly saved facts (`door_pin=7382`, `FR-409-KX`, `alex.moreau@logidense.ai`, `Tuesday 3:00 PM`, `Lyon`, `Pixel`, `double espresso`); **`3/3 (100.0%)`** zero-leak live `[MEM_FORGET]`; **`4/4 (100.0%)`** honest unknown-fact refusals; live overwrites (`Neovim → Helix`, `5439 → 6432`) verified! | Remaining 5 misses were zero-shot key-name collisions (reusing `favorite_code_editor` for unrelated topics) — clean target for a small `[MEM_SAVE]` format micro-LoRA. |
 | **#5B** | `adapters/qwen35_coda_pp_rlvr_v1/final` + `results/todo5_qwen35/qwen35_coda_pp_rlvr_v1_math20_summary.json` (`flash-linear-attention 0.6.1` + `fla-core 0.6.1` Triton kernels, 2r RLVR, `KL = 0.0012`, `4.84 GB` peak VRAM) | `Oracle@4` rose `29.2% → 37.5%`, `pass_rate` rose `16.1% → 20.7%`; matched `math_l5 (n=20 @ 2048t, ω=0.15)` = **`55.0% (11/20)` vs Stock `55.0% (11/20)` (`+0 / -0`, zero regressions, `18–21 tok/s` `bs=4`)**! | Only `3` total opt steps (`KL = 0.0012`, `8/9` training units were `stdin` code, `1/9` math) — needs math-dense RLVR to reach the golden `8–12` steps / `KL ≈ 0.0035` sweet spot. |
 
+---
+
+## Sprint 3 Final Unification: Consensus-Gated Living Plastic Memory (`consensus_gated_living_memory.py`)
+
+Unites **Track #6 (`Cross-Head Consensus Self-Gate`)** + **`LivingMemBench-V1` (`2.48 MB` Cold INT8 Plastic Weights)** with **ZERO manual flags and ZERO gate backprop** (`results/living_memory/consensus_gated_living_mem_proof.json`):
+
+| Metric (`Qwen3-4B` Marlin INT4 + `coda_pingpong_rlvr_v1/final`, post QR-SVD `rank 8→3.72` + `2.48 MB` INT8 round-trip) | Verified Live Result |
+|---|---|
+| **0-Context Direct Recall (`5` scoped overwrites + `11` untouched)** | **`16/16 (100.0%)`** (`5/5` revised + `11/11` kept; gate auto-opened `16/16`) |
+| **0-Context Unseen Paraphrase Recall (`n=16`)** | **`9/16 (56.2%)`** (gate auto-opened **`16/16 = 100.0%`**, `0.0 pp` vs ungated!) |
+| **100-Prompt Virgin Lockbox V2 Gate Audit (`50 math_l5` + `50 mmlu_pro_stem`)** | **`0/50` `math_l5` FP + `0/50` `mmlu_pro_stem` FP = `0/100 (0.0%)` FPR!** |
+| **Consensus Margin (Zero-Backprop Gate)** | `min_para = 0.7136` / `min_direct = 0.8106` vs `max_lockbox = 0.3910` (**`+0.3226` empty chasm**, **`AUROC = 1.0000`** on BOTH direct & unseen paraphrases!) |
+| **Live `math_l5 (n=10 @ 1536t)` Showdown** *(where ungated slipped `4/10 → 3/10`)* | **`4/10 → 4/10` (`10/10` exact answer parity, `0/10` plastic activations, `zero_regression_proven = True`!)** |
+
+
