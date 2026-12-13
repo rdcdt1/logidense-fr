@@ -1,0 +1,381 @@
+{
+  "benchmark": "InfiniteIOBench-V1",
+  "tiny_smoke": false,
+  "config": {
+    "base_model": "marlin:///home/rdcdt/models/Qwen3-4B-Instruct-2507",
+    "loop_adapter": "adapters/coda_pingpong_rlvr_v1/final",
+    "num_passes": 3,
+    "omega": 0.0,
+    "chunk_size": 512,
+    "kv_window_limit": 1024,
+    "rollover_keep_tail": 320
+  },
+  "test_a_infinite_input": {
+    "ingest": {
+      "total_input_tokens": 67442,
+      "n_chunks": 132,
+      "chunk_size": 512,
+      "symbolic_entries_retained": 10,
+      "symbolic_overwrites": 2,
+      "neural_episodic_writes": 10,
+      "peak_vram_mb": 2898.3,
+      "final_vram_mb": 2828.8,
+      "ingest_tok_per_s": 2579.6,
+      "wall_s": 26.14,
+      "vram_trace": [
+        {
+          "chunk": 1,
+          "tokens_ingested": 512,
+          "vram_mb": 2828.8,
+          "peak_vram_mb": 2889.8,
+          "elapsed_s": 8.95
+        },
+        {
+          "chunk": 16,
+          "tokens_ingested": 8192,
+          "vram_mb": 2828.8,
+          "peak_vram_mb": 2898.3,
+          "elapsed_s": 11.61
+        },
+        {
+          "chunk": 32,
+          "tokens_ingested": 16384,
+          "vram_mb": 2828.8,
+          "peak_vram_mb": 2898.3,
+          "elapsed_s": 13.56
+        },
+        {
+          "chunk": 48,
+          "tokens_ingested": 24576,
+          "vram_mb": 2828.8,
+          "peak_vram_mb": 2898.3,
+          "elapsed_s": 15.6
+        },
+        {
+          "chunk": 64,
+          "tokens_ingested": 32768,
+          "vram_mb": 2828.8,
+          "peak_vram_mb": 2898.3,
+          "elapsed_s": 17.55
+        },
+        {
+          "chunk": 80,
+          "tokens_ingested": 40960,
+          "vram_mb": 2828.8,
+          "peak_vram_mb": 2898.3,
+          "elapsed_s": 19.55
+        },
+        {
+          "chunk": 96,
+          "tokens_ingested": 49152,
+          "vram_mb": 2828.8,
+          "peak_vram_mb": 2898.3,
+          "elapsed_s": 21.5
+        },
+        {
+          "chunk": 112,
+          "tokens_ingested": 57344,
+          "vram_mb": 2828.8,
+          "peak_vram_mb": 2898.3,
+          "elapsed_s": 23.51
+        },
+        {
+          "chunk": 128,
+          "tokens_ingested": 65536,
+          "vram_mb": 2828.8,
+          "peak_vram_mb": 2898.3,
+          "elapsed_s": 25.46
+        },
+        {
+          "chunk": 132,
+          "tokens_ingested": 67442,
+          "vram_mb": 2828.8,
+          "peak_vram_mb": 2898.3,
+          "elapsed_s": 25.96
+        }
+      ]
+    },
+    "recall_all": 1.0,
+    "recall_all_ok": "10/10",
+    "recall_late_overwrite": 1.0,
+    "recall_late_overwrite_ok": "2/2",
+    "needles": [
+      {
+        "id": "n01",
+        "key": "kestrel.port[staging]",
+        "depth": 0.05,
+        "expected": "9103",
+        "is_overwrite": true,
+        "q": "What is the latest value of kestrel.port[staging]?",
+        "pred": "9103",
+        "ok": true
+      },
+      {
+        "id": "n02",
+        "key": "lunar.codename",
+        "depth": 0.15,
+        "expected": "ORBIT-VEX",
+        "is_overwrite": false,
+        "q": "What is lunar.codename?",
+        "pred": "lunar.codename := ORBIT-VEX",
+        "ok": true
+      },
+      {
+        "id": "n03",
+        "key": "cobalt.hq_city",
+        "depth": 0.25,
+        "expected": "Valparaiso",
+        "is_overwrite": false,
+        "q": "What is cobalt.hq_city?",
+        "pred": "Valparaiso",
+        "ok": true
+      },
+      {
+        "id": "n04",
+        "key": "zephyr.rate_limit",
+        "depth": 0.35,
+        "expected": "640_rpm",
+        "is_overwrite": true,
+        "q": "What is the latest value of zephyr.rate_limit?",
+        "pred": "640_rpm",
+        "ok": true
+      },
+      {
+        "id": "n05",
+        "key": "borealis.lead",
+        "depth": 0.45,
+        "expected": "Maren_Lindholm",
+        "is_overwrite": false,
+        "q": "Who is borealis.lead?",
+        "pred": "Maren_Lindholm",
+        "ok": true
+      },
+      {
+        "id": "n06",
+        "key": "kestrel.port[prod]",
+        "depth": 0.55,
+        "expected": "4430",
+        "is_overwrite": false,
+        "q": "What is kestrel.port[prod]?",
+        "pred": "4430",
+        "ok": true
+      },
+      {
+        "id": "n07",
+        "key": "halcyon.db_engine",
+        "depth": 0.65,
+        "expected": "DuckDB-Shard",
+        "is_overwrite": false,
+        "q": "What is halcyon.db_engine?",
+        "pred": "halcyon.db_engine is DuckDB-Shard.",
+        "ok": true
+      },
+      {
+        "id": "n08",
+        "key": "vesper.magic_hdr",
+        "depth": 0.75,
+        "expected": "0x7E4B",
+        "is_overwrite": false,
+        "q": "What is vesper.magic_hdr?",
+        "pred": "0x7E4B",
+        "ok": true
+      },
+      {
+        "id": "n09",
+        "key": "aether.calib_k",
+        "depth": 0.85,
+        "expected": "1.3847",
+        "is_overwrite": false,
+        "q": "What is aether.calib_k?",
+        "pred": "1.3847",
+        "ok": true
+      },
+      {
+        "id": "n10",
+        "key": "solstice.cipher",
+        "depth": 0.94,
+        "expected": "ChaCha20-X9",
+        "is_overwrite": false,
+        "q": "What is solstice.cipher?",
+        "pred": "solstice.cipher is ChaCha20-X9.",
+        "ok": true
+      }
+    ]
+  },
+  "test_b_infinite_output": {
+    "total_generated_tokens": 6144,
+    "target_tokens": 6144,
+    "kv_window_limit": 1024,
+    "n_rollovers": 14,
+    "n_loop_pivots": 1,
+    "overall_distinct_4gram": 0.5537,
+    "peak_vram_mb": 3370.4,
+    "final_vram_mb": 2828.8,
+    "overall_tok_per_s": 21.77,
+    "wall_s": 282.27,
+    "symbolic_entries_tracked": 55,
+    "step_headers_tracked": 64,
+    "rollover_log": [
+      {
+        "window_idx": 0,
+        "win_prefill_toks": 91,
+        "seg_gen_toks": 933,
+        "total_gen_toks": 933,
+        "seg_tok_per_s": 22.23,
+        "vram_mb": 2828.8,
+        "peak_vram_mb": 3163.4,
+        "distinct_4gram_seg": 0.8989
+      },
+      {
+        "window_idx": 1,
+        "win_prefill_toks": 629,
+        "seg_gen_toks": 395,
+        "total_gen_toks": 1328,
+        "seg_tok_per_s": 21.63,
+        "vram_mb": 2828.8,
+        "peak_vram_mb": 3327.2,
+        "distinct_4gram_seg": 0.8801
+      },
+      {
+        "window_idx": 2,
+        "win_prefill_toks": 629,
+        "seg_gen_toks": 395,
+        "total_gen_toks": 1723,
+        "seg_tok_per_s": 21.75,
+        "vram_mb": 2828.8,
+        "peak_vram_mb": 3327.2,
+        "distinct_4gram_seg": 0.898
+      },
+      {
+        "window_idx": 3,
+        "win_prefill_toks": 631,
+        "seg_gen_toks": 393,
+        "total_gen_toks": 2116,
+        "seg_tok_per_s": 21.65,
+        "vram_mb": 2828.8,
+        "peak_vram_mb": 3328.6,
+        "distinct_4gram_seg": 0.8538
+      },
+      {
+        "window_idx": 4,
+        "win_prefill_toks": 626,
+        "seg_gen_toks": 398,
+        "total_gen_toks": 2514,
+        "seg_tok_per_s": 21.81,
+        "vram_mb": 2828.8,
+        "peak_vram_mb": 3370.2,
+        "distinct_4gram_seg": 0.8684
+      },
+      {
+        "window_idx": 5,
+        "win_prefill_toks": 620,
+        "seg_gen_toks": 404,
+        "total_gen_toks": 2918,
+        "seg_tok_per_s": 21.73,
+        "vram_mb": 2828.8,
+        "peak_vram_mb": 3370.2,
+        "distinct_4gram_seg": 0.783
+      },
+      {
+        "window_idx": 6,
+        "win_prefill_toks": 633,
+        "seg_gen_toks": 391,
+        "total_gen_toks": 3309,
+        "seg_tok_per_s": 21.9,
+        "vram_mb": 2828.8,
+        "peak_vram_mb": 3370.2,
+        "distinct_4gram_seg": 0.7835
+      },
+      {
+        "window_idx": 7,
+        "win_prefill_toks": 637,
+        "seg_gen_toks": 192,
+        "total_gen_toks": 3501,
+        "seg_tok_per_s": 21.06,
+        "vram_mb": 2828.8,
+        "peak_vram_mb": 3370.2,
+        "distinct_4gram_seg": 0.7778
+      },
+      {
+        "window_idx": 8,
+        "win_prefill_toks": 629,
+        "seg_gen_toks": 395,
+        "total_gen_toks": 3896,
+        "seg_tok_per_s": 21.48,
+        "vram_mb": 2828.8,
+        "peak_vram_mb": 3370.2,
+        "distinct_4gram_seg": 0.8648
+      },
+      {
+        "window_idx": 9,
+        "win_prefill_toks": 615,
+        "seg_gen_toks": 409,
+        "total_gen_toks": 4305,
+        "seg_tok_per_s": 21.61,
+        "vram_mb": 2828.8,
+        "peak_vram_mb": 3370.2,
+        "distinct_4gram_seg": 0.7931
+      },
+      {
+        "window_idx": 10,
+        "win_prefill_toks": 625,
+        "seg_gen_toks": 399,
+        "total_gen_toks": 4704,
+        "seg_tok_per_s": 21.74,
+        "vram_mb": 2828.8,
+        "peak_vram_mb": 3370.4,
+        "distinct_4gram_seg": 0.7904
+      },
+      {
+        "window_idx": 11,
+        "win_prefill_toks": 625,
+        "seg_gen_toks": 399,
+        "total_gen_toks": 5103,
+        "seg_tok_per_s": 21.59,
+        "vram_mb": 2828.8,
+        "peak_vram_mb": 3370.4,
+        "distinct_4gram_seg": 0.7803
+      },
+      {
+        "window_idx": 12,
+        "win_prefill_toks": 631,
+        "seg_gen_toks": 393,
+        "total_gen_toks": 5496,
+        "seg_tok_per_s": 21.76,
+        "vram_mb": 2828.8,
+        "peak_vram_mb": 3370.4,
+        "distinct_4gram_seg": 0.7436
+      },
+      {
+        "window_idx": 13,
+        "win_prefill_toks": 630,
+        "seg_gen_toks": 394,
+        "total_gen_toks": 5890,
+        "seg_tok_per_s": 21.84,
+        "vram_mb": 2828.8,
+        "peak_vram_mb": 3370.4,
+        "distinct_4gram_seg": 0.6803
+      },
+      {
+        "window_idx": 14,
+        "win_prefill_toks": 630,
+        "seg_gen_toks": 254,
+        "total_gen_toks": 6144,
+        "seg_tok_per_s": 21.91,
+        "vram_mb": 2828.8,
+        "peak_vram_mb": 3370.4,
+        "distinct_4gram_seg": 0.7052
+      }
+    ]
+  },
+  "test_b_sample_head": "The system employs a dual-redundant gyroscope array with independent data streams to detect and isolate sensor drift. Fault detection triggers a 100ms auto-switch to the backup gyroscope with a 5ms latency in data validation.\n\nStep 2: Power Distribution Network\nSUBSYS_2_PORT := 8305\nA 3-phase redundant power bus with independent voltage monitoring ensures continuous power delivery. Each phase has ",
+  "test_b_sample_tail": "ers sensor redundancy activation.\n\nStep 54: Propulsion Control System\nSUBSYS_54_PORT := 6801\nRegulates thrust with 100ms cycles. A 1000ms failure triggers thruster shutdown and safe coast.\n\nStep 55: Environmental Control System\nSUBSYS_55_PORT := 6901\nMaintains cabin pressure with 100ms cycles. A 1000ms failure triggers pressure equalization and emergency seal.\n\nStep 56: Data Logging and Telemetry\n",
+  "test_c_cross_rollover_self_memory": {
+    "queried_key": "SUBSYS_2_PORT",
+    "expected": "1102",
+    "pred": "1102",
+    "ok": true,
+    "after_rollovers": 14
+  },
+  "elapsed_s": 469.91
+}
