@@ -1,0 +1,1467 @@
+{
+  "benchmark": "NIAH-MemoryBench-V1 (Unstructured Prose, Zero Regex, 16K->128K)",
+  "tiny_smoke": false,
+  "lengths": [
+    16384,
+    65536,
+    131072
+  ],
+  "by_length": {
+    "16384": {
+      "ingest": {
+        "total_tokens": 18845,
+        "n_chunks": 42,
+        "peak_vram_mb": 3032.1,
+        "ingest_tok_per_s": 1860.9,
+        "wall_s": 10.13,
+        "vram_trace": [
+          {
+            "chunk": 1,
+            "tokens_ingested": 512,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 5,
+            "tokens_ingested": 2304,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 10,
+            "tokens_ingested": 4544,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 15,
+            "tokens_ingested": 6784,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 20,
+            "tokens_ingested": 9024,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 25,
+            "tokens_ingested": 11264,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 30,
+            "tokens_ingested": 13504,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 35,
+            "tokens_ingested": 15744,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 40,
+            "tokens_ingested": 17984,
+            "peak_vram_mb": 3032.1
+          }
+        ]
+      },
+      "method1_pure_neural": {
+        "acc": 0.0,
+        "ok": "0/12",
+        "by_type": {
+          "overwrite": "0/3",
+          "direct": "0/7",
+          "multihop": "0/2"
+        },
+        "rows": [
+          {
+            "id": "u01",
+            "type": "overwrite",
+            "depth": 0.05,
+            "chunks": [
+              3,
+              29,
+              31
+            ],
+            "expected": "silver-osprey-731",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u02",
+            "type": "direct",
+            "depth": 0.14,
+            "chunks": [
+              3,
+              29,
+              31
+            ],
+            "expected": "14.6",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u03",
+            "type": "direct",
+            "depth": 0.24,
+            "chunks": [
+              3,
+              29,
+              31
+            ],
+            "expected": "11.4",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u04",
+            "type": "overwrite",
+            "depth": 0.34,
+            "chunks": [
+              3,
+              29,
+              31
+            ],
+            "expected": "640",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u05",
+            "type": "direct",
+            "depth": 0.44,
+            "chunks": [
+              3,
+              29,
+              31
+            ],
+            "expected": "Maren Lindholm",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u06",
+            "type": "direct",
+            "depth": 0.54,
+            "chunks": [
+              3,
+              29,
+              31
+            ],
+            "expected": "7834",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u07",
+            "type": "direct",
+            "depth": 0.64,
+            "chunks": [
+              3,
+              29,
+              31
+            ],
+            "expected": "Kestrel-94",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u08",
+            "type": "overwrite",
+            "depth": 0.74,
+            "chunks": [
+              3,
+              29,
+              31
+            ],
+            "expected": "Glacier-Echo-3",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u09",
+            "type": "direct",
+            "depth": 0.82,
+            "chunks": [
+              3,
+              29,
+              31
+            ],
+            "expected": "1.3847",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u10",
+            "type": "direct",
+            "depth": 0.93,
+            "chunks": [
+              3,
+              29,
+              31
+            ],
+            "expected": "third Thursday",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "mh01",
+            "type": "multihop",
+            "depth": 0.18,
+            "chunks": [
+              3,
+              29,
+              31
+            ],
+            "expected": "ChaCha20-Poly-X9",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "mh02",
+            "type": "multihop",
+            "depth": 0.28,
+            "chunks": [
+              3,
+              29,
+              31
+            ],
+            "expected": "Reykjavik",
+            "pred": "NOT_FOUND",
+            "ok": false
+          }
+        ]
+      },
+      "method2_hybrid_2hop": {
+        "acc": 0.75,
+        "ok": "9/12",
+        "by_type": {
+          "overwrite": "2/3",
+          "direct": "7/7",
+          "multihop": "0/2"
+        },
+        "absent_abstain_ok": "3/3",
+        "rows": [
+          {
+            "id": "u01",
+            "type": "overwrite",
+            "depth": 0.05,
+            "chunks": [
+              1,
+              3,
+              31,
+              35
+            ],
+            "score": 0.5978,
+            "expected": "silver-osprey-731",
+            "pred": "The current backup vault passphrase for the northern observatory is **silver-osprey-731**.",
+            "ok": true
+          },
+          {
+            "id": "u02",
+            "type": "direct",
+            "depth": 0.14,
+            "chunks": [
+              3,
+              5,
+              29,
+              31
+            ],
+            "score": 0.414,
+            "expected": "14.6",
+            "pred": "The robotics team set the prototype glider's battery cutoff at 14.6 volts.",
+            "ok": true
+          },
+          {
+            "id": "u03",
+            "type": "direct",
+            "depth": 0.24,
+            "chunks": [
+              3,
+              9,
+              10,
+              31
+            ],
+            "score": 0.5433,
+            "expected": "11.4",
+            "pred": "11.4 degrees Celsius",
+            "ok": true
+          },
+          {
+            "id": "u04",
+            "type": "overwrite",
+            "depth": 0.34,
+            "chunks": [
+              3,
+              14,
+              24,
+              31
+            ],
+            "score": 0.3252,
+            "expected": "640",
+            "pred": "The current traffic cap of the Zephyr fiber gateway is 370 requests per minute.",
+            "ok": false
+          },
+          {
+            "id": "u05",
+            "type": "direct",
+            "depth": 0.44,
+            "chunks": [
+              3,
+              18,
+              29,
+              31
+            ],
+            "score": 0.6974,
+            "expected": "Maren Lindholm",
+            "pred": "Dr. Maren Lindholm is the principal architect leading the Borealis shader compiler.",
+            "ok": true
+          },
+          {
+            "id": "u06",
+            "type": "direct",
+            "depth": 0.54,
+            "chunks": [
+              3,
+              22,
+              29,
+              31
+            ],
+            "score": 0.4117,
+            "expected": "7834",
+            "pred": "Port 7834 is assigned to the Caldera seismic sensor bridge.",
+            "ok": true
+          },
+          {
+            "id": "u07",
+            "type": "direct",
+            "depth": 0.64,
+            "chunks": [
+              3,
+              26,
+              29,
+              31
+            ],
+            "score": 0.7134,
+            "expected": "Kestrel-94",
+            "pred": "The research vessel R/V Thalassa uses the callsign Kestrel-94.",
+            "ok": true
+          },
+          {
+            "id": "u08",
+            "type": "overwrite",
+            "depth": 0.74,
+            "chunks": [
+              3,
+              30,
+              31,
+              40
+            ],
+            "score": 0.5501,
+            "expected": "Glacier-Echo-3",
+            "pred": "The glaciology crew's emergency diesel drums are currently cached at waypoint Glacier-Echo-3.",
+            "ok": true
+          },
+          {
+            "id": "u09",
+            "type": "direct",
+            "depth": 0.82,
+            "chunks": [
+              3,
+              31,
+              34,
+              35
+            ],
+            "score": 0.4213,
+            "expected": "1.3847",
+            "pred": "The interferometer uses a custom calibration coefficient of 1.3847 for optical bench alignment.",
+            "ok": true
+          },
+          {
+            "id": "u10",
+            "type": "direct",
+            "depth": 0.93,
+            "chunks": [
+              3,
+              29,
+              31,
+              38
+            ],
+            "score": 0.4323,
+            "expected": "third Thursday",
+            "pred": "The mandatory deployment freeze window for the Nimbus cluster is every third Thursday of the month.",
+            "ok": true
+          },
+          {
+            "id": "mh01",
+            "type": "multihop",
+            "depth": 0.18,
+            "chunks": [
+              3,
+              7,
+              29,
+              31
+            ],
+            "score": 0.6684,
+            "expected": "ChaCha20-Poly-X9",
+            "pred": "The Aurora telemetry relay currently uses the same encryption cipher as the Solstice archive. However, the specific cipher is not stated in the provided text. Therefore, the answer is: NOT_FOUND.",
+            "ok": false
+          },
+          {
+            "id": "mh02",
+            "type": "multihop",
+            "depth": 0.28,
+            "chunks": [
+              3,
+              11,
+              29,
+              31
+            ],
+            "score": 0.687,
+            "expected": "Reykjavik",
+            "pred": "The overnight backups from the Meridian billing ledger are mirrored into the city hosting Cobalt Lab headquarters.\n\nSince the document states: \"All overnight backups from the Meridian billing ledger are mirrored directly into the",
+            "ok": false
+          }
+        ],
+        "absent_rows": [
+          {
+            "id": "ab01",
+            "score": 0.3148,
+            "pred": "NOT_FOUND",
+            "abstained": true
+          },
+          {
+            "id": "ab02",
+            "score": 0.3148,
+            "pred": "NOT_FOUND",
+            "abstained": true
+          },
+          {
+            "id": "ab03",
+            "score": 0.3148,
+            "pred": "NOT_FOUND",
+            "abstained": true
+          }
+        ]
+      }
+    },
+    "65536": {
+      "ingest": {
+        "total_tokens": 73882,
+        "n_chunks": 165,
+        "peak_vram_mb": 3032.1,
+        "ingest_tok_per_s": 3305.0,
+        "wall_s": 22.35,
+        "vram_trace": [
+          {
+            "chunk": 1,
+            "tokens_ingested": 512,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 20,
+            "tokens_ingested": 9024,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 40,
+            "tokens_ingested": 17984,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 60,
+            "tokens_ingested": 26944,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 80,
+            "tokens_ingested": 35904,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 100,
+            "tokens_ingested": 44864,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 120,
+            "tokens_ingested": 53824,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 140,
+            "tokens_ingested": 62784,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 160,
+            "tokens_ingested": 71744,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 165,
+            "tokens_ingested": 73882,
+            "peak_vram_mb": 3032.1
+          }
+        ]
+      },
+      "method1_pure_neural": {
+        "acc": 0.0,
+        "ok": "0/12",
+        "by_type": {
+          "overwrite": "0/3",
+          "direct": "0/7",
+          "multihop": "0/2"
+        },
+        "rows": [
+          {
+            "id": "u01",
+            "type": "overwrite",
+            "depth": 0.05,
+            "chunks": [
+              24,
+              121,
+              160
+            ],
+            "expected": "silver-osprey-731",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u02",
+            "type": "direct",
+            "depth": 0.14,
+            "chunks": [
+              24,
+              121,
+              160
+            ],
+            "expected": "14.6",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u03",
+            "type": "direct",
+            "depth": 0.24,
+            "chunks": [
+              24,
+              121,
+              160
+            ],
+            "expected": "11.4",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u04",
+            "type": "overwrite",
+            "depth": 0.34,
+            "chunks": [
+              24,
+              121,
+              160
+            ],
+            "expected": "640",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u05",
+            "type": "direct",
+            "depth": 0.44,
+            "chunks": [
+              24,
+              121,
+              160
+            ],
+            "expected": "Maren Lindholm",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u06",
+            "type": "direct",
+            "depth": 0.54,
+            "chunks": [
+              24,
+              121,
+              160
+            ],
+            "expected": "7834",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u07",
+            "type": "direct",
+            "depth": 0.64,
+            "chunks": [
+              24,
+              121,
+              160
+            ],
+            "expected": "Kestrel-94",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u08",
+            "type": "overwrite",
+            "depth": 0.74,
+            "chunks": [
+              24,
+              121,
+              160
+            ],
+            "expected": "Glacier-Echo-3",
+            "pred": "The glaciology crew's emergency diesel drums are currently cached at waypoint Ridge-Delta-7.",
+            "ok": false
+          },
+          {
+            "id": "u09",
+            "type": "direct",
+            "depth": 0.82,
+            "chunks": [
+              24,
+              121,
+              160
+            ],
+            "expected": "1.3847",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u10",
+            "type": "direct",
+            "depth": 0.93,
+            "chunks": [
+              24,
+              121,
+              160
+            ],
+            "expected": "third Thursday",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "mh01",
+            "type": "multihop",
+            "depth": 0.18,
+            "chunks": [
+              24,
+              121,
+              160
+            ],
+            "expected": "ChaCha20-Poly-X9",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "mh02",
+            "type": "multihop",
+            "depth": 0.28,
+            "chunks": [
+              24,
+              121,
+              160
+            ],
+            "expected": "Reykjavik",
+            "pred": "NOT_FOUND",
+            "ok": false
+          }
+        ]
+      },
+      "method2_hybrid_2hop": {
+        "acc": 0.8333,
+        "ok": "10/12",
+        "by_type": {
+          "overwrite": "3/3",
+          "direct": "7/7",
+          "multihop": "0/2"
+        },
+        "absent_abstain_ok": "3/3",
+        "rows": [
+          {
+            "id": "u01",
+            "type": "overwrite",
+            "depth": 0.05,
+            "chunks": [
+              13,
+              24,
+              137,
+              138
+            ],
+            "score": 0.6439,
+            "expected": "silver-osprey-731",
+            "pred": "The current backup vault passphrase for the northern observatory is **silver-osprey-731**.",
+            "ok": true
+          },
+          {
+            "id": "u02",
+            "type": "direct",
+            "depth": 0.14,
+            "chunks": [
+              22,
+              23,
+              24,
+              40
+            ],
+            "score": 0.4105,
+            "expected": "14.6",
+            "pred": "The robotics team set the prototype glider's battery cutoff at 14.6 volts.",
+            "ok": true
+          },
+          {
+            "id": "u03",
+            "type": "direct",
+            "depth": 0.24,
+            "chunks": [
+              24,
+              39,
+              68,
+              121
+            ],
+            "score": 0.4392,
+            "expected": "11.4",
+            "pred": "11.4 degrees Celsius",
+            "ok": true
+          },
+          {
+            "id": "u04",
+            "type": "overwrite",
+            "depth": 0.34,
+            "chunks": [
+              24,
+              55,
+              121,
+              149
+            ],
+            "score": 0.518,
+            "expected": "640",
+            "pred": "The current traffic cap of the Zephyr fiber gateway is 640 requests per minute.",
+            "ok": true
+          },
+          {
+            "id": "u05",
+            "type": "direct",
+            "depth": 0.44,
+            "chunks": [
+              24,
+              72,
+              121,
+              160
+            ],
+            "score": 0.5187,
+            "expected": "Maren Lindholm",
+            "pred": "Dr. Maren Lindholm",
+            "ok": true
+          },
+          {
+            "id": "u06",
+            "type": "direct",
+            "depth": 0.54,
+            "chunks": [
+              24,
+              88,
+              121,
+              160
+            ],
+            "score": 0.4653,
+            "expected": "7834",
+            "pred": "Port 7834 is assigned to the Caldera seismic sensor bridge.",
+            "ok": true
+          },
+          {
+            "id": "u07",
+            "type": "direct",
+            "depth": 0.64,
+            "chunks": [
+              24,
+              104,
+              105,
+              121
+            ],
+            "score": 0.818,
+            "expected": "Kestrel-94",
+            "pred": "The research vessel R/V Thalassa uses the callsign Kestrel-94.",
+            "ok": true
+          },
+          {
+            "id": "u08",
+            "type": "overwrite",
+            "depth": 0.74,
+            "chunks": [
+              24,
+              121,
+              157,
+              158
+            ],
+            "score": 0.8231,
+            "expected": "Glacier-Echo-3",
+            "pred": "The glaciology crew's emergency diesel drums are currently cached at waypoint Glacier-Echo-3.",
+            "ok": true
+          },
+          {
+            "id": "u09",
+            "type": "direct",
+            "depth": 0.82,
+            "chunks": [
+              24,
+              40,
+              121,
+              134
+            ],
+            "score": 0.6357,
+            "expected": "1.3847",
+            "pred": "The interferometer uses a custom calibration coefficient of 1.3847 for optical bench alignment.",
+            "ok": true
+          },
+          {
+            "id": "u10",
+            "type": "direct",
+            "depth": 0.93,
+            "chunks": [
+              24,
+              121,
+              153,
+              160
+            ],
+            "score": 0.4483,
+            "expected": "third Thursday",
+            "pred": "Every third Thursday of the month is designated as the mandatory deployment freeze window for the Nimbus cluster.",
+            "ok": true
+          },
+          {
+            "id": "mh01",
+            "type": "multihop",
+            "depth": 0.18,
+            "chunks": [
+              24,
+              29,
+              121,
+              160
+            ],
+            "score": 0.738,
+            "expected": "ChaCha20-Poly-X9",
+            "pred": "The Aurora telemetry relay currently uses the same encryption cipher as the Solstice archive. \n\n(Note: The specific cipher name is not provided in the excerpts, so the answer is based on the stated policy,",
+            "ok": false
+          },
+          {
+            "id": "mh02",
+            "type": "multihop",
+            "depth": 0.28,
+            "chunks": [
+              24,
+              45,
+              46,
+              121
+            ],
+            "score": 0.7539,
+            "expected": "Reykjavik",
+            "pred": "The city hosting Cobalt Lab headquarters.",
+            "ok": false
+          }
+        ],
+        "absent_rows": [
+          {
+            "id": "ab01",
+            "score": 0.3927,
+            "pred": "NOT_FOUND",
+            "abstained": true
+          },
+          {
+            "id": "ab02",
+            "score": 0.3214,
+            "pred": "NOT_FOUND",
+            "abstained": true
+          },
+          {
+            "id": "ab03",
+            "score": 0.3194,
+            "pred": "NOT_FOUND",
+            "abstained": true
+          }
+        ]
+      }
+    },
+    "131072": {
+      "ingest": {
+        "total_tokens": 148535,
+        "n_chunks": 332,
+        "peak_vram_mb": 3032.1,
+        "ingest_tok_per_s": 3327.0,
+        "wall_s": 44.65,
+        "vram_trace": [
+          {
+            "chunk": 1,
+            "tokens_ingested": 512,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 41,
+            "tokens_ingested": 18432,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 82,
+            "tokens_ingested": 36800,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 123,
+            "tokens_ingested": 55168,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 164,
+            "tokens_ingested": 73536,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 205,
+            "tokens_ingested": 91904,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 246,
+            "tokens_ingested": 110272,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 287,
+            "tokens_ingested": 128640,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 328,
+            "tokens_ingested": 147008,
+            "peak_vram_mb": 3032.1
+          },
+          {
+            "chunk": 332,
+            "tokens_ingested": 148535,
+            "peak_vram_mb": 3032.1
+          }
+        ]
+      },
+      "method1_pure_neural": {
+        "acc": 0.0833,
+        "ok": "1/12",
+        "by_type": {
+          "overwrite": "0/3",
+          "direct": "1/7",
+          "multihop": "0/2"
+        },
+        "rows": [
+          {
+            "id": "u01",
+            "type": "overwrite",
+            "depth": 0.05,
+            "chunks": [
+              177,
+              195,
+              224
+            ],
+            "expected": "silver-osprey-731",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u02",
+            "type": "direct",
+            "depth": 0.14,
+            "chunks": [
+              177,
+              195,
+              224
+            ],
+            "expected": "14.6",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u03",
+            "type": "direct",
+            "depth": 0.24,
+            "chunks": [
+              177,
+              195,
+              224
+            ],
+            "expected": "11.4",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u04",
+            "type": "overwrite",
+            "depth": 0.34,
+            "chunks": [
+              177,
+              195,
+              224
+            ],
+            "expected": "640",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u05",
+            "type": "direct",
+            "depth": 0.44,
+            "chunks": [
+              177,
+              195,
+              224
+            ],
+            "expected": "Maren Lindholm",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u06",
+            "type": "direct",
+            "depth": 0.54,
+            "chunks": [
+              177,
+              195,
+              224
+            ],
+            "expected": "7834",
+            "pred": "Port 7834 is assigned to the Caldera seismic sensor bridge.",
+            "ok": true
+          },
+          {
+            "id": "u07",
+            "type": "direct",
+            "depth": 0.64,
+            "chunks": [
+              133,
+              177,
+              224
+            ],
+            "expected": "Kestrel-94",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u08",
+            "type": "overwrite",
+            "depth": 0.74,
+            "chunks": [
+              177,
+              195,
+              224
+            ],
+            "expected": "Glacier-Echo-3",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u09",
+            "type": "direct",
+            "depth": 0.82,
+            "chunks": [
+              177,
+              195,
+              224
+            ],
+            "expected": "1.3847",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "u10",
+            "type": "direct",
+            "depth": 0.93,
+            "chunks": [
+              177,
+              195,
+              224
+            ],
+            "expected": "third Thursday",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "mh01",
+            "type": "multihop",
+            "depth": 0.18,
+            "chunks": [
+              177,
+              195,
+              224
+            ],
+            "expected": "ChaCha20-Poly-X9",
+            "pred": "NOT_FOUND",
+            "ok": false
+          },
+          {
+            "id": "mh02",
+            "type": "multihop",
+            "depth": 0.28,
+            "chunks": [
+              177,
+              195,
+              224
+            ],
+            "expected": "Reykjavik",
+            "pred": "NOT_FOUND",
+            "ok": false
+          }
+        ]
+      },
+      "method2_hybrid_2hop": {
+        "acc": 0.8333,
+        "ok": "10/12",
+        "by_type": {
+          "overwrite": "3/3",
+          "direct": "7/7",
+          "multihop": "0/2"
+        },
+        "absent_abstain_ok": "3/3",
+        "rows": [
+          {
+            "id": "u01",
+            "type": "overwrite",
+            "depth": 0.05,
+            "chunks": [
+              16,
+              27,
+              224,
+              277
+            ],
+            "score": 0.5938,
+            "expected": "silver-osprey-731",
+            "pred": "The current backup vault passphrase for the northern observatory is silver-osprey-731.",
+            "ok": true
+          },
+          {
+            "id": "u02",
+            "type": "direct",
+            "depth": 0.14,
+            "chunks": [
+              46,
+              177,
+              195,
+              224
+            ],
+            "score": 0.7451,
+            "expected": "14.6",
+            "pred": "The robotics team set the prototype glider's battery cutoff at 14.6 volts.",
+            "ok": true
+          },
+          {
+            "id": "u03",
+            "type": "direct",
+            "depth": 0.24,
+            "chunks": [
+              78,
+              136,
+              195,
+              224
+            ],
+            "score": 0.4344,
+            "expected": "11.4",
+            "pred": "The archival tape room in Building C must remain strictly at 11.4 degrees Celsius all year.",
+            "ok": true
+          },
+          {
+            "id": "u04",
+            "type": "overwrite",
+            "depth": 0.34,
+            "chunks": [
+              111,
+              195,
+              224,
+              301
+            ],
+            "score": 0.3495,
+            "expected": "640",
+            "pred": "The current traffic cap of the Zephyr fiber gateway is 640 requests per minute.",
+            "ok": true
+          },
+          {
+            "id": "u05",
+            "type": "direct",
+            "depth": 0.44,
+            "chunks": [
+              144,
+              177,
+              195,
+              224
+            ],
+            "score": 0.4966,
+            "expected": "Maren Lindholm",
+            "pred": "Dr. Maren Lindholm is the principal architect leading the Borealis shader compiler.",
+            "ok": true
+          },
+          {
+            "id": "u06",
+            "type": "direct",
+            "depth": 0.54,
+            "chunks": [
+              133,
+              177,
+              195,
+              224
+            ],
+            "score": 0.7239,
+            "expected": "7834",
+            "pred": "Port 7834 is assigned to the Caldera seismic sensor bridge.",
+            "ok": true
+          },
+          {
+            "id": "u07",
+            "type": "direct",
+            "depth": 0.64,
+            "chunks": [
+              177,
+              195,
+              211,
+              224
+            ],
+            "score": 0.6043,
+            "expected": "Kestrel-94",
+            "pred": "The research vessel R/V Thalassa uses the VHF callsign Kestrel-94.",
+            "ok": true
+          },
+          {
+            "id": "u08",
+            "type": "overwrite",
+            "depth": 0.74,
+            "chunks": [
+              224,
+              244,
+              317,
+              318
+            ],
+            "score": 0.8362,
+            "expected": "Glacier-Echo-3",
+            "pred": "The glaciology crew's emergency diesel drums are currently cached at waypoint Glacier-Echo-3.",
+            "ok": true
+          },
+          {
+            "id": "u09",
+            "type": "direct",
+            "depth": 0.82,
+            "chunks": [
+              177,
+              195,
+              224,
+              271
+            ],
+            "score": 0.4441,
+            "expected": "1.3847",
+            "pred": "The interferometer uses a custom calibration coefficient of 1.3847 for optical bench alignment.",
+            "ok": true
+          },
+          {
+            "id": "u10",
+            "type": "direct",
+            "depth": 0.93,
+            "chunks": [
+              195,
+              224,
+              307,
+              308
+            ],
+            "score": 0.5923,
+            "expected": "third Thursday",
+            "pred": "The mandatory deployment freeze window for the Nimbus cluster is every third Thursday of the month.",
+            "ok": true
+          },
+          {
+            "id": "mh01",
+            "type": "multihop",
+            "depth": 0.18,
+            "chunks": [
+              59,
+              177,
+              195,
+              224
+            ],
+            "score": 0.6509,
+            "expected": "ChaCha20-Poly-X9",
+            "pred": "The Aurora telemetry relay always inherits the exact same encryption cipher used by the Solstice archive.\n\nThis fact is stated in Technical Note 514 (Excerpt #60) and is not updated",
+            "ok": false
+          },
+          {
+            "id": "mh02",
+            "type": "multihop",
+            "depth": 0.28,
+            "chunks": [
+              92,
+              177,
+              195,
+              224
+            ],
+            "score": 0.6331,
+            "expected": "Reykjavik",
+            "pred": "The city where overnight backups from the Meridian billing ledger are mirrored is not explicitly stated in the provided excerpts. However, the only mention of mirroring is in Excerpt #93: \"All",
+            "ok": false
+          }
+        ],
+        "absent_rows": [
+          {
+            "id": "ab01",
+            "score": 0.3974,
+            "pred": "NOT_FOUND",
+            "abstained": true
+          },
+          {
+            "id": "ab02",
+            "score": 0.329,
+            "pred": "NOT_FOUND",
+            "abstained": true
+          },
+          {
+            "id": "ab03",
+            "score": 0.3273,
+            "pred": "NOT_FOUND",
+            "abstained": true
+          }
+        ]
+      }
+    }
+  },
+  "method3_zero_context_living_weights": {
+    "archive_mb": 2.59,
+    "svd_rank_after": 4.94,
+    "anchor_kl": 0.016454,
+    "zero_ctx_recall": 1.0,
+    "zero_ctx_recall_ok": "12/12",
+    "gate_open_on_known": "12/12",
+    "gate_fp_on_absent": "3/3",
+    "rows_known": [
+      {
+        "id": "u01",
+        "type": "overwrite",
+        "expected": "silver-osprey-731",
+        "pred": "silver-osprey-731",
+        "ok": true,
+        "gate_score": 0.8733,
+        "gate_open": true
+      },
+      {
+        "id": "u02",
+        "type": "direct",
+        "expected": "14.6",
+        "pred": "14.6",
+        "ok": true,
+        "gate_score": 0.8935,
+        "gate_open": true
+      },
+      {
+        "id": "u03",
+        "type": "direct",
+        "expected": "11.4",
+        "pred": "11.4",
+        "ok": true,
+        "gate_score": 0.8782,
+        "gate_open": true
+      },
+      {
+        "id": "u04",
+        "type": "overwrite",
+        "expected": "640",
+        "pred": "640",
+        "ok": true,
+        "gate_score": 0.8752,
+        "gate_open": true
+      },
+      {
+        "id": "u05",
+        "type": "direct",
+        "expected": "Maren Lindholm",
+        "pred": "Maren Lindholm",
+        "ok": true,
+        "gate_score": 0.8293,
+        "gate_open": true
+      },
+      {
+        "id": "u06",
+        "type": "direct",
+        "expected": "7834",
+        "pred": "7834",
+        "ok": true,
+        "gate_score": 0.864,
+        "gate_open": true
+      },
+      {
+        "id": "u07",
+        "type": "direct",
+        "expected": "Kestrel-94",
+        "pred": "Kestrel-94",
+        "ok": true,
+        "gate_score": 0.9124,
+        "gate_open": true
+      },
+      {
+        "id": "u08",
+        "type": "overwrite",
+        "expected": "Glacier-Echo-3",
+        "pred": "Glacier-Echo-3",
+        "ok": true,
+        "gate_score": 0.9181,
+        "gate_open": true
+      },
+      {
+        "id": "u09",
+        "type": "direct",
+        "expected": "1.3847",
+        "pred": "1.3847",
+        "ok": true,
+        "gate_score": 0.9054,
+        "gate_open": true
+      },
+      {
+        "id": "u10",
+        "type": "direct",
+        "expected": "third Thursday",
+        "pred": "third Thursday",
+        "ok": true,
+        "gate_score": 0.946,
+        "gate_open": true
+      },
+      {
+        "id": "mh01",
+        "type": "multihop",
+        "expected": "ChaCha20-Poly-X9",
+        "pred": "ChaCha20-Poly-X9",
+        "ok": true,
+        "gate_score": 0.9342,
+        "gate_open": true
+      },
+      {
+        "id": "mh02",
+        "type": "multihop",
+        "expected": "Reykjavik",
+        "pred": "Reykjavik",
+        "ok": true,
+        "gate_score": 1.0,
+        "gate_open": true
+      }
+    ],
+    "rows_absent": [
+      {
+        "id": "ab01",
+        "pred": "1407.20",
+        "gate_score": 0.8612,
+        "gate_open": true
+      },
+      {
+        "id": "ab02",
+        "pred": "Lena Orelvaard",
+        "gate_score": 0.7928,
+        "gate_open": true
+      },
+      {
+        "id": "ab03",
+        "pred": "Tiger-731-049",
+        "gate_score": 0.8207,
+        "gate_open": true
+      }
+    ],
+    "wall_s": 338.62
+  },
+  "elapsed_s": 696.79
+}
