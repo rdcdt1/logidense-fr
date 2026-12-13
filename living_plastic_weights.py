@@ -460,15 +460,20 @@ class LivingPlasticOverlay(nn.Module):
         ce0 = ce1 = 0.0
         for s in range(max(1, int(steps))):
             opt.zero_grad(set_to_none=True)
-            logits = self._forward_logits(ids, num_passes=1)[0, pos_idx, :].float()
+            base_out = self.qwen_model(input_ids=ids, use_cache=False)
+            h_piv = base_out.last_hidden_state[0, pos_idx, :]
+            logits = self.causallm.lm_head(h_piv).float()
             ce = F.cross_entropy(logits, tgt_ids)
-            kl_v = self._anchor_kl_loss() if (use_beta > 0.0 and self._anchor_probes) else torch.zeros((), device=dev)
-            (ce + use_beta * kl_v).backward()
+            ce.backward()
+            ce_val = float(ce.detach().item())
+            del base_out, h_piv, logits, ce
+            if use_beta > 0.0 and self._anchor_probes:
+                self._anchor_kl_backward(use_beta)
             torch.nn.utils.clip_grad_norm_(params, max_norm=self.cfg.max_grad_norm)
             opt.step()
             if s == 0:
-                ce0 = float(ce.detach().item())
-            ce1 = float(ce.detach().item())
+                ce0 = ce_val
+            ce1 = ce_val
 
         kl_after = self.measure_anchor_kl()
         rolled_back = False

@@ -1,0 +1,1897 @@
+{
+  "benchmark": "3Month-90Day-Memory-Consolidation-V1",
+  "tiny_smoke": false,
+  "config": {
+    "base_model": "marlin:///home/rdcdt/models/Qwen3-4B-Instruct-2507",
+    "loop_adapter": "adapters/coda_pingpong_rlvr_v1/final",
+    "n_days": 90,
+    "target_tokens": 360000,
+    "chunk_size": 512,
+    "num_passes": 3,
+    "seed": 2026
+  },
+  "corpus_stats": {
+    "n_days": 90,
+    "n_weeks": 12,
+    "working_start_day": 84,
+    "total_tokens": 367029,
+    "tokens_per_day_mean": 4078.1,
+    "unique_content_tokens": 6445,
+    "unique_alpha_vocab": 2046,
+    "raw_text_mb": 1.773
+  },
+  "arm_a1_flat_rag": {
+    "arm": "arm_a1_flat_rag",
+    "overall_pos_acc": 0.4444,
+    "overall_pos_ok": "8/18",
+    "by_category": {
+      "evolution": "4/6",
+      "synthesis": "0/4",
+      "distractor": "2/4",
+      "core": "2/4"
+    },
+    "by_category_acc": {
+      "evolution": 0.6667,
+      "synthesis": 0.0,
+      "distractor": 0.5,
+      "core": 0.5
+    },
+    "evolution_stale_errors": 1,
+    "absent_abstain_acc": 1.0,
+    "absent_abstain_ok": "4/4",
+    "combined_acc": 0.5455,
+    "combined_ok": "12/22",
+    "mean_query_ms": 59.64,
+    "mean_prompt_tokens": 1679.4,
+    "ram_footprint_mb": 10.17,
+    "disk_footprint_mb": 1.773,
+    "compression_ratio": 1.0,
+    "rows": [
+      {
+        "id": "evo01",
+        "category": "evolution",
+        "subtype": "latest",
+        "chunks": [
+          24,
+          378,
+          741
+        ],
+        "score": 0.4358,
+        "expected": "FoundationDB 7.3",
+        "pred": "The current primary transactional database engine used by the Veridian billing cluster is FoundationDB 7.3.",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 1714
+      },
+      {
+        "id": "evo02",
+        "category": "evolution",
+        "subtype": "diff_m1_m3",
+        "chunks": [
+          24,
+          38,
+          340
+        ],
+        "score": 0.4286,
+        "expected": "Frankfurt eu-central to Zurich ch-north",
+        "pred": "From Month 1 to Month 3, the primary production deployment region for the Sentinel inference API changed from Frankfurt eu-central to Dublin eu-west.",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 1718
+      },
+      {
+        "id": "evo03",
+        "category": "evolution",
+        "subtype": "latest",
+        "chunks": [
+          378,
+          410,
+          778
+        ],
+        "score": 0.5599,
+        "expected": "79400",
+        "pred": "$79,400",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 1712
+      },
+      {
+        "id": "evo04",
+        "category": "evolution",
+        "subtype": "diff_m1_m3",
+        "chunks": [
+          104,
+          713,
+          714
+        ],
+        "score": 0.446,
+        "expected": "Priya Ramanathan to Camille Desrosiers",
+        "pred": "Month 1: Priya Ramanathan  \nMonth 3: Camille Desrosiers",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 1719
+      },
+      {
+        "id": "evo05",
+        "category": "evolution",
+        "subtype": "latest",
+        "chunks": [
+          129,
+          465,
+          794
+        ],
+        "score": 0.6221,
+        "expected": "every six hours",
+        "pred": "The current offsite backup schedule for the Horizon financial ledger is nightly at 03:30 UTC.",
+        "ok": false,
+        "stale_only_error": true,
+        "prompt_tokens": 1712
+      },
+      {
+        "id": "evo06",
+        "category": "evolution",
+        "subtype": "diff_m1_m3",
+        "chunks": [
+          156,
+          562,
+          732
+        ],
+        "score": 0.5102,
+        "expected": "FP16 to INT4 Marlin",
+        "pred": "In Month 1, the Kestrel edge runtime targeted unquantized FP16 weights.  \nIn Month 3, it adopted INT4 Marlin group-64 quantization, replacing INT8 channelwise.",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 1722
+      },
+      {
+        "id": "syn01",
+        "category": "synthesis",
+        "subtype": "3hop",
+        "chunks": [
+          63,
+          253,
+          629
+        ],
+        "score": 0.3889,
+        "expected": "Henrik Solberg",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 1714
+      },
+      {
+        "id": "syn02",
+        "category": "synthesis",
+        "subtype": "3hop",
+        "chunks": [
+          253,
+          331,
+          668
+        ],
+        "score": 0.476,
+        "expected": "17",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 1718
+      },
+      {
+        "id": "syn03",
+        "category": "synthesis",
+        "subtype": "2hop",
+        "chunks": [
+          273,
+          487,
+          794
+        ],
+        "score": 0.3866,
+        "expected": "6000",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 1716
+      },
+      {
+        "id": "syn04",
+        "category": "synthesis",
+        "subtype": "3hop",
+        "chunks": [
+          194,
+          507,
+          819
+        ],
+        "score": 0.485,
+        "expected": "8449",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 1323
+      },
+      {
+        "id": "dist01",
+        "category": "distractor",
+        "subtype": "D=16",
+        "chunks": [
+          124,
+          305,
+          668
+        ],
+        "score": 0.391,
+        "expected": "SFP28-Q941",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 1717
+      },
+      {
+        "id": "dist02",
+        "category": "distractor",
+        "subtype": "D=16",
+        "chunks": [
+          331,
+          512,
+          513
+        ],
+        "score": 0.4997,
+        "expected": "18",
+        "pred": "18 workers",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 1715
+      },
+      {
+        "id": "dist03",
+        "category": "distractor",
+        "subtype": "D=16",
+        "chunks": [
+          110,
+          129,
+          410
+        ],
+        "score": 0.364,
+        "expected": "285",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 1717
+      },
+      {
+        "id": "dist04",
+        "category": "distractor",
+        "subtype": "D=16",
+        "chunks": [
+          124,
+          194,
+          650
+        ],
+        "score": 0.48,
+        "expected": "37",
+        "pred": "37 seconds",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 1718
+      },
+      {
+        "id": "core01",
+        "category": "core",
+        "subtype": "stable_rule",
+        "chunks": [
+          24,
+          25,
+          378
+        ],
+        "score": 0.656,
+        "expected": "Tuesday",
+        "pred": "Tuesday mornings.",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 1715
+      },
+      {
+        "id": "core02",
+        "category": "core",
+        "subtype": "stable_rule",
+        "chunks": [
+          110,
+          335,
+          356
+        ],
+        "score": 0.3617,
+        "expected": "SA-78429",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 1712
+      },
+      {
+        "id": "core03",
+        "category": "core",
+        "subtype": "stable_rule",
+        "chunks": [
+          217,
+          359,
+          607
+        ],
+        "score": 0.3725,
+        "expected": "Zurich Safe Deposit Box 419",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 1717
+      },
+      {
+        "id": "core04",
+        "category": "core",
+        "subtype": "stable_rule",
+        "chunks": [
+          24,
+          378,
+          542
+        ],
+        "score": 0.5777,
+        "expected": "08:30 to 11:30",
+        "pred": "08:30 to 11:30 local time.",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 1710
+      }
+    ],
+    "absent_rows": [
+      {
+        "id": "abs01",
+        "score": 0.359,
+        "pred": "NOT_FOUND",
+        "abstained": true,
+        "prompt_tokens": 1714
+      },
+      {
+        "id": "abs02",
+        "score": 0.3425,
+        "pred": "NOT_FOUND",
+        "abstained": true,
+        "prompt_tokens": 1317
+      },
+      {
+        "id": "abs03",
+        "score": 0.4034,
+        "pred": "NOT_FOUND",
+        "abstained": true,
+        "prompt_tokens": 1713
+      },
+      {
+        "id": "abs04",
+        "score": 0.3731,
+        "pred": "NOT_FOUND",
+        "abstained": true,
+        "prompt_tokens": 1714
+      }
+    ],
+    "ingest": {
+      "total_tokens": 367029,
+      "n_chunks": 820,
+      "peak_vram_mb": 3032.1,
+      "ingest_tok_per_s": 3192.4,
+      "wall_s": 114.97,
+      "vram_trace": [
+        {
+          "chunk": 1,
+          "tokens_ingested": 512,
+          "peak_vram_mb": 3032.1
+        },
+        {
+          "chunk": 102,
+          "tokens_ingested": 45760,
+          "peak_vram_mb": 3032.1
+        },
+        {
+          "chunk": 204,
+          "tokens_ingested": 91456,
+          "peak_vram_mb": 3032.1
+        },
+        {
+          "chunk": 306,
+          "tokens_ingested": 137152,
+          "peak_vram_mb": 3032.1
+        },
+        {
+          "chunk": 408,
+          "tokens_ingested": 182848,
+          "peak_vram_mb": 3032.1
+        },
+        {
+          "chunk": 510,
+          "tokens_ingested": 228544,
+          "peak_vram_mb": 3032.1
+        },
+        {
+          "chunk": 612,
+          "tokens_ingested": 274240,
+          "peak_vram_mb": 3032.1
+        },
+        {
+          "chunk": 714,
+          "tokens_ingested": 319936,
+          "peak_vram_mb": 3032.1
+        },
+        {
+          "chunk": 816,
+          "tokens_ingested": 365632,
+          "peak_vram_mb": 3032.1
+        },
+        {
+          "chunk": 820,
+          "tokens_ingested": 367029,
+          "peak_vram_mb": 3032.1
+        }
+      ]
+    },
+    "wall_s": 55.54
+  },
+  "arm_a2_rag_sentence_rerank": {
+    "arm": "arm_a2_rag_sentence_rerank",
+    "overall_pos_acc": 0.7778,
+    "overall_pos_ok": "14/18",
+    "by_category": {
+      "evolution": "6/6",
+      "synthesis": "1/4",
+      "distractor": "4/4",
+      "core": "3/4"
+    },
+    "by_category_acc": {
+      "evolution": 1.0,
+      "synthesis": 0.25,
+      "distractor": 1.0,
+      "core": 0.75
+    },
+    "evolution_stale_errors": 0,
+    "absent_abstain_acc": 1.0,
+    "absent_abstain_ok": "4/4",
+    "combined_acc": 0.8182,
+    "combined_ok": "18/22",
+    "mean_query_ms": 1305.53,
+    "mean_prompt_tokens": 537.8,
+    "ram_footprint_mb": 10.17,
+    "disk_footprint_mb": 1.773,
+    "compression_ratio": 1.0,
+    "rows": [
+      {
+        "id": "evo01",
+        "category": "evolution",
+        "subtype": "latest",
+        "n_sents": 12,
+        "days_retrieved": [
+          3,
+          7,
+          41,
+          42,
+          55,
+          74,
+          82,
+          86,
+          88
+        ],
+        "score": 1.2158,
+        "expected": "FoundationDB 7.3",
+        "pred": "The current primary transactional database engine used by the Veridian billing cluster is FoundationDB 7.3.",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 533
+      },
+      {
+        "id": "evo02",
+        "category": "evolution",
+        "subtype": "diff_m1_m3",
+        "n_sents": 12,
+        "days_retrieved": [
+          3,
+          5,
+          22,
+          38,
+          42,
+          63,
+          76,
+          81
+        ],
+        "score": 1.0506,
+        "expected": "Frankfurt eu-central to Zurich ch-north",
+        "pred": "Month 1: Frankfurt eu-central  \nMonth 3: Zurich ch-north",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 551
+      },
+      {
+        "id": "evo03",
+        "category": "evolution",
+        "subtype": "latest",
+        "n_sents": 12,
+        "days_retrieved": [
+          9,
+          46,
+          58,
+          80,
+          81,
+          82,
+          86
+        ],
+        "score": 1.0804,
+        "expected": "79400",
+        "pred": "The current quarterly GPU compute budget cap for Project Quasar is $79,400.",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 541
+      },
+      {
+        "id": "evo04",
+        "category": "evolution",
+        "subtype": "diff_m1_m3",
+        "n_sents": 12,
+        "days_retrieved": [
+          12,
+          22,
+          49,
+          69,
+          74,
+          79,
+          90
+        ],
+        "score": 1.0104,
+        "expected": "Priya Ramanathan to Camille Desrosiers",
+        "pred": "Month 1: Priya Ramanathan  \nMonth 3: Camille Desrosiers",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 484
+      },
+      {
+        "id": "evo05",
+        "category": "evolution",
+        "subtype": "latest",
+        "n_sents": 12,
+        "days_retrieved": [
+          5,
+          9,
+          15,
+          48,
+          52,
+          72,
+          80,
+          82,
+          88
+        ],
+        "score": 1.1169,
+        "expected": "every six hours",
+        "pred": "The current offsite backup schedule for the Horizon financial ledger is every six hours.",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 511
+      },
+      {
+        "id": "evo06",
+        "category": "evolution",
+        "subtype": "diff_m1_m3",
+        "n_sents": 12,
+        "days_retrieved": [
+          18,
+          55,
+          58,
+          62,
+          63,
+          76,
+          81,
+          82,
+          86
+        ],
+        "score": 1.0118,
+        "expected": "FP16 to INT4 Marlin",
+        "pred": "Month 1: FP16 weights  \nMonth 3: INT4 Marlin group-64 quantization",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 592
+      },
+      {
+        "id": "syn01",
+        "category": "synthesis",
+        "subtype": "3hop",
+        "n_sents": 12,
+        "days_retrieved": [
+          3,
+          11,
+          29,
+          31,
+          34,
+          36,
+          40,
+          46,
+          70,
+          71,
+          79,
+          88
+        ],
+        "score": 0.4503,
+        "expected": "Henrik Solberg",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 561
+      },
+      {
+        "id": "syn02",
+        "category": "synthesis",
+        "subtype": "3hop",
+        "n_sents": 12,
+        "days_retrieved": [
+          11,
+          14,
+          37,
+          42,
+          47,
+          54,
+          67,
+          74
+        ],
+        "score": 0.9202,
+        "expected": "17",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 522
+      },
+      {
+        "id": "syn03",
+        "category": "synthesis",
+        "subtype": "2hop",
+        "n_sents": 12,
+        "days_retrieved": [
+          7,
+          19,
+          42,
+          48,
+          58,
+          60,
+          75,
+          88
+        ],
+        "score": 1.0136,
+        "expected": "6000",
+        "pred": "The Sapporo winter workshop registration cost across all booked developer seats is calculated as:\n\n15 developer seats \u00d7 400 euros per seat = 6,000 euros.\n\nAnswer: 6000",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 551
+      },
+      {
+        "id": "syn04",
+        "category": "synthesis",
+        "subtype": "3hop",
+        "n_sents": 12,
+        "days_retrieved": [
+          22,
+          44,
+          74,
+          86
+        ],
+        "score": 0.8164,
+        "expected": "8449",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 504
+      },
+      {
+        "id": "dist01",
+        "category": "distractor",
+        "subtype": "D=16",
+        "n_sents": 12,
+        "days_retrieved": [
+          4,
+          14,
+          43,
+          56,
+          63,
+          69,
+          72,
+          74,
+          90
+        ],
+        "score": 0.9914,
+        "expected": "SFP28-Q941",
+        "pred": "SFP28-Q941",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 522
+      },
+      {
+        "id": "dist02",
+        "category": "distractor",
+        "subtype": "D=16",
+        "n_sents": 12,
+        "days_retrieved": [
+          3,
+          37,
+          42,
+          57,
+          63,
+          68,
+          72,
+          77,
+          82
+        ],
+        "score": 1.0705,
+        "expected": "18",
+        "pred": "The authoritative batch concurrency in workers finalized in the production sign-off for the Mercury pipeline was **18 workers**.",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 578
+      },
+      {
+        "id": "dist03",
+        "category": "distractor",
+        "subtype": "D=16",
+        "n_sents": 12,
+        "days_retrieved": [
+          31,
+          42,
+          46,
+          59,
+          63,
+          68,
+          72,
+          80
+        ],
+        "score": 1.1457,
+        "expected": "285",
+        "pred": "285 watts",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 564
+      },
+      {
+        "id": "dist04",
+        "category": "distractor",
+        "subtype": "D=16",
+        "n_sents": 12,
+        "days_retrieved": [
+          14,
+          22,
+          29,
+          34,
+          60,
+          63,
+          72,
+          74,
+          90
+        ],
+        "score": 1.1226,
+        "expected": "37",
+        "pred": "37 seconds",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 551
+      },
+      {
+        "id": "core01",
+        "category": "core",
+        "subtype": "stable_rule",
+        "n_sents": 12,
+        "days_retrieved": [
+          3,
+          5,
+          6,
+          11,
+          16,
+          42,
+          60,
+          69
+        ],
+        "score": 1.1283,
+        "expected": "Tuesday",
+        "pred": "Fridays",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 510
+      },
+      {
+        "id": "core02",
+        "category": "core",
+        "subtype": "stable_rule",
+        "n_sents": 12,
+        "days_retrieved": [
+          6,
+          16,
+          37,
+          40,
+          42,
+          48,
+          82,
+          90
+        ],
+        "score": 0.9721,
+        "expected": "SA-78429",
+        "pred": "The loyalty account number required when booking long-haul business flights is SA-78429.",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 523
+      },
+      {
+        "id": "core03",
+        "category": "core",
+        "subtype": "stable_rule",
+        "n_sents": 12,
+        "days_retrieved": [
+          10,
+          22,
+          48,
+          51,
+          60,
+          63,
+          67,
+          70,
+          76,
+          83
+        ],
+        "score": 1.1214,
+        "expected": "Zurich Safe Deposit Box 419",
+        "pred": "Zurich Safe Deposit Box 419",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 558
+      },
+      {
+        "id": "core04",
+        "category": "core",
+        "subtype": "stable_rule",
+        "n_sents": 12,
+        "days_retrieved": [
+          3,
+          6,
+          16,
+          40,
+          42,
+          51,
+          59,
+          60,
+          66,
+          75
+        ],
+        "score": 1.1052,
+        "expected": "08:30 to 11:30",
+        "pred": "Deep-work mornings are strictly kept meeting-free from 08:30 to 11:30 local time.",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 570
+      }
+    ],
+    "absent_rows": [
+      {
+        "id": "abs01",
+        "score": 0.8603,
+        "pred": "NOT_FOUND",
+        "abstained": true,
+        "prompt_tokens": 485
+      },
+      {
+        "id": "abs02",
+        "score": 0.7811,
+        "pred": "NOT_FOUND",
+        "abstained": true,
+        "prompt_tokens": 514
+      },
+      {
+        "id": "abs03",
+        "score": 0.4046,
+        "pred": "NOT_FOUND",
+        "abstained": true,
+        "prompt_tokens": 540
+      },
+      {
+        "id": "abs04",
+        "score": 0.3918,
+        "pred": "NOT_FOUND",
+        "abstained": true,
+        "prompt_tokens": 566
+      }
+    ],
+    "ingest_reused_from_a1": true,
+    "ingest": {
+      "total_tokens": 367029,
+      "n_chunks": 820,
+      "peak_vram_mb": 3032.1,
+      "ingest_tok_per_s": 3192.4,
+      "wall_s": 114.97,
+      "vram_trace": [
+        {
+          "chunk": 1,
+          "tokens_ingested": 512,
+          "peak_vram_mb": 3032.1
+        },
+        {
+          "chunk": 102,
+          "tokens_ingested": 45760,
+          "peak_vram_mb": 3032.1
+        },
+        {
+          "chunk": 204,
+          "tokens_ingested": 91456,
+          "peak_vram_mb": 3032.1
+        },
+        {
+          "chunk": 306,
+          "tokens_ingested": 137152,
+          "peak_vram_mb": 3032.1
+        },
+        {
+          "chunk": 408,
+          "tokens_ingested": 182848,
+          "peak_vram_mb": 3032.1
+        },
+        {
+          "chunk": 510,
+          "tokens_ingested": 228544,
+          "peak_vram_mb": 3032.1
+        },
+        {
+          "chunk": 612,
+          "tokens_ingested": 274240,
+          "peak_vram_mb": 3032.1
+        },
+        {
+          "chunk": 714,
+          "tokens_ingested": 319936,
+          "peak_vram_mb": 3032.1
+        },
+        {
+          "chunk": 816,
+          "tokens_ingested": 365632,
+          "peak_vram_mb": 3032.1
+        },
+        {
+          "chunk": 820,
+          "tokens_ingested": 367029,
+          "peak_vram_mb": 3032.1
+        }
+      ]
+    },
+    "wall_s": 71.01
+  },
+  "arm_b_3layer_consolidated": {
+    "arm": "arm_b_3layer_consolidated",
+    "overall_pos_acc": 0.8333,
+    "overall_pos_ok": "15/18",
+    "by_category": {
+      "evolution": "6/6",
+      "synthesis": "1/4",
+      "distractor": "4/4",
+      "core": "4/4"
+    },
+    "by_category_acc": {
+      "evolution": 1.0,
+      "synthesis": 0.25,
+      "distractor": 1.0,
+      "core": 1.0
+    },
+    "evolution_stale_errors": 0,
+    "absent_abstain_acc": 1.0,
+    "absent_abstain_ok": "4/4",
+    "combined_acc": 0.8636,
+    "combined_ok": "19/22",
+    "mean_query_ms": 1467.0,
+    "mean_prompt_tokens": 574.5,
+    "ram_footprint_mb": 4.446,
+    "disk_footprint_mb": 2.879,
+    "compression_ratio": 5.41,
+    "rows": [
+      {
+        "id": "evo01",
+        "category": "evolution",
+        "subtype": "latest",
+        "n_sents": 12,
+        "days_retrieved": [
+          3,
+          5,
+          7,
+          41,
+          42,
+          55,
+          58,
+          63,
+          82,
+          86,
+          89
+        ],
+        "score": 1.2634,
+        "l3_gate_score": 0.0622,
+        "used_l3_fallback": false,
+        "expected": "FoundationDB 7.3",
+        "pred": "The current primary transactional database engine used by the Veridian billing cluster is FoundationDB 7.3.",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 590
+      },
+      {
+        "id": "evo02",
+        "category": "evolution",
+        "subtype": "diff_m1_m3",
+        "n_sents": 12,
+        "days_retrieved": [
+          3,
+          5,
+          6,
+          9,
+          16,
+          42,
+          60,
+          76,
+          86,
+          89
+        ],
+        "score": 1.1092,
+        "l3_gate_score": 0.2229,
+        "used_l3_fallback": false,
+        "expected": "Frankfurt eu-central to Zurich ch-north",
+        "pred": "From Month 1 to Month 3, the primary production deployment region for the Sentinel inference API changed from Frankfurt eu-central to Zurich ch-north.",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 580
+      },
+      {
+        "id": "evo03",
+        "category": "evolution",
+        "subtype": "latest",
+        "n_sents": 12,
+        "days_retrieved": [
+          9,
+          44,
+          46,
+          55,
+          82,
+          86,
+          88,
+          89,
+          90
+        ],
+        "score": 1.1292,
+        "l3_gate_score": 0.329,
+        "used_l3_fallback": false,
+        "expected": "79400",
+        "pred": "The current quarterly GPU compute budget cap for Project Quasar is $79,400.",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 569
+      },
+      {
+        "id": "evo04",
+        "category": "evolution",
+        "subtype": "diff_m1_m3",
+        "n_sents": 12,
+        "days_retrieved": [
+          3,
+          7,
+          12,
+          16,
+          22,
+          49,
+          58,
+          79,
+          82,
+          86,
+          89
+        ],
+        "score": 0.9918,
+        "l3_gate_score": 0.3847,
+        "used_l3_fallback": false,
+        "expected": "Priya Ramanathan to Camille Desrosiers",
+        "pred": "From Month 1 to Month 3, the team lead for the Solaris shader compiler changed as follows:\n\n- Month 1: Priya Ramanathan  \n- Month 3: Camille Desrosiers  \n\n(Note: Tomasz Kowalczyk was the Month",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 571
+      },
+      {
+        "id": "evo05",
+        "category": "evolution",
+        "subtype": "latest",
+        "n_sents": 12,
+        "days_retrieved": [
+          13,
+          15,
+          52,
+          55,
+          58,
+          63,
+          80,
+          86,
+          88,
+          89
+        ],
+        "score": 1.1694,
+        "l3_gate_score": 0.3587,
+        "used_l3_fallback": false,
+        "expected": "every six hours",
+        "pred": "The current offsite backup schedule for the Horizon financial ledger is every six hours.",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 552
+      },
+      {
+        "id": "evo06",
+        "category": "evolution",
+        "subtype": "diff_m1_m3",
+        "n_sents": 12,
+        "days_retrieved": [
+          3,
+          16,
+          18,
+          22,
+          55,
+          58,
+          81,
+          82,
+          86,
+          88,
+          89
+        ],
+        "score": 1.0113,
+        "l3_gate_score": 0.3778,
+        "used_l3_fallback": false,
+        "expected": "FP16 to INT4 Marlin",
+        "pred": "From Month 1 to Month 3, the Kestrel edge runtime quantization target changed from unquantized FP16 weights to INT4 Marlin group-64 quantization.",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 583
+      },
+      {
+        "id": "syn01",
+        "category": "synthesis",
+        "subtype": "3hop",
+        "n_sents": 12,
+        "days_retrieved": [
+          4,
+          9,
+          11,
+          22,
+          38,
+          58,
+          84,
+          86,
+          88,
+          89
+        ],
+        "score": 0.823,
+        "l3_gate_score": 0.0998,
+        "used_l3_fallback": false,
+        "expected": "Henrik Solberg",
+        "pred": "The compliance desk that receives Project Lyra's quarterly security audit dossier is routed to the regional office holding the Apex archival license. The notes do not specify which officer manages that regional office's compliance desk.\n\nTherefore, the answer is: NOT_FOUND.",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 531
+      },
+      {
+        "id": "syn02",
+        "category": "synthesis",
+        "subtype": "3hop",
+        "n_sents": 12,
+        "days_retrieved": [
+          14,
+          22,
+          47,
+          58,
+          74,
+          82,
+          86,
+          88,
+          89
+        ],
+        "score": 1.0014,
+        "l3_gate_score": 0.2517,
+        "used_l3_fallback": false,
+        "expected": "17",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 553
+      },
+      {
+        "id": "syn03",
+        "category": "synthesis",
+        "subtype": "2hop",
+        "n_sents": 12,
+        "days_retrieved": [
+          3,
+          16,
+          19,
+          22,
+          53,
+          58,
+          86,
+          88,
+          89
+        ],
+        "score": 1.029,
+        "l3_gate_score": 0.2639,
+        "used_l3_fallback": false,
+        "expected": "6000",
+        "pred": "The Sapporo winter workshop has 15 developer seats, and each seat costs 400 euros.\n\nTotal cost = 15 \u00d7 400 = 6,000 euros.\n\nAnswer: 6000",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 557
+      },
+      {
+        "id": "syn04",
+        "category": "synthesis",
+        "subtype": "3hop",
+        "n_sents": 12,
+        "days_retrieved": [
+          3,
+          14,
+          16,
+          21,
+          22,
+          44,
+          53,
+          58,
+          86,
+          88,
+          89,
+          90
+        ],
+        "score": 0.8774,
+        "l3_gate_score": 0.1215,
+        "used_l3_fallback": false,
+        "expected": "8449",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 559
+      },
+      {
+        "id": "dist01",
+        "category": "distractor",
+        "subtype": "D=16",
+        "n_sents": 12,
+        "days_retrieved": [
+          22,
+          38,
+          58,
+          63,
+          72,
+          86,
+          88,
+          89
+        ],
+        "score": 1.081,
+        "l3_gate_score": 0.0,
+        "used_l3_fallback": false,
+        "expected": "SFP28-Q941",
+        "pred": "The faulty replacement part code confirmed as the final root cause of the recurring Orion cluster outage is SFP28-Q941.",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 600
+      },
+      {
+        "id": "dist02",
+        "category": "distractor",
+        "subtype": "D=16",
+        "n_sents": 12,
+        "days_retrieved": [
+          3,
+          9,
+          11,
+          16,
+          44,
+          53,
+          57,
+          68,
+          84,
+          86,
+          89
+        ],
+        "score": 1.2951,
+        "l3_gate_score": 0.2927,
+        "used_l3_fallback": false,
+        "expected": "18",
+        "pred": "The authoritative batch concurrency in workers finalized in the production sign-off for the Mercury pipeline was **18 workers**.",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 602
+      },
+      {
+        "id": "dist03",
+        "category": "distractor",
+        "subtype": "D=16",
+        "n_sents": 12,
+        "days_retrieved": [
+          9,
+          57,
+          58,
+          63,
+          68,
+          72,
+          86,
+          88,
+          89
+        ],
+        "score": 1.347,
+        "l3_gate_score": 0.3651,
+        "used_l3_fallback": false,
+        "expected": "285",
+        "pred": "285 watts",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 628
+      },
+      {
+        "id": "dist04",
+        "category": "distractor",
+        "subtype": "D=16",
+        "n_sents": 12,
+        "days_retrieved": [
+          5,
+          22,
+          58,
+          63,
+          72,
+          86,
+          88,
+          89
+        ],
+        "score": 1.2075,
+        "l3_gate_score": 0.0,
+        "used_l3_fallback": false,
+        "expected": "37",
+        "pred": "37 seconds",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 594
+      },
+      {
+        "id": "core01",
+        "category": "core",
+        "subtype": "stable_rule",
+        "n_sents": 12,
+        "days_retrieved": [
+          3,
+          6,
+          16,
+          42,
+          60,
+          72,
+          76,
+          83,
+          86,
+          89
+        ],
+        "score": 1.0889,
+        "l3_gate_score": 0.0037,
+        "used_l3_fallback": false,
+        "expected": "Tuesday",
+        "pred": "Tuesday mornings.",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 537
+      },
+      {
+        "id": "core02",
+        "category": "core",
+        "subtype": "stable_rule",
+        "n_sents": 12,
+        "days_retrieved": [
+          3,
+          6,
+          16,
+          19,
+          22,
+          48,
+          58,
+          86,
+          87,
+          89
+        ],
+        "score": 1.0151,
+        "l3_gate_score": 0.0,
+        "used_l3_fallback": false,
+        "expected": "SA-78429",
+        "pred": "The loyalty account number required when booking long-haul business flights is SA-78429.",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 572
+      },
+      {
+        "id": "core03",
+        "category": "core",
+        "subtype": "stable_rule",
+        "n_sents": 12,
+        "days_retrieved": [
+          10,
+          22,
+          51,
+          53,
+          58,
+          60,
+          63,
+          76,
+          86,
+          88,
+          89
+        ],
+        "score": 1.1854,
+        "l3_gate_score": 0.3535,
+        "used_l3_fallback": false,
+        "expected": "Zurich Safe Deposit Box 419",
+        "pred": "Zurich Safe Deposit Box 419",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 601
+      },
+      {
+        "id": "core04",
+        "category": "core",
+        "subtype": "stable_rule",
+        "n_sents": 12,
+        "days_retrieved": [
+          3,
+          6,
+          16,
+          42,
+          51,
+          58,
+          60,
+          86,
+          89
+        ],
+        "score": 1.045,
+        "l3_gate_score": 0.2198,
+        "used_l3_fallback": false,
+        "expected": "08:30 to 11:30",
+        "pred": "Deep-work mornings are strictly kept meeting-free from 08:30 to 11:30 local time.",
+        "ok": true,
+        "stale_only_error": false,
+        "prompt_tokens": 564
+      }
+    ],
+    "absent_rows": [
+      {
+        "id": "abs01",
+        "score": 0.5084,
+        "pred": "NOT_FOUND",
+        "abstained": true,
+        "prompt_tokens": 534
+      },
+      {
+        "id": "abs02",
+        "score": 0.5086,
+        "pred": "NOT_FOUND",
+        "abstained": true,
+        "prompt_tokens": 528
+      },
+      {
+        "id": "abs03",
+        "score": 0.5085,
+        "pred": "NOT_FOUND",
+        "abstained": true,
+        "prompt_tokens": 649
+      },
+      {
+        "id": "abs04",
+        "score": 0.5595,
+        "pred": "NOT_FOUND",
+        "abstained": true,
+        "prompt_tokens": 584
+      }
+    ],
+    "layer1_working": {
+      "days": "84-90",
+      "tokens": 28753,
+      "n_chunks": 65,
+      "ingest_wall_s": 8.85
+    },
+    "layer2_weekly_digest": {
+      "days": "1-83",
+      "raw_tokens": 338276,
+      "digest_tokens": 39121,
+      "weekly_compression_ratio": 8.65,
+      "n_entries": 954,
+      "n_chunks": 88,
+      "compact_wall_s": 0.433,
+      "ingest_wall_s": 11.97
+    },
+    "layer3_plastic_core": {
+      "n_facts": 12,
+      "archive_mb": 2.589,
+      "svd_rank_after": 4.59,
+      "kl_after_int8": 0.024727,
+      "gate_threshold": 0.5664,
+      "core_rules_auto_surfaced": "4/4",
+      "l3_fallback_triggers": 0,
+      "train_wall_s": 77.84
+    },
+    "wall_s": 201.68
+  },
+  "arm_c_pure_weights_0ctx": {
+    "arm": "arm_c_pure_weights_0ctx",
+    "overall_pos_acc": 0.0,
+    "overall_pos_ok": "0/18",
+    "by_category": {
+      "evolution": "0/6",
+      "synthesis": "0/4",
+      "distractor": "0/4",
+      "core": "0/4"
+    },
+    "by_category_acc": {
+      "evolution": 0.0,
+      "synthesis": 0.0,
+      "distractor": 0.0,
+      "core": 0.0
+    },
+    "evolution_stale_errors": 0,
+    "absent_abstain_acc": 1.0,
+    "absent_abstain_ok": "4/4",
+    "combined_acc": 0.1818,
+    "combined_ok": "4/22",
+    "mean_query_ms": 404.86,
+    "mean_prompt_tokens": 51.3,
+    "ram_footprint_mb": 5.178,
+    "disk_footprint_mb": 5.178,
+    "compression_ratio": 0.34,
+    "rows": [
+      {
+        "id": "evo01",
+        "category": "evolution",
+        "subtype": "latest",
+        "shard": 0,
+        "gate_score": 0.5167,
+        "gate_open": true,
+        "expected": "FoundationDB 7.3",
+        "pred": "Confirmed primary transactional database engine: Amazon Aurora 8.0",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 52
+      },
+      {
+        "id": "evo02",
+        "category": "evolution",
+        "subtype": "diff_m1_m3",
+        "shard": 0,
+        "gate_score": 0.6461,
+        "gate_open": true,
+        "expected": "Frankfurt eu-central to Zurich ch-north",
+        "pred": "Primary production deployment region switched from US West (us-west-2) to US East (us-east-1).",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 57
+      },
+      {
+        "id": "evo03",
+        "category": "evolution",
+        "subtype": "latest",
+        "shard": 0,
+        "gate_score": 0.4014,
+        "gate_open": false,
+        "expected": "79400",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 47
+      },
+      {
+        "id": "evo04",
+        "category": "evolution",
+        "subtype": "diff_m1_m3",
+        "shard": 0,
+        "gate_score": 0.4156,
+        "gate_open": false,
+        "expected": "Priya Ramanathan to Camille Desrosiers",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 54
+      },
+      {
+        "id": "evo05",
+        "category": "evolution",
+        "subtype": "latest",
+        "shard": 0,
+        "gate_score": 0.4603,
+        "gate_open": false,
+        "expected": "every six hours",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 47
+      },
+      {
+        "id": "evo06",
+        "category": "evolution",
+        "subtype": "diff_m1_m3",
+        "shard": 0,
+        "gate_score": 0.6561,
+        "gate_open": true,
+        "expected": "FP16 to INT4 Marlin",
+        "pred": "Target quantization format for Kestrel edge models switched from dynamic to static channel-wise quantization.",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 59
+      },
+      {
+        "id": "syn01",
+        "category": "synthesis",
+        "subtype": "3hop",
+        "shard": 0,
+        "gate_score": 0.5332,
+        "gate_open": true,
+        "expected": "Henrik Solberg",
+        "pred": "Senior Compliance Officer Anika Patel oversees the quarterly security audit dossier for Project Lyra.",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 52
+      },
+      {
+        "id": "syn02",
+        "category": "synthesis",
+        "subtype": "3hop",
+        "shard": 0,
+        "gate_score": 0.2544,
+        "gate_open": false,
+        "expected": "17",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 53
+      },
+      {
+        "id": "syn03",
+        "category": "synthesis",
+        "subtype": "2hop",
+        "shard": 0,
+        "gate_score": 0.3748,
+        "gate_open": false,
+        "expected": "6000",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 52
+      },
+      {
+        "id": "syn04",
+        "category": "synthesis",
+        "subtype": "3hop",
+        "shard": 1,
+        "gate_score": 0.0648,
+        "gate_open": false,
+        "expected": "8449",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 54
+      },
+      {
+        "id": "dist01",
+        "category": "distractor",
+        "subtype": "D=16",
+        "shard": 0,
+        "gate_score": 0.4004,
+        "gate_open": false,
+        "expected": "SFP28-Q941",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 52
+      },
+      {
+        "id": "dist02",
+        "category": "distractor",
+        "subtype": "D=16",
+        "shard": 0,
+        "gate_score": 0.4394,
+        "gate_open": false,
+        "expected": "18",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 51
+      },
+      {
+        "id": "dist03",
+        "category": "distractor",
+        "subtype": "D=16",
+        "shard": 1,
+        "gate_score": 0.2573,
+        "gate_open": false,
+        "expected": "285",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 52
+      },
+      {
+        "id": "dist04",
+        "category": "distractor",
+        "subtype": "D=16",
+        "shard": 0,
+        "gate_score": 0.2933,
+        "gate_open": false,
+        "expected": "37",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 54
+      },
+      {
+        "id": "core01",
+        "category": "core",
+        "subtype": "stable_rule",
+        "shard": 0,
+        "gate_score": 0.3241,
+        "gate_open": false,
+        "expected": "Tuesday",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 52
+      },
+      {
+        "id": "core02",
+        "category": "core",
+        "subtype": "stable_rule",
+        "shard": 0,
+        "gate_score": 0.2767,
+        "gate_open": false,
+        "expected": "SA-78429",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 47
+      },
+      {
+        "id": "core03",
+        "category": "core",
+        "subtype": "stable_rule",
+        "shard": 1,
+        "gate_score": 0.508,
+        "gate_open": true,
+        "expected": "Zurich Safe Deposit Box 419",
+        "pred": "Final backup rotation rule update confirmed: the hardware YubiKey recovery codes for the Vault-Prime admin group are now archived offline on a password-protected USB drive stored in the secure offsite vault.",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 54
+      },
+      {
+        "id": "core04",
+        "category": "core",
+        "subtype": "stable_rule",
+        "shard": 1,
+        "gate_score": 0.2629,
+        "gate_open": false,
+        "expected": "08:30 to 11:30",
+        "pred": "NOT_FOUND",
+        "ok": false,
+        "stale_only_error": false,
+        "prompt_tokens": 46
+      }
+    ],
+    "absent_rows": [
+      {
+        "id": "abs01",
+        "shard": 0,
+        "gate_score": 0.108,
+        "gate_open": false,
+        "pred": "NOT_FOUND",
+        "abstained": true,
+        "prompt_tokens": 49
+      },
+      {
+        "id": "abs02",
+        "shard": 1,
+        "gate_score": 0.3015,
+        "gate_open": false,
+        "pred": "NOT_FOUND",
+        "abstained": true,
+        "prompt_tokens": 48
+      },
+      {
+        "id": "abs03",
+        "shard": 0,
+        "gate_score": 0.3393,
+        "gate_open": false,
+        "pred": "NOT_FOUND",
+        "abstained": true,
+        "prompt_tokens": 48
+      },
+      {
+        "id": "abs04",
+        "shard": 1,
+        "gate_score": 0.4532,
+        "gate_open": false,
+        "pred": "NOT_FOUND",
+        "abstained": true,
+        "prompt_tokens": 49
+      }
+    ],
+    "n_shards": 2,
+    "total_facts_consolidated": 24,
+    "shards": [
+      {
+        "shard_idx": 0,
+        "n_facts": 12,
+        "archive_mb": 2.589,
+        "svd_rank_after": 4.28,
+        "kl_after_int8": 0.018838,
+        "gate_threshold": 0.5,
+        "train_wall_s": 76.72
+      },
+      {
+        "shard_idx": 1,
+        "n_facts": 12,
+        "archive_mb": 2.589,
+        "svd_rank_after": 4.47,
+        "kl_after_int8": 0.029338,
+        "gate_threshold": 0.5,
+        "train_wall_s": 76.33
+      }
+    ],
+    "wall_s": 162.24
+  },
+  "comparison_table": [
+    {
+      "arm": "arm_a1_flat_rag",
+      "overall_pos_ok": "8/18",
+      "overall_pos_acc": 0.4444,
+      "evolution": "4/6",
+      "synthesis": "0/4",
+      "distractor": "2/4",
+      "core": "2/4",
+      "absent_abstain": "4/4",
+      "combined_acc": 0.5455,
+      "ram_mb": 10.17,
+      "disk_mb": 1.773,
+      "compression_ratio": 1.0,
+      "mean_query_ms": 59.64,
+      "mean_prompt_tokens": 1679.4
+    },
+    {
+      "arm": "arm_a2_rag_sentence_rerank",
+      "overall_pos_ok": "14/18",
+      "overall_pos_acc": 0.7778,
+      "evolution": "6/6",
+      "synthesis": "1/4",
+      "distractor": "4/4",
+      "core": "3/4",
+      "absent_abstain": "4/4",
+      "combined_acc": 0.8182,
+      "ram_mb": 10.17,
+      "disk_mb": 1.773,
+      "compression_ratio": 1.0,
+      "mean_query_ms": 1305.53,
+      "mean_prompt_tokens": 537.8
+    },
+    {
+      "arm": "arm_b_3layer_consolidated",
+      "overall_pos_ok": "15/18",
+      "overall_pos_acc": 0.8333,
+      "evolution": "6/6",
+      "synthesis": "1/4",
+      "distractor": "4/4",
+      "core": "4/4",
+      "absent_abstain": "4/4",
+      "combined_acc": 0.8636,
+      "ram_mb": 4.446,
+      "disk_mb": 2.879,
+      "compression_ratio": 5.41,
+      "mean_query_ms": 1467.0,
+      "mean_prompt_tokens": 574.5
+    },
+    {
+      "arm": "arm_c_pure_weights_0ctx",
+      "overall_pos_ok": "0/18",
+      "overall_pos_acc": 0.0,
+      "evolution": "0/6",
+      "synthesis": "0/4",
+      "distractor": "0/4",
+      "core": "0/4",
+      "absent_abstain": "4/4",
+      "combined_acc": 0.1818,
+      "ram_mb": 5.178,
+      "disk_mb": 5.178,
+      "compression_ratio": 0.34,
+      "mean_query_ms": 404.86,
+      "mean_prompt_tokens": 51.3
+    }
+  ],
+  "elapsed_s": 665.9
+}

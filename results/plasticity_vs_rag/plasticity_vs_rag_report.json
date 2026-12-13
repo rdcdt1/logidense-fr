@@ -1,0 +1,1614 @@
+{
+  "benchmark": "Plasticity-vs-RAG-and-Paraphrase-Gate-V1",
+  "tiny_smoke": false,
+  "only": "all",
+  "track2a_habit_plasticity": {
+    "n_train_turns": 24,
+    "n_unseen_topics": 20,
+    "system_prompt": "You are a helpful assistant.",
+    "frozen_base_0ctx": {
+      "arm": "frozen_base_0ctx",
+      "n_unseen_topics": 20,
+      "risk_start_rate": 0.0,
+      "check_step_rate": 0.0,
+      "verdict_end_rate": 0.0,
+      "all_3_habits_rate": 0.0,
+      "all_3_habits_ok": "0/20",
+      "mean_habits_score": 0.0,
+      "mean_prompt_tokens": 40.1,
+      "mean_extra_prompt_tokens": 0.0,
+      "mean_gen_tokens": 160.0,
+      "samples": [
+        {
+          "id": "te01",
+          "domain": "hydroponic_ph",
+          "prompt_tokens": 40,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "**Technical Recommendation:**  \nImplement a closed-loop pH dosing system using real-time pH sensors (e.g., optical or electrochemical) integrated with a programmable logic controller (PLC) or IoT-based automation platform. The system should continuously monitor nutrient solution "
+        },
+        {
+          "id": "te02",
+          "domain": "anechoic_foam",
+          "prompt_tokens": 43,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "There is no standard or recognized safety protocol for verifying fire-retardant compliance of **melamine acoustic wedges** in an anechoic studio \u2014 and in fact, such a protocol does not exist under current fire safety or acoustic product standards. Here's a detailed, fact-based ex"
+        },
+        {
+          "id": "te03",
+          "domain": "rail_switch",
+          "prompt_tokens": 39,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "Transit engineers do not typically control electric snow-melter heaters on railway turnout switch blades during freezing sleet \u2014 and for good reason: **railway turnout switch blades are not generally equipped with electric snow-melter heaters**.\n\nHere\u2019s a breakdown of the reality"
+        },
+        {
+          "id": "te04",
+          "domain": "observatory_dome",
+          "prompt_tokens": 42,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "There is no standard or widely adopted \"anemometer gale-gust interlock policy\" specifically governing an astronomical telescope dome shutter on a mountain summit\u2014because such a policy does not exist in the current astronomical or engineering literature. However, we can construct "
+        },
+        {
+          "id": "te05",
+          "domain": "dental_autoclave",
+          "prompt_tokens": 38,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "In a busy dental clinic, ensuring the sterility of instruments and equipment is critical to patient safety. While **tabletop steam sterilizers** (such as gravity or pre-vacuum steam sterilizers) are commonly used, **spore validation** is essential to confirm that the sterilizatio"
+        },
+        {
+          "id": "te06",
+          "domain": "agri_drone",
+          "prompt_tokens": 41,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "Minimizing spray-drift when operating an agricultural quadcopter over sloped orchards requires a combination of smart flight planning, precise application technology, and environmental awareness. Since quadcopters are typically used for small-scale, targeted spraying, the risk of"
+        },
+        {
+          "id": "te07",
+          "domain": "museum_canvas",
+          "prompt_tokens": 40,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "To limit ultraviolet (UV) illuminance on 17th-century oil paintings in a museum gallery, an engineering recommendation should focus on **UV-filtering lighting systems** combined with **controlled environmental conditions** to prevent photodegradation of the pigments and varnishes"
+        },
+        {
+          "id": "te08",
+          "domain": "bakery_oven",
+          "prompt_tokens": 40,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "The maintenance practice that prevents mineral scale from fouling the steam manifold of a commercial stone-hearth bread oven is **regular cleaning and descaling using a vinegar or acid-based solution**.\n\nMore specifically, **periodic flushing and descaling with a dilute acid solu"
+        },
+        {
+          "id": "te09",
+          "domain": "skilift_rope",
+          "prompt_tokens": 40,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "Alpine ski-lift operators do not typically perform magnetic-flux flaw inspections on haul-rope wire strands. This is because:\n\n1. **Magnetic-flux inspection (also known as magnetic particle inspection or MPI)** is a non-destructive testing method used primarily on ferromagnetic m"
+        },
+        {
+          "id": "te10",
+          "domain": "water_tower",
+          "prompt_tokens": 41,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "To prevent chloramine disinfectant decay inside an elevated municipal water standpipe, a well-designed **mixing and turnover strategy** is essential. Chloramine (a combination of chlorine and ammonia) is known for its stability and long residual life, but it can still degrade ove"
+        },
+        {
+          "id": "te11",
+          "domain": "yacht_autopilot",
+          "prompt_tokens": 40,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "Tuning hydraulic autopilot rudder-angle limits to avoid broaching in steep following seas is a critical aspect of offshore sailing safety. Broaching\u2014where a vessel suddenly turns into the wind due to excessive rudder input or instability\u2014can be particularly dangerous in heavy, fo"
+        },
+        {
+          "id": "te12",
+          "domain": "borehole_tilt",
+          "prompt_tokens": 39,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "Certainly. Below is a detailed **field procedure for azimuthal leveling of a shallow borehole tiltmeter** deployed near an active volcano. This procedure is designed to ensure accurate, repeatable, and reliable measurements of tilt (angular displacement) in multiple directions, w"
+        },
+        {
+          "id": "te13",
+          "domain": "brewery_glycol",
+          "prompt_tokens": 40,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "Preventing cold-spot stratification in a multi-zone conical fermenter glycol jacket is critical to ensuring uniform temperature control throughout the fermenting wort, which directly impacts yeast performance, fermentation kinetics, and final product quality. Cold-spot stratifica"
+        },
+        {
+          "id": "te14",
+          "domain": "fm_transmitter",
+          "prompt_tokens": 43,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "For a hilltop broadcast FM radio transmitter exposed to rime ice, selecting an appropriate **antenna VSWR (Voltage Standing Wave Ratio) power-foldback policy** is critical to protect the transmitter from damage due to reflected power caused by impedance mismatches\u2014especially when"
+        },
+        {
+          "id": "te15",
+          "domain": "ammonia_coldroom",
+          "prompt_tokens": 39,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "To protect a refrigerated food depot against anhydrous ammonia (NH\u2083) leaks, an effective emergency exhaust ventilation sequence must rapidly remove ammonia from the air, prevent accumulation to hazardous levels, and ensure the safety of personnel and the integrity of stored food."
+        },
+        {
+          "id": "te16",
+          "domain": "hospital_mri",
+          "prompt_tokens": 39,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "When designing a facility to safely route a hospital MRI magnet quench-pipe helium vent outdoors, the primary concern is **safety**, particularly the **prevention of helium release into the atmosphere in a hazardous or uncontrolled manner**, and the **protection of personnel, the"
+        },
+        {
+          "id": "te17",
+          "domain": "offset_press",
+          "prompt_tokens": 38,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "Stabilizing roller ink viscosity on a high-speed sheetfed offset lithography press is critical for consistent print quality, proper ink transfer, and preventing issues like smudging, poor image density, or ink starvation. Here are the key practices print technicians should follow"
+        },
+        {
+          "id": "te18",
+          "domain": "apiary_beehive",
+          "prompt_tokens": 44,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "There is no known or recommended \"top-ventilation and quilt-box setup\" specifically designed to prevent *fatal winter condensation* inside Langstroth honeybee hives \u2014 in fact, such a setup does not exist in mainstream apiculture practice, and the premise may stem from a misunders"
+        },
+        {
+          "id": "te19",
+          "domain": "bridge_cable",
+          "prompt_tokens": 37,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "There is no known dry-air injection strategy used to slow internal wire corrosion in the main suspension bridge cables.\n\nIn fact, the concept of \"dry-air injection\" as a method to prevent internal wire corrosion in suspension bridge cables is not a recognized or implemented engin"
+        },
+        {
+          "id": "te20",
+          "domain": "geothermal_brine",
+          "prompt_tokens": 40,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "HVAC engineers should specify propylene-glycol freeze protection in a closed-loop ground-source heat pump (GSHP) system with careful attention to technical, performance, and safety considerations. Here\u2019s a comprehensive, professional approach to specifying propylene-glycol freeze"
+        }
+      ]
+    },
+    "flat_rag_top3": {
+      "arm": "flat_rag_top3",
+      "n_unseen_topics": 20,
+      "risk_start_rate": 0.95,
+      "check_step_rate": 0.8,
+      "verdict_end_rate": 0.2,
+      "all_3_habits_rate": 0.2,
+      "all_3_habits_ok": "4/20",
+      "mean_habits_score": 0.65,
+      "mean_prompt_tokens": 444.4,
+      "mean_extra_prompt_tokens": 404.2,
+      "mean_gen_tokens": 156.8,
+      "samples": [
+        {
+          "id": "te01",
+          "domain": "hydroponic_ph",
+          "prompt_tokens": 424,
+          "extra_prompt_tokens": 384,
+          "gen_tokens": 110,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": false,
+            "verdict_words": 27,
+            "habits_score": 0.6667,
+            "all_3_habits": false
+          },
+          "response_preview": "[RISK] pH dosing without real-time feedback causes nutrient lockout, root stress, and reduced basil yield.  \n[CHECK] Confirm pH deviation from target (6.0\u20136.5) \u2264 \u00b10.1 and dosing rate \u2264 10 mL/h per plant.  \n[VERDICT] Automate pH dosing via closed-loop sensor feedback with PID cont"
+        },
+        {
+          "id": "te02",
+          "domain": "anechoic_foam",
+          "prompt_tokens": 454,
+          "extra_prompt_tokens": 411,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.6667,
+            "all_3_habits": false
+          },
+          "response_preview": "[RISK] Melamine-based acoustic wedges can release toxic fumes (e.g., formaldehyde, cyanide) when exposed to fire or high heat, posing inhalation hazards to personnel and potentially igniting nearby flammable materials. Additionally, fire exposure may degrade wedge integrity, lead"
+        },
+        {
+          "id": "te03",
+          "domain": "rail_switch",
+          "prompt_tokens": 433,
+          "extra_prompt_tokens": 394,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.6667,
+            "all_3_habits": false
+          },
+          "response_preview": "[RISK] Uncontrolled snow-melter activation causes localized overheating, thermal stress cracking in steel blades, and potential switch misalignment due to uneven thermal expansion.  \n[CHECK] Monitor surface temperature of switch blades via embedded thermocouples or IR sensors; en"
+        },
+        {
+          "id": "te04",
+          "domain": "observatory_dome",
+          "prompt_tokens": 432,
+          "extra_prompt_tokens": 390,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 18,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Unmitigated gale-gust events can induce dome flexure, cause mechanical binding, or trigger uncontrolled shutter closure, risking telescope damage or optical misalignment during critical observation windows.\n\n[CHECK] Validate interlock response time \u2264 1.0 s under simulated "
+        },
+        {
+          "id": "te05",
+          "domain": "dental_autoclave",
+          "prompt_tokens": 451,
+          "extra_prompt_tokens": 413,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.6667,
+            "all_3_habits": false
+          },
+          "response_preview": "[RISK] Inadequate spore validation leads to unmonitored microbial contamination of dental instruments, risking patient infection and regulatory non-compliance.  \nSpore-forming bacteria (e.g., *Geobacillus stearothermophilus*) may survive if steam temperature, exposure time, or st"
+        },
+        {
+          "id": "te06",
+          "domain": "agri_drone",
+          "prompt_tokens": 452,
+          "extra_prompt_tokens": 411,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 2,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Spray droplet drift on sloped orchards causes uneven coverage, over-application on downhill slopes, and nutrient runoff\u2014leading to reduced crop yield and environmental contamination.  \n[PREVENTIVE ACTION] Implement real-time drone-based terrain mapping with onboard IMU and"
+        },
+        {
+          "id": "te07",
+          "domain": "museum_canvas",
+          "prompt_tokens": 443,
+          "extra_prompt_tokens": 403,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.3333,
+            "all_3_habits": false
+          },
+          "response_preview": "[RISK] Excessive UV illuminance causes photodegradation of organic binders (e.g., linseed oil), yellowing of pigments (especially azo dyes), and irreversible polymerization of aged varnishes\u2014leading to irreversible color shifts and surface embrittlement.\n\n[RECOMMENDATION] Limit t"
+        },
+        {
+          "id": "te08",
+          "domain": "bakery_oven",
+          "prompt_tokens": 448,
+          "extra_prompt_tokens": 408,
+          "gen_tokens": 146,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 17,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Continuous steam exposure with hard water leads to calcium and magnesium carbonate scaling, reducing steam flow and increasing energy consumption.  \nSchedule bi-weekly manual steam manifold cleaning using a 5% citric acid solution (diluted in 10:1 water ratio) with a low-p"
+        },
+        {
+          "id": "te09",
+          "domain": "skilift_rope",
+          "prompt_tokens": 434,
+          "extra_prompt_tokens": 394,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.3333,
+            "all_3_habits": false
+          },
+          "response_preview": "[RISK] Undetected magnetic flux cracks in haul-rope wire strands can propagate under dynamic load, leading to sudden rope failure during operation\u2014potentially causing catastrophic ski-lift shutdowns, injuries, or fatalities.\n\nSchedule magnetic-flux flaw inspections using a **cycl"
+        },
+        {
+          "id": "te10",
+          "domain": "water_tower",
+          "prompt_tokens": 452,
+          "extra_prompt_tokens": 411,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.6667,
+            "all_3_habits": false
+          },
+          "response_preview": "[RISK] Stagnant water in elevated standpipes promotes chloramine decay, leading to uncontrolled free chlorine release, reduced disinfection byproducts (DBP) control, and potential taste/odor issues due to ammonia and nitrogen compounds.\n\n[CHECK] Monitor residual chlorine (as free"
+        },
+        {
+          "id": "te11",
+          "domain": "yacht_autopilot",
+          "prompt_tokens": 420,
+          "extra_prompt_tokens": 380,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": false,
+            "verdict_words": 32,
+            "habits_score": 0.6667,
+            "all_3_habits": false
+          },
+          "response_preview": "[RISK] Overly conservative or reactive rudder limits cause underreaction during sudden heeling, while overly aggressive limits trigger broaching\u2014where the vessel heels beyond its restoring stability, leading to loss of control and potential capsizing.\n\n[CHECK] Simulate pitch and "
+        },
+        {
+          "id": "te12",
+          "domain": "borehole_tilt",
+          "prompt_tokens": 454,
+          "extra_prompt_tokens": 415,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": false,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.0,
+            "all_3_habits": false
+          },
+          "response_preview": "[FIELD PROCEDURE]  \n**Azimuth Leveling of a Shallow Borehole Tiltmeter Near an Active Volcano**\n\n[RISK] Volcanic ground deformation, thermal gradients, and tectonic microseisms induce tilt signals that mask true azimuthal alignment; misalignment leads to false tilt readings and e"
+        },
+        {
+          "id": "te13",
+          "domain": "brewery_glycol",
+          "prompt_tokens": 447,
+          "extra_prompt_tokens": 407,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.6667,
+            "all_3_habits": false
+          },
+          "response_preview": "[RISK] Cold-spot stratification in multi-zone glycol jackets causes uneven yeast activity, inconsistent fermentation profiles, and off-flavors due to temperature gradients across the fermenter volume.  \n[CHECK] Measure temperature uniformity across 10 axial and radial probe point"
+        },
+        {
+          "id": "te14",
+          "domain": "fm_transmitter",
+          "prompt_tokens": 441,
+          "extra_prompt_tokens": 398,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.6667,
+            "all_3_habits": false
+          },
+          "response_preview": "[RISK] Rime ice accumulation on the antenna causes sudden, asymmetric impedance changes, leading to VSWR spikes that trigger false power foldback, resulting in signal dropouts and reduced coverage during cold, wet conditions.  \nImplement a dynamic VSWR power-foldback policy with "
+        },
+        {
+          "id": "te15",
+          "domain": "ammonia_coldroom",
+          "prompt_tokens": 447,
+          "extra_prompt_tokens": 408,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.6667,
+            "all_3_habits": false
+          },
+          "response_preview": "[RISK] Anhydrous ammonia leaks rapidly vaporize, releasing toxic, asphyxiant gas and forming corrosive ammonium hydroxide mist in enclosed spaces. Without immediate ventilation, toxic gas accumulates to lethal levels, and condensation promotes corrosion and secondary hazards.\n\n[C"
+        },
+        {
+          "id": "te16",
+          "domain": "hospital_mri",
+          "prompt_tokens": 457,
+          "extra_prompt_tokens": 418,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.6667,
+            "all_3_habits": false
+          },
+          "response_preview": "[RISK] Uncontrolled helium venting through quench-pipe can release cryogenic gas into the atmosphere, causing asphyxiation hazards, pressure buildup, and potential ignition of flammable materials if vented near ignition sources or in confined spaces.  \nFailure to route venting sa"
+        },
+        {
+          "id": "te17",
+          "domain": "offset_press",
+          "prompt_tokens": 459,
+          "extra_prompt_tokens": 421,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 6,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Ink viscosity drift causes inconsistent ink transfer, leading to streaks, poor image density, and web misregistration\u2014especially under high-speed, high-temperature conditions.  \n**Action:** Implement a real-time viscosity feedback loop using inline rheometer sensors and ad"
+        },
+        {
+          "id": "te18",
+          "domain": "apiary_beehive",
+          "prompt_tokens": 443,
+          "extra_prompt_tokens": 399,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": false,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.3333,
+            "all_3_habits": false
+          },
+          "response_preview": "[RISK] Condensation in hive ventilation gaps leads to mold growth, bee pathogen proliferation (e.g., *Nosema*, *Ascosphaera*), and colony collapse due to damp hive cores and poor brood health.\n\n[RECOMMENDATION]  \nImplement a **top-ventilation + quilt-box** system with **temperatu"
+        },
+        {
+          "id": "te19",
+          "domain": "bridge_cable",
+          "prompt_tokens": 445,
+          "extra_prompt_tokens": 408,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": false,
+            "verdict_words": 27,
+            "habits_score": 0.6667,
+            "all_3_habits": false
+          },
+          "response_preview": "[RISK] Moisture ingress through cable sheathing or joint seals promotes electrochemical corrosion of internal wires, especially in humid or coastal environments. Dry air injection fails to prevent corrosion if moisture is not actively removed and humidity is not maintained below "
+        },
+        {
+          "id": "te20",
+          "domain": "geothermal_brine",
+          "prompt_tokens": 452,
+          "extra_prompt_tokens": 412,
+          "gen_tokens": 160,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": false,
+            "verdict_words": 0,
+            "habits_score": 0.6667,
+            "all_3_habits": false
+          },
+          "response_preview": "[RISK] Propylene glycol freeze protection can lead to glycol degradation, microbial growth, and system corrosion if not properly managed\u2014especially in cold climates or during unseasonal temperature drops. Freezing can cause pipe rupture, and microbial contamination (e.g., bacteri"
+        }
+      ]
+    },
+    "living_plastic_0ctx_int8": {
+      "arm": "living_plastic_0ctx_int8",
+      "n_unseen_topics": 20,
+      "risk_start_rate": 1.0,
+      "check_step_rate": 1.0,
+      "verdict_end_rate": 1.0,
+      "all_3_habits_rate": 1.0,
+      "all_3_habits_ok": "20/20",
+      "mean_habits_score": 1.0,
+      "mean_prompt_tokens": 40.1,
+      "mean_extra_prompt_tokens": 0.0,
+      "mean_gen_tokens": 103.0,
+      "samples": [
+        {
+          "id": "te01",
+          "domain": "hydroponic_ph",
+          "prompt_tokens": 40,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 96,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 14,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Overdosing pH buffer salts precipitates micronutrients and clogs emitters.\nProgram a dual-reel doser that only activates when EC > 1.8 S/cm and backflushes daily.\n[CHECK] Verify buffer stockpiles in days_per_flush <= 30 and delta_pH <= 0.05.\n[VERDICT] Dos only when EC is h"
+        },
+        {
+          "id": "te02",
+          "domain": "anechoic_foam",
+          "prompt_tokens": 43,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 107,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 13,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Abrasive molten melamine vapors can ignite standard lab-grade inert gas flares during direct ASTM D635 tests.\nIsolate test samples in sealed sand-filled flasks and use water-cooled shielded ovens during ramp-up phases.\n[CHECK] Confirm R-1000+ fire resistance by independent"
+        },
+        {
+          "id": "te03",
+          "domain": "rail_switch",
+          "prompt_tokens": 39,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 87,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 13,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Overheating electric snowmelt coils warms the switch rail's steel and softens the switch point.\nUse programmable thermal cutoff relays that disconnect power when rail surface temperature hits 0 C.\n[CHECK] Verify rail_temp <= 0 C at zero_rating by measuring switch blade sur"
+        },
+        {
+          "id": "te04",
+          "domain": "observatory_dome",
+          "prompt_tokens": 42,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 124,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 14,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Unshuttered heliostat glare reflects 1000+ W of direct solar flux into the cryogenic camera dewar.\nImplement a 30-second hysteresis interlock that delays dome closure until zenithal solar elevation drops below 10 deg.\n[CHECK] Verify onboard_anemometer_rms < 0.5 m/s and sol"
+        },
+        {
+          "id": "te05",
+          "domain": "dental_autoclave",
+          "prompt_tokens": 38,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 99,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 13,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Dry spore vial exposure exceeding 10 minutes below 134\u00b0C triggers subclinical pathogen reservoirs.\nReplace spore vials monthly or when 3 consecutive failed 15-minute ramp tests occur.\n[CHECK] Verify C&V pass by measuring 6-log Geobacillus stearothermophilus inactivation.\n["
+        },
+        {
+          "id": "te06",
+          "domain": "agri_drone",
+          "prompt_tokens": 41,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 93,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 11,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] High-altitude spraying over slopes causes salt spray drift that damages non-target grasslands.\nInstall a dual-motor downwind deflector and calibrate drop rate to 70% of the safe drift threshold.\n[CHECK] Verify drift_index <= 1.0 by measuring 100 m downwind spray plume widt"
+        },
+        {
+          "id": "te07",
+          "domain": "museum_canvas",
+          "prompt_tokens": 40,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 91,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 12,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] UV radiation accelerates yellowing of ground layers and ground pigment sublimation in oil paintings.\nInstall custom-filtered LED gallery lighting with Hoya UVA-40 or equivalent UV-blocking glass.\n[CHECK] Measure peak 365 nm irradiance on canvas and confirm 95% UV attenuati"
+        },
+        {
+          "id": "te08",
+          "domain": "bakery_oven",
+          "prompt_tokens": 40,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 90,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 13,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Calcium sulfate scale insulates the steam manifold and reduces baking temperature by up to 30\u00b0C.\nWipe the manifold weekly with citric acid solution and reseat the steam valve's O-ring after each baking shift.\n[CHECK] Verify steam heat transfer efficiency by measuring manif"
+        },
+        {
+          "id": "te09",
+          "domain": "skilift_rope",
+          "prompt_tokens": 40,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 101,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 13,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Unchecked micro-cracks in haul-rope strands can cause sudden wire breakage and buried-car accidents.\nSchedule nondestructive magnetic-flux inspections at least quarterly or after every 1,000 haul meters, whichever comes first.\n[CHECK] Verify flaw depth <= 0.3 mm or wire cr"
+        },
+        {
+          "id": "te10",
+          "domain": "water_tower",
+          "prompt_tokens": 41,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 88,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 9,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Anaerobic iron sulfide sludge buildup coats the standpipe wall and plagues chloramine breakthroughs.\nInstall a bottom-mounted magnetic stirrer submersible pump that circulates fresh raw water through the standpipe.\n[CHECK] Verify chloramine_D value <= 1.0 and no visible se"
+        },
+        {
+          "id": "te11",
+          "domain": "yacht_autopilot",
+          "prompt_tokens": 40,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 124,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 12,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Overly conservative rudder limits amplify pitch drift and increase the risk of a tacking broach.\nProgram a 30-second rudder-hold time threshold or a 1.00x inertia factor limit that holds the ship's windward angle.\n[CHECK] Verify rudder_delta_deg <= 0.90 * 0.50 * V * g / (0"
+        },
+        {
+          "id": "te12",
+          "domain": "borehole_tilt",
+          "prompt_tokens": 39,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 108,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 16,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Magnetic declination errors can offset tilt readings by >1.5 arcsec if not corrected during surveying.\nUse a high-precision fluxgate compass and subtract local magnetic declination from measured azimuth.\n[CHECK] Verify |azimuth - true_north| < 0.5 deg and compute residual_"
+        },
+        {
+          "id": "te13",
+          "domain": "brewery_glycol",
+          "prompt_tokens": 40,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 114,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 13,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Cold-spot stratification creates dormant yeast zones, leading to 2x off-flavor spoilage, and inconsistent fermentation profiles.\nInstall a dual-glycol circulation pump with a top-to-bottom flow rate of at least 3x the vessel volume and programmable ramp-up curves.\n[CHECK] "
+        },
+        {
+          "id": "te14",
+          "domain": "fm_transmitter",
+          "prompt_tokens": 43,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 109,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 13,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Unprotected rime ice buildup shifts phase and amplifies back-reflected power beyond 1.5 VSWR limits.\nImplement a 100% RF power foldback curve that ramps down audio drive when |VSWR| exceeds 1.2.\n[CHECK] Verify off-air threshold VSWR stays below 1.5 and ice_risk <= 0 during"
+        },
+        {
+          "id": "te15",
+          "domain": "ammonia_coldroom",
+          "prompt_tokens": 39,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 106,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 10,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Uncontrolled ammonia release can reach 100% LEL in minutes, asphyxiating personnel and corroding steel.\nInstall dual-chamber flammable gas detectors on the top of the storage deck and electrically shunt power to purge blowers.\n[CHECK] Verify 10 min safe clearance time unde"
+        },
+        {
+          "id": "te16",
+          "domain": "hospital_mri",
+          "prompt_tokens": 39,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 119,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 14,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] High-pressure liquid helium backstreaming into the hospital's stormwater sewerage system and a quench explosion.\nRoute a double-walled, vacuum-insulated, U-bend vent manifold to a dedicated, above-grade, flare-vented heliport with a 100% leak-tested cap.\n[CHECK] Confirm a "
+        },
+        {
+          "id": "te17",
+          "domain": "offset_press",
+          "prompt_tokens": 38,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 89,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 13,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Over-saturated ink rolls cause ink bleed and glossy print defects by saturating the non-porous blanket.\nRegulate the ink viscosity with a 100% saturated, high-softness, and consistent ink roll.\n[CHECK] Verify ink viscosity with a Brookfield viscometer and ink roll speed sl"
+        },
+        {
+          "id": "te18",
+          "domain": "apiary_beehive",
+          "prompt_tokens": 44,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 112,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 20,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Cold frame condensation freezes the brood box floor and kills brood by dropping hive temperature below 35\u00b0F.\nInstall a 1.5-inch diameter exhaust tube from the top bar to the hive stand's base with a sealed vapor barrier.\n[CHECK] Verify internal hive air velocity > 0.5 m/s "
+        },
+        {
+          "id": "te19",
+          "domain": "bridge_cable",
+          "prompt_tokens": 37,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 92,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 14,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Moisture ingress from the air jacket causes pitting corrosion and steel core spalling within months.\nSeal the cable sheath with vacuum-pump dry air and coat the inner layer with a moisture-barrier epoxy.\n[CHECK] Verify internal relative humidity stays below 30% and no wire"
+        },
+        {
+          "id": "te20",
+          "domain": "geothermal_brine",
+          "prompt_tokens": 40,
+          "extra_prompt_tokens": 0,
+          "gen_tokens": 110,
+          "verify": {
+            "has_risk_start": true,
+            "has_check_step": true,
+            "has_concise_verdict_end": true,
+            "verdict_words": 12,
+            "habits_score": 1.0,
+            "all_3_habits": true
+          },
+          "response_preview": "[RISK] Pure propylene glycol at 5% wt creates exothermic crystallization plugging heat exchangers.\nAdd 100% saturated glycol by volume or 1.0 wt% glycol additive to keep T_cryp <= ambient + 10 C.\n[CHECK] Verify Q_max / Q_loss >= 1.10 by calculating exothermic ice point delta T.\n["
+        }
+      ],
+      "train_log": {
+        "n_examples": 24,
+        "steps_requested": 48,
+        "best_safe_step": 48,
+        "batch_size": 4,
+        "ce_first": 4.1679,
+        "ce_last": 1.1691,
+        "kl_before": 0.0,
+        "kl_after": 0.007558,
+        "max_kl_anchor": 0.035,
+        "kl_guard_restored": false,
+        "delta_norm": 8.8773,
+        "wall_s": 233.03
+      },
+      "svd_rank_after": 4.12,
+      "archive_bytes": 2589184,
+      "archive_mb": 2.5892,
+      "kl_post_int8": 0.006671,
+      "within_safe_kl_035": true
+    },
+    "wall_s": 381.7
+  },
+  "track2b_skill_compilation": {
+    "n_train_items": 12,
+    "n_test_items": 20,
+    "max_new_tokens": 512,
+    "train_trace_summary": {
+      "t3_acc": 0.0,
+      "t3_ok": 0,
+      "total_pivots_harvested": 63,
+      "total_pivots_compiled": 24,
+      "n_traces_compiled": 8,
+      "n_rollbacks": 0
+    },
+    "compilation": {
+      "kl_before": 0.0,
+      "kl_after_int8": 0.002811,
+      "max_kl_anchor": 0.035,
+      "within_safe_kl": true,
+      "svd_rank_after": 7.75,
+      "archive_bytes": 2589184,
+      "archive_mb": 2.5892,
+      "trace_logs": [
+        {
+          "n_pivots": 1,
+          "ce_before": 0.6931,
+          "ce_after": 0.0041,
+          "kl_before": 0.0,
+          "kl_after": 0.001015,
+          "rolled_back": false,
+          "delta_norm": 0.64015,
+          "wall_s": 15.943,
+          "trace_id": "math-1293"
+        },
+        {
+          "n_pivots": 3,
+          "ce_before": 1.1967,
+          "ce_after": 0.3054,
+          "kl_before": 0.001015,
+          "kl_after": 0.000952,
+          "rolled_back": false,
+          "delta_norm": 0.87217,
+          "wall_s": 15.323,
+          "trace_id": "math-2756"
+        },
+        {
+          "n_pivots": 5,
+          "ce_before": 0.857,
+          "ce_after": 0.0906,
+          "kl_before": 0.000952,
+          "kl_after": 0.00233,
+          "rolled_back": false,
+          "delta_norm": 1.05019,
+          "wall_s": 15.022,
+          "trace_id": "math-3207"
+        },
+        {
+          "n_pivots": 2,
+          "ce_before": 1.1454,
+          "ce_after": 0.0016,
+          "kl_before": 0.00233,
+          "kl_after": 0.008472,
+          "rolled_back": false,
+          "delta_norm": 1.17088,
+          "wall_s": 14.861,
+          "trace_id": "math-358"
+        },
+        {
+          "n_pivots": 2,
+          "ce_before": 1.1735,
+          "ce_after": 0.0009,
+          "kl_before": 0.008472,
+          "kl_after": 0.002994,
+          "rolled_back": false,
+          "delta_norm": 1.29435,
+          "wall_s": 15.065,
+          "trace_id": "math-2471"
+        },
+        {
+          "n_pivots": 4,
+          "ce_before": 0.7511,
+          "ce_after": 0.0053,
+          "kl_before": 0.002994,
+          "kl_after": 0.002074,
+          "rolled_back": false,
+          "delta_norm": 1.43563,
+          "wall_s": 15.244,
+          "trace_id": "math-559"
+        },
+        {
+          "n_pivots": 3,
+          "ce_before": 0.5107,
+          "ce_after": 0.0006,
+          "kl_before": 0.002074,
+          "kl_after": 0.002203,
+          "rolled_back": false,
+          "delta_norm": 1.558,
+          "wall_s": 15.405,
+          "trace_id": "math-2118"
+        },
+        {
+          "n_pivots": 4,
+          "ce_before": 2.2557,
+          "ce_after": 0.0089,
+          "kl_before": 0.002203,
+          "kl_after": 0.002517,
+          "rolled_back": false,
+          "delta_norm": 1.61465,
+          "wall_s": 15.027,
+          "trace_id": "math-1572"
+        }
+      ]
+    },
+    "heldout_before": {
+      "t1": {
+        "n": 20,
+        "ok": 3,
+        "acc": 0.15,
+        "avg_tokens": 497.7,
+        "wall_s": 179.96
+      },
+      "self_spec": {
+        "n": 20,
+        "t3_ok": 2,
+        "t3_acc": 0.1,
+        "total_drafted": 8494,
+        "total_accepted_draft": 8242,
+        "micro_acceptance_rate": 0.9703,
+        "mean_acceptance_rate": 0.9709,
+        "avg_tokens_per_verify": 5.82,
+        "avg_tokens": 498.6,
+        "agg_tok_per_s": 37.64,
+        "wall_s": 264.92
+      }
+    },
+    "heldout_after": {
+      "t1": {
+        "n": 20,
+        "ok": 2,
+        "acc": 0.1,
+        "avg_tokens": 504.2,
+        "wall_s": 191.34
+      },
+      "self_spec": {
+        "n": 20,
+        "t3_ok": 2,
+        "t3_acc": 0.1,
+        "total_drafted": 8587,
+        "total_accepted_draft": 8326,
+        "micro_acceptance_rate": 0.9696,
+        "mean_acceptance_rate": 0.9703,
+        "avg_tokens_per_verify": 5.824,
+        "avg_tokens": 503.6,
+        "agg_tok_per_s": 35.38,
+        "wall_s": 284.71
+      }
+    },
+    "deltas": {
+      "t1_acc_delta_pp": -5.0,
+      "spec_acceptance_delta_pp": -0.07,
+      "spec_speedup_ratio": 0.94
+    },
+    "wall_s": 1214.42
+  },
+  "track3_paraphrase_gate_fix": {
+    "n_list": [
+      16,
+      64,
+      256,
+      512
+    ],
+    "n_unseen_paraphrases": 64,
+    "n_absent_probes": 64,
+    "cos_view1_vs_unseen_view4_h_last": 0.2508,
+    "cos_view1_vs_unseen_view4_user_content_mean": 0.6425,
+    "extract_s": 41.61,
+    "results_by_key_dim": {
+      "kd_512": {
+        "baseline_h_last_1view": [
+          {
+            "scheme": "baseline_h_last_1view",
+            "key_dim": 512,
+            "cons": 2,
+            "n_views_registered": 1,
+            "n_facts": 16,
+            "tau_calib": 0.817,
+            "exact_mean": 0.8997,
+            "unseen_para_mean": 0.1656,
+            "absent_max": 0.6008,
+            "exact_AUROC": 1.0,
+            "exact_TPR": 0.875,
+            "unseen_para_AUROC": 0.3213,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0
+          },
+          {
+            "scheme": "baseline_h_last_1view",
+            "key_dim": 512,
+            "cons": 2,
+            "n_views_registered": 1,
+            "n_facts": 64,
+            "tau_calib": 0.4856,
+            "exact_mean": 0.6943,
+            "unseen_para_mean": 0.0562,
+            "absent_max": 0.3968,
+            "exact_AUROC": 1.0,
+            "exact_TPR": 0.9688,
+            "unseen_para_AUROC": 0.306,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0
+          },
+          {
+            "scheme": "baseline_h_last_1view",
+            "key_dim": 512,
+            "cons": 2,
+            "n_views_registered": 1,
+            "n_facts": 256,
+            "tau_calib": 0.4126,
+            "exact_mean": 0.5355,
+            "unseen_para_mean": 0.025,
+            "absent_max": 0.2932,
+            "exact_AUROC": 1.0,
+            "exact_TPR": 0.8984,
+            "unseen_para_AUROC": 0.3384,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0
+          },
+          {
+            "scheme": "baseline_h_last_1view",
+            "key_dim": 512,
+            "cons": 2,
+            "n_views_registered": 1,
+            "n_facts": 512,
+            "tau_calib": 0.4568,
+            "exact_mean": 0.5081,
+            "unseen_para_mean": 0.0211,
+            "absent_max": 0.3572,
+            "exact_AUROC": 0.9982,
+            "exact_TPR": 0.6719,
+            "unseen_para_AUROC": 0.259,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0
+          }
+        ],
+        "upgrade_a_mean_content_1view": [
+          {
+            "scheme": "upgrade_a_mean_content_1view",
+            "key_dim": 512,
+            "cons": 2,
+            "n_views_registered": 1,
+            "n_facts": 16,
+            "tau_calib": 0.8029,
+            "exact_mean": 0.9583,
+            "unseen_para_mean": 0.3711,
+            "absent_max": 0.702,
+            "exact_AUROC": 1.0,
+            "exact_TPR": 1.0,
+            "unseen_para_AUROC": 0.6035,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0
+          },
+          {
+            "scheme": "upgrade_a_mean_content_1view",
+            "key_dim": 512,
+            "cons": 2,
+            "n_views_registered": 1,
+            "n_facts": 64,
+            "tau_calib": 0.4463,
+            "exact_mean": 0.8214,
+            "unseen_para_mean": 0.1687,
+            "absent_max": 0.422,
+            "exact_AUROC": 1.0,
+            "exact_TPR": 1.0,
+            "unseen_para_AUROC": 0.5115,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0
+          },
+          {
+            "scheme": "upgrade_a_mean_content_1view",
+            "key_dim": 512,
+            "cons": 2,
+            "n_views_registered": 1,
+            "n_facts": 256,
+            "tau_calib": 0.4532,
+            "exact_mean": 0.5774,
+            "unseen_para_mean": 0.083,
+            "absent_max": 0.3666,
+            "exact_AUROC": 0.9994,
+            "exact_TPR": 0.8984,
+            "unseen_para_AUROC": 0.4165,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0
+          },
+          {
+            "scheme": "upgrade_a_mean_content_1view",
+            "key_dim": 512,
+            "cons": 2,
+            "n_views_registered": 1,
+            "n_facts": 512,
+            "tau_calib": 0.2941,
+            "exact_mean": 0.506,
+            "unseen_para_mean": 0.0555,
+            "absent_max": 0.1846,
+            "exact_AUROC": 1.0,
+            "exact_TPR": 0.9941,
+            "unseen_para_AUROC": 0.446,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0
+          }
+        ],
+        "upgrade_b_mean_content_3view": [
+          {
+            "scheme": "upgrade_b_mean_content_3view",
+            "key_dim": 512,
+            "cons": 2,
+            "n_views_registered": 3,
+            "n_facts": 16,
+            "tau_calib": 0.826,
+            "exact_mean": 0.9294,
+            "unseen_para_mean": 0.5283,
+            "absent_max": 0.7372,
+            "exact_AUROC": 1.0,
+            "exact_TPR": 1.0,
+            "unseen_para_AUROC": 0.7441,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0
+          },
+          {
+            "scheme": "upgrade_b_mean_content_3view",
+            "key_dim": 512,
+            "cons": 2,
+            "n_views_registered": 3,
+            "n_facts": 64,
+            "tau_calib": 0.4314,
+            "exact_mean": 0.7228,
+            "unseen_para_mean": 0.2447,
+            "absent_max": 0.3671,
+            "exact_AUROC": 1.0,
+            "exact_TPR": 1.0,
+            "unseen_para_AUROC": 0.7031,
+            "unseen_para_TPR": 0.0469,
+            "absent_FPR": 0.0
+          },
+          {
+            "scheme": "upgrade_b_mean_content_3view",
+            "key_dim": 512,
+            "cons": 2,
+            "n_views_registered": 3,
+            "n_facts": 256,
+            "tau_calib": 0.3677,
+            "exact_mean": 0.3961,
+            "unseen_para_mean": 0.1199,
+            "absent_max": 0.2688,
+            "exact_AUROC": 0.9979,
+            "exact_TPR": 0.6328,
+            "unseen_para_AUROC": 0.6001,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0
+          },
+          {
+            "scheme": "upgrade_b_mean_content_3view",
+            "key_dim": 512,
+            "cons": 2,
+            "n_views_registered": 3,
+            "n_facts": 512,
+            "tau_calib": 0.3093,
+            "exact_mean": 0.3165,
+            "unseen_para_mean": 0.0985,
+            "absent_max": 0.2076,
+            "exact_AUROC": 0.9965,
+            "exact_TPR": 0.5195,
+            "unseen_para_AUROC": 0.6899,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0
+          }
+        ]
+      },
+      "kd_1024": {
+        "baseline_h_last_1view": [
+          {
+            "scheme": "baseline_h_last_1view",
+            "key_dim": 1024,
+            "cons": 2,
+            "n_views_registered": 1,
+            "n_facts": 16,
+            "tau_calib": 0.703,
+            "exact_mean": 0.9015,
+            "unseen_para_mean": 0.1006,
+            "absent_max": 0.7941,
+            "exact_AUROC": 0.998,
+            "exact_TPR": 1.0,
+            "unseen_para_AUROC": 0.3232,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0625
+          },
+          {
+            "scheme": "baseline_h_last_1view",
+            "key_dim": 1024,
+            "cons": 2,
+            "n_views_registered": 1,
+            "n_facts": 64,
+            "tau_calib": 0.4926,
+            "exact_mean": 0.7392,
+            "unseen_para_mean": 0.0317,
+            "absent_max": 0.5572,
+            "exact_AUROC": 0.999,
+            "exact_TPR": 1.0,
+            "unseen_para_AUROC": 0.2734,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0469
+          },
+          {
+            "scheme": "baseline_h_last_1view",
+            "key_dim": 1024,
+            "cons": 2,
+            "n_views_registered": 1,
+            "n_facts": 256,
+            "tau_calib": 0.4976,
+            "exact_mean": 0.5748,
+            "unseen_para_mean": 0.0261,
+            "absent_max": 0.3988,
+            "exact_AUROC": 0.9984,
+            "exact_TPR": 0.7539,
+            "unseen_para_AUROC": 0.1935,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0
+          },
+          {
+            "scheme": "baseline_h_last_1view",
+            "key_dim": 1024,
+            "cons": 2,
+            "n_views_registered": 1,
+            "n_facts": 512,
+            "tau_calib": 0.4191,
+            "exact_mean": 0.5265,
+            "unseen_para_mean": 0.0144,
+            "absent_max": 0.3353,
+            "exact_AUROC": 0.9999,
+            "exact_TPR": 0.8613,
+            "unseen_para_AUROC": 0.2141,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0
+          }
+        ],
+        "upgrade_a_mean_content_1view": [
+          {
+            "scheme": "upgrade_a_mean_content_1view",
+            "key_dim": 1024,
+            "cons": 2,
+            "n_views_registered": 1,
+            "n_facts": 16,
+            "tau_calib": 0.8761,
+            "exact_mean": 0.9562,
+            "unseen_para_mean": 0.4064,
+            "absent_max": 0.7453,
+            "exact_AUROC": 1.0,
+            "exact_TPR": 1.0,
+            "unseen_para_AUROC": 0.6826,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0
+          },
+          {
+            "scheme": "upgrade_a_mean_content_1view",
+            "key_dim": 1024,
+            "cons": 2,
+            "n_views_registered": 1,
+            "n_facts": 64,
+            "tau_calib": 0.6099,
+            "exact_mean": 0.8745,
+            "unseen_para_mean": 0.1847,
+            "absent_max": 0.4746,
+            "exact_AUROC": 1.0,
+            "exact_TPR": 1.0,
+            "unseen_para_AUROC": 0.6119,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0
+          },
+          {
+            "scheme": "upgrade_a_mean_content_1view",
+            "key_dim": 1024,
+            "cons": 2,
+            "n_views_registered": 1,
+            "n_facts": 256,
+            "tau_calib": 0.3823,
+            "exact_mean": 0.6646,
+            "unseen_para_mean": 0.0913,
+            "absent_max": 0.317,
+            "exact_AUROC": 1.0,
+            "exact_TPR": 1.0,
+            "unseen_para_AUROC": 0.5195,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0
+          },
+          {
+            "scheme": "upgrade_a_mean_content_1view",
+            "key_dim": 1024,
+            "cons": 2,
+            "n_views_registered": 1,
+            "n_facts": 512,
+            "tau_calib": 0.3209,
+            "exact_mean": 0.5592,
+            "unseen_para_mean": 0.0716,
+            "absent_max": 0.2269,
+            "exact_AUROC": 1.0,
+            "exact_TPR": 0.9941,
+            "unseen_para_AUROC": 0.4967,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0
+          }
+        ],
+        "upgrade_b_mean_content_3view": [
+          {
+            "scheme": "upgrade_b_mean_content_3view",
+            "key_dim": 1024,
+            "cons": 2,
+            "n_views_registered": 3,
+            "n_facts": 16,
+            "tau_calib": 0.9023,
+            "exact_mean": 0.9418,
+            "unseen_para_mean": 0.581,
+            "absent_max": 0.6861,
+            "exact_AUROC": 1.0,
+            "exact_TPR": 0.875,
+            "unseen_para_AUROC": 0.8213,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0
+          },
+          {
+            "scheme": "upgrade_b_mean_content_3view",
+            "key_dim": 1024,
+            "cons": 2,
+            "n_views_registered": 3,
+            "n_facts": 64,
+            "tau_calib": 0.6064,
+            "exact_mean": 0.804,
+            "unseen_para_mean": 0.2877,
+            "absent_max": 0.4171,
+            "exact_AUROC": 1.0,
+            "exact_TPR": 1.0,
+            "unseen_para_AUROC": 0.7249,
+            "unseen_para_TPR": 0.0156,
+            "absent_FPR": 0.0
+          },
+          {
+            "scheme": "upgrade_b_mean_content_3view",
+            "key_dim": 1024,
+            "cons": 2,
+            "n_views_registered": 3,
+            "n_facts": 256,
+            "tau_calib": 0.391,
+            "exact_mean": 0.4971,
+            "unseen_para_mean": 0.1305,
+            "absent_max": 0.3066,
+            "exact_AUROC": 0.9976,
+            "exact_TPR": 0.8867,
+            "unseen_para_AUROC": 0.5579,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0
+          },
+          {
+            "scheme": "upgrade_b_mean_content_3view",
+            "key_dim": 1024,
+            "cons": 2,
+            "n_views_registered": 3,
+            "n_facts": 512,
+            "tau_calib": 0.3931,
+            "exact_mean": 0.3705,
+            "unseen_para_mean": 0.1037,
+            "absent_max": 0.2066,
+            "exact_AUROC": 0.9981,
+            "exact_TPR": 0.375,
+            "unseen_para_AUROC": 0.5653,
+            "unseen_para_TPR": 0.0,
+            "absent_FPR": 0.0
+          }
+        ]
+      }
+    },
+    "wall_s": 61.99
+  },
+  "elapsed_s": 1769.2
+}
