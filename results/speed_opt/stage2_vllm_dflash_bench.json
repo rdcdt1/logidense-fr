@@ -1,0 +1,78 @@
+{
+  "target_model": "/home/rdcdt/models/Qwen3.5-4B-AWQ-text-flat",
+  "draft_model": "/home/rdcdt/models/Qwen3.5-4B-DFlash",
+  "runs": {
+    "vllm_awq_baseline": {
+      "mode": "vllm_awq_baseline",
+      "num_speculative_tokens": null,
+      "init_s": 51.94,
+      "vram_after_init_gb": 5.624,
+      "batches": {
+        "B=1": {
+          "prompt_toks_total": 111,
+          "gen_toks_total": 256,
+          "wall_s": 3.9832,
+          "e2e_out_tok_s": 64.27,
+          "e2e_total_tok_s": 92.14,
+          "nvidia_smi_used_gb": 5.632,
+          "sample_text_prefix": "To find the smallest positive integer $n$ such that\n\\[ \\sum_{k = 0}^n \\log_2 \\left( 1 + \\frac{1}{2^{2^k}} \\right) \\ge 1 + \\log_2 \\frac{2014}"
+        },
+        "B=4": {
+          "prompt_toks_total": 1081,
+          "gen_toks_total": 1024,
+          "wall_s": 4.6626,
+          "e2e_out_tok_s": 219.62,
+          "e2e_total_tok_s": 451.47,
+          "nvidia_smi_used_gb": 5.78
+        },
+        "B=8": {
+          "prompt_toks_total": 1827,
+          "gen_toks_total": 2048,
+          "wall_s": 5.2594,
+          "e2e_out_tok_s": 389.4,
+          "e2e_total_tok_s": 736.78,
+          "nvidia_smi_used_gb": 5.931
+        },
+        "B=12": {
+          "prompt_toks_total": 2453,
+          "gen_toks_total": 3072,
+          "wall_s": 5.9896,
+          "e2e_out_tok_s": 512.89,
+          "e2e_total_tok_s": 922.43,
+          "nvidia_smi_used_gb": 6.095
+        },
+        "B=16": {
+          "prompt_toks_total": 2818,
+          "gen_toks_total": 4096,
+          "wall_s": 10.4363,
+          "e2e_out_tok_s": 392.48,
+          "e2e_total_tok_s": 662.5,
+          "nvidia_smi_used_gb": 6.182
+        }
+      },
+      "parity_vs_vllm_base": "reference"
+    },
+    "vllm_awq_dflash_k7": {
+      "mode": "vllm_awq_dflash_k7",
+      "num_speculative_tokens": 7,
+      "init_s": 86.46,
+      "vram_after_init_gb": 7.731,
+      "batches": {
+        "B=1": {
+          "prompt_toks_total": 111,
+          "gen_toks_total": 256,
+          "wall_s": 3.4065,
+          "e2e_out_tok_s": 75.15,
+          "e2e_total_tok_s": 107.73,
+          "nvidia_smi_used_gb": 7.74,
+          "sample_text_prefix": "To find the smallest positive integer $n$ such that\n\\[ \\sum_{k = 0}^n \\log_2 \\left( 1 + \\frac{1}{2^{2^k}} \\right) \\ge 1 + \\log_2 \\frac{2014}"
+        }
+      },
+      "parity_vs_vllm_base": "253/256 (98.8%)",
+      "exact_text_match_vs_vllm_base": false
+    },
+    "vllm_awq_dflash_k15": {
+      "error": "Worker exited with code 1"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "micro_kernels": {
+    "conv1d_ref_us": 74.5,
+    "conv1d_triton_us": 42.3,
+    "conv1d_speedup": 1.76,
+    "conv1d_max_abs_err": 0.01562,
+    "lm_head_bf16_ms": 5.48,
+    "lm_head_w8_ms": 2.86,
+    "lm_head_w8_speedup": 1.91,
+    "lm_head_w8_snr_db": 42.75,
+    "lm_head_w8_argmax_match": true
+  },
+  "modes": {
+    "w8": {
+      "base_vram_gb": 2.59,
+      "eager_b1_128_tok_s": 11.22,
+      "cg_b1_128_parity": "128/128 (100.0%)",
+      "cg_b1_256_prefill_tok_s": 980.6,
+      "cg_b1_256_decode_tok_s": 62.06,
+      "cg_b1_256_peak_vram_gb": 2.723,
+      "batched": {
+        "B=4": {
+          "prefill_tok_s": 2815.4,
+          "decode_tok_s": 164.79,
+          "peak_vram_gb": 3.387
+        },
+        "B=8": {
+          "prefill_tok_s": 1668.6,
+          "decode_tok_s": 243.78,
+          "peak_vram_gb": 4.177
+        },
+        "B=12": {
+          "prefill_tok_s": 2466.5,
+          "decode_tok_s": 266.5,
+          "peak_vram_gb": 4.972
+        }
+      },
+      "sample_text_prefix": "To find the smallest positive integer $n$ such that\n\\[ \\sum_{k = 0}^n \\log_2 \\left( 1 + \\frac{1}{2^{"
+    },
+    "w4": {
+      "base_vram_gb": 2.287,
+      "eager_b1_128_tok_s": 11.86,
+      "cg_b1_128_parity": "128/128 (100.0%)",
+      "cg_b1_256_prefill_tok_s": 865.2,
+      "cg_b1_256_decode_tok_s": 66.18,
+      "cg_b1_256_peak_vram_gb": 2.421,
+      "batched": {
+        "B=4": {
+          "prefill_tok_s": 2989.4,
+          "decode_tok_s": 173.33,
+          "peak_vram_gb": 3.085
+        },
+        "B=8": {
+          "prefill_tok_s": 2981.1,
+          "decode_tok_s": 250.5,
+          "peak_vram_gb": 3.876
+        },
+        "B=12": {
+          "prefill_tok_s": 3025.7,
+          "decode_tok_s": 274.48,
+          "peak_vram_gb": 4.67
+        }
+      },
+      "sample_text_prefix": "To find the smallest positive integer $n$ satisfying the inequality\n\\[ \\sum_{k = 0}^n \\log_2 \\left( 1 + \\frac{1}{2"
+    }
+  }
+}
