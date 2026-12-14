@@ -1,0 +1,743 @@
+{
+  "experiment": "track2_latent_world_model_copilot_math_l5",
+  "tiny_smoke": false,
+  "model_tag": "coda_pingpong_rlvr_v1_T3_d950061f",
+  "config": {
+    "base_model": "marlin:///home/rdcdt/models/Qwen3-4B-Instruct-2507",
+    "adapter": "none",
+    "loop_adapter": "adapters/coda_pingpong_rlvr_v1/final",
+    "num_passes": 3,
+    "loop_cd_omega": 0.15,
+    "n_train": 50,
+    "n_test": 50,
+    "k_samples": 4,
+    "max_new_tokens": 1280,
+    "chunk_tokens": 64,
+    "hidden_layer_idx": 6,
+    "llm_hidden_size": 2560,
+    "latent_dim": 256,
+    "lookahead_k": 3,
+    "seed": 2026,
+    "synthetic_smoke_labels": false
+  },
+  "zero_overlap_audit": {
+    "exact_matches": 0,
+    "max_6gram_jaccard": 0.08333,
+    "threshold_6gram_jaccard": 0.25,
+    "worst_pair": [
+      "authmath-1101",
+      "aime25-21"
+    ],
+    "n_train": 50,
+    "n_test_checked": 110,
+    "pairs_checked": 5500
+  },
+  "train_harvest_stats": {
+    "n_trajectories": 200,
+    "pass_rate": 0.17,
+    "avg_tokens": 1163.6
+  },
+  "critic_training": {
+    "Static-Probe": {
+      "name": "Static-Probe",
+      "params": 1352049,
+      "best_epoch": 4,
+      "best_val_bce": 0.7726,
+      "final_train": {
+        "loss": 0.0153,
+        "l_jepa": 0.0,
+        "l_sigreg": 0.0,
+        "l_val": 0.0153
+      },
+      "elapsed_s": 9.54
+    },
+    "WorldModel-NoSIGReg": {
+      "name": "WorldModel-NoSIGReg",
+      "params": 1356417,
+      "best_epoch": 4,
+      "best_val_bce": 0.6655,
+      "final_train": {
+        "loss": 0.1718,
+        "l_jepa": 0.1536,
+        "l_sigreg": 0.0,
+        "l_val": 0.0182
+      },
+      "elapsed_s": 150.81
+    },
+    "WorldModel-SIGReg": {
+      "name": "WorldModel-SIGReg",
+      "params": 1356417,
+      "best_epoch": 1,
+      "best_val_bce": 0.5703,
+      "final_train": {
+        "loss": 0.2919,
+        "l_jepa": 0.2377,
+        "l_sigreg": 0.1568,
+        "l_val": 0.0228
+      },
+      "elapsed_s": 131.86
+    }
+  },
+  "evaluation": {
+    "n_test": 50,
+    "k_samples": 4,
+    "k1_greedy_acc": 0.46,
+    "random_of_k_acc": 0.37,
+    "oracle_pass_at_k": 0.44,
+    "by_cutoff": {
+      "@128t": {
+        "cutoff_tokens": 128,
+        "selector_accuracy": {
+          "K=1 Greedy": 0.46,
+          "Random-of-4": 0.37,
+          "Logprob-of-4": 0.34,
+          "Static-Probe-of-4": 0.36,
+          "WorldModel-NoSIGReg-of-4": 0.38,
+          "WorldModel-SIGReg-of-4": 0.38
+        },
+        "oracle_pass_at_k": 0.44,
+        "auroc": {
+          "Logprob-of-4": 0.6382,
+          "Static-Probe-of-4": 0.7603,
+          "WorldModel-NoSIGReg-of-4": 0.7847,
+          "WorldModel-SIGReg-of-4": 0.7328
+        },
+        "mcnemar": {
+          "wm_sigreg_vs_k1_greedy": {
+            "a_wins": 1,
+            "b_wins": 5,
+            "discordant": 6,
+            "p_value": 0.21875
+          },
+          "wm_sigreg_vs_logprob": {
+            "a_wins": 2,
+            "b_wins": 0,
+            "discordant": 2,
+            "p_value": 0.5
+          },
+          "wm_sigreg_vs_static_probe": {
+            "a_wins": 2,
+            "b_wins": 1,
+            "discordant": 3,
+            "p_value": 1.0
+          },
+          "wm_sigreg_vs_wm_nosigreg": {
+            "a_wins": 1,
+            "b_wins": 1,
+            "discordant": 2,
+            "p_value": 1.0
+          }
+        },
+        "compute_savings": {
+          "avg_tokens_pruned": 1437.7,
+          "avg_tokens_full_bo4": 4309.2,
+          "avg_tokens_k1": 1087.8,
+          "cost_vs_k1": 1.322,
+          "savings_multiplier_vs_bo4": 2.997
+        },
+        "wm_sigreg_mean_surprise_correct": 0.2978,
+        "wm_sigreg_mean_surprise_wrong": 0.3012
+      },
+      "@192t": {
+        "cutoff_tokens": 192,
+        "selector_accuracy": {
+          "K=1 Greedy": 0.46,
+          "Random-of-4": 0.37,
+          "Logprob-of-4": 0.38,
+          "Static-Probe-of-4": 0.4,
+          "WorldModel-NoSIGReg-of-4": 0.38,
+          "WorldModel-SIGReg-of-4": 0.36
+        },
+        "oracle_pass_at_k": 0.44,
+        "auroc": {
+          "Logprob-of-4": 0.6722,
+          "Static-Probe-of-4": 0.7574,
+          "WorldModel-NoSIGReg-of-4": 0.7647,
+          "WorldModel-SIGReg-of-4": 0.7079
+        },
+        "mcnemar": {
+          "wm_sigreg_vs_k1_greedy": {
+            "a_wins": 0,
+            "b_wins": 5,
+            "discordant": 5,
+            "p_value": 0.0625
+          },
+          "wm_sigreg_vs_logprob": {
+            "a_wins": 0,
+            "b_wins": 1,
+            "discordant": 1,
+            "p_value": 1.0
+          },
+          "wm_sigreg_vs_static_probe": {
+            "a_wins": 0,
+            "b_wins": 2,
+            "discordant": 2,
+            "p_value": 0.5
+          },
+          "wm_sigreg_vs_wm_nosigreg": {
+            "a_wins": 0,
+            "b_wins": 1,
+            "discordant": 1,
+            "p_value": 1.0
+          }
+        },
+        "compute_savings": {
+          "avg_tokens_pruned": 1647.9,
+          "avg_tokens_full_bo4": 4309.2,
+          "avg_tokens_k1": 1087.8,
+          "cost_vs_k1": 1.515,
+          "savings_multiplier_vs_bo4": 2.615
+        },
+        "wm_sigreg_mean_surprise_correct": 0.3053,
+        "wm_sigreg_mean_surprise_wrong": 0.2993
+      },
+      "@256t": {
+        "cutoff_tokens": 256,
+        "selector_accuracy": {
+          "K=1 Greedy": 0.46,
+          "Random-of-4": 0.37,
+          "Logprob-of-4": 0.36,
+          "Static-Probe-of-4": 0.38,
+          "WorldModel-NoSIGReg-of-4": 0.38,
+          "WorldModel-SIGReg-of-4": 0.36
+        },
+        "oracle_pass_at_k": 0.44,
+        "auroc": {
+          "Logprob-of-4": 0.6781,
+          "Static-Probe-of-4": 0.7686,
+          "WorldModel-NoSIGReg-of-4": 0.783,
+          "WorldModel-SIGReg-of-4": 0.742
+        },
+        "mcnemar": {
+          "wm_sigreg_vs_k1_greedy": {
+            "a_wins": 0,
+            "b_wins": 5,
+            "discordant": 5,
+            "p_value": 0.0625
+          },
+          "wm_sigreg_vs_logprob": {
+            "a_wins": 1,
+            "b_wins": 1,
+            "discordant": 2,
+            "p_value": 1.0
+          },
+          "wm_sigreg_vs_static_probe": {
+            "a_wins": 0,
+            "b_wins": 1,
+            "discordant": 1,
+            "p_value": 1.0
+          },
+          "wm_sigreg_vs_wm_nosigreg": {
+            "a_wins": 0,
+            "b_wins": 1,
+            "discordant": 1,
+            "p_value": 1.0
+          }
+        },
+        "compute_savings": {
+          "avg_tokens_pruned": 1834.4,
+          "avg_tokens_full_bo4": 4309.2,
+          "avg_tokens_k1": 1087.8,
+          "cost_vs_k1": 1.686,
+          "savings_multiplier_vs_bo4": 2.349
+        },
+        "wm_sigreg_mean_surprise_correct": 0.3086,
+        "wm_sigreg_mean_surprise_wrong": 0.2884
+      },
+      "@384t": {
+        "cutoff_tokens": 384,
+        "selector_accuracy": {
+          "K=1 Greedy": 0.46,
+          "Random-of-4": 0.37,
+          "Logprob-of-4": 0.34,
+          "Static-Probe-of-4": 0.36,
+          "WorldModel-NoSIGReg-of-4": 0.38,
+          "WorldModel-SIGReg-of-4": 0.38
+        },
+        "oracle_pass_at_k": 0.44,
+        "auroc": {
+          "Logprob-of-4": 0.6849,
+          "Static-Probe-of-4": 0.7832,
+          "WorldModel-NoSIGReg-of-4": 0.8023,
+          "WorldModel-SIGReg-of-4": 0.7535
+        },
+        "mcnemar": {
+          "wm_sigreg_vs_k1_greedy": {
+            "a_wins": 0,
+            "b_wins": 4,
+            "discordant": 4,
+            "p_value": 0.125
+          },
+          "wm_sigreg_vs_logprob": {
+            "a_wins": 2,
+            "b_wins": 0,
+            "discordant": 2,
+            "p_value": 0.5
+          },
+          "wm_sigreg_vs_static_probe": {
+            "a_wins": 1,
+            "b_wins": 0,
+            "discordant": 1,
+            "p_value": 1.0
+          },
+          "wm_sigreg_vs_wm_nosigreg": {
+            "a_wins": 0,
+            "b_wins": 0,
+            "discordant": 0,
+            "p_value": 1.0
+          }
+        },
+        "compute_savings": {
+          "avg_tokens_pruned": 2205.6,
+          "avg_tokens_full_bo4": 4309.2,
+          "avg_tokens_k1": 1087.8,
+          "cost_vs_k1": 2.028,
+          "savings_multiplier_vs_bo4": 1.954
+        },
+        "wm_sigreg_mean_surprise_correct": 0.2931,
+        "wm_sigreg_mean_surprise_wrong": 0.2738
+      },
+      "@512t": {
+        "cutoff_tokens": 512,
+        "selector_accuracy": {
+          "K=1 Greedy": 0.46,
+          "Random-of-4": 0.37,
+          "Logprob-of-4": 0.36,
+          "Static-Probe-of-4": 0.4,
+          "WorldModel-NoSIGReg-of-4": 0.4,
+          "WorldModel-SIGReg-of-4": 0.4
+        },
+        "oracle_pass_at_k": 0.44,
+        "auroc": {
+          "Logprob-of-4": 0.7255,
+          "Static-Probe-of-4": 0.8371,
+          "WorldModel-NoSIGReg-of-4": 0.8493,
+          "WorldModel-SIGReg-of-4": 0.8253
+        },
+        "mcnemar": {
+          "wm_sigreg_vs_k1_greedy": {
+            "a_wins": 0,
+            "b_wins": 3,
+            "discordant": 3,
+            "p_value": 0.25
+          },
+          "wm_sigreg_vs_logprob": {
+            "a_wins": 2,
+            "b_wins": 0,
+            "discordant": 2,
+            "p_value": 0.5
+          },
+          "wm_sigreg_vs_static_probe": {
+            "a_wins": 0,
+            "b_wins": 0,
+            "discordant": 0,
+            "p_value": 1.0
+          },
+          "wm_sigreg_vs_wm_nosigreg": {
+            "a_wins": 0,
+            "b_wins": 0,
+            "discordant": 0,
+            "p_value": 1.0
+          }
+        },
+        "compute_savings": {
+          "avg_tokens_pruned": 2563.9,
+          "avg_tokens_full_bo4": 4309.2,
+          "avg_tokens_k1": 1087.8,
+          "cost_vs_k1": 2.357,
+          "savings_multiplier_vs_bo4": 1.681
+        },
+        "wm_sigreg_mean_surprise_correct": 0.2823,
+        "wm_sigreg_mean_surprise_wrong": 0.2621
+      },
+      "full": {
+        "cutoff_tokens": null,
+        "selector_accuracy": {
+          "K=1 Greedy": 0.46,
+          "Random-of-4": 0.37,
+          "Logprob-of-4": 0.42,
+          "Static-Probe-of-4": 0.44,
+          "WorldModel-NoSIGReg-of-4": 0.42,
+          "WorldModel-SIGReg-of-4": 0.42
+        },
+        "oracle_pass_at_k": 0.44,
+        "auroc": {
+          "Logprob-of-4": 0.7971,
+          "Static-Probe-of-4": 0.8861,
+          "WorldModel-NoSIGReg-of-4": 0.907,
+          "WorldModel-SIGReg-of-4": 0.921
+        },
+        "mcnemar": {
+          "wm_sigreg_vs_k1_greedy": {
+            "a_wins": 1,
+            "b_wins": 3,
+            "discordant": 4,
+            "p_value": 0.625
+          },
+          "wm_sigreg_vs_logprob": {
+            "a_wins": 0,
+            "b_wins": 0,
+            "discordant": 0,
+            "p_value": 1.0
+          },
+          "wm_sigreg_vs_static_probe": {
+            "a_wins": 0,
+            "b_wins": 1,
+            "discordant": 1,
+            "p_value": 1.0
+          },
+          "wm_sigreg_vs_wm_nosigreg": {
+            "a_wins": 1,
+            "b_wins": 1,
+            "discordant": 2,
+            "p_value": 1.0
+          }
+        },
+        "compute_savings": {
+          "avg_tokens_pruned": 4309.2,
+          "avg_tokens_full_bo4": 4309.2,
+          "avg_tokens_k1": 1087.8,
+          "cost_vs_k1": 3.961,
+          "savings_multiplier_vs_bo4": 1.0
+        },
+        "wm_sigreg_mean_surprise_correct": 0.2715,
+        "wm_sigreg_mean_surprise_wrong": 0.2307
+      }
+    },
+    "latent_effective_rank": {
+      "Static-Probe": {
+        "encoded_z": {
+          "effective_rank": 106.3,
+          "mean_std": 0.5545
+        }
+      },
+      "WorldModel-NoSIGReg": {
+        "encoded_z": {
+          "effective_rank": 85.13,
+          "mean_std": 0.4929
+        },
+        "lookahead_z_hat": {
+          "effective_rank": 42.93,
+          "mean_std": 0.2785
+        }
+      },
+      "WorldModel-SIGReg": {
+        "encoded_z": {
+          "effective_rank": 118.06,
+          "mean_std": 0.2942
+        },
+        "lookahead_z_hat": {
+          "effective_rank": 77.07,
+          "mean_std": 0.1526
+        }
+      }
+    },
+    "early_abort_routing": {
+      "@192t": {
+        "WorldModel-SIGReg-of-4": [
+          {
+            "rebranch_quantile": 0.0,
+            "threshold": -Infinity,
+            "rebranch_rate": 0.0,
+            "accuracy": 0.36,
+            "avg_tokens": 1084.3,
+            "cost_vs_k1": 0.997
+          },
+          {
+            "rebranch_quantile": 0.2,
+            "threshold": 0.2117,
+            "rebranch_rate": 0.2,
+            "accuracy": 0.34,
+            "avg_tokens": 1202.3,
+            "cost_vs_k1": 1.105
+          },
+          {
+            "rebranch_quantile": 0.4,
+            "threshold": 0.2536,
+            "rebranch_rate": 0.4,
+            "accuracy": 0.36,
+            "avg_tokens": 1306.7,
+            "cost_vs_k1": 1.201
+          },
+          {
+            "rebranch_quantile": 0.6,
+            "threshold": 0.2778,
+            "rebranch_rate": 0.6,
+            "accuracy": 0.36,
+            "avg_tokens": 1421.9,
+            "cost_vs_k1": 1.307
+          },
+          {
+            "rebranch_quantile": 0.8,
+            "threshold": 0.3268,
+            "rebranch_rate": 0.8,
+            "accuracy": 0.36,
+            "avg_tokens": 1535.2,
+            "cost_vs_k1": 1.411
+          },
+          {
+            "rebranch_quantile": 1.0,
+            "threshold": Infinity,
+            "rebranch_rate": 1.0,
+            "accuracy": 0.36,
+            "avg_tokens": 1647.9,
+            "cost_vs_k1": 1.515
+          }
+        ],
+        "Static-Probe-of-4": [
+          {
+            "rebranch_quantile": 0.0,
+            "threshold": -Infinity,
+            "rebranch_rate": 0.0,
+            "accuracy": 0.36,
+            "avg_tokens": 1084.3,
+            "cost_vs_k1": 0.997
+          },
+          {
+            "rebranch_quantile": 0.2,
+            "threshold": 0.0181,
+            "rebranch_rate": 0.2,
+            "accuracy": 0.36,
+            "avg_tokens": 1198.2,
+            "cost_vs_k1": 1.101
+          },
+          {
+            "rebranch_quantile": 0.4,
+            "threshold": 0.0468,
+            "rebranch_rate": 0.4,
+            "accuracy": 0.36,
+            "avg_tokens": 1312.1,
+            "cost_vs_k1": 1.206
+          },
+          {
+            "rebranch_quantile": 0.6,
+            "threshold": 0.1198,
+            "rebranch_rate": 0.6,
+            "accuracy": 0.38,
+            "avg_tokens": 1417.2,
+            "cost_vs_k1": 1.303
+          },
+          {
+            "rebranch_quantile": 0.8,
+            "threshold": 0.6934,
+            "rebranch_rate": 0.8,
+            "accuracy": 0.4,
+            "avg_tokens": 1528.5,
+            "cost_vs_k1": 1.405
+          },
+          {
+            "rebranch_quantile": 1.0,
+            "threshold": Infinity,
+            "rebranch_rate": 1.0,
+            "accuracy": 0.4,
+            "avg_tokens": 1642.2,
+            "cost_vs_k1": 1.51
+          }
+        ],
+        "Logprob-of-4": [
+          {
+            "rebranch_quantile": 0.0,
+            "threshold": -Infinity,
+            "rebranch_rate": 0.0,
+            "accuracy": 0.36,
+            "avg_tokens": 1084.3,
+            "cost_vs_k1": 0.997
+          },
+          {
+            "rebranch_quantile": 0.2,
+            "threshold": -0.1372,
+            "rebranch_rate": 0.2,
+            "accuracy": 0.36,
+            "avg_tokens": 1199.5,
+            "cost_vs_k1": 1.103
+          },
+          {
+            "rebranch_quantile": 0.4,
+            "threshold": -0.0939,
+            "rebranch_rate": 0.4,
+            "accuracy": 0.38,
+            "avg_tokens": 1320.9,
+            "cost_vs_k1": 1.214
+          },
+          {
+            "rebranch_quantile": 0.6,
+            "threshold": -0.0685,
+            "rebranch_rate": 0.6,
+            "accuracy": 0.38,
+            "avg_tokens": 1436.0,
+            "cost_vs_k1": 1.32
+          },
+          {
+            "rebranch_quantile": 0.8,
+            "threshold": -0.0451,
+            "rebranch_rate": 0.8,
+            "accuracy": 0.38,
+            "avg_tokens": 1549.5,
+            "cost_vs_k1": 1.424
+          },
+          {
+            "rebranch_quantile": 1.0,
+            "threshold": Infinity,
+            "rebranch_rate": 1.0,
+            "accuracy": 0.38,
+            "avg_tokens": 1663.8,
+            "cost_vs_k1": 1.529
+          }
+        ]
+      },
+      "@256t": {
+        "WorldModel-SIGReg-of-4": [
+          {
+            "rebranch_quantile": 0.0,
+            "threshold": -Infinity,
+            "rebranch_rate": 0.0,
+            "accuracy": 0.36,
+            "avg_tokens": 1084.3,
+            "cost_vs_k1": 0.997
+          },
+          {
+            "rebranch_quantile": 0.2,
+            "threshold": 0.2165,
+            "rebranch_rate": 0.2,
+            "accuracy": 0.34,
+            "avg_tokens": 1244.7,
+            "cost_vs_k1": 1.144
+          },
+          {
+            "rebranch_quantile": 0.4,
+            "threshold": 0.2489,
+            "rebranch_rate": 0.4,
+            "accuracy": 0.34,
+            "avg_tokens": 1390.3,
+            "cost_vs_k1": 1.278
+          },
+          {
+            "rebranch_quantile": 0.6,
+            "threshold": 0.2782,
+            "rebranch_rate": 0.6,
+            "accuracy": 0.34,
+            "avg_tokens": 1532.6,
+            "cost_vs_k1": 1.409
+          },
+          {
+            "rebranch_quantile": 0.8,
+            "threshold": 0.3251,
+            "rebranch_rate": 0.8,
+            "accuracy": 0.36,
+            "avg_tokens": 1682.7,
+            "cost_vs_k1": 1.547
+          },
+          {
+            "rebranch_quantile": 1.0,
+            "threshold": Infinity,
+            "rebranch_rate": 1.0,
+            "accuracy": 0.36,
+            "avg_tokens": 1834.4,
+            "cost_vs_k1": 1.686
+          }
+        ],
+        "Static-Probe-of-4": [
+          {
+            "rebranch_quantile": 0.0,
+            "threshold": -Infinity,
+            "rebranch_rate": 0.0,
+            "accuracy": 0.36,
+            "avg_tokens": 1084.3,
+            "cost_vs_k1": 0.997
+          },
+          {
+            "rebranch_quantile": 0.2,
+            "threshold": 0.0117,
+            "rebranch_rate": 0.2,
+            "accuracy": 0.36,
+            "avg_tokens": 1237.3,
+            "cost_vs_k1": 1.137
+          },
+          {
+            "rebranch_quantile": 0.4,
+            "threshold": 0.0229,
+            "rebranch_rate": 0.4,
+            "accuracy": 0.36,
+            "avg_tokens": 1390.5,
+            "cost_vs_k1": 1.278
+          },
+          {
+            "rebranch_quantile": 0.6,
+            "threshold": 0.1006,
+            "rebranch_rate": 0.6,
+            "accuracy": 0.36,
+            "avg_tokens": 1540.0,
+            "cost_vs_k1": 1.416
+          },
+          {
+            "rebranch_quantile": 0.8,
+            "threshold": 0.7513,
+            "rebranch_rate": 0.8,
+            "accuracy": 0.38,
+            "avg_tokens": 1687.7,
+            "cost_vs_k1": 1.551
+          },
+          {
+            "rebranch_quantile": 1.0,
+            "threshold": Infinity,
+            "rebranch_rate": 1.0,
+            "accuracy": 0.38,
+            "avg_tokens": 1846.0,
+            "cost_vs_k1": 1.697
+          }
+        ],
+        "Logprob-of-4": [
+          {
+            "rebranch_quantile": 0.0,
+            "threshold": -Infinity,
+            "rebranch_rate": 0.0,
+            "accuracy": 0.36,
+            "avg_tokens": 1084.3,
+            "cost_vs_k1": 0.997
+          },
+          {
+            "rebranch_quantile": 0.2,
+            "threshold": -0.1471,
+            "rebranch_rate": 0.2,
+            "accuracy": 0.38,
+            "avg_tokens": 1234.1,
+            "cost_vs_k1": 1.134
+          },
+          {
+            "rebranch_quantile": 0.4,
+            "threshold": -0.1109,
+            "rebranch_rate": 0.4,
+            "accuracy": 0.38,
+            "avg_tokens": 1389.9,
+            "cost_vs_k1": 1.278
+          },
+          {
+            "rebranch_quantile": 0.6,
+            "threshold": -0.0824,
+            "rebranch_rate": 0.6,
+            "accuracy": 0.36,
+            "avg_tokens": 1535.4,
+            "cost_vs_k1": 1.411
+          },
+          {
+            "rebranch_quantile": 0.8,
+            "threshold": -0.0553,
+            "rebranch_rate": 0.8,
+            "accuracy": 0.36,
+            "avg_tokens": 1688.0,
+            "cost_vs_k1": 1.552
+          },
+          {
+            "rebranch_quantile": 1.0,
+            "threshold": Infinity,
+            "rebranch_rate": 1.0,
+            "accuracy": 0.36,
+            "avg_tokens": 1837.1,
+            "cost_vs_k1": 1.689
+          }
+        ]
+      }
+    }
+  },
+  "elapsed_s": 12399.63
+}

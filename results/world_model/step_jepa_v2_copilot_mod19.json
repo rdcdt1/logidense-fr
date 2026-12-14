@@ -1,0 +1,525 @@
+{
+  "benchmark": "StepJEPA-V2 Rollout-Conditioned Dynamics & World-Model Co-Pilot",
+  "tiny_smoke": false,
+  "device": "cuda",
+  "mod_p": 19,
+  "steps": 1800,
+  "num_candidates": 4,
+  "temperature": 0.7,
+  "train_depths": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "ood_depths": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "config": {
+    "vocab_size": 80,
+    "hidden_size": 256,
+    "num_layers": 6,
+    "num_heads": 4,
+    "mlp_ratio": 3.0,
+    "max_seq_len": 512,
+    "block_size": 2,
+    "dropout": 0.0,
+    "sigreg_weight": 0.2,
+    "jepa_weight": 1.0,
+    "halt_weight": 0.5,
+    "decode_weight": 0.25,
+    "sigreg_slices": 64
+  },
+  "completed_arms": [
+    "explicit_cot_k1",
+    "stepjepa_v1_teacher_forced",
+    "stepjepa_v2_rollout_conditioned",
+    "hybrid_copilot"
+  ],
+  "arms": {
+    "explicit_cot_k1": {
+      "train": {
+        "params": 5135616,
+        "final_loss": 0.5325,
+        "train_s": 44.33
+      },
+      "summary": {
+        "id_mean_acc": 0.0688,
+        "ood_mean_acc": 0.02,
+        "id_avg_fwd_passes": 20.5,
+        "ood_avg_fwd_passes": 36.7
+      },
+      "by_depth": {
+        "2": {
+          "acc": 0.025,
+          "ok": "1/40",
+          "avg_fwd_passes": 13.0
+        },
+        "3": {
+          "acc": 0.075,
+          "ok": "3/40",
+          "avg_fwd_passes": 18.0
+        },
+        "4": {
+          "acc": 0.05,
+          "ok": "2/40",
+          "avg_fwd_passes": 23.0
+        },
+        "5": {
+          "acc": 0.125,
+          "ok": "5/40",
+          "avg_fwd_passes": 28.0
+        },
+        "6": {
+          "acc": 0.025,
+          "ok": "1/40",
+          "avg_fwd_passes": 33.5
+        },
+        "7": {
+          "acc": 0.0,
+          "ok": "0/40",
+          "avg_fwd_passes": 33.0
+        },
+        "8": {
+          "acc": 0.05,
+          "ok": "2/40",
+          "avg_fwd_passes": 39.65
+        },
+        "9": {
+          "acc": 0.0,
+          "ok": "0/40",
+          "avg_fwd_passes": 40.85
+        },
+        "10": {
+          "acc": 0.025,
+          "ok": "1/40",
+          "avg_fwd_passes": 36.5
+        }
+      }
+    },
+    "stepjepa_v1_teacher_forced": {
+      "train": {
+        "params": 5334273,
+        "train_s": 210.46,
+        "rollout_prob": 0.0,
+        "loss": 1.8601,
+        "l_jepa": 0.0435,
+        "l_sigreg": 0.0631,
+        "l_halt": 0.0093,
+        "l_ans": 1.4813,
+        "z_stats": {
+          "effective_rank": 23.76,
+          "mean_std": 0.9591
+        }
+      },
+      "summary": {
+        "id_mean_acc": 0.0437,
+        "ood_mean_acc": 0.035,
+        "id_avg_fwd_passes": 5.5,
+        "ood_avg_fwd_passes": 5.54
+      },
+      "by_depth": {
+        "2": {
+          "acc": 0.075,
+          "ok": "3/40",
+          "avg_latent_steps": 2.0,
+          "avg_fwd_passes": 4.0
+        },
+        "3": {
+          "acc": 0.05,
+          "ok": "2/40",
+          "avg_latent_steps": 3.0,
+          "avg_fwd_passes": 5.0
+        },
+        "4": {
+          "acc": 0.025,
+          "ok": "1/40",
+          "avg_latent_steps": 4.0,
+          "avg_fwd_passes": 6.0
+        },
+        "5": {
+          "acc": 0.025,
+          "ok": "1/40",
+          "avg_latent_steps": 5.0,
+          "avg_fwd_passes": 7.0
+        },
+        "6": {
+          "acc": 0.025,
+          "ok": "1/40",
+          "avg_latent_steps": 4.0,
+          "avg_fwd_passes": 6.0
+        },
+        "7": {
+          "acc": 0.025,
+          "ok": "1/40",
+          "avg_latent_steps": 3.08,
+          "avg_fwd_passes": 5.08
+        },
+        "8": {
+          "acc": 0.05,
+          "ok": "2/40",
+          "avg_latent_steps": 2.92,
+          "avg_fwd_passes": 4.92
+        },
+        "9": {
+          "acc": 0.0,
+          "ok": "0/40",
+          "avg_latent_steps": 3.65,
+          "avg_fwd_passes": 5.8
+        },
+        "10": {
+          "acc": 0.075,
+          "ok": "3/40",
+          "avg_latent_steps": 3.9,
+          "avg_fwd_passes": 5.9
+        }
+      }
+    },
+    "stepjepa_v2_rollout_conditioned": {
+      "train": {
+        "params": 5629955,
+        "train_s": 357.87,
+        "final_auto_prob": 1.0,
+        "loss": 3.635,
+        "l_jepa": 0.6023,
+        "l_jepa_1step": 0.759,
+        "l_sigreg": 0.0365,
+        "l_halt": 0.0002,
+        "l_ans": 1.4776,
+        "l_dec": 0.5247,
+        "l_value": 0.5619,
+        "critic_acc": 0.4953,
+        "z_all_stats": {
+          "effective_rank": 108.98,
+          "mean_std": 0.9904
+        },
+        "z_rollout_stats": {
+          "effective_rank": 50.25,
+          "mean_std": 0.9793
+        }
+      },
+      "summary": {
+        "id_mean_acc": 0.0625,
+        "ood_mean_acc": 0.055,
+        "id_avg_fwd_passes": 5.5,
+        "ood_avg_fwd_passes": 6.78
+      },
+      "by_depth": {
+        "2": {
+          "acc": 0.075,
+          "ok": "3/40",
+          "avg_latent_steps": 2.0,
+          "avg_fwd_passes": 4.0,
+          "avg_rollout_value": 0.517
+        },
+        "3": {
+          "acc": 0.05,
+          "ok": "2/40",
+          "avg_latent_steps": 3.0,
+          "avg_fwd_passes": 5.0,
+          "avg_rollout_value": 0.5138
+        },
+        "4": {
+          "acc": 0.075,
+          "ok": "3/40",
+          "avg_latent_steps": 4.0,
+          "avg_fwd_passes": 6.0,
+          "avg_rollout_value": 0.5145
+        },
+        "5": {
+          "acc": 0.05,
+          "ok": "2/40",
+          "avg_latent_steps": 5.0,
+          "avg_fwd_passes": 7.0,
+          "avg_rollout_value": 0.5165
+        },
+        "6": {
+          "acc": 0.025,
+          "ok": "1/40",
+          "avg_latent_steps": 4.0,
+          "avg_fwd_passes": 6.0,
+          "avg_rollout_value": 0.5117
+        },
+        "7": {
+          "acc": 0.05,
+          "ok": "2/40",
+          "avg_latent_steps": 5.2,
+          "avg_fwd_passes": 7.2,
+          "avg_rollout_value": 0.5129
+        },
+        "8": {
+          "acc": 0.075,
+          "ok": "3/40",
+          "avg_latent_steps": 4.95,
+          "avg_fwd_passes": 6.95,
+          "avg_rollout_value": 0.5113
+        },
+        "9": {
+          "acc": 0.05,
+          "ok": "2/40",
+          "avg_latent_steps": 4.75,
+          "avg_fwd_passes": 6.75,
+          "avg_rollout_value": 0.5137
+        },
+        "10": {
+          "acc": 0.075,
+          "ok": "3/40",
+          "avg_latent_steps": 5.0,
+          "avg_fwd_passes": 7.0,
+          "avg_rollout_value": 0.5102
+        }
+      }
+    },
+    "hybrid_copilot": {
+      "eval_s": 86.8,
+      "summary": {
+        "id_mean_acc": 0.0375,
+        "ood_mean_acc": 0.025,
+        "id_avg_fwd_passes": 26.01,
+        "ood_avg_fwd_passes": 48.64
+      },
+      "by_depth": {
+        "2": {
+          "acc": 0.025,
+          "ok": "1/40",
+          "avg_fwd_passes": 17.03,
+          "avg_win_jepa_surprise": 0.5251,
+          "avg_win_latent_value": 0.5161
+        },
+        "3": {
+          "acc": 0.0,
+          "ok": "0/40",
+          "avg_fwd_passes": 23.02,
+          "avg_win_jepa_surprise": 0.5877,
+          "avg_win_latent_value": 0.5118
+        },
+        "4": {
+          "acc": 0.05,
+          "ok": "2/40",
+          "avg_fwd_passes": 29.0,
+          "avg_win_jepa_surprise": 0.617,
+          "avg_win_latent_value": 0.5135
+        },
+        "5": {
+          "acc": 0.075,
+          "ok": "3/40",
+          "avg_fwd_passes": 35.0,
+          "avg_win_jepa_surprise": 0.7033,
+          "avg_win_latent_value": 0.5138
+        },
+        "6": {
+          "acc": 0.025,
+          "ok": "1/40",
+          "avg_fwd_passes": 41.6,
+          "avg_win_jepa_surprise": 1.1812,
+          "avg_win_latent_value": 0.5124
+        },
+        "7": {
+          "acc": 0.0,
+          "ok": "0/40",
+          "avg_fwd_passes": 42.12,
+          "avg_win_jepa_surprise": 1.1771,
+          "avg_win_latent_value": 0.5137
+        },
+        "8": {
+          "acc": 0.05,
+          "ok": "2/40",
+          "avg_fwd_passes": 52.3,
+          "avg_win_jepa_surprise": 1.2992,
+          "avg_win_latent_value": 0.5114
+        },
+        "9": {
+          "acc": 0.025,
+          "ok": "1/40",
+          "avg_fwd_passes": 55.42,
+          "avg_win_jepa_surprise": 1.2537,
+          "avg_win_latent_value": 0.512
+        },
+        "10": {
+          "acc": 0.025,
+          "ok": "1/40",
+          "avg_fwd_passes": 51.75,
+          "avg_win_jepa_surprise": 1.3178,
+          "avg_win_latent_value": 0.5123
+        }
+      }
+    }
+  },
+  "controls": {
+    "cot_random_of_4": {
+      "summary": {
+        "id_mean_acc": 0.0688,
+        "ood_mean_acc": 0.03,
+        "id_avg_fwd_passes": 20.51,
+        "ood_avg_fwd_passes": 38.64
+      },
+      "by_depth": {
+        "2": {
+          "acc": 0.075,
+          "ok": "3/40",
+          "avg_fwd_passes": 13.03
+        },
+        "3": {
+          "acc": 0.025,
+          "ok": "1/40",
+          "avg_fwd_passes": 18.02
+        },
+        "4": {
+          "acc": 0.075,
+          "ok": "3/40",
+          "avg_fwd_passes": 23.0
+        },
+        "5": {
+          "acc": 0.1,
+          "ok": "4/40",
+          "avg_fwd_passes": 28.0
+        },
+        "6": {
+          "acc": 0.025,
+          "ok": "1/40",
+          "avg_fwd_passes": 33.6
+        },
+        "7": {
+          "acc": 0.025,
+          "ok": "1/40",
+          "avg_fwd_passes": 33.12
+        },
+        "8": {
+          "acc": 0.0,
+          "ok": "0/40",
+          "avg_fwd_passes": 42.3
+        },
+        "9": {
+          "acc": 0.05,
+          "ok": "2/40",
+          "avg_fwd_passes": 44.42
+        },
+        "10": {
+          "acc": 0.05,
+          "ok": "2/40",
+          "avg_fwd_passes": 39.75
+        }
+      }
+    },
+    "cot_logprob_of_4": {
+      "summary": {
+        "id_mean_acc": 0.0563,
+        "ood_mean_acc": 0.06,
+        "id_avg_fwd_passes": 20.51,
+        "ood_avg_fwd_passes": 38.64
+      },
+      "by_depth": {
+        "2": {
+          "acc": 0.05,
+          "ok": "2/40",
+          "avg_fwd_passes": 13.03
+        },
+        "3": {
+          "acc": 0.05,
+          "ok": "2/40",
+          "avg_fwd_passes": 18.02
+        },
+        "4": {
+          "acc": 0.05,
+          "ok": "2/40",
+          "avg_fwd_passes": 23.0
+        },
+        "5": {
+          "acc": 0.075,
+          "ok": "3/40",
+          "avg_fwd_passes": 28.0
+        },
+        "6": {
+          "acc": 0.1,
+          "ok": "4/40",
+          "avg_fwd_passes": 33.6
+        },
+        "7": {
+          "acc": 0.05,
+          "ok": "2/40",
+          "avg_fwd_passes": 33.12
+        },
+        "8": {
+          "acc": 0.025,
+          "ok": "1/40",
+          "avg_fwd_passes": 42.3
+        },
+        "9": {
+          "acc": 0.025,
+          "ok": "1/40",
+          "avg_fwd_passes": 44.42
+        },
+        "10": {
+          "acc": 0.1,
+          "ok": "4/40",
+          "avg_fwd_passes": 39.75
+        }
+      }
+    },
+    "cot_oracle_pass_at_4": {
+      "summary": {
+        "id_mean_acc": 0.1938,
+        "ood_mean_acc": 0.16,
+        "id_avg_fwd_passes": 20.51,
+        "ood_avg_fwd_passes": 38.64
+      },
+      "by_depth": {
+        "2": {
+          "acc": 0.225,
+          "ok": "9/40",
+          "avg_fwd_passes": 13.03
+        },
+        "3": {
+          "acc": 0.1,
+          "ok": "4/40",
+          "avg_fwd_passes": 18.02
+        },
+        "4": {
+          "acc": 0.175,
+          "ok": "7/40",
+          "avg_fwd_passes": 23.0
+        },
+        "5": {
+          "acc": 0.275,
+          "ok": "11/40",
+          "avg_fwd_passes": 28.0
+        },
+        "6": {
+          "acc": 0.15,
+          "ok": "6/40",
+          "avg_fwd_passes": 33.6
+        },
+        "7": {
+          "acc": 0.2,
+          "ok": "8/40",
+          "avg_fwd_passes": 33.12
+        },
+        "8": {
+          "acc": 0.075,
+          "ok": "3/40",
+          "avg_fwd_passes": 42.3
+        },
+        "9": {
+          "acc": 0.175,
+          "ok": "7/40",
+          "avg_fwd_passes": 44.42
+        },
+        "10": {
+          "acc": 0.2,
+          "ok": "8/40",
+          "avg_fwd_passes": 39.75
+        }
+      }
+    }
+  },
+  "elapsed_s": 766.97,
+  "deltas": {
+    "v2_minus_v1_id_acc": 0.0188,
+    "copilot_minus_cot_k1_ood_acc": 0.005,
+    "copilot_minus_logprob4_ood_acc": -0.035
+  }
+}

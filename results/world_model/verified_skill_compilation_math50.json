@@ -1,0 +1,1538 @@
+{
+  "experiment": "Milestone2_Verified_T3_to_T1_Skill_Compilation_LockboxV2_MathL5",
+  "tiny_smoke": false,
+  "base_model": "marlin:///home/rdcdt/models/Qwen3-4B-Instruct-2507",
+  "loop_adapter": "adapters/coda_pingpong_rlvr_v1/final",
+  "train_cache": "results/world_model/cache/train_coda_pingpong_rlvr_v1_T3_d950061f_n50_K4_max1280_ch64_s2026.pt",
+  "n_test": 50,
+  "max_new_tokens_t1": 2048,
+  "n_spec_eval": 16,
+  "max_new_tokens_spec": 512,
+  "zero_leakage_audit": {
+    "exact_matches": 0,
+    "max_6gram_jaccard": 0.08333,
+    "threshold_6gram_jaccard": 0.25,
+    "worst_pair": [
+      "authmath-1101",
+      "aime25-21"
+    ],
+    "n_train": 50,
+    "n_test_checked": 110,
+    "pairs_checked": 5500
+  },
+  "trace_filter": {
+    "mode": "verified_only",
+    "total_cached_records": 200,
+    "n_correct_in_cache": 34,
+    "n_incorrect_in_cache": 166,
+    "n_dropped_by_grade": 166,
+    "n_empty_dropped": 0,
+    "n_missing_item_dropped": 0,
+    "n_unique_eligible_problems": 13,
+    "max_per_problem": 2,
+    "max_traces": 24,
+    "n_selected_traces": 21,
+    "n_selected_unique_problems": 13
+  },
+  "pivot_harvest": {
+    "n_verified_traces": 21,
+    "total_tokens": 18100,
+    "total_pivots_found": 616,
+    "total_pivots_within_compile_len": 298,
+    "pivot_rate": 0.034,
+    "mean_pivots_per_trace": 29.33,
+    "peak_vram_mb": 3687.6,
+    "wall_s": 15.49
+  },
+  "compilation": {
+    "config": {
+      "rank": 8,
+      "alpha": 16.0,
+      "layer_start": 12,
+      "layer_end": 28,
+      "targets": [
+        "o_proj",
+        "down_proj"
+      ],
+      "max_kl_anchor": 0.035,
+      "beta_kl": 2.0,
+      "lr": 0.0002,
+      "weight_decay": 0.01,
+      "max_grad_norm": 1.0,
+      "replay_mix": 0.25
+    },
+    "n_anchor_probes": 4,
+    "max_compile_len": 512,
+    "max_pivots_per_trace": 48,
+    "steps_per_trace": 3,
+    "lr": 0.0002,
+    "n_traces_attempted": 21,
+    "n_traces_accepted": 21,
+    "n_rollbacks": 0,
+    "total_pivots_compiled": 298,
+    "kl_before": 0.0,
+    "kl_after_int8": 0.00073,
+    "max_kl_anchor": 0.035,
+    "within_safe_kl": true,
+    "svd_rank_before": 8.0,
+    "svd_rank_after": 7.59,
+    "svd_energy_retained": 0.993485,
+    "svd_wall_ms": 808.95,
+    "archive_bytes": 2589184,
+    "archive_mb": 2.5892,
+    "delta_norm": 2.34329,
+    "peak_vram_mb": 5894.2,
+    "wall_s": 325.44,
+    "trace_logs": [
+      {
+        "n_pivots": 33,
+        "ce_before": 1.2626,
+        "ce_after": 1.0002,
+        "kl_before": 0.0,
+        "kl_after": 0.003097,
+        "rolled_back": false,
+        "delta_norm": 0.53121,
+        "wall_s": 17.761,
+        "trace_id": "authmath-2771",
+        "sample_idx": 1,
+        "trace_correct": true,
+        "seq_len_used": 512
+      },
+      {
+        "n_pivots": 33,
+        "ce_before": 2.0045,
+        "ce_after": 1.6286,
+        "kl_before": 0.003097,
+        "kl_after": 0.001159,
+        "rolled_back": false,
+        "delta_norm": 0.72229,
+        "wall_s": 14.902,
+        "trace_id": "authmath-2972",
+        "sample_idx": 1,
+        "trace_correct": true,
+        "seq_len_used": 512
+      },
+      {
+        "n_pivots": 14,
+        "ce_before": 1.1543,
+        "ce_after": 0.4011,
+        "kl_before": 0.001159,
+        "kl_after": 0.000986,
+        "rolled_back": false,
+        "delta_norm": 0.88096,
+        "wall_s": 14.792,
+        "trace_id": "authmath-1598",
+        "sample_idx": 3,
+        "trace_correct": true,
+        "seq_len_used": 512
+      },
+      {
+        "n_pivots": 14,
+        "ce_before": 1.5262,
+        "ce_after": 0.4266,
+        "kl_before": 0.000986,
+        "kl_after": 0.001189,
+        "rolled_back": false,
+        "delta_norm": 0.98286,
+        "wall_s": 14.933,
+        "trace_id": "authmath-3467",
+        "sample_idx": 2,
+        "trace_correct": true,
+        "seq_len_used": 512
+      },
+      {
+        "n_pivots": 8,
+        "ce_before": 1.2873,
+        "ce_after": 0.1146,
+        "kl_before": 0.001189,
+        "kl_after": 0.001072,
+        "rolled_back": false,
+        "delta_norm": 1.10069,
+        "wall_s": 15.341,
+        "trace_id": "authmath-1101",
+        "sample_idx": 3,
+        "trace_correct": true,
+        "seq_len_used": 512
+      },
+      {
+        "n_pivots": 13,
+        "ce_before": 1.5182,
+        "ce_after": 0.3926,
+        "kl_before": 0.001072,
+        "kl_after": 0.001231,
+        "rolled_back": false,
+        "delta_norm": 1.20876,
+        "wall_s": 15.372,
+        "trace_id": "authmath-2186",
+        "sample_idx": 3,
+        "trace_correct": true,
+        "seq_len_used": 512
+      },
+      {
+        "n_pivots": 6,
+        "ce_before": 1.2215,
+        "ce_after": 0.2648,
+        "kl_before": 0.001231,
+        "kl_after": 0.001526,
+        "rolled_back": false,
+        "delta_norm": 1.31763,
+        "wall_s": 15.043,
+        "trace_id": "authmath-2151",
+        "sample_idx": 2,
+        "trace_correct": true,
+        "seq_len_used": 512
+      },
+      {
+        "n_pivots": 13,
+        "ce_before": 5.2076,
+        "ce_after": 3.817,
+        "kl_before": 0.001526,
+        "kl_after": 0.000743,
+        "rolled_back": false,
+        "delta_norm": 1.38904,
+        "wall_s": 15.172,
+        "trace_id": "authmath-2930",
+        "sample_idx": 3,
+        "trace_correct": true,
+        "seq_len_used": 512
+      },
+      {
+        "n_pivots": 12,
+        "ce_before": 1.231,
+        "ce_after": 0.3453,
+        "kl_before": 0.000743,
+        "kl_after": 0.001296,
+        "rolled_back": false,
+        "delta_norm": 1.4912,
+        "wall_s": 15.33,
+        "trace_id": "authmath-1319",
+        "sample_idx": 2,
+        "trace_correct": true,
+        "seq_len_used": 512
+      },
+      {
+        "n_pivots": 14,
+        "ce_before": 1.3748,
+        "ce_after": 0.3053,
+        "kl_before": 0.001296,
+        "kl_after": 0.001059,
+        "rolled_back": false,
+        "delta_norm": 1.59179,
+        "wall_s": 15.131,
+        "trace_id": "authmath-3366",
+        "sample_idx": 3,
+        "trace_correct": true,
+        "seq_len_used": 512
+      },
+      {
+        "n_pivots": 17,
+        "ce_before": 1.2039,
+        "ce_after": 0.3114,
+        "kl_before": 0.001059,
+        "kl_after": 0.000785,
+        "rolled_back": false,
+        "delta_norm": 1.66095,
+        "wall_s": 14.779,
+        "trace_id": "authmath-2303",
+        "sample_idx": 1,
+        "trace_correct": true,
+        "seq_len_used": 512
+      },
+      {
+        "n_pivots": 19,
+        "ce_before": 1.2485,
+        "ce_after": 0.4178,
+        "kl_before": 0.000785,
+        "kl_after": 0.001287,
+        "rolled_back": false,
+        "delta_norm": 1.74662,
+        "wall_s": 14.941,
+        "trace_id": "authmath-782",
+        "sample_idx": 1,
+        "trace_correct": true,
+        "seq_len_used": 512
+      },
+      {
+        "n_pivots": 9,
+        "ce_before": 1.4322,
+        "ce_after": 0.3419,
+        "kl_before": 0.001287,
+        "kl_after": 0.002405,
+        "rolled_back": false,
+        "delta_norm": 1.81433,
+        "wall_s": 14.993,
+        "trace_id": "authmath-302",
+        "sample_idx": 2,
+        "trace_correct": true,
+        "seq_len_used": 413
+      },
+      {
+        "n_pivots": 20,
+        "ce_before": 3.4232,
+        "ce_after": 1.7586,
+        "kl_before": 0.002405,
+        "kl_after": 0.001215,
+        "rolled_back": false,
+        "delta_norm": 1.8653,
+        "wall_s": 15.023,
+        "trace_id": "authmath-1598",
+        "sample_idx": 0,
+        "trace_correct": true,
+        "seq_len_used": 512
+      },
+      {
+        "n_pivots": 10,
+        "ce_before": 0.7344,
+        "ce_after": 0.049,
+        "kl_before": 0.001215,
+        "kl_after": 0.001029,
+        "rolled_back": false,
+        "delta_norm": 1.9517,
+        "wall_s": 15.128,
+        "trace_id": "authmath-3467",
+        "sample_idx": 0,
+        "trace_correct": true,
+        "seq_len_used": 512
+      },
+      {
+        "n_pivots": 4,
+        "ce_before": 1.889,
+        "ce_after": 0.2211,
+        "kl_before": 0.001029,
+        "kl_after": 0.001284,
+        "rolled_back": false,
+        "delta_norm": 2.01224,
+        "wall_s": 15.218,
+        "trace_id": "authmath-1101",
+        "sample_idx": 2,
+        "trace_correct": true,
+        "seq_len_used": 512
+      },
+      {
+        "n_pivots": 6,
+        "ce_before": 1.315,
+        "ce_after": 0.0388,
+        "kl_before": 0.001284,
+        "kl_after": 0.001555,
+        "rolled_back": false,
+        "delta_norm": 2.09084,
+        "wall_s": 14.97,
+        "trace_id": "authmath-2151",
+        "sample_idx": 0,
+        "trace_correct": true,
+        "seq_len_used": 512
+      },
+      {
+        "n_pivots": 8,
+        "ce_before": 1.7016,
+        "ce_after": 0.1695,
+        "kl_before": 0.001555,
+        "kl_after": 0.001717,
+        "rolled_back": false,
+        "delta_norm": 2.15099,
+        "wall_s": 14.833,
+        "trace_id": "authmath-2930",
+        "sample_idx": 0,
+        "trace_correct": true,
+        "seq_len_used": 512
+      },
+      {
+        "n_pivots": 25,
+        "ce_before": 1.1792,
+        "ce_after": 0.4338,
+        "kl_before": 0.001717,
+        "kl_after": 0.00086,
+        "rolled_back": false,
+        "delta_norm": 2.21149,
+        "wall_s": 14.777,
+        "trace_id": "authmath-3366",
+        "sample_idx": 1,
+        "trace_correct": true,
+        "seq_len_used": 512
+      },
+      {
+        "n_pivots": 13,
+        "ce_before": 1.6021,
+        "ce_after": 0.5129,
+        "kl_before": 0.00086,
+        "kl_after": 0.001008,
+        "rolled_back": false,
+        "delta_norm": 2.26578,
+        "wall_s": 14.902,
+        "trace_id": "authmath-2303",
+        "sample_idx": 2,
+        "trace_correct": true,
+        "seq_len_used": 512
+      },
+      {
+        "n_pivots": 7,
+        "ce_before": 0.5622,
+        "ce_after": 0.014,
+        "kl_before": 0.001008,
+        "kl_after": 0.000954,
+        "rolled_back": false,
+        "delta_norm": 2.35144,
+        "wall_s": 15.142,
+        "trace_id": "authmath-302",
+        "sample_idx": 3,
+        "trace_correct": true,
+        "seq_len_used": 430
+      }
+    ]
+  },
+  "before": {
+    "t1": {
+      "n": 50,
+      "ok": 23,
+      "acc": 0.46,
+      "avg_tokens": 1523.8,
+      "trunc_rate": 0.5,
+      "agg_tok_per_s": null,
+      "peak_vram_mb": 0.0,
+      "wall_s": 0.0,
+      "reused_cache": true,
+      "cache_path": "results/lockbox_v2_n50/base_marlin_t1_2048_n50_math_l5_preds.jsonl",
+      "exact_prefix_order_match": true,
+      "correct_vec": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "per_item": [
+        {
+          "id": "math-1293",
+          "correct": false,
+          "ans_key": "Buttheright-handsideis",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-2756",
+          "correct": true,
+          "ans_key": "\\frac{\\pi}{9}",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-3207",
+          "correct": true,
+          "ans_key": "11",
+          "n_tokens": 918
+        },
+        {
+          "id": "math-38",
+          "correct": false,
+          "ans_key": "Now,sincethefunctioniseven,andhassymmetry,andisadegree6polynomial,itwillhave**",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-358",
+          "correct": true,
+          "ans_key": "-3",
+          "n_tokens": 879
+        },
+        {
+          "id": "math-2471",
+          "correct": true,
+          "ans_key": "0",
+          "n_tokens": 1936
+        },
+        {
+          "id": "math-832",
+          "correct": false,
+          "ans_key": "-",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-559",
+          "correct": false,
+          "ans_key": "Thesearesymmetric:kandn-karebothcoprime,andk\\nen-kunlessk=n/2,whichonlyhappenswhennevenandk=n/2,butthen\\gcd",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-2118",
+          "correct": true,
+          "ans_key": "13",
+          "n_tokens": 1032
+        },
+        {
+          "id": "math-2799",
+          "correct": false,
+          "ans_key": "\\pi(28\\sqrt{109}+116)",
+          "n_tokens": 953
+        },
+        {
+          "id": "math-3571",
+          "correct": false,
+          "ans_key": "-3^4",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-1572",
+          "correct": true,
+          "ans_key": "301",
+          "n_tokens": 1040
+        },
+        {
+          "id": "math-2449",
+          "correct": true,
+          "ans_key": "3",
+          "n_tokens": 416
+        },
+        {
+          "id": "math-957",
+          "correct": false,
+          "ans_key": "a+17d<180\\quad",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-54",
+          "correct": true,
+          "ans_key": "205",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-3220",
+          "correct": false,
+          "ans_key": "-4:",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-613",
+          "correct": false,
+          "ans_key": "39",
+          "n_tokens": 1027
+        },
+        {
+          "id": "math-2510",
+          "correct": false,
+          "ans_key": "0.2",
+          "n_tokens": 616
+        },
+        {
+          "id": "math-614",
+          "correct": false,
+          "ans_key": "So,forexample,if#4gets5th,thatmeans#4lostinGame1",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-393",
+          "correct": true,
+          "ans_key": "9",
+          "n_tokens": 981
+        },
+        {
+          "id": "math-2600",
+          "correct": false,
+          "ans_key": "for**everyrealnumberc**,thereexistsatleastonex\\in\\mathbb{R}suchthatf(x)=c",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-1580",
+          "correct": false,
+          "ans_key": "Foreachsuchdigitassignment,weneedtocounthowmanydigitassignments",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-244",
+          "correct": true,
+          "ans_key": "-i",
+          "n_tokens": 834
+        },
+        {
+          "id": "math-791",
+          "correct": true,
+          "ans_key": "150",
+          "n_tokens": 853
+        },
+        {
+          "id": "math-762",
+          "correct": false,
+          "ans_key": "\\frac{R_{\\text{",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-430",
+          "correct": true,
+          "ans_key": "261",
+          "n_tokens": 572
+        },
+        {
+          "id": "math-1120",
+          "correct": false,
+          "ans_key": "So,thedistance",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-3449",
+          "correct": true,
+          "ans_key": "957",
+          "n_tokens": 1638
+        },
+        {
+          "id": "math-359",
+          "correct": true,
+          "ans_key": "32",
+          "n_tokens": 342
+        },
+        {
+          "id": "math-513",
+          "correct": false,
+          "ans_key": "",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-2183",
+          "correct": true,
+          "ans_key": "\\sin^2t",
+          "n_tokens": 887
+        },
+        {
+          "id": "math-593",
+          "correct": false,
+          "ans_key": "So,ifthereisa**cycleoflengthk**inthepermutation,thenthekpairsinthatcycleinvolveexactlykadults(sinceeachpairhasa",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-1544",
+          "correct": false,
+          "ans_key": "\\Rightarrowf(2,7)=\\frac{7}{5}f(2,5)=\\frac{7}{5}\\cdot\\frac{5}{3}f(2,3)=\\frac{7}{3}f(2,3)",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-1015",
+          "correct": true,
+          "ans_key": "12",
+          "n_tokens": 954
+        },
+        {
+          "id": "math-1680",
+          "correct": true,
+          "ans_key": "50",
+          "n_tokens": 1358
+        },
+        {
+          "id": "math-1435",
+          "correct": true,
+          "ans_key": "-16",
+          "n_tokens": 949
+        },
+        {
+          "id": "math-118",
+          "correct": true,
+          "ans_key": "14",
+          "n_tokens": 1268
+        },
+        {
+          "id": "math-3329",
+          "correct": true,
+          "ans_key": "298",
+          "n_tokens": 1805
+        },
+        {
+          "id": "math-454",
+          "correct": false,
+          "ans_key": "Probability",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-2880",
+          "correct": false,
+          "ans_key": "####Forf",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-3498",
+          "correct": false,
+          "ans_key": "If",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-443",
+          "correct": false,
+          "ans_key": "Weonlyhave4distinctletters:A,I,M",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-71",
+          "correct": true,
+          "ans_key": "(-\\infty,-2)\\cup(-2,2)\\cup(2,\\infty)",
+          "n_tokens": 919
+        },
+        {
+          "id": "math-843",
+          "correct": true,
+          "ans_key": "160",
+          "n_tokens": 1976
+        },
+        {
+          "id": "math-1112",
+          "correct": false,
+          "ans_key": "SoamongAB=x,BC=y,CD,DA,two",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-1703",
+          "correct": false,
+          "ans_key": "Yes!So100+n^2\\equiv0\\pmod{4",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-908",
+          "correct": false,
+          "ans_key": "\\frac{A_C}{A_F}=\\frac{\\frac{15}{16}\\pih^2}{2",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-844",
+          "correct": false,
+          "ans_key": "ButwhenweglueAPtoBP,weareidentifyingthesegmentsAPandBP,sothepointX",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-412",
+          "correct": false,
+          "ans_key": "-11,5",
+          "n_tokens": 539
+        },
+        {
+          "id": "math-2087",
+          "correct": true,
+          "ans_key": "32\\%",
+          "n_tokens": 296
+        }
+      ]
+    },
+    "self_spec": {
+      "n": 16,
+      "max_new_tokens": 512,
+      "spec_k": 6,
+      "omega": 0.15,
+      "t3_ok": 1,
+      "t3_acc": 0.0625,
+      "total_drafted": 6898,
+      "total_accepted_draft": 6686,
+      "micro_acceptance_rate": 0.9693,
+      "mean_acceptance_rate": 0.9699,
+      "avg_tokens_per_verify": 5.814,
+      "avg_tokens": 505.7,
+      "agg_tok_per_s": 37.13,
+      "peak_vram_mb": 3687.6,
+      "wall_s": 217.93,
+      "per_item": [
+        {
+          "id": "math-1293",
+          "t3_correct": false,
+          "ans_key": "\\prod_{k=0}^n(1+\\frac{1}{2^{2^k}})\\ge\\frac{4028}{2",
+          "n_generated": 512,
+          "n_drafted": 431,
+          "n_accepted_draft": 424,
+          "acceptance_rate": 0.9838,
+          "avg_tokens_per_verify": 5.874,
+          "tok_per_s": 33.19
+        },
+        {
+          "id": "math-2756",
+          "t3_correct": false,
+          "ans_key": "-Whenyourolltherhombusbytaping",
+          "n_generated": 512,
+          "n_drafted": 452,
+          "n_accepted_draft": 420,
+          "acceptance_rate": 0.9292,
+          "avg_tokens_per_verify": 5.615,
+          "tok_per_s": 37.5
+        },
+        {
+          "id": "math-3207",
+          "t3_correct": false,
+          "ans_key": "Sopmustbea",
+          "n_generated": 512,
+          "n_drafted": 439,
+          "n_accepted_draft": 423,
+          "acceptance_rate": 0.9636,
+          "avg_tokens_per_verify": 5.807,
+          "tok_per_s": 38.85
+        },
+        {
+          "id": "math-38",
+          "t3_correct": false,
+          "ans_key": "Becauseofsymmetry,foranyhorizontalliney=c,thenumber",
+          "n_generated": 512,
+          "n_drafted": 435,
+          "n_accepted_draft": 424,
+          "acceptance_rate": 0.9747,
+          "avg_tokens_per_verify": 5.874,
+          "tok_per_s": 32.64
+        },
+        {
+          "id": "math-358",
+          "t3_correct": false,
+          "ans_key": "###Step3:",
+          "n_generated": 512,
+          "n_drafted": 425,
+          "n_accepted_draft": 425,
+          "acceptance_rate": 1.0,
+          "avg_tokens_per_verify": 5.942,
+          "tok_per_s": 38.74
+        },
+        {
+          "id": "math-2471",
+          "t3_correct": false,
+          "ans_key": "0\\leq15.5-2n<1",
+          "n_generated": 512,
+          "n_drafted": 435,
+          "n_accepted_draft": 424,
+          "acceptance_rate": 0.9747,
+          "avg_tokens_per_verify": 5.874,
+          "tok_per_s": 38.97
+        },
+        {
+          "id": "math-832",
+          "t3_correct": false,
+          "ans_key": "-E=",
+          "n_generated": 512,
+          "n_drafted": 440,
+          "n_accepted_draft": 422,
+          "acceptance_rate": 0.9591,
+          "avg_tokens_per_verify": 5.742,
+          "tok_per_s": 36.08
+        },
+        {
+          "id": "math-559",
+          "t3_correct": false,
+          "ans_key": "Also,k=1givesaconvexn-gon(notastar),andk=n-1givesthe",
+          "n_generated": 512,
+          "n_drafted": 434,
+          "n_accepted_draft": 424,
+          "acceptance_rate": 0.977,
+          "avg_tokens_per_verify": 5.874,
+          "tok_per_s": 36.29
+        },
+        {
+          "id": "math-2118",
+          "t3_correct": false,
+          "ans_key": "Asnoted,8^n=(2^3)^n=2^{",
+          "n_generated": 512,
+          "n_drafted": 442,
+          "n_accepted_draft": 422,
+          "acceptance_rate": 0.9548,
+          "avg_tokens_per_verify": 5.742,
+          "tok_per_s": 37.95
+        },
+        {
+          "id": "math-2799",
+          "t3_correct": false,
+          "ans_key": "436=4\\times109\\Rightarrow\\sqrt{436}=2",
+          "n_generated": 512,
+          "n_drafted": 436,
+          "n_accepted_draft": 423,
+          "acceptance_rate": 0.9702,
+          "avg_tokens_per_verify": 5.807,
+          "tok_per_s": 36.29
+        },
+        {
+          "id": "math-3571",
+          "t3_correct": false,
+          "ans_key": "SoS_jisasumovertheexponents\\{1,3,4,9,10,12\\},eachmultipliedby\\omega^{j\\cdotm},where",
+          "n_generated": 512,
+          "n_drafted": 440,
+          "n_accepted_draft": 422,
+          "acceptance_rate": 0.9591,
+          "avg_tokens_per_verify": 5.742,
+          "tok_per_s": 37.56
+        },
+        {
+          "id": "math-1572",
+          "t3_correct": false,
+          "ans_key": ">N\\equiv1\\pmod{2}",
+          "n_generated": 512,
+          "n_drafted": 440,
+          "n_accepted_draft": 422,
+          "acceptance_rate": 0.9591,
+          "avg_tokens_per_verify": 5.742,
+          "tok_per_s": 38.5
+        },
+        {
+          "id": "math-2449",
+          "t3_correct": true,
+          "ans_key": "3",
+          "n_generated": 411,
+          "n_drafted": 341,
+          "n_accepted_draft": 341,
+          "acceptance_rate": 1.0,
+          "avg_tokens_per_verify": 5.942,
+          "tok_per_s": 38.54
+        },
+        {
+          "id": "math-957",
+          "t3_correct": false,
+          "ans_key": "2",
+          "n_generated": 512,
+          "n_drafted": 435,
+          "n_accepted_draft": 423,
+          "acceptance_rate": 0.9724,
+          "avg_tokens_per_verify": 5.807,
+          "tok_per_s": 38.61
+        },
+        {
+          "id": "math-54",
+          "t3_correct": false,
+          "ans_key": "a^2+b^2=(\\frac{d+e}{2})^2+",
+          "n_generated": 512,
+          "n_drafted": 445,
+          "n_accepted_draft": 422,
+          "acceptance_rate": 0.9483,
+          "avg_tokens_per_verify": 5.742,
+          "tok_per_s": 37.86
+        },
+        {
+          "id": "math-3220",
+          "t3_correct": false,
+          "ans_key": "",
+          "n_generated": 512,
+          "n_drafted": 428,
+          "n_accepted_draft": 425,
+          "acceptance_rate": 0.993,
+          "avg_tokens_per_verify": 5.942,
+          "tok_per_s": 38.35
+        }
+      ]
+    }
+  },
+  "after": {
+    "t1": {
+      "n": 50,
+      "ok": 27,
+      "acc": 0.54,
+      "avg_tokens": 1432.8,
+      "trunc_rate": 0.44,
+      "agg_tok_per_s": 35.7,
+      "peak_vram_mb": 5894.2,
+      "wall_s": 2006.86,
+      "reused_cache": false,
+      "preds_jsonl": "/mnt/c/Users/Iphone/logidense-fr/results/world_model/verified_skill_compilation_math50_after_t1_preds.jsonl",
+      "correct_vec": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "per_item": [
+        {
+          "id": "math-1293",
+          "correct": false,
+          "ans_key": "P_n=",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-2756",
+          "correct": true,
+          "ans_key": "\\frac{\\pi}{9}",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-3207",
+          "correct": true,
+          "ans_key": "11",
+          "n_tokens": 827
+        },
+        {
+          "id": "math-38",
+          "correct": false,
+          "ans_key": "-Betweenx",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-358",
+          "correct": true,
+          "ans_key": "-3",
+          "n_tokens": 684
+        },
+        {
+          "id": "math-2471",
+          "correct": false,
+          "ans_key": "Whenr\\in(8,9),\\lfloorr\\rfloor+r",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-832",
+          "correct": false,
+          "ans_key": "-",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-559",
+          "correct": false,
+          "ans_key": "Buttheproblemsays:**Allregular5-pointedstars",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-2118",
+          "correct": true,
+          "ans_key": "13",
+          "n_tokens": 867
+        },
+        {
+          "id": "math-2799",
+          "correct": true,
+          "ans_key": "256\\pi",
+          "n_tokens": 1120
+        },
+        {
+          "id": "math-3571",
+          "correct": false,
+          "ans_key": "Now,notethatf(z)andf(z^{-1})areconjugates,sof(z)^2+f(z^{-1})^2=2\\operatorname{Re}(f(z)^2),butwe",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-1572",
+          "correct": true,
+          "ans_key": "301",
+          "n_tokens": 970
+        },
+        {
+          "id": "math-2449",
+          "correct": true,
+          "ans_key": "3",
+          "n_tokens": 379
+        },
+        {
+          "id": "math-957",
+          "correct": true,
+          "ans_key": "143",
+          "n_tokens": 1351
+        },
+        {
+          "id": "math-54",
+          "correct": true,
+          "ans_key": "205",
+          "n_tokens": 701
+        },
+        {
+          "id": "math-3220",
+          "correct": false,
+          "ans_key": "+10\u00b9\u2075=10,000,000,000,000,000+1,000,000,000,000,000=11,000,000,000,000,0",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-613",
+          "correct": false,
+          "ans_key": "39",
+          "n_tokens": 1137
+        },
+        {
+          "id": "math-2510",
+          "correct": false,
+          "ans_key": "0.2",
+          "n_tokens": 666
+        },
+        {
+          "id": "math-614",
+          "correct": true,
+          "ans_key": "16",
+          "n_tokens": 1855
+        },
+        {
+          "id": "math-393",
+          "correct": true,
+          "ans_key": "9",
+          "n_tokens": 727
+        },
+        {
+          "id": "math-2600",
+          "correct": false,
+          "ans_key": "Soyes,**everyhorizontalline**isintersected\u2014eventheoneat",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-1580",
+          "correct": false,
+          "ans_key": "-Numberofdigitswithvalue",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-244",
+          "correct": true,
+          "ans_key": "-i",
+          "n_tokens": 540
+        },
+        {
+          "id": "math-791",
+          "correct": true,
+          "ans_key": "150",
+          "n_tokens": 675
+        },
+        {
+          "id": "math-762",
+          "correct": true,
+          "ans_key": "\\frac{4}{3}",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-430",
+          "correct": true,
+          "ans_key": "261",
+          "n_tokens": 510
+        },
+        {
+          "id": "math-1120",
+          "correct": false,
+          "ans_key": "Wait\u2014whenh=",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-3449",
+          "correct": true,
+          "ans_key": "957",
+          "n_tokens": 1428
+        },
+        {
+          "id": "math-359",
+          "correct": true,
+          "ans_key": "32",
+          "n_tokens": 316
+        },
+        {
+          "id": "math-513",
+          "correct": false,
+          "ans_key": ">\\binom{n-",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-2183",
+          "correct": false,
+          "ans_key": "\\sin^2t,evenifatt=0it'salimit",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-593",
+          "correct": false,
+          "ans_key": "!n=n!(1-\\frac{1}{1!}+\\frac{1}{2!}-\\frac{1}{3!}+\\cdots+\\frac{(-1)^n}{n!}",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-1544",
+          "correct": false,
+          "ans_key": "(x+y)f(x",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-1015",
+          "correct": true,
+          "ans_key": "12",
+          "n_tokens": 877
+        },
+        {
+          "id": "math-1680",
+          "correct": true,
+          "ans_key": "50",
+          "n_tokens": 1035
+        },
+        {
+          "id": "math-1435",
+          "correct": true,
+          "ans_key": "-16",
+          "n_tokens": 866
+        },
+        {
+          "id": "math-118",
+          "correct": true,
+          "ans_key": "14",
+          "n_tokens": 1073
+        },
+        {
+          "id": "math-3329",
+          "correct": true,
+          "ans_key": "298",
+          "n_tokens": 1823
+        },
+        {
+          "id": "math-454",
+          "correct": false,
+          "ans_key": "\\frac{1}{10}\\cdot\\frac{31",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-2880",
+          "correct": true,
+          "ans_key": "11",
+          "n_tokens": 1793
+        },
+        {
+          "id": "math-3498",
+          "correct": false,
+          "ans_key": "k\\cdot\\mathbf{c}\\cdot(\\mathbf{a}\\times\\",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-443",
+          "correct": false,
+          "ans_key": "Butnote:\\binom{4}{k}\\timesk!=P(4,k)=4\\times3\\times\\cdots\\",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-71",
+          "correct": true,
+          "ans_key": "(-\\infty,-2)\\cup(-2,2)\\cup(2,\\infty)",
+          "n_tokens": 556
+        },
+        {
+          "id": "math-843",
+          "correct": true,
+          "ans_key": "160",
+          "n_tokens": 1098
+        },
+        {
+          "id": "math-1112",
+          "correct": false,
+          "ans_key": "So",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-1703",
+          "correct": true,
+          "ans_key": "401",
+          "n_tokens": 1902
+        },
+        {
+          "id": "math-908",
+          "correct": false,
+          "ans_key": "-Volume:\\frac{1}{3}\\pi(\\frac{3h}{4})^2h=\\frac{1}{3}\\pi\\cdot\\frac{9h^2}{16}\\cdoth=\\frac{1}{3}\\pi\\cdot\\frac{9}{16",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-844",
+          "correct": false,
+          "ans_key": "-X",
+          "n_tokens": 2048
+        },
+        {
+          "id": "math-412",
+          "correct": false,
+          "ans_key": "-11,5",
+          "n_tokens": 494
+        },
+        {
+          "id": "math-2087",
+          "correct": true,
+          "ans_key": "32\\%",
+          "n_tokens": 312
+        }
+      ]
+    },
+    "self_spec": {
+      "n": 16,
+      "max_new_tokens": 512,
+      "spec_k": 6,
+      "omega": 0.15,
+      "t3_ok": 1,
+      "t3_acc": 0.0625,
+      "total_drafted": 6907,
+      "total_accepted_draft": 6740,
+      "micro_acceptance_rate": 0.9758,
+      "mean_acceptance_rate": 0.9761,
+      "avg_tokens_per_verify": 5.849,
+      "avg_tokens": 509.1,
+      "agg_tok_per_s": 35.49,
+      "peak_vram_mb": 5894.2,
+      "wall_s": 229.53,
+      "per_item": [
+        {
+          "id": "math-1293",
+          "t3_correct": false,
+          "ans_key": "\\prod_{k=0}^n(1+\\frac{1}{2",
+          "n_generated": 512,
+          "n_drafted": 425,
+          "n_accepted_draft": 425,
+          "acceptance_rate": 1.0,
+          "avg_tokens_per_verify": 5.942,
+          "tok_per_s": 37.02
+        },
+        {
+          "id": "math-2756",
+          "t3_correct": false,
+          "ans_key": "-Let\\theta=\\angle",
+          "n_generated": 512,
+          "n_drafted": 453,
+          "n_accepted_draft": 420,
+          "acceptance_rate": 0.9272,
+          "avg_tokens_per_verify": 5.615,
+          "tok_per_s": 34.79
+        },
+        {
+          "id": "math-3207",
+          "t3_correct": false,
+          "ans_key": "2,3,5,7,1",
+          "n_generated": 512,
+          "n_drafted": 438,
+          "n_accepted_draft": 423,
+          "acceptance_rate": 0.9658,
+          "avg_tokens_per_verify": 5.807,
+          "tok_per_s": 35.79
+        },
+        {
+          "id": "math-38",
+          "t3_correct": false,
+          "ans_key": "-Thefunctionhas**roots**atx=\\pm1,\\pm3,\\pm5,becausethosearethezerosofg(x),",
+          "n_generated": 512,
+          "n_drafted": 440,
+          "n_accepted_draft": 422,
+          "acceptance_rate": 0.9591,
+          "avg_tokens_per_verify": 5.742,
+          "tok_per_s": 30.35
+        },
+        {
+          "id": "math-358",
+          "t3_correct": false,
+          "ans_key": "5a",
+          "n_generated": 512,
+          "n_drafted": 429,
+          "n_accepted_draft": 425,
+          "acceptance_rate": 0.9907,
+          "avg_tokens_per_verify": 5.942,
+          "tok_per_s": 36.76
+        },
+        {
+          "id": "math-2471",
+          "t3_correct": false,
+          "ans_key": "Theonlyintegerin",
+          "n_generated": 512,
+          "n_drafted": 437,
+          "n_accepted_draft": 423,
+          "acceptance_rate": 0.968,
+          "avg_tokens_per_verify": 5.807,
+          "tok_per_s": 36.35
+        },
+        {
+          "id": "math-832",
+          "t3_correct": false,
+          "ans_key": "|AE|=\\sqrt{(-s/2)^2+(s/2)^2+",
+          "n_generated": 512,
+          "n_drafted": 435,
+          "n_accepted_draft": 424,
+          "acceptance_rate": 0.9747,
+          "avg_tokens_per_verify": 5.874,
+          "tok_per_s": 34.45
+        },
+        {
+          "id": "math-559",
+          "t3_correct": false,
+          "ans_key": "Note:\\{n/k\\}and\\{n/(n-k)\\}are**congruent**(i.e.,similar)underrotation/reflection,sowecounteachkonlyoncewhen1<k<n/2and\\gcd",
+          "n_generated": 512,
+          "n_drafted": 433,
+          "n_accepted_draft": 424,
+          "acceptance_rate": 0.9792,
+          "avg_tokens_per_verify": 5.874,
+          "tok_per_s": 34.77
+        },
+        {
+          "id": "math-2118",
+          "t3_correct": false,
+          "ans_key": "Since8",
+          "n_generated": 512,
+          "n_drafted": 432,
+          "n_accepted_draft": 424,
+          "acceptance_rate": 0.9815,
+          "avg_tokens_per_verify": 5.874,
+          "tok_per_s": 36.74
+        },
+        {
+          "id": "math-2799",
+          "t3_correct": false,
+          "ans_key": "Wait\u2014let'sdouble-check",
+          "n_generated": 512,
+          "n_drafted": 436,
+          "n_accepted_draft": 423,
+          "acceptance_rate": 0.9702,
+          "avg_tokens_per_verify": 5.807,
+          "tok_per_s": 34.15
+        },
+        {
+          "id": "math-3571",
+          "t3_correct": false,
+          "ans_key": "",
+          "n_generated": 512,
+          "n_drafted": 435,
+          "n_accepted_draft": 424,
+          "acceptance_rate": 0.9747,
+          "avg_tokens_per_verify": 5.874,
+          "tok_per_s": 35.75
+        },
+        {
+          "id": "math-1572",
+          "t3_correct": false,
+          "ans_key": "",
+          "n_generated": 512,
+          "n_drafted": 432,
+          "n_accepted_draft": 424,
+          "acceptance_rate": 0.9815,
+          "avg_tokens_per_verify": 5.874,
+          "tok_per_s": 36.39
+        },
+        {
+          "id": "math-2449",
+          "t3_correct": true,
+          "ans_key": "3",
+          "n_generated": 466,
+          "n_drafted": 392,
+          "n_accepted_draft": 386,
+          "acceptance_rate": 0.9847,
+          "avg_tokens_per_verify": 5.886,
+          "tok_per_s": 36.26
+        },
+        {
+          "id": "math-957",
+          "t3_correct": false,
+          "ans_key": "Butsinceit'saconvexpolygon,allangles",
+          "n_generated": 512,
+          "n_drafted": 437,
+          "n_accepted_draft": 423,
+          "acceptance_rate": 0.968,
+          "avg_tokens_per_verify": 5.807,
+          "tok_per_s": 36.13
+        },
+        {
+          "id": "math-54",
+          "t3_correct": false,
+          "ans_key": "b",
+          "n_generated": 512,
+          "n_drafted": 426,
+          "n_accepted_draft": 425,
+          "acceptance_rate": 0.9977,
+          "avg_tokens_per_verify": 5.942,
+          "tok_per_s": 36.96
+        },
+        {
+          "id": "math-3220",
+          "t3_correct": false,
+          "ans_key": "-",
+          "n_generated": 512,
+          "n_drafted": 427,
+          "n_accepted_draft": 425,
+          "acceptance_rate": 0.9953,
+          "avg_tokens_per_verify": 5.942,
+          "tok_per_s": 36.52
+        }
+      ]
+    }
+  },
+  "mcnemar_t1": {
+    "n": 50,
+    "before_ok": 23,
+    "after_ok": 27,
+    "wins": 6,
+    "losses": 2,
+    "net_gain": 4,
+    "both_correct": 21,
+    "both_wrong": 21,
+    "discordant": 8,
+    "delta_pp": 8.0,
+    "p_value": 0.289062
+  },
+  "deltas": {
+    "t1_acc_before": 0.46,
+    "t1_acc_after": 0.54,
+    "t1_acc_delta_pp": 8.0,
+    "t1_wins": 6,
+    "t1_losses": 2,
+    "t1_mcnemar_p": 0.289062,
+    "spec_micro_acceptance_before": 0.9693,
+    "spec_micro_acceptance_after": 0.9758,
+    "spec_acceptance_delta_pp": 0.65,
+    "spec_tok_per_verify_delta": 0.035,
+    "spec_speedup_ratio": 0.956
+  },
+  "unverified_ablation": null,
+  "elapsed_s": 2886.92
+}
