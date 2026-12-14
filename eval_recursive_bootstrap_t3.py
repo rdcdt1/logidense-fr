@@ -291,6 +291,8 @@ def compile_verified_plastic_overlay(
     tiny_smoke: bool,
     rank: int = 8,
     keep_bf16: bool = True,
+    layer_start: int | None = None,
+    layer_end: int | None = None,
     max_compile_len: int = 512,
     max_pivots_per_trace: int = 48,
     steps: int = 3,
@@ -303,14 +305,15 @@ def compile_verified_plastic_overlay(
     """Compile verified `T=3` pivots into `LivingPlasticOverlay` (BF16 full precision or INT8 roundtrip).
 
     Delegates directly to `eval_verified_skill_compilation.compile_pivots_into_overlay` when using
-    standard INT8 roundtrip at the default rank (`r=8` full / `r=4` tiny-smoke), and runs the exact
+    standard INT8 roundtrip at the default rank & layer span (`r=8` full / `r=4` tiny-smoke), and runs the exact
     same KL-guarded pivot compilation + QR-SVD sleep compaction while keeping exact BF16 precision
-    (no INT8 quantization loss!) when `keep_bf16=True` or using a custom `--rank` (e.g. `16`).
+    (no INT8 quantization loss!) when `keep_bf16=True` or using a custom `--rank` or `--layer-start/--layer-end`.
     """
     default_rank = 4 if tiny_smoke else 8
     eff_rank = int(rank) if not tiny_smoke else min(int(rank), 4)
+    has_custom_layers = (layer_start is not None) or (layer_end is not None)
 
-    if (not keep_bf16) and (eff_rank == default_rank):
+    if (not keep_bf16) and (eff_rank == default_rank) and (not has_custom_layers):
         overlay, comp = compile_pivots_into_overlay(
             model,
             tok,
@@ -341,11 +344,13 @@ def compile_verified_plastic_overlay(
     is_looped = hasattr(model, "qwen_model")
     n_layers = len(model.qwen_model.layers) if is_looped else len(model.model.layers)
     if tiny_smoke:
-        layer_start = 1
-        layer_end = min(n_layers, 3)
+        eff_layer_start = 1 if layer_start is None else max(0, min(int(layer_start), n_layers - 1))
+        eff_layer_end = min(n_layers, 3) if layer_end is None else max(eff_layer_start + 1, min(int(layer_end), n_layers))
     else:
-        layer_start = 12
-        layer_end = min(n_layers, 28)
+        eff_layer_start = 12 if layer_start is None else max(0, min(int(layer_start), n_layers - 1))
+        eff_layer_end = min(n_layers, 28) if layer_end is None else max(eff_layer_start + 1, min(int(layer_end), n_layers))
+    layer_start = eff_layer_start
+    layer_end = eff_layer_end
     alpha = float(2 * eff_rank)
 
     pcfg = LivingPlasticConfig(
@@ -952,6 +957,8 @@ def main() -> None:
     ap.add_argument("--omega", type=float, default=0.15)
     ap.add_argument("--spec-k", type=int, default=6)
     ap.add_argument("--rank", type=int, default=8)
+    ap.add_argument("--layer-start", type=int, default=None, help="Plastic overlay start layer (e.g. 22 for post-loop Coda only)")
+    ap.add_argument("--layer-end", type=int, default=None, help="Plastic overlay end layer exclusive (e.g. 36 for post-loop Coda only)")
     ap.add_argument(
         "--keep-bf16",
         action=argparse.BooleanOptionalAction,
@@ -1180,6 +1187,8 @@ def main() -> None:
             tiny_smoke=bool(args.tiny_smoke),
             rank=int(args.rank),
             keep_bf16=bool(args.keep_bf16),
+            layer_start=args.layer_start,
+            layer_end=args.layer_end,
             max_compile_len=max_compile_len,
             max_pivots_per_trace=max_pivs_per_tr,
             steps=compile_steps,
