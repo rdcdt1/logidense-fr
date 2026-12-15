@@ -313,7 +313,40 @@ def extract_valid_final_answer(
             return matches[-1].upper()
         return ""
 
-    # Generic fallback for other math/numeric suites (AIME, Olympiad physics, etc.)
+    if suite == "aime_24_25":
+        def _parse_aime_int_0_999(raw_val: str) -> str:
+            s_clean = str(raw_val or "").strip()
+            s_clean = re.sub(r"\\(?:text|mathrm|mathbf|textbf|mbox)\{([^}]*)\}", r"\1", s_clean)
+            s_clean = s_clean.replace("$", "").replace(",", "").replace(" ", "")
+            m = re.fullmatch(r"0*(\d{1,3})(?:\.0+)?", s_clean)
+            if m:
+                v = int(m.group(1))
+                if 0 <= v <= 999:
+                    return str(v)
+            m_eq = re.fullmatch(r"[a-zA-Z_\\][a-zA-Z0-9_\\]*=0*(\d{1,3})(?:\.0+)?", s_clean)
+            if m_eq:
+                v = int(m_eq.group(1))
+                if 0 <= v <= 999:
+                    return str(v)
+            return ""
+
+        boxed = _extract_boxed(text)
+        if boxed is not None:
+            parsed = _parse_aime_int_0_999(boxed)
+            if parsed:
+                return parsed
+        m_ans = re.findall(
+            r"(?:final\s+answer(?:\s+is)?|=>\s*ANS:)\s*[:=]?\s*\$?0*(\d{1,3})\$?(?![\d.])",
+            text,
+            re.IGNORECASE,
+        )
+        if m_ans:
+            v = int(m_ans[-1])
+            if 0 <= v <= 999:
+                return str(v)
+        return ""
+
+    # Generic fallback for other math/numeric suites (Olympiad physics, etc.)
     boxed = _extract_boxed(text)
     if boxed is not None:
         return normalize_math_answer(boxed)
