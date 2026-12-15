@@ -396,6 +396,14 @@ def main() -> None:
                     num_passes=args.num_passes,
                     loop_cd_omega=resolve_loop_cd_omega(args.loop_cd_omega, is_code=False),
                 )
+            elif arch_str == "multi_loop_qwen3":
+                from multi_loop_qwen3 import wrap_with_multiloop_adapter
+                model = wrap_with_multiloop_adapter(
+                    base_m,
+                    loop_adapter_dir=args.loop_adapter,
+                    num_passes=args.num_passes,
+                    loop_cd_omega=resolve_loop_cd_omega(args.loop_cd_omega, is_code=False),
+                )
             elif arch_str == "pingpong_looped_qwen3":
                 from pingpong_looped_qwen3 import wrap_with_pingpong_adapter
                 model = wrap_with_pingpong_adapter(

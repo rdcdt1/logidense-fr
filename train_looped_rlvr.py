@@ -395,6 +395,7 @@ def select_contrastive_unit(
     subfamily: str,
     max_new: int,
     concise_win_bonus: float = 0.0,
+    concise_pair_min_gap: int = 0,
     anti_rush: bool = False,
     cas_stats: list[dict[str, Any]] | None = None,
     cas_win_bonus: float = 0.0,
@@ -414,6 +415,32 @@ def select_contrastive_unit(
     """
     oks = [bool(g["ans_ok"]) for g in grades]
     rews = [float(g["reward"]) for g in grades]
+    trunc_thresh = max(1, int(max_new) - 2)
+    is_trunc = [int(nt) >= trunc_thresh for nt in lens_i]
+
+    # Track I-6 Concise-Winner Pair: when ALL rollouts passed (`all(oks)`) and there is a genuine
+    # length gap between shortest & longest verified correct traces (`>= concise_pair_min_gap`),
+    # emit a gentle verified-only SimPO unit preferring the crisp proof over the verbose proof.
+    if all(oks) and int(concise_pair_min_gap) > 0 and len(oks) >= 2:
+        short_idx = min(range(len(oks)), key=lambda j: (int(lens_i[j]), len(outs_i[j])))
+        long_idx = max(range(len(oks)), key=lambda j: (int(lens_i[j]), len(outs_i[j])))
+        if (int(lens_i[long_idx]) - int(lens_i[short_idx])) >= int(concise_pair_min_gap):
+            return {
+                "prompt_str": prompt_str,
+                "win_text": outs_i[short_idx],
+                "lose_text": outs_i[long_idx],
+                "win_trunc": bool(is_trunc[short_idx]),
+                "lose_trunc": bool(is_trunc[long_idx]),
+                "use_simpo": True,
+                "mask_cas_env": bool(mask_cas_env),
+                "win_adv": 0.25,
+                "lose_adv": -0.25,
+                "simpo_scale": 0.5,
+                "concise_pair": True,
+                "subfamily": subfamily,
+            }
+        return None
+
     if not (any(oks) and not all(oks)):
         return None
 
@@ -432,8 +459,6 @@ def select_contrastive_unit(
 
     best_pos = max((j for j in range(len(oks)) if oks[j]), key=_win_key)
 
-    trunc_thresh = max(1, int(max_new) - 2)
-    is_trunc = [int(nt) >= trunc_thresh for nt in lens_i]
     is_degen = [
         bool(g.get("degen")) or str(g.get("reason", "")) in ("repeat_loop", "degenerate")
         for g in grades
@@ -596,8 +621,16 @@ def main() -> None:
     ap.add_argument(
         "--arch",
         default="forward",
-        choices=["forward", "pingpong", "coda_pingpong", "soft_boundary_pingpong", "qwen35_pingpong"],
-        help="Looped architecture: forward, pingpong, coda_pingpong, soft_boundary_pingpong, or qwen35_pingpong",
+        choices=[
+            "forward",
+            "pingpong",
+            "coda_pingpong",
+            "soft_boundary_pingpong",
+            "qwen35_pingpong",
+            "nested_cross_loop",
+            "disjoint_dual_loop",
+        ],
+        help="Looped architecture: forward, pingpong, coda_pingpong, soft_boundary_pingpong, qwen35_pingpong, nested_cross_loop, or disjoint_dual_loop",
     )
     ap.add_argument("--v6-stdin-data", default=os.path.join(ROOT, "data", "v6_stdin_algo_tasks.jsonl"))
     ap.add_argument("--v7-math-data", default=None, help="Optional V7 procedural math+physics RLVR jsonl (e.g. data/v7_math_physics_tasks.jsonl)")
@@ -629,6 +662,12 @@ def main() -> None:
         type=float,
         default=0.0,
         help="Optional tie-break bonus (e.g. 0.05) strictly among verified ans_ok=True wins favoring shorter proofs; never overrides correctness",
+    )
+    ap.add_argument(
+        "--concise-pair-min-gap",
+        type=int,
+        default=0,
+        help="When >0 and all rollouts on a task pass, emit a gentle SimPO pair (shortest_correct > longest_correct) if token gap >= this threshold",
     )
     ap.add_argument(
         "--anti-rush",
@@ -686,7 +725,7 @@ def main() -> None:
             vocab_size=len(tok),
             hidden_size=64,
             intermediate_size=128,
-            num_hidden_layers=6,
+            num_hidden_layers=8 if args.arch in ("nested_cross_loop", "disjoint_dual_loop") else 6,
             num_attention_heads=4,
             num_key_value_heads=2,
             head_dim=16,
@@ -699,6 +738,22 @@ def main() -> None:
                 grad_checkpoint=True,
             )
             model = LoopedQwen3(base_m, lcfg)
+        elif args.arch in ("nested_cross_loop", "disjoint_dual_loop"):
+            from multi_loop_qwen3 import MultiLoopConfig, MultiLoopPingPongQwen3
+            topo = "nested_cross" if args.arch == "nested_cross_loop" else "disjoint_dual"
+            lcfg = MultiLoopConfig(
+                topology=topo,
+                outer_start=2, outer_end=6, inner_start=3, inner_end=5,
+                early_start=1, early_end=3, late_start=4, late_end=6,
+                num_passes=args.train_passes, max_passes=5, t_max=5,
+                entry_rank=8, inner_entry_rank=8, early_entry_rank=8, cross_bridge_rank=8,
+                mixer_rank=6, rev_mixer_rank=6, inner_mixer_rank=6,
+                early_mixer_rank=6, early_rev_mixer_rank=6, late_mixer_rank=6, late_rev_mixer_rank=6,
+                coda_feedback=True, coda_fb_rank=8,
+                lora_rank=4, inner_lora_rank=4, early_lora_rank=4, late_lora_rank=4, coda_lora_rank=4, coda_lora_layers=2,
+                grad_checkpoint=True,
+            )
+            model = MultiLoopPingPongQwen3(base_m, lcfg)
         elif args.arch == "soft_boundary_pingpong":
             lcfg = SoftBoundaryPingPongConfig(
                 core_start=2, core_end=4, span_start=1, span_end=5,
@@ -771,6 +826,24 @@ def main() -> None:
                 grad_checkpoint=True,
             )
             model = PingPongLoopedQwen3(base_m, lcfg)
+        elif args.arch in ("nested_cross_loop", "disjoint_dual_loop"):
+            from multi_loop_qwen3 import MultiLoopConfig, MultiLoopPingPongQwen3
+            topo = "nested_cross" if args.arch == "nested_cross_loop" else "disjoint_dual"
+            if topo == "nested_cross":
+                lcfg = MultiLoopConfig(
+                    topology="nested_cross",
+                    outer_start=12, outer_end=24, inner_start=15, inner_end=21,
+                    num_passes=args.train_passes, max_passes=5, t_max=5,
+                    coda_feedback=True, grad_checkpoint=True,
+                )
+            else:
+                lcfg = MultiLoopConfig(
+                    topology="disjoint_dual",
+                    early_start=8, early_end=14, late_start=18, late_end=24,
+                    num_passes=args.train_passes, max_passes=5, t_max=5,
+                    coda_feedback=True, grad_checkpoint=True,
+                )
+            model = MultiLoopPingPongQwen3(base_m, lcfg)
         elif args.arch == "soft_boundary_pingpong":
             lcfg = SoftBoundaryPingPongConfig(
                 core_start=12, core_end=22, span_start=8, span_end=26,
@@ -971,6 +1044,7 @@ def main() -> None:
                 subfamily=sf,
                 max_new=args.max_new,
                 concise_win_bonus=args.concise_win_bonus,
+                concise_pair_min_gap=int(args.concise_pair_min_gap),
                 anti_rush=bool(args.anti_rush),
                 cas_stats=cstats_i if cf_i else None,
                 cas_win_bonus=args.cas_win_bonus if cf_i else 0.0,
@@ -1091,7 +1165,8 @@ def main() -> None:
                     )
                     simpo_loss = -F.logsigmoid(args.simpo_beta * (lp_w - lp_l) - args.simpo_margin)
                     kl_mean = 0.5 * (kl_w + kl_l)
-                    depth_loss = 0.5 * pg_loss + args.simpo_w * simpo_loss + args.beta_kl * kl_mean
+                    simpo_scale = float(u.get("simpo_scale", 1.0))
+                    depth_loss = 0.5 * pg_loss + (args.simpo_w * simpo_scale) * simpo_loss + args.beta_kl * kl_mean
                     unit_simpo_val += float(w_d) * float(simpo_loss.detach().item())
                     del out_l, lp_l, kl_l, simpo_loss
                 else:
