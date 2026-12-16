@@ -1,0 +1,634 @@
+{
+  "benchmark": "Track M-50B: Real 50B-Token (100M-Chunk) Hierarchical Disk-Backed Memory Stress Benchmark",
+  "tiny_smoke": false,
+  "system": {
+    "cpu_count": 22,
+    "ram_total_gb": 9.71,
+    "ram_avail_gb": 8.18,
+    "scratch_root": "/var/tmp/memory_50b_scratch",
+    "scratch_free_gb": 896.98
+  },
+  "qwen3_4b_calibration": {
+    "source": "real_qwen3_4b_cache (3 files)",
+    "n_vectors": 8384,
+    "hidden_dim": 2560,
+    "raw_pairwise_cos_mean": 0.8094,
+    "raw_pairwise_cos_std": 0.1193,
+    "centered_pairwise_cos_mean": 0.1699,
+    "centered_pairwise_cos_std": 0.3636,
+    "effective_dim_participation_ratio": 6.09,
+    "pca_cumvar": {
+      "pca_16": 0.6866,
+      "pca_64": 0.8291,
+      "pca_128": 0.8878,
+      "pca_256": 0.935,
+      "pca_512": 0.9689,
+      "pca_1024": 0.9899
+    },
+    "paraphrase_cos_reference": 0.6425
+  },
+  "scales": [
+    {
+      "scale_chunks": 1000000,
+      "scale_tokens": 512000000,
+      "scale_tokens_billions": 0.512,
+      "k_coarse": 4096,
+      "nprobe": 32,
+      "lookalike_D": 50,
+      "build": {
+        "n_chunks": 1000000,
+        "total_tokens": 512000000,
+        "k_coarse": 4096,
+        "kernel_backend": "c_openmp_hw_popcnt",
+        "build_wall_s": 1.898,
+        "build_m_chunks_per_s": 0.527,
+        "build_b_tokens_per_s": 0.27,
+        "disk_bytes_by_file": {
+          "codes_256.bin": 32000000,
+          "codes_512.bin": 64000000,
+          "pq16_4bit.bin": 8000000,
+          "entity_bloom32.bin": 4000000,
+          "index_meta.npz": 13684284
+        },
+        "total_disk_gb": 0.1133,
+        "peak_rss_mb": 214.68,
+        "extra_vram_mb": 0.0
+      },
+      "query_rss_mb": 226.4,
+      "arms": {
+        "arm_a_pure_256bit_ivf": {
+          "exact_cos_0.96": {
+            "n": 48,
+            "ivf_nprobe_hit_rate": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_64": 1.0,
+            "in_shard_recall_at_1": 1.0,
+            "in_shard_recall_at_10": 1.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.9609
+          },
+          "paraphrase_cos_0.6425": {
+            "n": 48,
+            "ivf_nprobe_hit_rate": 0.4167,
+            "recall_at_1": 0.4167,
+            "recall_at_10": 0.4167,
+            "recall_at_64": 0.4167,
+            "in_shard_recall_at_1": 1.0,
+            "in_shard_recall_at_10": 1.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.5097
+          },
+          "adversarial_D50_lookalike": {
+            "n": 24,
+            "ivf_nprobe_hit_rate": 0.4583,
+            "recall_at_1": 0.0,
+            "recall_at_10": 0.0,
+            "recall_at_64": 0.4583,
+            "in_shard_recall_at_1": 0.0,
+            "in_shard_recall_at_10": 0.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.8611
+          },
+          "two_hop_cross_horizon": {
+            "n": 16,
+            "both_hops_at_10": 0.0,
+            "both_hops_at_64": 0.0,
+            "p50_ms": 24.25
+          },
+          "absent_probes": {
+            "n": 48,
+            "calibrated_threshold": 0.4755,
+            "absent_score_mean": 0.4226,
+            "absent_score_max": 0.5246,
+            "absent_fpr": 0.0833,
+            "para_tpr_at_threshold": 0.4167
+          },
+          "route_p50_ms": 11.944,
+          "latency": {
+            "mean_ms": 25.86,
+            "p50_ms": 23.97,
+            "p95_ms": 40.34,
+            "p99_ms": 48.08
+          }
+        },
+        "arm_b_pure_512bit_ivf_pq": {
+          "exact_cos_0.96": {
+            "n": 48,
+            "ivf_nprobe_hit_rate": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_64": 1.0,
+            "in_shard_recall_at_1": 1.0,
+            "in_shard_recall_at_10": 1.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.6481
+          },
+          "paraphrase_cos_0.6425": {
+            "n": 48,
+            "ivf_nprobe_hit_rate": 0.4167,
+            "recall_at_1": 0.4167,
+            "recall_at_10": 0.4167,
+            "recall_at_64": 0.4167,
+            "in_shard_recall_at_1": 1.0,
+            "in_shard_recall_at_10": 1.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.3193
+          },
+          "adversarial_D50_lookalike": {
+            "n": 24,
+            "ivf_nprobe_hit_rate": 0.4583,
+            "recall_at_1": 0.0,
+            "recall_at_10": 0.0,
+            "recall_at_64": 0.4583,
+            "in_shard_recall_at_1": 0.0,
+            "in_shard_recall_at_10": 0.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.5659
+          },
+          "two_hop_cross_horizon": {
+            "n": 16,
+            "both_hops_at_10": 0.0,
+            "both_hops_at_64": 0.0625,
+            "p50_ms": 32.48
+          },
+          "absent_probes": {
+            "n": 48,
+            "calibrated_threshold": 0.2826,
+            "absent_score_mean": 0.2327,
+            "absent_score_max": 0.288,
+            "absent_fpr": 0.0417,
+            "para_tpr_at_threshold": 0.4167
+          },
+          "route_p50_ms": 10.325,
+          "latency": {
+            "mean_ms": 27.43,
+            "p50_ms": 24.76,
+            "p95_ms": 45.49,
+            "p99_ms": 50.51
+          }
+        },
+        "arm_c_hybrid_2hop_512bit_bloom_pq": {
+          "exact_cos_0.96": {
+            "n": 48,
+            "ivf_nprobe_hit_rate": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_64": 1.0,
+            "in_shard_recall_at_1": 1.0,
+            "in_shard_recall_at_10": 1.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.8416
+          },
+          "paraphrase_cos_0.6425": {
+            "n": 48,
+            "ivf_nprobe_hit_rate": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_64": 1.0,
+            "in_shard_recall_at_1": 1.0,
+            "in_shard_recall_at_10": 1.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.7463
+          },
+          "adversarial_D50_lookalike": {
+            "n": 24,
+            "ivf_nprobe_hit_rate": 1.0,
+            "recall_at_1": 0.7917,
+            "recall_at_10": 1.0,
+            "recall_at_64": 1.0,
+            "in_shard_recall_at_1": 0.7917,
+            "in_shard_recall_at_10": 1.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.7575
+          },
+          "two_hop_cross_horizon": {
+            "n": 16,
+            "both_hops_at_10": 1.0,
+            "both_hops_at_64": 1.0,
+            "p50_ms": 42.1
+          },
+          "absent_probes": {
+            "n": 48,
+            "calibrated_threshold": 0.6112,
+            "absent_score_mean": 0.5237,
+            "absent_score_max": 0.6136,
+            "absent_fpr": 0.0208,
+            "para_tpr_at_threshold": 1.0
+          },
+          "route_p50_ms": 7.856,
+          "latency": {
+            "mean_ms": 22.84,
+            "p50_ms": 21.39,
+            "p95_ms": 37.59,
+            "p99_ms": 49.26
+          }
+        }
+      },
+      "index_kept": false,
+      "index_dir": null
+    },
+    {
+      "scale_chunks": 10000000,
+      "scale_tokens": 5120000000,
+      "scale_tokens_billions": 5.12,
+      "k_coarse": 4096,
+      "nprobe": 32,
+      "lookalike_D": 50,
+      "build": {
+        "n_chunks": 10000000,
+        "total_tokens": 5120000000,
+        "k_coarse": 4096,
+        "kernel_backend": "c_openmp_hw_popcnt",
+        "build_wall_s": 3.034,
+        "build_m_chunks_per_s": 3.296,
+        "build_b_tokens_per_s": 1.687,
+        "disk_bytes_by_file": {
+          "codes_256.bin": 320000000,
+          "codes_512.bin": 640000000,
+          "pq16_4bit.bin": 80000000,
+          "entity_bloom32.bin": 40000000,
+          "index_meta.npz": 13684284
+        },
+        "total_disk_gb": 1.0186,
+        "peak_rss_mb": 233.54,
+        "extra_vram_mb": 0.0
+      },
+      "query_rss_mb": 1017.86,
+      "arms": {
+        "arm_a_pure_256bit_ivf": {
+          "exact_cos_0.96": {
+            "n": 48,
+            "ivf_nprobe_hit_rate": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_64": 1.0,
+            "in_shard_recall_at_1": 1.0,
+            "in_shard_recall_at_10": 1.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.9577
+          },
+          "paraphrase_cos_0.6425": {
+            "n": 48,
+            "ivf_nprobe_hit_rate": 0.3542,
+            "recall_at_1": 0.3333,
+            "recall_at_10": 0.3333,
+            "recall_at_64": 0.3542,
+            "in_shard_recall_at_1": 0.9412,
+            "in_shard_recall_at_10": 0.9412,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.5213
+          },
+          "adversarial_D50_lookalike": {
+            "n": 24,
+            "ivf_nprobe_hit_rate": 0.5,
+            "recall_at_1": 0.0,
+            "recall_at_10": 0.0,
+            "recall_at_64": 0.5,
+            "in_shard_recall_at_1": 0.0,
+            "in_shard_recall_at_10": 0.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.8599
+          },
+          "two_hop_cross_horizon": {
+            "n": 16,
+            "both_hops_at_10": 0.0,
+            "both_hops_at_64": 0.0,
+            "p50_ms": 19.94
+          },
+          "absent_probes": {
+            "n": 48,
+            "calibrated_threshold": 0.538,
+            "absent_score_mean": 0.4663,
+            "absent_score_max": 0.5141,
+            "absent_fpr": 0.0,
+            "para_tpr_at_threshold": 0.1667
+          },
+          "route_p50_ms": 9.322,
+          "latency": {
+            "mean_ms": 23.09,
+            "p50_ms": 21.58,
+            "p95_ms": 35.99,
+            "p99_ms": 60.67
+          }
+        },
+        "arm_b_pure_512bit_ivf_pq": {
+          "exact_cos_0.96": {
+            "n": 48,
+            "ivf_nprobe_hit_rate": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_64": 1.0,
+            "in_shard_recall_at_1": 1.0,
+            "in_shard_recall_at_10": 1.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.6447
+          },
+          "paraphrase_cos_0.6425": {
+            "n": 48,
+            "ivf_nprobe_hit_rate": 0.3542,
+            "recall_at_1": 0.3542,
+            "recall_at_10": 0.3542,
+            "recall_at_64": 0.3542,
+            "in_shard_recall_at_1": 1.0,
+            "in_shard_recall_at_10": 1.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.322
+          },
+          "adversarial_D50_lookalike": {
+            "n": 24,
+            "ivf_nprobe_hit_rate": 0.5,
+            "recall_at_1": 0.0,
+            "recall_at_10": 0.0,
+            "recall_at_64": 0.5,
+            "in_shard_recall_at_1": 0.0,
+            "in_shard_recall_at_10": 0.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.5602
+          },
+          "two_hop_cross_horizon": {
+            "n": 16,
+            "both_hops_at_10": 0.0,
+            "both_hops_at_64": 0.0,
+            "p50_ms": 16.12
+          },
+          "absent_probes": {
+            "n": 48,
+            "calibrated_threshold": 0.3174,
+            "absent_score_mean": 0.2582,
+            "absent_score_max": 0.3011,
+            "absent_fpr": 0.0,
+            "para_tpr_at_threshold": 0.2917
+          },
+          "route_p50_ms": 7.605,
+          "latency": {
+            "mean_ms": 22.0,
+            "p50_ms": 21.61,
+            "p95_ms": 32.62,
+            "p99_ms": 41.4
+          }
+        },
+        "arm_c_hybrid_2hop_512bit_bloom_pq": {
+          "exact_cos_0.96": {
+            "n": 48,
+            "ivf_nprobe_hit_rate": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_64": 1.0,
+            "in_shard_recall_at_1": 1.0,
+            "in_shard_recall_at_10": 1.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.8401
+          },
+          "paraphrase_cos_0.6425": {
+            "n": 48,
+            "ivf_nprobe_hit_rate": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_64": 1.0,
+            "in_shard_recall_at_1": 1.0,
+            "in_shard_recall_at_10": 1.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.7425
+          },
+          "adversarial_D50_lookalike": {
+            "n": 24,
+            "ivf_nprobe_hit_rate": 1.0,
+            "recall_at_1": 0.7917,
+            "recall_at_10": 1.0,
+            "recall_at_64": 1.0,
+            "in_shard_recall_at_1": 0.7917,
+            "in_shard_recall_at_10": 1.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.7506
+          },
+          "two_hop_cross_horizon": {
+            "n": 16,
+            "both_hops_at_10": 1.0,
+            "both_hops_at_64": 1.0,
+            "p50_ms": 52.96
+          },
+          "absent_probes": {
+            "n": 48,
+            "calibrated_threshold": 0.6487,
+            "absent_score_mean": 0.5819,
+            "absent_score_max": 0.6428,
+            "absent_fpr": 0.0,
+            "para_tpr_at_threshold": 1.0
+          },
+          "route_p50_ms": 10.098,
+          "latency": {
+            "mean_ms": 21.58,
+            "p50_ms": 19.95,
+            "p95_ms": 35.94,
+            "p99_ms": 41.52
+          }
+        }
+      },
+      "index_kept": false,
+      "index_dir": null
+    },
+    {
+      "scale_chunks": 100000000,
+      "scale_tokens": 51200000000,
+      "scale_tokens_billions": 51.2,
+      "k_coarse": 4096,
+      "nprobe": 32,
+      "lookalike_D": 50,
+      "build": {
+        "n_chunks": 100000000,
+        "total_tokens": 51200000000,
+        "k_coarse": 4096,
+        "kernel_backend": "c_openmp_hw_popcnt",
+        "build_wall_s": 667.645,
+        "build_m_chunks_per_s": 0.15,
+        "build_b_tokens_per_s": 0.077,
+        "disk_bytes_by_file": {
+          "codes_256.bin": 3200000000,
+          "codes_512.bin": 6400000000,
+          "pq16_4bit.bin": 800000000,
+          "entity_bloom32.bin": 400000000,
+          "index_meta.npz": 13684284
+        },
+        "total_disk_gb": 10.071,
+        "peak_rss_mb": 232.81,
+        "extra_vram_mb": 0.0
+      },
+      "query_rss_mb": 6076.77,
+      "arms": {
+        "arm_a_pure_256bit_ivf": {
+          "exact_cos_0.96": {
+            "n": 48,
+            "ivf_nprobe_hit_rate": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_64": 1.0,
+            "in_shard_recall_at_1": 1.0,
+            "in_shard_recall_at_10": 1.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.958
+          },
+          "paraphrase_cos_0.6425": {
+            "n": 48,
+            "ivf_nprobe_hit_rate": 0.4167,
+            "recall_at_1": 0.4167,
+            "recall_at_10": 0.4167,
+            "recall_at_64": 0.4167,
+            "in_shard_recall_at_1": 1.0,
+            "in_shard_recall_at_10": 1.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.5619
+          },
+          "adversarial_D50_lookalike": {
+            "n": 24,
+            "ivf_nprobe_hit_rate": 0.4167,
+            "recall_at_1": 0.0,
+            "recall_at_10": 0.0,
+            "recall_at_64": 0.4167,
+            "in_shard_recall_at_1": 0.0,
+            "in_shard_recall_at_10": 0.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.8535
+          },
+          "two_hop_cross_horizon": {
+            "n": 16,
+            "both_hops_at_10": 0.0,
+            "both_hops_at_64": 0.0,
+            "p50_ms": 71.89
+          },
+          "absent_probes": {
+            "n": 48,
+            "calibrated_threshold": 0.55,
+            "absent_score_mean": 0.5132,
+            "absent_score_max": 0.6055,
+            "absent_fpr": 0.0833,
+            "para_tpr_at_threshold": 0.4167
+          },
+          "route_p50_ms": 15.659,
+          "latency": {
+            "mean_ms": 150.16,
+            "p50_ms": 83.95,
+            "p95_ms": 449.08,
+            "p99_ms": 1378.66
+          }
+        },
+        "arm_b_pure_512bit_ivf_pq": {
+          "exact_cos_0.96": {
+            "n": 48,
+            "ivf_nprobe_hit_rate": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_64": 1.0,
+            "in_shard_recall_at_1": 1.0,
+            "in_shard_recall_at_10": 1.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.6454
+          },
+          "paraphrase_cos_0.6425": {
+            "n": 48,
+            "ivf_nprobe_hit_rate": 0.4167,
+            "recall_at_1": 0.4167,
+            "recall_at_10": 0.4167,
+            "recall_at_64": 0.4167,
+            "in_shard_recall_at_1": 1.0,
+            "in_shard_recall_at_10": 1.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.3433
+          },
+          "adversarial_D50_lookalike": {
+            "n": 24,
+            "ivf_nprobe_hit_rate": 0.4167,
+            "recall_at_1": 0.0,
+            "recall_at_10": 0.0,
+            "recall_at_64": 0.4167,
+            "in_shard_recall_at_1": 0.0,
+            "in_shard_recall_at_10": 0.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.5598
+          },
+          "two_hop_cross_horizon": {
+            "n": 16,
+            "both_hops_at_10": 0.0,
+            "both_hops_at_64": 0.0,
+            "p50_ms": 167.92
+          },
+          "absent_probes": {
+            "n": 48,
+            "calibrated_threshold": 0.3322,
+            "absent_score_mean": 0.2831,
+            "absent_score_max": 0.3476,
+            "absent_fpr": 0.0417,
+            "para_tpr_at_threshold": 0.4583
+          },
+          "route_p50_ms": 8.849,
+          "latency": {
+            "mean_ms": 1104.41,
+            "p50_ms": 753.63,
+            "p95_ms": 3387.35,
+            "p99_ms": 5211.76
+          }
+        },
+        "arm_c_hybrid_2hop_512bit_bloom_pq": {
+          "exact_cos_0.96": {
+            "n": 48,
+            "ivf_nprobe_hit_rate": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_64": 1.0,
+            "in_shard_recall_at_1": 1.0,
+            "in_shard_recall_at_10": 1.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.8404
+          },
+          "paraphrase_cos_0.6425": {
+            "n": 48,
+            "ivf_nprobe_hit_rate": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_64": 1.0,
+            "in_shard_recall_at_1": 1.0,
+            "in_shard_recall_at_10": 1.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.7415
+          },
+          "adversarial_D50_lookalike": {
+            "n": 24,
+            "ivf_nprobe_hit_rate": 1.0,
+            "recall_at_1": 0.7917,
+            "recall_at_10": 1.0,
+            "recall_at_64": 1.0,
+            "in_shard_recall_at_1": 0.7917,
+            "in_shard_recall_at_10": 1.0,
+            "in_shard_recall_at_64": 1.0,
+            "top1_score_mean": 0.7491
+          },
+          "two_hop_cross_horizon": {
+            "n": 16,
+            "both_hops_at_10": 1.0,
+            "both_hops_at_64": 1.0,
+            "p50_ms": 243.91
+          },
+          "absent_probes": {
+            "n": 48,
+            "calibrated_threshold": 0.6596,
+            "absent_score_mean": 0.6163,
+            "absent_score_max": 0.6482,
+            "absent_fpr": 0.0,
+            "para_tpr_at_threshold": 1.0
+          },
+          "route_p50_ms": 8.325,
+          "latency": {
+            "mean_ms": 292.1,
+            "p50_ms": 139.45,
+            "p95_ms": 697.14,
+            "p99_ms": 3023.98
+          }
+        }
+      },
+      "index_kept": false,
+      "index_dir": null
+    }
+  ],
+  "live_qwen_niah": null,
+  "elapsed_s": 1094.55
+}

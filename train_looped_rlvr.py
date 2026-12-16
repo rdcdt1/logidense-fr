@@ -629,8 +629,9 @@ def main() -> None:
             "qwen35_pingpong",
             "nested_cross_loop",
             "disjoint_dual_loop",
+            "layer_walker",
         ],
-        help="Looped architecture: forward, pingpong, coda_pingpong, soft_boundary_pingpong, qwen35_pingpong, nested_cross_loop, or disjoint_dual_loop",
+        help="Looped architecture: forward, pingpong, coda_pingpong, soft_boundary_pingpong, qwen35_pingpong, nested_cross_loop, disjoint_dual_loop, or layer_walker",
     )
     ap.add_argument("--v6-stdin-data", default=os.path.join(ROOT, "data", "v6_stdin_algo_tasks.jsonl"))
     ap.add_argument("--v7-math-data", default=None, help="Optional V7 procedural math+physics RLVR jsonl (e.g. data/v7_math_physics_tasks.jsonl)")
@@ -703,6 +704,12 @@ def main() -> None:
         action="store_true",
         help="Use concise 2-4 sentence anti-essay prompt on V6 stdin/stdout tasks to eliminate verbal-planning truncation",
     )
+    ap.add_argument(
+        "--ponder-w",
+        type=float,
+        default=0.0,
+        help="Optional ponder/compute regularizer weight for --arch layer_walker (e.g. 0.01 encourages early EXIT on easy tokens)",
+    )
     ap.add_argument("--grad-accum", type=int, default=4)
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--core-start", type=int, default=12)
@@ -725,7 +732,7 @@ def main() -> None:
             vocab_size=len(tok),
             hidden_size=64,
             intermediate_size=128,
-            num_hidden_layers=8 if args.arch in ("nested_cross_loop", "disjoint_dual_loop") else 6,
+            num_hidden_layers=8 if args.arch in ("nested_cross_loop", "disjoint_dual_loop", "layer_walker") else 6,
             num_attention_heads=4,
             num_key_value_heads=2,
             head_dim=16,
@@ -738,6 +745,17 @@ def main() -> None:
                 grad_checkpoint=True,
             )
             model = LoopedQwen3(base_m, lcfg)
+        elif args.arch == "layer_walker":
+            from layer_walker_qwen3 import LayerWalkerConfig, LayerWalkerQwen3
+            lcfg = LayerWalkerConfig(
+                core_start=2, core_end=6, num_blocks=2,
+                num_passes=args.train_passes, max_passes=5, t_max=5,
+                entry_rank=8, mixer_rank=6, rev_mixer_rank=6,
+                router_hidden=16, coda_feedback=True, coda_fb_rank=8,
+                lora_rank=4, coda_lora_rank=4, coda_lora_layers=2,
+                grad_checkpoint=True,
+            )
+            model = LayerWalkerQwen3(base_m, lcfg)
         elif args.arch in ("nested_cross_loop", "disjoint_dual_loop"):
             from multi_loop_qwen3 import MultiLoopConfig, MultiLoopPingPongQwen3
             topo = "nested_cross" if args.arch == "nested_cross_loop" else "disjoint_dual"
@@ -826,6 +844,14 @@ def main() -> None:
                 grad_checkpoint=True,
             )
             model = PingPongLoopedQwen3(base_m, lcfg)
+        elif args.arch == "layer_walker":
+            from layer_walker_qwen3 import LayerWalkerConfig, LayerWalkerQwen3
+            lcfg = LayerWalkerConfig(
+                core_start=12, core_end=24, num_blocks=3,
+                num_passes=args.train_passes, max_passes=5, t_max=5,
+                coda_feedback=True, grad_checkpoint=True,
+            )
+            model = LayerWalkerQwen3(base_m, lcfg)
         elif args.arch in ("nested_cross_loop", "disjoint_dual_loop"):
             from multi_loop_qwen3 import MultiLoopConfig, MultiLoopPingPongQwen3
             topo = "nested_cross" if args.arch == "nested_cross_loop" else "disjoint_dual"
@@ -1167,11 +1193,15 @@ def main() -> None:
                     kl_mean = 0.5 * (kl_w + kl_l)
                     simpo_scale = float(u.get("simpo_scale", 1.0))
                     depth_loss = 0.5 * pg_loss + (args.simpo_w * simpo_scale) * simpo_loss + args.beta_kl * kl_mean
+                    if args.ponder_w > 0.0 and hasattr(model, "walker_ponder_loss"):
+                        depth_loss = depth_loss + float(args.ponder_w) * model.walker_ponder_loss(out_w)
                     unit_simpo_val += float(w_d) * float(simpo_loss.detach().item())
                     del out_l, lp_l, kl_l, simpo_loss
                 else:
                     kl_mean = kl_w
                     depth_loss = 0.5 * pg_loss + args.beta_kl * kl_mean
+                    if args.ponder_w > 0.0 and hasattr(model, "walker_ponder_loss"):
+                        depth_loss = depth_loss + float(args.ponder_w) * model.walker_ponder_loss(out_w)
                 (float(w_d) * depth_loss / float(args.grad_accum)).backward()
 
                 unit_loss_val += float(w_d) * float(depth_loss.detach().item())

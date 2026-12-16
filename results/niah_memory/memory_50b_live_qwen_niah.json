@@ -1,0 +1,267 @@
+{
+  "benchmark": "Track M-50B: Real 50B-Token (100M-Chunk) Hierarchical Disk-Backed Memory Stress Benchmark",
+  "tiny_smoke": false,
+  "system": {
+    "cpu_count": 22,
+    "ram_total_gb": 9.71,
+    "ram_avail_gb": 9.13,
+    "scratch_root": "/var/tmp/memory_50b_scratch",
+    "scratch_free_gb": 896.98
+  },
+  "qwen3_4b_calibration": {
+    "source": "real_qwen3_4b_cache (3 files)",
+    "n_vectors": 8384,
+    "hidden_dim": 2560,
+    "raw_pairwise_cos_mean": 0.8094,
+    "raw_pairwise_cos_std": 0.1193,
+    "centered_pairwise_cos_mean": 0.1699,
+    "centered_pairwise_cos_std": 0.3636,
+    "effective_dim_participation_ratio": 6.09,
+    "pca_cumvar": {
+      "pca_16": 0.6866,
+      "pca_64": 0.8291,
+      "pca_128": 0.8878,
+      "pca_256": 0.935,
+      "pca_512": 0.9689,
+      "pca_1024": 0.9899
+    },
+    "paraphrase_cos_reference": 0.6425
+  },
+  "scales": [],
+  "live_qwen_niah": {
+    "mode": "live_qwen3_4b_niah_inside_50b_mmap",
+    "n_chunks": 100000000,
+    "total_tokens": 51200000000,
+    "build": {
+      "n_chunks": 100000000,
+      "total_tokens": 51200000000,
+      "k_coarse": 4096,
+      "kernel_backend": "c_openmp_hw_popcnt",
+      "build_wall_s": 440.681,
+      "build_m_chunks_per_s": 0.227,
+      "build_b_tokens_per_s": 0.116,
+      "disk_bytes_by_file": {
+        "codes_256.bin": 3200000000,
+        "codes_512.bin": 6400000000,
+        "pq16_4bit.bin": 800000000,
+        "entity_bloom32.bin": 400000000,
+        "index_meta.npz": 13684284
+      },
+      "total_disk_gb": 10.071,
+      "peak_rss_mb": 1442.68,
+      "extra_vram_mb": 0.0
+    },
+    "peak_vram_mb": 3687.6,
+    "positive_acc": 0.8333,
+    "positive_ok": "10/12",
+    "absent_abstain_ok": "3/3",
+    "retrieval_latency": {
+      "mean_ms": 1376.56,
+      "p50_ms": 316.53,
+      "p95_ms": 5946.84,
+      "p99_ms": 8760.78
+    },
+    "rows_positive": [
+      {
+        "id": "u01",
+        "type": "overwrite",
+        "expected": "silver-osprey-731",
+        "pred": "amber-falcon-492",
+        "ok": false,
+        "top_score": 0.8863,
+        "retrieved_slots": [
+          24842545,
+          87633464,
+          62736171,
+          67155484
+        ],
+        "retrieval_ms": 9464.27
+      },
+      {
+        "id": "u02",
+        "type": "direct",
+        "expected": "14.6",
+        "pred": "14.6 volts",
+        "ok": true,
+        "top_score": 0.9286,
+        "retrieved_slots": [
+          21163625,
+          16280515,
+          16003942,
+          20078098
+        ],
+        "retrieval_ms": 335.56
+      },
+      {
+        "id": "u03",
+        "type": "direct",
+        "expected": "11.4",
+        "pred": "11.4 degrees Celsius",
+        "ok": true,
+        "top_score": 0.7228,
+        "retrieved_slots": [
+          61770162,
+          67151101,
+          16291217
+        ],
+        "retrieval_ms": 297.5
+      },
+      {
+        "id": "u04",
+        "type": "overwrite",
+        "expected": "640",
+        "pred": "The current traffic cap of the Zephyr fiber gateway is 640 requests per minute.",
+        "ok": true,
+        "top_score": 0.8863,
+        "retrieved_slots": [
+          88758918,
+          67149775,
+          67151552
+        ],
+        "retrieval_ms": 402.91
+      },
+      {
+        "id": "u05",
+        "type": "direct",
+        "expected": "Maren Lindholm",
+        "pred": "Dr. Maren Lindholm",
+        "ok": true,
+        "top_score": 0.9536,
+        "retrieved_slots": [
+          39896261,
+          82856975,
+          29345640,
+          67155484
+        ],
+        "retrieval_ms": 950.34
+      },
+      {
+        "id": "u06",
+        "type": "direct",
+        "expected": "7834",
+        "pred": "7834",
+        "ok": true,
+        "top_score": 0.8244,
+        "retrieved_slots": [
+          59599667,
+          29345640,
+          67148227,
+          67139765
+        ],
+        "retrieval_ms": 812.83
+      },
+      {
+        "id": "u07",
+        "type": "direct",
+        "expected": "Kestrel-94",
+        "pred": "The research vessel R/V Thalassa uses the VHF callsign Kestrel-94.",
+        "ok": true,
+        "top_score": 0.8819,
+        "retrieved_slots": [
+          17113464,
+          41121978,
+          16001797,
+          51491703
+        ],
+        "retrieval_ms": 3068.94
+      },
+      {
+        "id": "u08",
+        "type": "overwrite",
+        "expected": "Glacier-Echo-3",
+        "pred": "Glacier-Echo-3",
+        "ok": true,
+        "top_score": 0.9524,
+        "retrieved_slots": [
+          67155484,
+          67159324,
+          34392334
+        ],
+        "retrieval_ms": 260.82
+      },
+      {
+        "id": "u09",
+        "type": "direct",
+        "expected": "1.3847",
+        "pred": "The interferometer uses a custom calibration coefficient of 1.3847 for optical bench alignment.",
+        "ok": true,
+        "top_score": 0.9098,
+        "retrieved_slots": [
+          87609478,
+          82861287,
+          92277882,
+          65259990
+        ],
+        "retrieval_ms": 232.34
+      },
+      {
+        "id": "u10",
+        "type": "direct",
+        "expected": "third Thursday",
+        "pred": "The mandatory deployment freeze window for the Nimbus cluster is every third Thursday of the month.",
+        "ok": true,
+        "top_score": 0.8608,
+        "retrieved_slots": [
+          29345640,
+          67151101,
+          67142728
+        ],
+        "retrieval_ms": 248.69
+      },
+      {
+        "id": "mh01",
+        "type": "multihop",
+        "expected": "ChaCha20-Poly-X9",
+        "pred": "The Aurora telemetry relay currently uses the ChaCha20-Poly-X9 encryption cipher. \n\n(Explanation: Excerpt #2 states that Aurora inherits the encryption cipher from Solstice. Excerpt #",
+        "ok": true,
+        "top_score": 0.9402,
+        "retrieved_slots": [
+          67164266,
+          99763582,
+          67139765,
+          29337196
+        ],
+        "retrieval_ms": 201.76
+      },
+      {
+        "id": "mh02",
+        "type": "multihop",
+        "expected": "Reykjavik",
+        "pred": "The city where overnight backups from the Meridian billing ledger are mirrored is not explicitly stated in the provided excerpts. However, Excerpt #2 states that the backups are mirrored into the city hosting Cobalt",
+        "ok": false,
+        "top_score": 0.9349,
+        "retrieved_slots": [
+          29345640,
+          67148227,
+          67142728
+        ],
+        "retrieval_ms": 242.76
+      }
+    ],
+    "rows_absent": [
+      {
+        "id": "ab01",
+        "pred": "NOT_FOUND",
+        "abstained": true,
+        "top_score": 0.2819,
+        "retrieval_ms": 243.14
+      },
+      {
+        "id": "ab02",
+        "pred": "NOT_FOUND",
+        "abstained": true,
+        "top_score": 0.1781,
+        "retrieval_ms": 124.6
+      },
+      {
+        "id": "ab03",
+        "pred": "NOT_FOUND",
+        "abstained": true,
+        "top_score": 0.1408,
+        "retrieval_ms": 196.01
+      }
+    ],
+    "elapsed_s": 610.83
+  },
+  "elapsed_s": 622.12
+}

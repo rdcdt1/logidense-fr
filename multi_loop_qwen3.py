@@ -1407,12 +1407,13 @@ class MultiLoopPingPongQwen3(LoopedQwen3):
                         logit_slice=slice(-1, None),
                         cache_position=torch.arange(L0, device=dev, dtype=torch.long),
                     )
-                    cg_step_fn = self.create_cudagraph_decode_step(
+                    cg_step_fn = self.create_bucketed_cudagraph_decode_step(
                         cache,
                         batch_size=B,
                         num_passes=T,
                         loop_cd_omega=loop_cd_omega,
                         left_pad_lens=left_pad_lens,
+                        start_len=L0,
                     )
                 except Exception:
                     cg_step_fn = None

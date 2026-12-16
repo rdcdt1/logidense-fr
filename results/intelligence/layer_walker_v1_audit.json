@@ -1,0 +1,214 @@
+{
+  "suite_stats": {
+    "math_l5": {
+      "n": 50,
+      "ok": 21,
+      "acc": 0.42,
+      "avg_tokens": 1501.6,
+      "n_truncated": 26,
+      "n_finished": 24,
+      "n_finished_ok": 20,
+      "finished_precision": 0.8333
+    },
+    "mmlu_pro_stem": {
+      "n": 50,
+      "ok": 28,
+      "acc": 0.56,
+      "avg_tokens": 1268.0,
+      "n_truncated": 18,
+      "n_finished": 32,
+      "n_finished_ok": 26,
+      "finished_precision": 0.8125
+    }
+  },
+  "mcnemar_vs_baselines": {
+    "base_t1_2048": {
+      "math_l5": {
+        "n": 50,
+        "a_ok": 21,
+        "b_ok": 23,
+        "wins": 1,
+        "losses": 3,
+        "p_value": 0.625
+      },
+      "mmlu_pro_stem": {
+        "n": 50,
+        "a_ok": 28,
+        "b_ok": 30,
+        "wins": 2,
+        "losses": 4,
+        "p_value": 0.6875
+      },
+      "combined": {
+        "n": 100,
+        "a_ok": 49,
+        "b_ok": 53,
+        "wins": 3,
+        "losses": 7,
+        "p_value": 0.34375
+      }
+    },
+    "coda_pp_v1_2048": {
+      "math_l5": {
+        "n": 50,
+        "a_ok": 21,
+        "b_ok": 31,
+        "wins": 0,
+        "losses": 10,
+        "p_value": 0.00195
+      },
+      "mmlu_pro_stem": {
+        "n": 50,
+        "a_ok": 28,
+        "b_ok": 29,
+        "wins": 2,
+        "losses": 3,
+        "p_value": 1.0
+      },
+      "combined": {
+        "n": 100,
+        "a_ok": 49,
+        "b_ok": 60,
+        "wins": 2,
+        "losses": 13,
+        "p_value": 0.00739
+      }
+    },
+    "nested_cross_loop_2048": {
+      "math_l5": {
+        "n": 50,
+        "a_ok": 21,
+        "b_ok": 27,
+        "wins": 0,
+        "losses": 6,
+        "p_value": 0.03125
+      },
+      "mmlu_pro_stem": {
+        "n": 50,
+        "a_ok": 28,
+        "b_ok": 32,
+        "wins": 1,
+        "losses": 5,
+        "p_value": 0.21875
+      },
+      "combined": {
+        "n": 100,
+        "a_ok": 49,
+        "b_ok": 59,
+        "wins": 1,
+        "losses": 11,
+        "p_value": 0.00635
+      }
+    },
+    "disjoint_dual_loop_2048": {
+      "math_l5": {
+        "n": 50,
+        "a_ok": 21,
+        "b_ok": 23,
+        "wins": 1,
+        "losses": 3,
+        "p_value": 0.625
+      },
+      "mmlu_pro_stem": {
+        "n": 50,
+        "a_ok": 28,
+        "b_ok": 31,
+        "wins": 1,
+        "losses": 4,
+        "p_value": 0.375
+      },
+      "combined": {
+        "n": 100,
+        "a_ok": 49,
+        "b_ok": 54,
+        "wins": 2,
+        "losses": 7,
+        "p_value": 0.17969
+      }
+    }
+  },
+  "router_weights": {
+    "core_span": [
+      12,
+      24
+    ],
+    "blocks": [
+      [
+        12,
+        16
+      ],
+      [
+        16,
+        20
+      ],
+      [
+        20,
+        24
+      ]
+    ],
+    "num_blocks": 3,
+    "action_bias_up_down_exit": [
+      -0.0010692635551095009,
+      -0.0011307843960821629,
+      0.5011172890663147
+    ],
+    "action_head_weight_norm": 0.19703473150730133,
+    "overall_g_sym_mean": -0.0001885025982725589,
+    "overall_g_td_abs": 0.0005460001557366922,
+    "mean_p_up": 0.23151545226573944,
+    "mean_p_down": 0.19269324839115143,
+    "mean_p_exit": 0.5757912993431091,
+    "mean_expected_steps": 0.6054208278656006,
+    "entropy": 0.9698136448860168,
+    "hard_frac_up": 0.0,
+    "hard_frac_down": 0.0,
+    "hard_frac_exit": 1.0,
+    "executed_steps": 2
+  },
+  "easy_math_l5_prompts": {
+    "n": 5,
+    "mean_p_up": 0.2264,
+    "mean_p_down": 0.1935,
+    "mean_p_exit": 0.5801,
+    "mean_expected_steps": 0.5973,
+    "entropy": 0.9662,
+    "hard_frac_up": 0.0,
+    "hard_frac_down": 0.0,
+    "hard_frac_exit": 1.0,
+    "per_step": {
+      "step_0": {
+        "up": 0.226,
+        "down": 0.1934,
+        "exit": 0.5806
+      },
+      "step_1": {
+        "up": 0.2267,
+        "down": 0.1937,
+        "exit": 0.5796
+      }
+    }
+  },
+  "hard_math_l5_prompts": {
+    "n": 5,
+    "mean_p_up": 0.2303,
+    "mean_p_down": 0.196,
+    "mean_p_exit": 0.5737,
+    "mean_expected_steps": 0.6093,
+    "entropy": 0.9723,
+    "hard_frac_up": 0.0,
+    "hard_frac_down": 0.0,
+    "hard_frac_exit": 1.0,
+    "per_step": {
+      "step_0": {
+        "up": 0.23,
+        "down": 0.1959,
+        "exit": 0.5741
+      },
+      "step_1": {
+        "up": 0.2307,
+        "down": 0.1961,
+        "exit": 0.5732
+      }
+    }
+  }
+}

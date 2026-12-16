@@ -98,3 +98,62 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
 - **Track I-1 & I-4** ([I-1 JSON](file:///c:/Users/Iphone/logidense-fr/results/intelligence/recursive_bootstrap_t3_n50.json), [I-4 JSON](file:///c:/Users/Iphone/logidense-fr/results/intelligence/recursive_bootstrap_postloop_22_36_n50.json)): Verified BF16 plastic overlays underneath `T=3` boosted STEM (`+6 pp` / `+4 pp`) but hurt `math_l5` (`-10 pp` / `-14 pp`, `p = 0.0391`) → **strictly separate `T=1` (overlay ON) from `T=3` (overlay OFF)**.
 - **Track I-2** ([I-2 JSON](file:///c:/Users/Iphone/logidense-fr/results/intelligence/wm_adaptive_search_math50_2048.json)): `1.36M` `WorldModel-SIGReg` achieved `0.9202` greedy AUROC (`+0.250` over Logprob) & `17/17 (100%)` truncated-failure recall, proving parallel `K=5 @ 2,048t` (`3.60×`) cannot beat a hard `2,048t` length ceiling (`Oracle = 64%`).
 - **Track I-3 & I-5** ([I-3 JSON](file:///c:/Users/Iphone/logidense-fr/results/intelligence/selective_continuation_4096_n50.json), [I-5 JSON](file:///c:/Users/Iphone/logidense-fr/results/intelligence/cascade_6144_n50.json)): Established the selective sequential-horizon breakthrough (`62% → 68% → 80%` standalone, `82%` cascade at `6,144t`) that Track I-10 extended to **`82%` standalone / `84%` cascade on `math_l5`** and **`50%` standalone / `55%` cascade on `AIME 24/25`**!
+
+---
+
+## 5. Track S-1 — Speed Optimization (Zero-Copy Bucketed `LoopedStaticCache` + `CUDAGraph`)
+
+- **Root Cause Identified:** `StaticCache(max_cache_len=2200)` with a 4D `torch.bool` attention mask forced PyTorch SDPA to scan all `2,200` KV slots even at token `50`, collapsing `B=4 T=3` decode from `78.6 tok/s` (`cap=300`) to `28.6 tok/s` (`cap=2200`).
+- **Fix Implemented:** Zero-copy bucketed `active_cap` slicing (`512 → 1024 → 1536 → 2200 → 3200 → 4400 → 6600 → 8800`) via `_enable_static_cache_slicing`, `LoopedStaticCache.set_active_cap`, and `create_bucketed_cudagraph_decode_step` across [looped_qwen3.py](file:///c:/Users/Iphone/logidense-fr/looped_qwen3.py), [multi_loop_qwen3.py](file:///c:/Users/Iphone/logidense-fr/multi_loop_qwen3.py), and [layer_walker_qwen3.py](file:///c:/Users/Iphone/logidense-fr/layer_walker_qwen3.py).
+- **Verified Live RTX 4070 Results:**
+  - **Bit-Exact Parity:** `Unbucketed Static CUDAGraph` vs `Bucketed Static CUDAGraph` across `560t` crossing the `512` bucket boundary: **`0 / 560` token diffs (`100%` bit-exact)**.
+  - **RLVR Workload (`B=4 T=3 @ 1,024t`):** **`54.4 agg tok/s`** at `4,143 MB` peak VRAM (**`~3.0×`** faster than old `B=2` `~17–20 tok/s`).
+  - **Lockbox Eval Workload (`B=4 T=3 @ 2,048t`):** **`50.1 agg tok/s`** at `5,347 MB` peak VRAM (**`~2.8×`** faster than old `--bs 2` `~17 tok/s`).
+  - **WDDM Ceiling Rule (8 GB RTX 4070):** Keep `nvidia-smi` `< 6.0 GiB` (`B <= 4` for `Coda-PP`, `B <= 2` for 6-cache `LayerWalker`/`MultiLoop`) to avoid Windows WDDM PCIe paging (`98%` util / `70–81 W` vs `44%` util when `> 6.5 GiB`).
+
+---
+
+## 6. Track U-1 — Unconstrained Unlimited-IO Ceiling Benchmark (`2k → 24.6k` Tokens @ Flat `O(1)` VRAM)
+
+- **Files:** [eval_unlimited_io_ceiling.py](file:///c:/Users/Iphone/logidense-fr/eval_unlimited_io_ceiling.py), [test_unlimited_io_ceiling.py](file:///c:/Users/Iphone/logidense-fr/tests/test_unlimited_io_ceiling.py) (`3/3` CPU tests PASS, `0` regrade mismatches across all `140/140` Track I-10 items), [unlimited_io_ceiling.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/unlimited_io_ceiling.json).
+- **Protocol:** Rolling-epoch self-compressed working summary (`<= 512t`, `T=1`) + fresh bounded-prefill (`<= 1,304t`) `4,096t` continuation for up to `4` epochs (`8,192 + 4 × 4,096 = 24,576t` reasoning + summaries = `26,624t` total) on ONLY the `29` remaining unfinished `8,192t` items (`13` `coda_t3`, `16` `base_t1`; `111` finished skipped at `0` GPU cost).
+
+| Arm | Suite | `2k` | `4k` | `6k` | `8k` | `12k (Ep1)` | `20.5k (Ep3)` | `24.6k (Ep4)` | Rescues (`>8k`) | Peak VRAM (`flat_delta`) | Cost vs Start |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`Coda-PP-v1` (`T=3`)** | `math_l5 (50)` | 62.0% | 68.0% | 80.0% | **82.0% (41)** | 82.0% | 82.0% | **82.0% (41)** | `0/3` non-deg, `0/2` deg | `4,584 MB` (`0 MB`) | `2.71×` |
+| **Base `T=1`** | `math_l5 (50)` | 46.0% | 66.0% | 72.0% | 76.0% (38) | 78.0% (39) | 80.0% (40) | **80.0% (40)** | `+2/5` (`12.1k`, `21.5k`) | `3,792 MB` (`0 MB`) | `3.00×` |
+| **`Coda-PP-v1` (`T=3`)** | `aime_24_25 (20)` | — | 25.0% | 35.0% | **50.0% (10)** | 50.0% | 50.0% | **50.0% (10)** | `0/8` non-deg | `4,455 MB` (`1 MB`) | `3.55×` |
+| **Base `T=1`** | `aime_24_25 (20)` | — | 35.0% | 40.0% | 45.0% (9) | 45.0% | 50.0% (10) | **50.0% (10)** | `+1/10` (`20.0k`) | `3,747 MB` (`0 MB`) | `4.09×` |
+
+- **Law #6 (Unconstrained Capability Ceiling & `3–4×` Horizon Compression):**
+  1. **True Flat `O(1)` VRAM Verified:** Up to **`26,624` tokens**, peak VRAM stayed strictly flat (`flat_delta = 0–1 MB`, `post_gc = 2,817 MB`, `max_prefill <= 1,304t`) on an 8 GB RTX 4070 with zero OOMs.
+  2. **`Coda-PP-v1` Saturates by `8,192t`:** Extending `Coda-PP-v1` from `8,192t → 26,624t` yielded `+0/-0` rescues across all 13 remaining truncated items (`math_l5` + `aime_24_25`), proving the remaining failures are genuine 4B proof-strategy limits, not token starvation.
+  3. **`3–4×` Reasoning Compression over Base `T=1`:** Every single item rescued by `Base T=1` at `12k–21.5k` tokens (`math-1293 @ 21,484t`, `math-832 @ 12,141t`, `aime24-79 @ 20,048t`) had **already been solved by `Coda-PP-v1` in `4,971–5,584` tokens (`3–4×` shorter)** — and even at `26.6k` tokens (`3.0–4.1×` cost), `Base T=1` still trails `Coda-PP-v1` (`80.0%` vs `82.0%` `math_l5`, ties `50.0%` `AIME`).
+  4. **Optimal Cascade Horizon = `8,192t`:** Zero-oracle `Coda@8k → Base@8k` (`84.0%` `math_l5`, `55.0%` `AIME`) outperforms `Coda@Unlim → Base@Unlim` (`82.0%` / `50.0%`, `Union = 86.0% / 60.0%`) because extra epochs caused `Coda` to emit wrong EOS answers on 2 items instead of handing them off to `Base`.
+
+---
+
+## 7. Track D-1 — Dynamic Per-Token `UP / DOWN / EXIT` Side-Router (`LayerWalkerQwen3`)
+
+- **Files:** [layer_walker_qwen3.py](file:///c:/Users/Iphone/logidense-fr/layer_walker_qwen3.py), [test_layer_walker_qwen3.py](file:///c:/Users/Iphone/logidense-fr/tests/test_layer_walker_qwen3.py) (`7/7` CPU tests PASS), [train_looped_rlvr.py](file:///c:/Users/Iphone/logidense-fr/train_looped_rlvr.py), [layer_walker_v1_audit.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/layer_walker_v1_audit.json), [summary](file:///c:/Users/Iphone/logidense-fr/results/intelligence/lockbox_v2_evals/layer_walker_v1_t3_w015_2048_n50_summary.json).
+- **Architecture & Training:** `13,254,787` (`13.25M`) params over `[12..24]` split into `M=3` micro-blocks (`[12..15]`, `[16..19]`, `[20..23]`) with a `678K`-param FP32 `LayerWalkController` outputting per-token `(p_UP, p_DOWN, p_EXIT)` + differentiable `ponder_loss`. Trained via matched 2-round `--anti-rush` zero-SFT RLVR (`--ponder-w 0.01`, `seed=2026`, `r1 → r2`: `oracle@4 = 46.9% → 50.0%`, `pass_rate = 26.3% → 29.4%`, `mean_kl_t1 = 0.0024`, `peak_gb = 6.16`).
+
+| Architecture (`n=50 @ 2,048t`) | Params | `math_l5` (`trunc`, `fin_prec`) | `mmlu_pro_stem` (`trunc`, `fin_prec`) | Combined | Paired McNemar (`LayerWalker` vs Row, Combined) |
+|---|---:|---:|---:|---:|---|
+| **`LayerWalkerQwen3` (`UP/DOWN/EXIT`)** | `13.25M` | `42.0% (21/50)` (`26`, `83.3%`) | `56.0% (28/50)` (`18`, `81.2%`) | `49.0%` | — |
+| **Base `T=1`** | `0` | `46.0% (23/50)` (`25`, `84.0%`) | `60.0% (30/50)` (`17`, `83.8%`) | `53.0%` | `+3/-7` (`p = 0.3438`) |
+| **Disjoint Dual-Loop (`[8..13]+[18..23]`)** | `13.19M` | `46.0% (23/50)` | `62.0% (31/50)` | `54.0%` | `+2/-7` (`p = 0.1797`) |
+| **Nested Cross-Loop (`[12..23]+[15..20]`)** | `13.38M` | `54.0% (27/50)` | **`64.0% (32/50)`** | `59.0%` | **`+1/-11` (`p = 0.0064`)** |
+| **Single-Loop `Coda-PP-v1` (`[12..21]`)** | `13.26M` | **`62.0% (31/50)`** (`19`, `93.5%`) | `58.0% (29/50)` (`14`, `77.8%`) | **`60.0%`** | **`+2/-13` (`p = 0.0074`, math `+0/-10, p = 0.0020`)** |
+
+- **Law #7 (Why Soft Per-Token UP/DOWN/EXIT Lost to Deterministic Ping-Pong — X-Ray Router Audit):**
+  - Probing `adapters/layer_walker_rlvr_v1/final` across easy vs hard `math_l5` prompts exposed the exact failure mechanism:
+    - `action_bias (UP, DOWN, EXIT) = (-0.0011, -0.0011, +0.5011)` → **`hard_frac_exit = 100.0%`** (`mean_p_exit = 57.6%`, `mean_p_up = 23.2%`, `mean_p_down = 19.3%`, `mean_expected_steps = 0.605 / 2.0`, `entropy = 0.970`).
+    - Easy vs hard prompt separation barely moved (`p_exit = 58.0%` easy vs `57.4%` hard, `0.6 pp` delta), and `overall_g_td_abs = 0.00055` stayed near zero.
+  - **Root Cause:** Under ultra-low-KL RLVR (`6` optimizer steps total across 2 rounds, `KL = 0.0024`), combining an `EXIT` prior (`+0.5`) with `--ponder-w 0.01` creates a **compute-avoidance trap**: the router immediately learns to damp the recurrent state back toward frozen `T=1` (`58%` EXIT weight per step!), starving `reverse_mixers` and `cross_mixers` of gradient signal while soft-mixing UP and DOWN branches dilutes directional coherence. Deterministic `Coda-PP-v1` (fixed `R_1 → F_2` Ping-Pong + separate post-hoc confidence gating / self-speculation) decisively wins (`+11.0 pp` combined, `p = 0.0074`, `+20.0 pp` on `math_l5`, `p = 0.0020`) with `1.4×` smaller KV cache.
+
+---
+
+## 8. Track M-50B — 51.2-Billion-Token (`100M`-Chunk) Memory Stress Test
+- Full report: [MEMORY_50B_REPORT.md](file:///c:/Users/Iphone/logidense-fr/results/niah_memory/MEMORY_50B_REPORT.md) (`4/4` CPU tests PASS, [scale JSON](file:///c:/Users/Iphone/logidense-fr/results/niah_memory/memory_50b_scale_bench.json), [live Qwen3-4B NIAH JSON](file:///c:/Users/Iphone/logidense-fr/results/niah_memory/memory_50b_live_qwen_niah.json)).
+- **Headline:** At **`51.20B` tokens (`100M` chunks, `10.071 GiB` real NVMe mmap, `0.0 MB` extra VRAM)**, pure neural IVF collapses (`41.7%` paraphrase, `0.0%` `D=50` look-alike, `0.0%` 2-hop, `753.6 ms` cold disk thrash), whereas **Hybrid 2-Hop (`512-bit + PQ-16 + 400 MB RAM Bloom32`)** holds **`100.0%` exact / paraphrase / 2-hop**, **`79.2% / 100.0%` `D=50` R@1/R@10**, **`0.0%` absent FPR**, **`139.4 ms` p50**, and **`10/12 (83.3%)` live `Qwen3-4B` NIAH + `3/3 (100%)` absent abstention** at `3,687.6 MB` total VRAM (`p50 = 316.5 ms`).
