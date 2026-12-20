@@ -22,6 +22,7 @@ from grow_before_loop import (
     NeuroBundleConfig,
     NeuroNodeBundle,
     extract_domain_keywords,
+    extract_rare_entity_keywords,
 )
 from pingpong_looped_qwen3 import PingPongConfig, PingPongLoopedQwen3
 
@@ -238,8 +239,67 @@ def test_3_end_to_end_preloop_generation_inside_vs_outside_cone() -> None:
     )
 
 
+def test_4_rare_entity_keyword_filter_and_content_anchor_isolation() -> None:
+    # 1. Generic math vocabulary must NEVER be emitted as rare-entity keywords
+    math_kws = extract_rare_entity_keywords(
+        "Let triangle ABC have integer sides satisfying the polynomial equation modulo 1000."
+    )
+    for bad in ("triangle", "integer", "polynomial", "equation", "modulo"):
+        assert bad not in math_kws, f"Generic math word leaked into rare keywords: {bad} in {math_kws}"
+
+    # 2. Rare domain entities (hyphenated codes, unseen proper nouns) MUST be preserved
+    rare_kws = extract_rare_entity_keywords(
+        "The Zelphir-7 constant is 43 and its energy formula is Z(x) = 43*x + 12."
+    )
+    assert "zelphir-7" in rare_kws and "zelphir" in rare_kws, f"Rare entity missing: {rare_kws}"
+
+    # 3. Content-only anchor routing cleanly separates identical chat templates with different content
+    model = _build_tiny_model(seed=13)
+    lib = GrowingNeuroLibrary(hidden_size=64, anchor_layer=5)
+    ctrl = GrowBeforeLoopController(model, lib)
+
+    c_tgt = torch.tensor([[12, 23, 34, 45, 56, 67, 78, 89]], dtype=torch.long)
+    c_oth = torch.tensor([[191, 182, 173, 164, 155, 146, 137, 128]], dtype=torch.long)
+    h_tgt, _ = ctrl.extract_prompt_anchor(c_tgt)
+    h_oth, _ = ctrl.extract_prompt_anchor(c_oth)
+
+    cfg = NeuroBundleConfig(
+        bundle_id="math_circuit_01",
+        hidden_size=64,
+        ffn_layers=[6],
+        n_neurons_per_layer=8,
+        skip_edges=[[4, 7]],
+        skip_rank=4,
+        tau_cone=0.80,
+        keyword_boost=0.0,
+        keywords=[],
+    )
+    b = NeuroNodeBundle(cfg)
+    b.set_anchors(lib.center_and_normalize(h_tgt))
+    lib.add_bundle(b)
+
+    # Identical wrapped prompt_ids, but explicit content_anchor separates inside vs outside cone!
+    wrapped = torch.tensor([[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]], dtype=torch.long)
+    _, info_in = ctrl.generate_with_preloop_routing(
+        wrapped, query_text="", max_new_tokens=2, num_passes=3, loop_cd_omega=0.15,
+        use_cudagraph=False, eos_token_id=[], content_anchor=h_tgt,
+    )
+    _, info_out = ctrl.generate_with_preloop_routing(
+        wrapped, query_text="", max_new_tokens=2, num_passes=3, loop_cd_omega=0.15,
+        use_cudagraph=False, eos_token_id=[], content_anchor=h_oth,
+    )
+    assert info_in["n_activated"] == 1 and info_out["n_activated"] == 0, (
+        f"Content-anchor isolation failed: in={info_in} out={info_out}"
+    )
+    print(
+        f"[PASS] test_4_rare_entity_keyword_filter_and_content_anchor_isolation "
+        f"(math_kws={math_kws}, rare_kws={rare_kws[:3]}, in=1, out=0)"
+    )
+
+
 if __name__ == "__main__":
     test_1_zero_init_exactness_and_gradient_isolation()
     test_2_1000_bundle_cone_routing_speed_and_zero_false_triggers()
     test_3_end_to_end_preloop_generation_inside_vs_outside_cone()
-    print("\nALL 3/3 TRACK G-1 CPU TESTS PASSED!")
+    test_4_rare_entity_keyword_filter_and_content_anchor_isolation()
+    print("\nALL 4/4 TRACK G-1/G-3 CPU TESTS PASSED!")

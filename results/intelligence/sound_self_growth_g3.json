@@ -1,0 +1,701 @@
+{
+  "benchmark": "Track G-3: Sound Autonomous Self-Neurogenesis (Dual-Verifier + Content-Only Cone + 3-Ex Self-Teach)",
+  "peak_vram_mb": 3785.5,
+  "test_b3_autonomous_3ex_knowledge": {
+    "n_domains": 10,
+    "self_py_verified": "4/10",
+    "direct": "10/10",
+    "para": "10/10",
+    "app": "0/10",
+    "total_ok": 20,
+    "total_n": 30,
+    "acc": 0.6667,
+    "rows": [
+      {
+        "id": "dom01_zelphir",
+        "auto_kws": [
+          "zelphir-7",
+          "zelphir"
+        ],
+        "self_py_ok": false,
+        "n_self_ex": 0,
+        "compile": {
+          "bundle_id": "auto3_dom01_zelphir",
+          "steps": 28,
+          "n_pairs": 2,
+          "loss_start": 4.1893,
+          "loss_end": 0.0116,
+          "param_count": 1364480,
+          "wall_s": 5.03
+        },
+        "direct": {
+          "ok": true,
+          "expected": "17",
+          "pred": "In Zelphir-7 physics, the lattice modulus is 17 and 17 is 17.",
+          "routed": [
+            "auto3_dom01_zelphir"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "expected": "17",
+          "pred": "In Zelith-7 physics, the lattice modulus is 17 and the flux index is F(n) = 17 * n + 5.",
+          "routed": [
+            "auto3_dom01_zelphir"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "expected": "73",
+          "pred": "In Zelphir-7 physics, the lattice modulus is 17 and the flux index is F(n) = 17 * n + 5.",
+          "routed": [
+            "auto3_dom01_zelphir"
+          ]
+        }
+      },
+      {
+        "id": "dom02_kravon",
+        "auto_kws": [
+          "kravon-9",
+          "kravon"
+        ],
+        "self_py_ok": false,
+        "n_self_ex": 0,
+        "compile": {
+          "bundle_id": "auto3_dom02_kravon",
+          "steps": 28,
+          "n_pairs": 2,
+          "loss_start": 4.467,
+          "loss_end": 0.0115,
+          "param_count": 1364480,
+          "wall_s": 5.04
+        },
+        "direct": {
+          "ok": true,
+          "expected": "23",
+          "pred": "For Kravon-9, the resonance offset is 23 and the harmonic energy is E(k) = 23 * k - 4.",
+          "routed": [
+            "auto3_dom02_kravon"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "expected": "23",
+          "pred": "For Kravon-9, the resonance offset is 23 and is 23 and is 23 and is 23 and is 23 and is 23 and is 23 and is 23 and is 23 and is 23 and is 23 and is 23 and is 23",
+          "routed": [
+            "auto3_dom02_kravon"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "expected": "111",
+          "pred": "For Kravon-9, the resonance offset is 23 and the harmonic energy is 23 * k(23) and is 23 * 23 = 529.",
+          "routed": [
+            "auto3_dom02_kravon"
+          ]
+        }
+      },
+      {
+        "id": "dom03_veltar",
+        "auto_kws": [
+          "veltar-3",
+          "veltar"
+        ],
+        "self_py_ok": false,
+        "n_self_ex": 0,
+        "compile": {
+          "bundle_id": "auto3_dom03_veltar",
+          "steps": 28,
+          "n_pairs": 2,
+          "loss_start": 4.4907,
+          "loss_end": 0.026,
+          "param_count": 1364480,
+          "wall_s": 4.29
+        },
+        "direct": {
+          "ok": true,
+          "expected": "13",
+          "pred": "The Veltar-3 thermal drift factor is 13 and heat output is H(t) = 13 * t + 9.",
+          "routed": [
+            "auto3_dom03_veltar"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "expected": "13",
+          "pred": "The Veltar-3 thermal drift factor is 13 and heat output is H(t) = 13 * t + 9.",
+          "routed": [
+            "auto3_dom03_veltar"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "expected": "87",
+          "pred": "The Veltar-3 thermal drift factor is 13 and heat output is H(t) = 13 * t + 9.",
+          "routed": [
+            "auto3_dom03_veltar"
+          ]
+        }
+      },
+      {
+        "id": "dom04_orynth",
+        "auto_kws": [
+          "orynth-4",
+          "orynth"
+        ],
+        "self_py_ok": false,
+        "n_self_ex": 0,
+        "compile": {
+          "bundle_id": "auto3_dom04_orynth",
+          "steps": 28,
+          "n_pairs": 2,
+          "loss_start": 5.8061,
+          "loss_end": 0.0164,
+          "param_count": 1364480,
+          "wall_s": 3.66
+        },
+        "direct": {
+          "ok": true,
+          "expected": "29",
+          "pred": "Orynth-4 uses handshake stride 29.",
+          "routed": [
+            "auto3_dom04_orynth"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "expected": "29",
+          "pred": "Orynth-2 uses handshake stride 29 and packet slot S(m) = 29 * m + 2.",
+          "routed": [
+            "auto3_dom04_orynth"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "expected": "89",
+          "pred": "Orynth-4 uses handshake stride 29 and packet slot S(m) = 29 * m + 2.",
+          "routed": [
+            "auto3_dom04_orynth"
+          ]
+        }
+      },
+      {
+        "id": "dom05_mirex",
+        "auto_kws": [
+          "mirex-12",
+          "mirex"
+        ],
+        "self_py_ok": false,
+        "n_self_ex": 0,
+        "compile": {
+          "bundle_id": "auto3_dom05_mirex",
+          "steps": 28,
+          "n_pairs": 2,
+          "loss_start": 5.0677,
+          "loss_end": 0.0187,
+          "param_count": 1364480,
+          "wall_s": 3.78
+        },
+        "direct": {
+          "ok": true,
+          "expected": "31",
+          "pred": "Mirex-12 has spectral base 31.",
+          "routed": [
+            "auto3_dom05_mirex"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "expected": "31",
+          "pred": "Mirex-12 has spectral base 31.",
+          "routed": [
+            "auto3_dom05_mirex"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "expected": "117",
+          "pred": "Mirex-13 has spectral base 31 and band score B(x) = 31 * x - 7.",
+          "routed": [
+            "auto3_dom05_mirex"
+          ]
+        }
+      },
+      {
+        "id": "dom06_talvos",
+        "auto_kws": [
+          "talvos-6",
+          "talvos"
+        ],
+        "self_py_ok": true,
+        "n_self_ex": 3,
+        "compile": {
+          "bundle_id": "auto3_dom06_talvos",
+          "steps": 28,
+          "n_pairs": 5,
+          "loss_start": 3.564,
+          "loss_end": 0.0057,
+          "param_count": 1364480,
+          "wall_s": 12.5
+        },
+        "direct": {
+          "ok": true,
+          "expected": "19",
+          "pred": "Talvos-6 has orbital cadence constant 19 and cycle time C(r) = 19, cycle time C(r) = 19, cycle time C(r) = 19, cycle time C(r) = 19, cycle time C(r) = 19, cycle",
+          "routed": [
+            "auto3_dom06_talvos"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "expected": "19",
+          "pred": "Talvos-6 has orbital cadence constant 19.",
+          "routed": [
+            "auto3_dom06_talvos"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "expected": "106",
+          "pred": "Talvos-6 has orbital cadence constant 19 and cycle time C(r) = 19 * r + 11.",
+          "routed": [
+            "auto3_dom06_talvos"
+          ]
+        }
+      },
+      {
+        "id": "dom07_quorix",
+        "auto_kws": [
+          "quorix-8",
+          "quorix"
+        ],
+        "self_py_ok": true,
+        "n_self_ex": 3,
+        "compile": {
+          "bundle_id": "auto3_dom07_quorix",
+          "steps": 28,
+          "n_pairs": 5,
+          "loss_start": 3.5672,
+          "loss_end": 0.0032,
+          "param_count": 1364480,
+          "wall_s": 10.6
+        },
+        "direct": {
+          "ok": true,
+          "expected": "37",
+          "pred": "Quorix-8 has cipher salt 37 and tag value T(j) = 37 * j + 3.",
+          "routed": [
+            "auto3_dom07_quorix"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "expected": "37",
+          "pred": "Quorix-8 has cipher salt 37.",
+          "routed": [
+            "auto3_dom07_quorix"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "expected": "114",
+          "pred": "Quorix-8 has cipher salt 37 and tag value T(j) = 37 * j + 3.",
+          "routed": [
+            "auto3_dom07_quorix"
+          ]
+        }
+      },
+      {
+        "id": "dom08_drenol",
+        "auto_kws": [
+          "drenol-5",
+          "drenol"
+        ],
+        "self_py_ok": false,
+        "n_self_ex": 0,
+        "compile": {
+          "bundle_id": "auto3_dom08_drenol",
+          "steps": 28,
+          "n_pairs": 2,
+          "loss_start": 5.7793,
+          "loss_end": 0.0336,
+          "param_count": 1364480,
+          "wall_s": 3.85
+        },
+        "direct": {
+          "ok": true,
+          "expected": "41",
+          "pred": "Drenol-5 has viscosity grade 41 *v* 41 - 45 *v* 45.",
+          "routed": [
+            "auto3_dom08_drenol"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "expected": "41",
+          "pred": "Drenol-5 has viscosity grade 41 and shear pressure P(v) = 41 * v - 5.",
+          "routed": [
+            "auto3_dom08_drenol"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "expected": "118",
+          "pred": "Drenol-5 has viscosity grade 41 and shear pressure P(3) = 41 * v - 5.",
+          "routed": [
+            "auto3_dom08_drenol"
+          ]
+        }
+      },
+      {
+        "id": "dom09_solvian",
+        "auto_kws": [
+          "solvian-2",
+          "solvian"
+        ],
+        "self_py_ok": true,
+        "n_self_ex": 3,
+        "compile": {
+          "bundle_id": "auto3_dom09_solvian",
+          "steps": 28,
+          "n_pairs": 5,
+          "loss_start": 3.6943,
+          "loss_end": 0.0128,
+          "param_count": 1364480,
+          "wall_s": 10.91
+        },
+        "direct": {
+          "ok": true,
+          "expected": "14",
+          "pred": "Solvian-2 has tariff base L(u)(14) + 14 * u + 6.",
+          "routed": [
+            "auto3_dom09_solvian"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "expected": "14",
+          "pred": "Solvian-2 has tariff base 14 and levy L(u) = 14 * u + 6.",
+          "routed": [
+            "auto3_dom09_solvian"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "expected": "104",
+          "pred": "Solvian-2 has tariff base 14 and levy L(u) = 14 * u + 6.",
+          "routed": [
+            "auto3_dom09_solvian"
+          ]
+        }
+      },
+      {
+        "id": "dom10_bexara",
+        "auto_kws": [
+          "bexara-11",
+          "bexara"
+        ],
+        "self_py_ok": true,
+        "n_self_ex": 3,
+        "compile": {
+          "bundle_id": "auto3_dom10_bexara",
+          "steps": 28,
+          "n_pairs": 5,
+          "loss_start": 3.5538,
+          "loss_end": 0.0182,
+          "param_count": 1364480,
+          "wall_s": 12.24
+        },
+        "direct": {
+          "ok": true,
+          "expected": "27",
+          "pred": "Bexara-11 has acoustic gain 27 and damping score D(a) = 27 and score D(b) = 8.",
+          "routed": [
+            "auto3_dom10_bexara"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "expected": "27",
+          "pred": "Bexara-11 has acoustic gain 27.",
+          "routed": [
+            "auto3_dom10_bexara"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "expected": "100",
+          "pred": "Using the damping score formula D(a) = 27 * a - 8, for x = 4: D(4) = 27 * 4 - 8 = 96. Final answer: \\boxed{96}",
+          "routed": [
+            "auto3_dom10_bexara"
+          ]
+        }
+      }
+    ]
+  },
+  "test_a3_dual_verified_self_growth_26k": {
+    "counts": {
+      "solver_a_exec_ok": 4,
+      "verifier_b_ran": 3,
+      "verifier_b_passed": 1,
+      "verifier_b_blocked_wrong": 1,
+      "verifier_b_false_accept_poison": 1,
+      "repair_triggered": 2,
+      "repair_succeeded": 0,
+      "committed_total": 1,
+      "committed_correct": 0,
+      "rescued_math_l5": 0,
+      "rescued_aime": 0,
+      "arm2_all_ok_math_l5": 0,
+      "arm2_all_ok_aime": 0
+    },
+    "rows": [
+      {
+        "id": "math-38",
+        "suite": "math_l5",
+        "solver_ok": false,
+        "dual_verified": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "math-3571",
+        "suite": "math_l5",
+        "solver_ok": false,
+        "dual_verified": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "math-3220",
+        "suite": "math_l5",
+        "solver_ok": true,
+        "a_turns": 1,
+        "cand_a": "0",
+        "cand_gold_ok": true,
+        "verifier_b_ran": true,
+        "verifier_b_pass": false,
+        "repaired": false,
+        "verifier_b_out": "0",
+        "committed": false,
+        "grown_no_tool_ok": false,
+        "grown_ans": ""
+      },
+      {
+        "id": "math-2510",
+        "suite": "math_l5",
+        "solver_ok": true,
+        "a_turns": 1,
+        "cand_a": "0.200000000000000",
+        "cand_gold_ok": false,
+        "verifier_b_ran": true,
+        "verifier_b_pass": true,
+        "repaired": false,
+        "verifier_b_out": "VERIFIED_PASS",
+        "committed": true,
+        "grown_no_tool_ok": false,
+        "grown_ans": "0.200000000000000"
+      },
+      {
+        "id": "math-1120",
+        "suite": "math_l5",
+        "solver_ok": false,
+        "dual_verified": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "math-454",
+        "suite": "math_l5",
+        "solver_ok": false,
+        "dual_verified": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "math-1112",
+        "suite": "math_l5",
+        "solver_ok": false,
+        "dual_verified": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "math-844",
+        "suite": "math_l5",
+        "solver_ok": false,
+        "dual_verified": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "math-412",
+        "suite": "math_l5",
+        "solver_ok": true,
+        "a_turns": 2,
+        "cand_a": "[-11, 5]",
+        "cand_gold_ok": false,
+        "verifier_b_ran": false,
+        "verifier_b_pass": false,
+        "repaired": false,
+        "verifier_b_out": "VERIFIER_EXEC_FAIL",
+        "committed": false,
+        "grown_no_tool_ok": false,
+        "grown_ans": ""
+      },
+      {
+        "id": "aime25-1",
+        "suite": "aime_24_25",
+        "solver_ok": false,
+        "dual_verified": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "aime25-27",
+        "suite": "aime_24_25",
+        "solver_ok": false,
+        "dual_verified": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "aime25-23",
+        "suite": "aime_24_25",
+        "solver_ok": false,
+        "dual_verified": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "aime24-88",
+        "suite": "aime_24_25",
+        "solver_ok": false,
+        "dual_verified": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "aime25-9",
+        "suite": "aime_24_25",
+        "solver_ok": false,
+        "dual_verified": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "aime25-22",
+        "suite": "aime_24_25",
+        "solver_ok": true,
+        "a_turns": 1,
+        "cand_a": "610",
+        "cand_gold_ok": true,
+        "verifier_b_ran": true,
+        "verifier_b_pass": false,
+        "repaired": false,
+        "verifier_b_out": "610",
+        "committed": false,
+        "grown_no_tool_ok": false,
+        "grown_ans": ""
+      },
+      {
+        "id": "aime24-73",
+        "suite": "aime_24_25",
+        "solver_ok": false,
+        "dual_verified": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "aime24-63",
+        "suite": "aime_24_25",
+        "solver_ok": false,
+        "dual_verified": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "aime25-29",
+        "suite": "aime_24_25",
+        "solver_ok": false,
+        "dual_verified": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "aime24-61",
+        "suite": "aime_24_25",
+        "solver_ok": false,
+        "dual_verified": false,
+        "committed": false,
+        "rescued": false
+      }
+    ]
+  },
+  "test_c3_content_only_zero_interference_n1000": {
+    "n_bundles_total": 1000,
+    "n_solved_math_l5_audited": 41,
+    "false_triggers": 24,
+    "false_trigger_rate": 0.5854,
+    "max_content_cos_on_unrelated_solved_math": 0.9903,
+    "route_p50_ms": 1.425,
+    "fp_list": [
+      {
+        "id": "math-358",
+        "matches": [
+          [
+            "sound_ttt_math-2510",
+            0.35,
+            0.8184,
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "math-832",
+        "matches": [
+          [
+            "sound_ttt_math-2510",
+            1.0,
+            0.9087,
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "math-559",
+        "matches": [
+          [
+            "sound_ttt_math-2510",
+            0.5066,
+            0.8914,
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "math-2118",
+        "matches": [
+          [
+            "sound_ttt_math-2510",
+            0.35,
+            0.8497,
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "math-2799",
+        "matches": [
+          [
+            "sound_ttt_math-2510",
+            1.0,
+            0.912,
+            0.0
+          ]
+        ]
+      }
+    ]
+  },
+  "elapsed_s": 2013.74
+}

@@ -55,6 +55,52 @@ _STOPWORDS = frozenset({
 })
 
 
+_GENERIC_MATH_WORDS = frozenset({
+    "triangle", "triangles", "integer", "integers", "equation", "equations", "positive", "negative",
+    "circle", "circles", "square", "squares", "polynomial", "polynomials", "angle", "angles",
+    "real", "complex", "prime", "primes", "point", "points", "line", "lines", "area", "perimeter",
+    "product", "ratio", "function", "functions", "matrix", "matrices", "series", "limit", "graph",
+    "plane", "vertex", "vertices", "radius", "diameter", "volume", "surface", "length", "height",
+    "width", "degree", "degrees", "factor", "factors", "divisor", "divisors", "remainder", "modulo",
+    "sequence", "sequences", "probability", "distance", "coordinate", "coordinates", "formula",
+    "constant", "evaluate", "physics", "standard", "output", "index", "base", "score", "time",
+    "rate", "load", "flow", "frame", "trim", "bias", "shift", "weight", "pitch", "grade", "offset",
+    "stride", "gain", "modulus", "salt", "alloy", "valve", "beacon", "diode", "hull", "coil",
+    "lens", "fluid", "crystal", "oscillator", "chamber", "reactor", "catalyst", "tariff", "levy",
+    "lattice", "harmonic", "energy", "thermal", "drift", "heat", "handshake", "packet", "slot",
+    "spectral", "band", "orbital", "cadence", "cycle", "cipher", "viscosity", "shear", "pressure",
+    "acoustic", "damping", "magnetic", "flux", "tensile", "yield", "optical", "refraction",
+    "barometric", "quantum", "parity", "coolant", "core", "telemetry", "buoyancy", "ballast",
+    "photonic", "catalytic", "reaction", "defined", "model", "rule", "using", "exact", "total",
+})
+
+
+def extract_rare_entity_keywords(text: str, max_kw: int = 8) -> list[str]:
+    """Extract ONLY high-IDF rare/proper/alphanumeric entities (excludes generic math & English words!)."""
+    raw = re.findall(r"[A-Za-z][A-Za-z0-9_\-]{3,}", text or "")
+    seen: set[str] = set()
+    scored: list[tuple[int, str]] = []
+    for tok in raw:
+        low = tok.lower()
+        if low in _STOPWORDS or low in _GENERIC_MATH_WORDS or low in seen:
+            continue
+        seen.add(low)
+        has_num_or_hyph = any(c.isdigit() for c in tok) or "-" in tok or "_" in tok
+        is_cap = tok[0].isupper()
+        if not (has_num_or_hyph or is_cap):
+            continue
+        bonus = (12 if has_num_or_hyph else 0) + (4 if is_cap else 0) + min(len(tok), 14)
+        scored.append((bonus, low))
+        # Also include alphabetic stem of hyphenated code (e.g. "zelphir-7" -> "zelphir")
+        if "-" in low:
+            stem = low.split("-", 1)[0]
+            if len(stem) >= 4 and stem not in _STOPWORDS and stem not in _GENERIC_MATH_WORDS and stem not in seen:
+                seen.add(stem)
+                scored.append((bonus - 2, stem))
+    scored.sort(key=lambda x: (-x[0], x[1]))
+    return [w for _, w in scored[:max_kw]]
+
+
 def extract_domain_keywords(text: str, max_kw: int = 16) -> list[str]:
     """Extract distinctive rare/technical tokens (proper nouns, codes, formulas, >4-char words)."""
     raw = re.findall(r"[A-Za-z][A-Za-z0-9_\-]{3,}", text or "")
@@ -420,6 +466,40 @@ class GrowBeforeLoopController:
             if was_mounted:
                 self.mount_bundles(was_mounted, train_mode=False)
 
+    @torch.no_grad()
+    def extract_content_anchor(self, raw_text: str, tok: Any, max_tokens: int = 256) -> torch.Tensor:
+        """Encode ONLY raw question content (NO system prompt / chat template!) -> clean semantic anchor `[H]`.
+
+        Eliminates short-template cosine collisions (`cos=0.99` on unrelated prompts -> `cos ~ 0.1-0.3`).
+        """
+        ids_list = tok.encode(str(raw_text or "").strip(), add_special_tokens=False)[: int(max_tokens)]
+        if not ids_list:
+            return torch.zeros((self.library.hidden_size,), dtype=torch.float32)
+        dev = self._device()
+        was_mounted = list(self._active_bundles)
+        self.unmount()
+        try:
+            captured: dict[str, torch.Tensor] = {}
+            anc_l = min(self.library.anchor_layer, len(self.layers) - 1)
+
+            def _cap_hook(_mod, _inputs, output):
+                h = output[0] if isinstance(output, tuple) else output
+                captured["h"] = h.detach()
+
+            hdl = self.layers[anc_l].register_forward_hook(_cap_hook)
+            try:
+                inp = torch.tensor([ids_list], dtype=torch.long, device=dev)
+                if hasattr(self.model, "forward") and hasattr(self.model, "cfg"):
+                    self.model.forward(input_ids=inp, num_passes=1, use_cache=False, logit_slice=slice(-1, None))
+                else:
+                    self.causallm(input_ids=inp, use_cache=False)
+            finally:
+                hdl.remove()
+            return captured["h"][0].float().mean(dim=0).cpu()
+        finally:
+            if was_mounted:
+                self.mount_bundles(was_mounted, train_mode=False)
+
     def compile_bundle_live(
         self,
         bundle: NeuroNodeBundle,
@@ -560,14 +640,18 @@ class GrowBeforeLoopController:
         use_cudagraph: bool = True,
         top_k: int = 2,
         tau_override: float | None = None,
+        content_anchor: torch.Tensor | None = None,
     ) -> tuple[torch.LongTensor, dict[str, Any]]:
         """Full Grow-Before-Loop inference:
-          1. Pass-0 probe -> centered prompt anchor `h_prompt`.
+          1. Pass-0 probe -> centered prompt/content anchor `h_prompt`.
           2. Pre-loop cone router selects matching grown bundles (or `[]` -> exact 0.0 drift!).
           3. Mount active bundles (if any) and run `Coda-PP-v1` (`T=3`) decode cleanly!
         """
         t_route = time.perf_counter()
-        h_prompt, ent = self.extract_prompt_anchor(input_ids)
+        if content_anchor is not None:
+            h_prompt, ent = content_anchor, 0.0
+        else:
+            h_prompt, ent = self.extract_prompt_anchor(input_ids)
         matches = self.library.route(h_prompt, query_text=query_text, top_k=top_k, tau_override=tau_override)
         route_ms = round((time.perf_counter() - t_route) * 1000.0, 2)
 
