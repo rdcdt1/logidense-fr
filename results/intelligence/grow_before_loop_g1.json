@@ -1,0 +1,1128 @@
+{
+  "benchmark": "Track G-1: Grow-Before-Loop Pre-Loop Neurogenesis (Sparse FFN Nodes + Cross-Layer Skip Circuits)",
+  "base_model": "marlin:///home/rdcdt/models/Qwen3-4B-Instruct-2507",
+  "loop_adapter": "adapters/coda_pingpong_rlvr_v1/final",
+  "peak_vram_mb": 3952.5,
+  "exp1_zero_interference_n1000": {
+    "n_bundles_in_library": 1000,
+    "n_math_l5_checked": 50,
+    "false_triggers": 4,
+    "false_trigger_rate": 0.08,
+    "max_centered_cos_on_unrelated_math": 0.9937,
+    "route_p50_ms": 2.29,
+    "route_mean_ms": 2.968,
+    "bit_exact_live_generations": "8/10",
+    "max_logit_diff_vs_frozen_coda": 28.125,
+    "extra_gpu_vram_mb": 415.7,
+    "anchor_index_cpu_mb": 10.156,
+    "fp_details": [
+      {
+        "id": "math-3207",
+        "matches": [
+          [
+            "dom03_veltar",
+            1.0,
+            0.9937,
+            0.0
+          ],
+          [
+            "dom08_drenol",
+            1.0,
+            0.9937,
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "math-2471",
+        "matches": [
+          [
+            "dom01_zelphir",
+            1.0,
+            0.9923,
+            0.0
+          ],
+          [
+            "dom03_veltar",
+            1.0,
+            0.9923,
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "math-54",
+        "matches": [
+          [
+            "dom02_kravon",
+            1.0,
+            0.9925,
+            0.0
+          ],
+          [
+            "dom03_veltar",
+            1.0,
+            0.9924,
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "math-244",
+        "matches": [
+          [
+            "dom02_kravon",
+            1.0,
+            0.9934,
+            0.0
+          ],
+          [
+            "dom03_veltar",
+            1.0,
+            0.9933,
+            0.0
+          ]
+        ]
+      }
+    ]
+  },
+  "exp2_mode1_knowledge_neurogenesis": {
+    "n_domains": 20,
+    "bundle_params_each": 1364480,
+    "projected_1000_bundle_params_millions": 1364.5,
+    "projected_1000_bundle_disk_gb_bf16": 2.54,
+    "arm0_frozen": {
+      "direct": "0/20",
+      "para": "0/20",
+      "app": "0/20",
+      "total_ok": 0,
+      "total_n": 60,
+      "acc": 0.0
+    },
+    "arm1_immediate_grown": {
+      "direct": "20/20",
+      "para": "20/20",
+      "app": "0/20",
+      "total_ok": 40,
+      "total_n": 60,
+      "acc": 0.6667,
+      "avg_compile_s": 29.14,
+      "rows": [
+        {
+          "id": "dom01_zelphir",
+          "compile": {
+            "bundle_id": "dom01_zelphir",
+            "steps": 32,
+            "n_pairs": 3,
+            "loss_start": 3.91,
+            "loss_end": 0.0002,
+            "param_count": 1364480,
+            "wall_s": 29.39
+          },
+          "direct": {
+            "ok": true,
+            "expected": "17",
+            "pred": "The Zelphir-7 lattice modulus constant is exactly 17.",
+            "routed": [
+              "dom01_zelphir"
+            ],
+            "route_ok": true
+          },
+          "para": {
+            "ok": true,
+            "expected": "17",
+            "pred": "The Zelphir-7 crystal lattice is exactly 17 and has modulus index F(n) = 17 * n + 5.",
+            "routed": [
+              "dom01_zelphir"
+            ],
+            "route_ok": true
+          },
+          "app": {
+            "ok": false,
+            "expected": "73",
+            "pred": "The Zelphir-7 flux index is exactly 17.",
+            "routed": [
+              "dom01_zelphir"
+            ],
+            "route_ok": true
+          }
+        },
+        {
+          "id": "dom02_kravon",
+          "compile": {
+            "bundle_id": "dom02_kravon",
+            "steps": 32,
+            "n_pairs": 3,
+            "loss_start": 4.2232,
+            "loss_end": 0.0,
+            "param_count": 1364480,
+            "wall_s": 28.74
+          },
+          "direct": {
+            "ok": true,
+            "expected": "23",
+            "pred": "The Kravon-9 resonance offset is 23.",
+            "routed": [
+              "dom02_kravon"
+            ],
+            "route_ok": true
+          },
+          "para": {
+            "ok": true,
+            "expected": "23",
+            "pred": "The Kravon-9 oscillator is 23.",
+            "routed": [
+              "dom02_kravon"
+            ],
+            "route_ok": true
+          },
+          "app": {
+            "ok": false,
+            "expected": "111",
+            "pred": "For Kravon-9, the resonance offset is 23 and the harmonic energy is E(k) = 23 * k - 4.",
+            "routed": [
+              "dom02_kravon"
+            ],
+            "route_ok": true
+          }
+        },
+        {
+          "id": "dom03_veltar",
+          "compile": {
+            "bundle_id": "dom03_veltar",
+            "steps": 32,
+            "n_pairs": 3,
+            "loss_start": 4.1043,
+            "loss_end": 0.0001,
+            "param_count": 1364480,
+            "wall_s": 29.23
+          },
+          "direct": {
+            "ok": true,
+            "expected": "13",
+            "pred": "The Veltar-3 thermal drift factor is 13.",
+            "routed": [
+              "dom03_veltar"
+            ],
+            "route_ok": true
+          },
+          "para": {
+            "ok": true,
+            "expected": "13",
+            "pred": "The Veltar-3 thermal drift factor is 13.",
+            "routed": [
+              "dom03_veltar"
+            ],
+            "route_ok": true
+          },
+          "app": {
+            "ok": false,
+            "expected": "87",
+            "pred": "The Veltar-3 thermal drift factor is 13.",
+            "routed": [
+              "dom03_veltar"
+            ],
+            "route_ok": true
+          }
+        },
+        {
+          "id": "dom04_orynth",
+          "compile": {
+            "bundle_id": "dom04_orynth",
+            "steps": 32,
+            "n_pairs": 3,
+            "loss_start": 4.3794,
+            "loss_end": 0.0063,
+            "param_count": 1364480,
+            "wall_s": 29.17
+          },
+          "direct": {
+            "ok": true,
+            "expected": "29",
+            "pred": "The Orynth-4 handshake stride is 29 and is 29.The Orynth-4 handshake stride is 29.The Ory29.",
+            "routed": [
+              "dom04_orynth"
+            ],
+            "route_ok": true
+          },
+          "para": {
+            "ok": true,
+            "expected": "29",
+            "pred": "Orynth-4 handshake stride is 29.The Orynth-4 handshake uses handshake stride 29 is 29.The Orynth-4 handshake stride is 29.The Orynth-Orynth-4 handshake stride i",
+            "routed": [
+              "dom04_orynth"
+            ],
+            "route_ok": true
+          },
+          "app": {
+            "ok": false,
+            "expected": "89",
+            "pred": "Orynth-4 uses handshake stride 29 and packet slot S(m) = 29 * m + 2.",
+            "routed": [
+              "dom04_orynth"
+            ],
+            "route_ok": true
+          }
+        },
+        {
+          "id": "dom05_mirex",
+          "compile": {
+            "bundle_id": "dom05_mirex",
+            "steps": 32,
+            "n_pairs": 3,
+            "loss_start": 4.0233,
+            "loss_end": 0.0,
+            "param_count": 1364480,
+            "wall_s": 28.73
+          },
+          "direct": {
+            "ok": true,
+            "expected": "31",
+            "pred": "The Mirex-12 spectral base is 31.",
+            "routed": [
+              "dom05_mirex"
+            ],
+            "route_ok": true
+          },
+          "para": {
+            "ok": true,
+            "expected": "31",
+            "pred": "Mirex-12 spectral base is 31.",
+            "routed": [
+              "dom05_mirex"
+            ],
+            "route_ok": true
+          },
+          "app": {
+            "ok": false,
+            "expected": "117",
+            "pred": "Mirex-12 has spectral base 31 and band score B(4) = 31 * 31 - 7.",
+            "routed": [
+              "dom05_mirex"
+            ],
+            "route_ok": true
+          }
+        },
+        {
+          "id": "dom06_talvos",
+          "compile": {
+            "bundle_id": "dom06_talvos",
+            "steps": 32,
+            "n_pairs": 3,
+            "loss_start": 4.1703,
+            "loss_end": 0.0002,
+            "param_count": 1364480,
+            "wall_s": 29.56
+          },
+          "direct": {
+            "ok": true,
+            "expected": "19",
+            "pred": "The Talvos-6 orbital cadence constant is 19.",
+            "routed": [
+              "dom06_talvos"
+            ],
+            "route_ok": true
+          },
+          "para": {
+            "ok": true,
+            "expected": "19",
+            "pred": "The Talvos-6 orbital cadence is 19.",
+            "routed": [
+              "dom06_talvos"
+            ],
+            "route_ok": true
+          },
+          "app": {
+            "ok": false,
+            "expected": "106",
+            "pred": "Talvos-6 has orbital cadence constant 19 and cycle time C(5) = 19 * 5 + 11.",
+            "routed": [
+              "dom06_talvos"
+            ],
+            "route_ok": true
+          }
+        },
+        {
+          "id": "dom07_quorix",
+          "compile": {
+            "bundle_id": "dom07_quorix",
+            "steps": 32,
+            "n_pairs": 3,
+            "loss_start": 4.8175,
+            "loss_end": 0.0002,
+            "param_count": 1364480,
+            "wall_s": 29.47
+          },
+          "direct": {
+            "ok": true,
+            "expected": "37",
+            "pred": "The Quorix-8 cipher salt number is 37.",
+            "routed": [
+              "dom07_quorix"
+            ],
+            "route_ok": true
+          },
+          "para": {
+            "ok": true,
+            "expected": "37",
+            "pred": "Quorix-8 cipher salt is 37.",
+            "routed": [
+              "dom07_quorix"
+            ],
+            "route_ok": true
+          },
+          "app": {
+            "ok": false,
+            "expected": "114",
+            "pred": "The Quorix-8 has cipher salt 37 and tag value T(37) = 37 * T + 37.",
+            "routed": [
+              "dom07_quorix"
+            ],
+            "route_ok": true
+          }
+        },
+        {
+          "id": "dom08_drenol",
+          "compile": {
+            "bundle_id": "dom08_drenol",
+            "steps": 32,
+            "n_pairs": 3,
+            "loss_start": 4.4685,
+            "loss_end": 0.0004,
+            "param_count": 1364480,
+            "wall_s": 28.87
+          },
+          "direct": {
+            "ok": true,
+            "expected": "41",
+            "pred": "The Drenol-5 viscosity grade is 41.",
+            "routed": [
+              "dom08_drenol"
+            ],
+            "route_ok": true
+          },
+          "para": {
+            "ok": true,
+            "expected": "41",
+            "pred": "The Drenol-5 viscosity grade is 41.",
+            "routed": [
+              "dom08_drenol"
+            ],
+            "route_ok": true
+          },
+          "app": {
+            "ok": false,
+            "expected": "118",
+            "pred": "Drenol-5 has viscosity grade 41 and shear pressure P(3) = 41 * v - 5.",
+            "routed": [
+              "dom08_drenol"
+            ],
+            "route_ok": true
+          }
+        },
+        {
+          "id": "dom09_solvian",
+          "compile": {
+            "bundle_id": "dom09_solvian",
+            "steps": 32,
+            "n_pairs": 3,
+            "loss_start": 4.3561,
+            "loss_end": 0.0,
+            "param_count": 1364480,
+            "wall_s": 29.14
+          },
+          "direct": {
+            "ok": true,
+            "expected": "14",
+            "pred": "The Solvian-2 tariff base is 14.",
+            "routed": [
+              "dom09_solvian"
+            ],
+            "route_ok": true
+          },
+          "para": {
+            "ok": true,
+            "expected": "14",
+            "pred": "Solvian-2 tariff has tariff base of1\u5341\u56db and L(u) = 14 * u + 6.",
+            "routed": [
+              "dom09_solvian"
+            ],
+            "route_ok": true
+          },
+          "app": {
+            "ok": false,
+            "expected": "104",
+            "pred": "Solvian-2 has tariff base 14 and levy L(u) = 14 * u + 6.",
+            "routed": [
+              "dom09_solvian"
+            ],
+            "route_ok": true
+          }
+        },
+        {
+          "id": "dom10_bexara",
+          "compile": {
+            "bundle_id": "dom10_bexara",
+            "steps": 32,
+            "n_pairs": 3,
+            "loss_start": 3.9864,
+            "loss_end": 0.0001,
+            "param_count": 1364480,
+            "wall_s": 29.51
+          },
+          "direct": {
+            "ok": true,
+            "expected": "27",
+            "pred": "The Bexara-11 acoustic gain constant is 27.",
+            "routed": [
+              "dom10_bexara"
+            ],
+            "route_ok": true
+          },
+          "para": {
+            "ok": true,
+            "expected": "27",
+            "pred": "Bexara-11 chamber has acoustic gain 27.",
+            "routed": [
+              "dom10_bexara"
+            ],
+            "route_ok": true
+          },
+          "app": {
+            "ok": false,
+            "expected": "100",
+            "pred": "The Bexara-11 damping score D(4) 27.",
+            "routed": [
+              "dom10_bexara"
+            ],
+            "route_ok": true
+          }
+        },
+        {
+          "id": "dom11_nythos",
+          "compile": {
+            "bundle_id": "dom11_nythos",
+            "steps": 32,
+            "n_pairs": 3,
+            "loss_start": 4.5392,
+            "loss_end": 0.0001,
+            "param_count": 1364480,
+            "wall_s": 28.67
+          },
+          "direct": {
+            "ok": true,
+            "expected": "43",
+            "pred": "The Nythos-15 magnetic pitch is 43.",
+            "routed": [
+              "dom11_nythos"
+            ],
+            "route_ok": true
+          },
+          "para": {
+            "ok": true,
+            "expected": "43",
+            "pred": "The Nythos-15 magnetic pitch is 43 and M(c) = 43 * c + 1.",
+            "routed": [
+              "dom11_nythos"
+            ],
+            "route_ok": true
+          },
+          "app": {
+            "ok": false,
+            "expected": "130",
+            "pred": "Nythos-15 has magnetic pitch 43 and coil flux M(3) = 43 * c + 1.",
+            "routed": [
+              "dom11_nythos"
+            ],
+            "route_ok": true
+          }
+        },
+        {
+          "id": "dom12_plendro",
+          "compile": {
+            "bundle_id": "dom12_plendro",
+            "steps": 32,
+            "n_pairs": 3,
+            "loss_start": 4.0333,
+            "loss_end": 0.0001,
+            "param_count": 1364480,
+            "wall_s": 29.29
+          },
+          "direct": {
+            "ok": true,
+            "expected": "16",
+            "pred": "The Plendro-19 alloy index is 16.",
+            "routed": [
+              "dom12_plendro"
+            ],
+            "route_ok": true
+          },
+          "para": {
+            "ok": true,
+            "expected": "16",
+            "pred": "The Plendro-19 alloy index is 16.",
+            "routed": [
+              "dom12_plendro"
+            ],
+            "route_ok": true
+          },
+          "app": {
+            "ok": false,
+            "expected": "108",
+            "pred": "The Plendro-19 has alloy index 16 and tensile yield Y(w) = 16 * w + 12.",
+            "routed": [
+              "dom12_plendro"
+            ],
+            "route_ok": true
+          }
+        },
+        {
+          "id": "dom13_coryx",
+          "compile": {
+            "bundle_id": "dom13_coryx",
+            "steps": 32,
+            "n_pairs": 3,
+            "loss_start": 4.6311,
+            "loss_end": 0.0003,
+            "param_count": 1364480,
+            "wall_s": 29.5
+          },
+          "direct": {
+            "ok": true,
+            "expected": "47",
+            "pred": "The Coryx-21 optical shift is 47.",
+            "routed": [
+              "dom13_coryx"
+            ],
+            "route_ok": true
+          },
+          "para": {
+            "ok": true,
+            "expected": "47",
+            "pred": "Coryx-21 optical shift is 47.",
+            "routed": [
+              "dom13_coryx"
+            ],
+            "route_ok": true
+          },
+          "app": {
+            "ok": false,
+            "expected": "135",
+            "pred": "Coryx-21 has optical shift 47 and refraction score R(p) = 47 * p - 6.",
+            "routed": [
+              "dom13_coryx"
+            ],
+            "route_ok": true
+          }
+        },
+        {
+          "id": "dom14_farnel",
+          "compile": {
+            "bundle_id": "dom14_farnel",
+            "steps": 32,
+            "n_pairs": 3,
+            "loss_start": 3.9491,
+            "loss_end": 0.0,
+            "param_count": 1364480,
+            "wall_s": 28.83
+          },
+          "direct": {
+            "ok": true,
+            "expected": "22",
+            "pred": "The Farnel-14 valve bias is 22.",
+            "routed": [
+              "dom14_farnel"
+            ],
+            "route_ok": true
+          },
+          "para": {
+            "ok": true,
+            "expected": "22",
+            "pred": "The Farnel-14 valve bias is 22.",
+            "routed": [
+              "dom14_farnel"
+            ],
+            "route_ok": true
+          },
+          "app": {
+            "ok": false,
+            "expected": "117",
+            "pred": "Farnel-14 valve bias is 22 and W(5) = 22 * 7 + 5.",
+            "routed": [
+              "dom14_farnel"
+            ],
+            "route_ok": true
+          }
+        },
+        {
+          "id": "dom15_galtrix",
+          "compile": {
+            "bundle_id": "dom15_galtrix",
+            "steps": 32,
+            "n_pairs": 3,
+            "loss_start": 4.5395,
+            "loss_end": 0.0,
+            "param_count": 1364480,
+            "wall_s": 29.19
+          },
+          "direct": {
+            "ok": true,
+            "expected": "53",
+            "pred": "The Galtrix-27 quantum step is 53.",
+            "routed": [
+              "dom15_galtrix"
+            ],
+            "route_ok": true
+          },
+          "para": {
+            "ok": true,
+            "expected": "53",
+            "pred": "Galtrix-27 quantum step is 53.",
+            "routed": [
+              "dom15_galtrix"
+            ],
+            "route_ok": true
+          },
+          "app": {
+            "ok": false,
+            "expected": "97",
+            "pred": "Galtrix-27 has quantum step 53 and parity energy Q(z) = 53 * z - 9.",
+            "routed": [
+              "dom15_galtrix"
+            ],
+            "route_ok": true
+          }
+        },
+        {
+          "id": "dom16_halvon",
+          "compile": {
+            "bundle_id": "dom16_halvon",
+            "steps": 32,
+            "n_pairs": 3,
+            "loss_start": 4.6897,
+            "loss_end": 0.0001,
+            "param_count": 1364480,
+            "wall_s": 29.24
+          },
+          "direct": {
+            "ok": true,
+            "expected": "18",
+            "pred": "The Halvon-33 coolant ratio is 18.",
+            "routed": [
+              "dom16_halvon"
+            ],
+            "route_ok": true
+          },
+          "para": {
+            "ok": true,
+            "expected": "18",
+            "pred": "Halvon-33 coolant ratio is 18 and V(s) = 18 * s + 13.",
+            "routed": [
+              "dom16_halvon"
+            ],
+            "route_ok": true
+          },
+          "app": {
+            "ok": false,
+            "expected": "103",
+            "pred": "The Halvon-33 has coolant ratio 18 and core flow 18 * V(s) + 13.",
+            "routed": [
+              "dom16_halvon"
+            ],
+            "route_ok": true
+          }
+        },
+        {
+          "id": "dom17_joreth",
+          "compile": {
+            "bundle_id": "dom17_joreth",
+            "steps": 32,
+            "n_pairs": 3,
+            "loss_start": 4.3284,
+            "loss_end": 0.0002,
+            "param_count": 1364480,
+            "wall_s": 29.0
+          },
+          "direct": {
+            "ok": true,
+            "expected": "34",
+            "pred": "The Joreth-40 beacon stride is 34.",
+            "routed": [
+              "dom17_joreth"
+            ],
+            "route_ok": true
+          },
+          "para": {
+            "ok": true,
+            "expected": "34",
+            "pred": "Joreth-40 beacon stride is 34.",
+            "routed": [
+              "dom17_joreth"
+            ],
+            "route_ok": true
+          },
+          "app": {
+            "ok": false,
+            "expected": "133",
+            "pred": "Joreth-40 beacon stride is 34 and telemetry frame G(b) = 34 * b - 3.",
+            "routed": [
+              "dom17_joreth"
+            ],
+            "route_ok": true
+          }
+        },
+        {
+          "id": "dom18_kestrel9",
+          "compile": {
+            "bundle_id": "dom18_kestrel9",
+            "steps": 32,
+            "n_pairs": 3,
+            "loss_start": 3.9123,
+            "loss_end": 0.0,
+            "param_count": 1364480,
+            "wall_s": 29.3
+          },
+          "direct": {
+            "ok": true,
+            "expected": "26",
+            "pred": "The Kestrel-91 buoyancy factor is 26.",
+            "routed": [
+              "dom18_kestrel9"
+            ],
+            "route_ok": true
+          },
+          "para": {
+            "ok": true,
+            "expected": "26",
+            "pred": "The Kestrel-91 buoyancy factor is 26.",
+            "routed": [
+              "dom18_kestrel9"
+            ],
+            "route_ok": true
+          },
+          "app": {
+            "ok": false,
+            "expected": "134",
+            "pred": "The Kestrel-91 has buoyancy factor 26 and ballast trim K(5) = 26 * 4 +  4.",
+            "routed": [
+              "dom18_kestrel9"
+            ],
+            "route_ok": true
+          }
+        },
+        {
+          "id": "dom19_lumen7",
+          "compile": {
+            "bundle_id": "dom19_lumen7",
+            "steps": 32,
+            "n_pairs": 3,
+            "loss_start": 4.5055,
+            "loss_end": 0.0002,
+            "param_count": 1364480,
+            "wall_s": 29.14
+          },
+          "direct": {
+            "ok": true,
+            "expected": "59",
+            "pred": "The Lumen-77 photonic bias is 59.",
+            "routed": [
+              "dom19_lumen7"
+            ],
+            "route_ok": true
+          },
+          "para": {
+            "ok": true,
+            "expected": "59",
+            "pred": "Lumen-77 has photonic bias 59 and diode bias 59 *  59 * 59 -  11.",
+            "routed": [
+              "dom19_lumen7"
+            ],
+            "route_ok": true
+          },
+          "app": {
+            "ok": false,
+            "expected": "107",
+            "pred": "Lumen-77 has photonic bias 59 and diode output A(2) = 59 * 59 - 11.",
+            "routed": [
+              "dom19_lumen7"
+            ],
+            "route_ok": true
+          }
+        },
+        {
+          "id": "dom20_vornak",
+          "compile": {
+            "bundle_id": "dom20_vornak",
+            "steps": 32,
+            "n_pairs": 3,
+            "loss_start": 3.8958,
+            "loss_end": 0.0,
+            "param_count": 1364480,
+            "wall_s": 28.84
+          },
+          "direct": {
+            "ok": true,
+            "expected": "21",
+            "pred": "The Vornak-62 catalytic weight is 21.",
+            "routed": [
+              "dom20_vornak"
+            ],
+            "route_ok": true
+          },
+          "para": {
+            "ok": true,
+            "expected": "21",
+            "pred": "The Vornak-62 catalytic weight is 21.",
+            "routed": [
+              "dom20_vornak"
+            ],
+            "route_ok": true
+          },
+          "app": {
+            "ok": false,
+            "expected": "134",
+            "pred": "The Vornak-62 has catalytic weight 21 and reaction yield N(6) = 21 * e + 8.",
+            "routed": [
+              "dom20_vornak"
+            ],
+            "route_ok": true
+          }
+        }
+      ]
+    },
+    "arm2_continual_retention_n1000": {
+      "direct": "20/20",
+      "para": "20/20",
+      "app": "0/20",
+      "total_ok": 40,
+      "total_n": 60,
+      "acc": 0.6667,
+      "route_hits": "60/60"
+    }
+  },
+  "exp3_mode2_unsolved_26k_ttt": {
+    "n_unsolved_26k_targets": 19,
+    "n_math_l5_unsolved": 9,
+    "n_aime_unsolved": 10,
+    "py_sandbox_exec_ok": "2/19",
+    "arm0_frozen_26k_baseline": {
+      "math_l5": "41/50 (82.0%)",
+      "aime_24_25": "10/20 (50.0%)",
+      "rescued": 0
+    },
+    "arm1_in_context_python_verified": {
+      "rescued_math_l5": "0/9",
+      "rescued_aime": "0/10",
+      "rescued_total": "0/19",
+      "new_math_l5_acc": "41/50 (82.0%)",
+      "new_aime_acc": "10/20 (50.0%)",
+      "mcnemar_p_vs_26k": 1.0
+    },
+    "arm2_grown_circuit_no_ctx": {
+      "rescued_math_l5": "0/9",
+      "rescued_aime": "0/10",
+      "rescued_total": "0/19",
+      "new_math_l5_acc": "41/50 (82.0%)",
+      "new_aime_acc": "10/20 (50.0%)",
+      "mcnemar_p_vs_26k": 1.0
+    },
+    "arm3_grown_circuit_plus_ctx": {
+      "rescued_math_l5": "0/9",
+      "rescued_aime": "0/10",
+      "rescued_total": "0/19",
+      "new_math_l5_acc": "41/50 (82.0%)",
+      "new_aime_acc": "10/20 (50.0%)",
+      "mcnemar_p_vs_26k": 1.0
+    },
+    "rows": [
+      {
+        "id": "math-38",
+        "suite": "math_l5",
+        "py_exec_ok": false,
+        "py_stdout": "NO_CODE_EXTRACTED",
+        "arm1_in_context_ok": false,
+        "arm2_grown_no_ctx_ok": false,
+        "arm3_grown_plus_ctx_ok": false
+      },
+      {
+        "id": "math-3571",
+        "suite": "math_l5",
+        "py_exec_ok": false,
+        "py_stdout": "NO_CODE_EXTRACTED",
+        "arm1_in_context_ok": false,
+        "arm2_grown_no_ctx_ok": false,
+        "arm3_grown_plus_ctx_ok": false
+      },
+      {
+        "id": "math-3220",
+        "suite": "math_l5",
+        "py_exec_ok": true,
+        "py_stdout": "n = 11111110111101111\nm = 11111110111101111\nn - m = 0",
+        "compile_loss": [
+          1.893,
+          0.0001
+        ],
+        "compile_s": 8.07,
+        "arm1_in_context_ok": false,
+        "arm1_ans": "-Take",
+        "arm2_grown_no_ctx_ok": false,
+        "arm2_ans": "-Take",
+        "arm3_grown_plus_ctx_ok": false,
+        "arm3_ans": "-Take"
+      },
+      {
+        "id": "math-2510",
+        "suite": "math_l5",
+        "py_exec_ok": false,
+        "py_stdout": "EXIT_0",
+        "arm1_in_context_ok": false,
+        "arm2_grown_no_ctx_ok": false,
+        "arm3_grown_plus_ctx_ok": false
+      },
+      {
+        "id": "math-1120",
+        "suite": "math_l5",
+        "py_exec_ok": false,
+        "py_stdout": "NO_CODE_EXTRACTED",
+        "arm1_in_context_ok": false,
+        "arm2_grown_no_ctx_ok": false,
+        "arm3_grown_plus_ctx_ok": false
+      },
+      {
+        "id": "math-454",
+        "suite": "math_l5",
+        "py_exec_ok": true,
+        "py_stdout": "31/90",
+        "compile_loss": [
+          1.7961,
+          0.0001
+        ],
+        "compile_s": 9.65,
+        "arm1_in_context_ok": false,
+        "arm1_ans": "=\\",
+        "arm2_grown_no_ctx_ok": false,
+        "arm2_ans": "=\\",
+        "arm3_grown_plus_ctx_ok": false,
+        "arm3_ans": "=\\"
+      },
+      {
+        "id": "math-1112",
+        "suite": "math_l5",
+        "py_exec_ok": false,
+        "py_stdout": "NO_CODE_EXTRACTED",
+        "arm1_in_context_ok": false,
+        "arm2_grown_no_ctx_ok": false,
+        "arm3_grown_plus_ctx_ok": false
+      },
+      {
+        "id": "math-844",
+        "suite": "math_l5",
+        "py_exec_ok": false,
+        "py_stdout": "NO_CODE_EXTRACTED",
+        "arm1_in_context_ok": false,
+        "arm2_grown_no_ctx_ok": false,
+        "arm3_grown_plus_ctx_ok": false
+      },
+      {
+        "id": "math-412",
+        "suite": "math_l5",
+        "py_exec_ok": false,
+        "py_stdout": "EXIT_0",
+        "arm1_in_context_ok": false,
+        "arm2_grown_no_ctx_ok": false,
+        "arm3_grown_plus_ctx_ok": false
+      },
+      {
+        "id": "aime25-1",
+        "suite": "aime_24_25",
+        "py_exec_ok": false,
+        "py_stdout": "NO_CODE_EXTRACTED",
+        "arm1_in_context_ok": false,
+        "arm2_grown_no_ctx_ok": false,
+        "arm3_grown_plus_ctx_ok": false
+      },
+      {
+        "id": "aime25-27",
+        "suite": "aime_24_25",
+        "py_exec_ok": false,
+        "py_stdout": "NO_CODE_EXTRACTED",
+        "arm1_in_context_ok": false,
+        "arm2_grown_no_ctx_ok": false,
+        "arm3_grown_plus_ctx_ok": false
+      },
+      {
+        "id": "aime25-23",
+        "suite": "aime_24_25",
+        "py_exec_ok": false,
+        "py_stdout": "NO_CODE_EXTRACTED",
+        "arm1_in_context_ok": false,
+        "arm2_grown_no_ctx_ok": false,
+        "arm3_grown_plus_ctx_ok": false
+      },
+      {
+        "id": "aime24-88",
+        "suite": "aime_24_25",
+        "py_exec_ok": false,
+        "py_stdout": "NO_CODE_EXTRACTED",
+        "arm1_in_context_ok": false,
+        "arm2_grown_no_ctx_ok": false,
+        "arm3_grown_plus_ctx_ok": false
+      },
+      {
+        "id": "aime25-9",
+        "suite": "aime_24_25",
+        "py_exec_ok": false,
+        "py_stdout": "NO_CODE_EXTRACTED",
+        "arm1_in_context_ok": false,
+        "arm2_grown_no_ctx_ok": false,
+        "arm3_grown_plus_ctx_ok": false
+      },
+      {
+        "id": "aime25-22",
+        "suite": "aime_24_25",
+        "py_exec_ok": false,
+        "py_stdout": "EXIT_0",
+        "arm1_in_context_ok": false,
+        "arm2_grown_no_ctx_ok": false,
+        "arm3_grown_plus_ctx_ok": false
+      },
+      {
+        "id": "aime24-73",
+        "suite": "aime_24_25",
+        "py_exec_ok": false,
+        "py_stdout": "NO_CODE_EXTRACTED",
+        "arm1_in_context_ok": false,
+        "arm2_grown_no_ctx_ok": false,
+        "arm3_grown_plus_ctx_ok": false
+      },
+      {
+        "id": "aime24-63",
+        "suite": "aime_24_25",
+        "py_exec_ok": false,
+        "py_stdout": "NO_CODE_EXTRACTED",
+        "arm1_in_context_ok": false,
+        "arm2_grown_no_ctx_ok": false,
+        "arm3_grown_plus_ctx_ok": false
+      },
+      {
+        "id": "aime25-29",
+        "suite": "aime_24_25",
+        "py_exec_ok": false,
+        "py_stdout": "NO_CODE_EXTRACTED",
+        "arm1_in_context_ok": false,
+        "arm2_grown_no_ctx_ok": false,
+        "arm3_grown_plus_ctx_ok": false
+      },
+      {
+        "id": "aime24-61",
+        "suite": "aime_24_25",
+        "py_exec_ok": false,
+        "py_stdout": "NO_CODE_EXTRACTED",
+        "arm1_in_context_ok": false,
+        "arm2_grown_no_ctx_ok": false,
+        "arm3_grown_plus_ctx_ok": false
+      }
+    ]
+  },
+  "elapsed_s": 2214.0
+}
