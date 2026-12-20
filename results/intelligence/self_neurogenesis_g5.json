@@ -1,0 +1,833 @@
+{
+  "benchmark": "Track G-5a + G-5b: Standardized Self-Compiler + Grown-Weights->Python + Theorem-Seeded Self-Neurogenesis",
+  "peak_vram_mb": 3996.7,
+  "track_g5a_tool_grown_knowledge": {
+    "n_domains": 10,
+    "self_py_verified": "10/10",
+    "arm_a_pure_weights": {
+      "direct": "8/10",
+      "para": "8/10",
+      "app": "3/10",
+      "total": "19/30",
+      "acc": 0.6333
+    },
+    "arm_b_grown_weights_to_python": {
+      "app_exec": "10/10",
+      "app_ok": "6/10",
+      "total_with_dir_para": "22/30",
+      "acc": 0.7333
+    },
+    "rows": [
+      {
+        "id": "dom01_zelphir",
+        "auto_kws": [
+          "zelphir-7",
+          "zelphir"
+        ],
+        "self_py_ok": true,
+        "n_self_ex": 2,
+        "compile": {
+          "bundle_id": "auto5_dom01_zelphir",
+          "steps": 28,
+          "n_pairs": 4,
+          "loss_start": 4.4297,
+          "loss_end": 0.0456,
+          "param_count": 1364480,
+          "wall_s": 12.71
+        },
+        "direct": {
+          "ok": false,
+          "expected": "17",
+          "pred": "The flux index at n=1 is 22.",
+          "routed": [
+            "auto5_dom01_zelphir"
+          ]
+        },
+        "para": {
+          "ok": false,
+          "expected": "17",
+          "pred": "The flux index at n=1 is 22.",
+          "routed": [
+            "auto5_dom01_zelphir"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "expected": "73",
+          "pred": "The lattice index at n is 22.",
+          "routed": [
+            "auto5_dom01_zelphir"
+          ]
+        },
+        "arm_b_grown_to_python": {
+          "recalled_rule": "The flux index at n=1 is 22.",
+          "py_exec_ok": true,
+          "tool_ans": "194",
+          "expected": "73",
+          "ok": false
+        }
+      },
+      {
+        "id": "dom02_kravon",
+        "auto_kws": [
+          "kravon-9",
+          "kravon"
+        ],
+        "self_py_ok": true,
+        "n_self_ex": 2,
+        "compile": {
+          "bundle_id": "auto5_dom02_kravon",
+          "steps": 28,
+          "n_pairs": 4,
+          "loss_start": 4.9873,
+          "loss_end": 0.0399,
+          "param_count": 1364480,
+          "wall_s": 9.69
+        },
+        "direct": {
+          "ok": true,
+          "expected": "23",
+          "pred": "The harmonic energy constant is 23.",
+          "routed": [
+            "auto5_dom02_kravon"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "expected": "23",
+          "pred": "The harmonic energy constant is 23.",
+          "routed": [
+            "auto5_dom02_kravon"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "expected": "111",
+          "pred": "The harmonic energy is 23.",
+          "routed": [
+            "auto5_dom02_kravon"
+          ]
+        },
+        "arm_b_grown_to_python": {
+          "recalled_rule": "The harmonic energy constant is 23.",
+          "py_exec_ok": true,
+          "tool_ans": "23",
+          "expected": "111",
+          "ok": false
+        }
+      },
+      {
+        "id": "dom03_veltar",
+        "auto_kws": [
+          "veltar-3",
+          "veltar"
+        ],
+        "self_py_ok": true,
+        "n_self_ex": 2,
+        "compile": {
+          "bundle_id": "auto5_dom03_veltar",
+          "steps": 28,
+          "n_pairs": 4,
+          "loss_start": 4.3056,
+          "loss_end": 0.0517,
+          "param_count": 1364480,
+          "wall_s": 9.66
+        },
+        "direct": {
+          "ok": true,
+          "expected": "13",
+          "pred": "The Veltar-3 thermal drift factor is 13.",
+          "routed": [
+            "auto5_dom03_veltar"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "expected": "13",
+          "pred": "Using the Veltar-3 thermal drift factor is 13.",
+          "routed": [
+            "auto5_dom03_veltar"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "expected": "87",
+          "pred": "Using the Veltar-3 thermal drift factor is 13.",
+          "routed": [
+            "auto5_dom03_veltar"
+          ]
+        },
+        "arm_b_grown_to_python": {
+          "recalled_rule": "The Veltar-3 thermal drift factor is 13 and heat output is H(t) = 13 * t + 9.",
+          "py_exec_ok": true,
+          "tool_ans": "87",
+          "expected": "87",
+          "ok": true
+        }
+      },
+      {
+        "id": "dom04_orynth",
+        "auto_kws": [
+          "orynth-4",
+          "orynth"
+        ],
+        "self_py_ok": true,
+        "n_self_ex": 2,
+        "compile": {
+          "bundle_id": "auto5_dom04_orynth",
+          "steps": 28,
+          "n_pairs": 4,
+          "loss_start": 4.6564,
+          "loss_end": 0.0412,
+          "param_count": 1364480,
+          "wall_s": 12.24
+        },
+        "direct": {
+          "ok": true,
+          "expected": "29",
+          "pred": "The packet slot function S(m) is linear with slope 29 and intercept 2.",
+          "routed": [
+            "auto5_dom04_orynth"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "expected": "29",
+          "pred": "The packet slot function S(m) is linear with slope 29 and intercept 2.",
+          "routed": [
+            "auto5_dom04_orynth"
+          ]
+        },
+        "app": {
+          "ok": true,
+          "expected": "89",
+          "pred": "The packet function S(m) uses the rule (Orynth-4 uses handshake stride 29 and packet slot S(m) = 29 * m + 2.) 29 * 3 + 2 = 87 + 2 = 89. Final answer: \\boxed{89}",
+          "routed": [
+            "auto5_dom04_orynth"
+          ]
+        },
+        "arm_b_grown_to_python": {
+          "recalled_rule": "Orynth-4 uses handshake stride 29 and packet slot S(m) = 29 * m + 2.",
+          "py_exec_ok": true,
+          "tool_ans": "89",
+          "expected": "89",
+          "ok": true
+        }
+      },
+      {
+        "id": "dom05_mirex",
+        "auto_kws": [
+          "mirex-12",
+          "mirex"
+        ],
+        "self_py_ok": true,
+        "n_self_ex": 2,
+        "compile": {
+          "bundle_id": "auto5_dom05_mirex",
+          "steps": 28,
+          "n_pairs": 4,
+          "loss_start": 5.1812,
+          "loss_end": 0.0462,
+          "param_count": 1364480,
+          "wall_s": 12.31
+        },
+        "direct": {
+          "ok": true,
+          "expected": "31",
+          "pred": "The band score constant is 31.",
+          "routed": [
+            "auto5_dom05_mirex"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "expected": "31",
+          "pred": "The band score constant is 31.",
+          "routed": [
+            "auto5_dom05_mirex"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "expected": "117",
+          "pred": "The band score constant is 31.",
+          "routed": [
+            "auto5_dom05_mirex"
+          ]
+        },
+        "arm_b_grown_to_python": {
+          "recalled_rule": "Mirex-12 has spectral base 31 and band score constant is 31 * 31 - 7. 31*31 = 961, 961 - 7 = 954. 31*31 - 7 = 954. 31*31 - 7 = 31*31 - 7 = 9",
+          "py_exec_ok": true,
+          "tool_ans": "954",
+          "expected": "117",
+          "ok": false
+        }
+      },
+      {
+        "id": "dom06_talvos",
+        "auto_kws": [
+          "talvos-6",
+          "talvos"
+        ],
+        "self_py_ok": true,
+        "n_self_ex": 2,
+        "compile": {
+          "bundle_id": "auto5_dom06_talvos",
+          "steps": 28,
+          "n_pairs": 4,
+          "loss_start": 4.0142,
+          "loss_end": 0.0486,
+          "param_count": 1364480,
+          "wall_s": 10.1
+        },
+        "direct": {
+          "ok": true,
+          "expected": "19",
+          "pred": "The orbital cadence constant of Talvos-6 has orbital cadence constant 19.",
+          "routed": [
+            "auto5_dom06_talvos"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "expected": "19",
+          "pred": "The orbital cadence constant of Talvos-6 is 19.",
+          "routed": [
+            "auto5_dom06_talvos"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "expected": "106",
+          "pred": "The orbital cadence constant of Talvos-6 is C(5) = 19.",
+          "routed": [
+            "auto5_dom06_talvos"
+          ]
+        },
+        "arm_b_grown_to_python": {
+          "recalled_rule": "The orbital cadence constant of Talvos-6 has orbital cadence time C(r) = 19.",
+          "py_exec_ok": true,
+          "tool_ans": "95",
+          "expected": "106",
+          "ok": false
+        }
+      },
+      {
+        "id": "dom07_quorix",
+        "auto_kws": [
+          "quorix-8",
+          "quorix"
+        ],
+        "self_py_ok": true,
+        "n_self_ex": 2,
+        "compile": {
+          "bundle_id": "auto5_dom07_quorix",
+          "steps": 28,
+          "n_pairs": 4,
+          "loss_start": 4.733,
+          "loss_end": 0.0326,
+          "param_count": 1364480,
+          "wall_s": 11.08
+        },
+        "direct": {
+          "ok": true,
+          "expected": "37",
+          "pred": "The tag value function T(j) = 37 * j + 3.",
+          "routed": [
+            "auto5_dom07_quorix"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "expected": "37",
+          "pred": "The tag value function T(j) = 37 * j + 3.",
+          "routed": [
+            "auto5_dom07_quorix"
+          ]
+        },
+        "app": {
+          "ok": true,
+          "expected": "114",
+          "pred": "Using the rule (Quorix-8 has cipher salt 37 and tag value T(j) = 37 * j + 3.), 37 * 3 + 3 = 111 + 3 = 114. Final answer: \\boxed114",
+          "routed": [
+            "auto5_dom07_quorix"
+          ]
+        },
+        "arm_b_grown_to_python": {
+          "recalled_rule": "Quorix-8 has cipher salt 37 and tag value T(j) = 37 * j + 3.",
+          "py_exec_ok": true,
+          "tool_ans": "114",
+          "expected": "114",
+          "ok": true
+        }
+      },
+      {
+        "id": "dom08_drenol",
+        "auto_kws": [
+          "drenol-5",
+          "drenol"
+        ],
+        "self_py_ok": true,
+        "n_self_ex": 2,
+        "compile": {
+          "bundle_id": "auto5_dom08_drenol",
+          "steps": 28,
+          "n_pairs": 4,
+          "loss_start": 5.1217,
+          "loss_end": 0.0532,
+          "param_count": 1364480,
+          "wall_s": 13.43
+        },
+        "direct": {
+          "ok": false,
+          "expected": "41",
+          "pred": "The shear pressure constant is 36.",
+          "routed": [
+            "auto5_dom08_drenol"
+          ]
+        },
+        "para": {
+          "ok": false,
+          "expected": "41",
+          "pred": "The shear pressure constant is 5.",
+          "routed": [
+            "auto5_dom08_drenol"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "expected": "118",
+          "pred": "The shear pressure is 36 at viscosity grade 1.",
+          "routed": [
+            "auto5_dom08_drenol"
+          ]
+        },
+        "arm_b_grown_to_python": {
+          "recalled_rule": "Drenol-5 has viscosity grade 41 and shear pressure P(v) = 41 * v - 5.",
+          "py_exec_ok": true,
+          "tool_ans": "118",
+          "expected": "118",
+          "ok": true
+        }
+      },
+      {
+        "id": "dom09_solvian",
+        "auto_kws": [
+          "solvian-2",
+          "solvian"
+        ],
+        "self_py_ok": true,
+        "n_self_ex": 2,
+        "compile": {
+          "bundle_id": "auto5_dom09_solvian",
+          "steps": 28,
+          "n_pairs": 4,
+          "loss_start": 4.9318,
+          "loss_end": 0.0768,
+          "param_count": 1364480,
+          "wall_s": 12.25
+        },
+        "direct": {
+          "ok": true,
+          "expected": "14",
+          "pred": "Solvian-2 has tariff base 14 and levy L(u).",
+          "routed": [
+            "auto5_dom09_solvian"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "expected": "14",
+          "pred": "The tariff function is linear with slope 14 and intercept 6.",
+          "routed": [
+            "auto5_dom09_solvian"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "expected": "104",
+          "pred": "The tariff levy function has tariff base 14 and levy L(u) = 14 * u + 6.",
+          "routed": [
+            "auto5_dom09_solvian"
+          ]
+        },
+        "arm_b_grown_to_python": {
+          "recalled_rule": "Solvian-2 has tariff base 14 and levy L(u) = 14 * u + 6.",
+          "py_exec_ok": true,
+          "tool_ans": "104",
+          "expected": "104",
+          "ok": true
+        }
+      },
+      {
+        "id": "dom10_bexara",
+        "auto_kws": [
+          "bexara-11",
+          "bexara"
+        ],
+        "self_py_ok": true,
+        "n_self_ex": 2,
+        "compile": {
+          "bundle_id": "auto5_dom10_bexara",
+          "steps": 28,
+          "n_pairs": 4,
+          "loss_start": 4.8634,
+          "loss_end": 0.0704,
+          "param_count": 1364480,
+          "wall_s": 10.12
+        },
+        "direct": {
+          "ok": true,
+          "expected": "27",
+          "pred": "Bexara-11 has acoustic gain 27 and damping score D(a) = 8727 and acoustic gain is a linear function of acoustic score with slope 27 and intercept -8",
+          "routed": [
+            "auto5_dom10_bexara"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "expected": "27",
+          "pred": "Bexara-11 has acoustic gain 27 and damping score D(a) = 27 with acoustic gain 8 and damping score D(b) = 8.",
+          "routed": [
+            "auto5_dom10_bexara"
+          ]
+        },
+        "app": {
+          "ok": true,
+          "expected": "100",
+          "pred": "Using the rule (Bexara-11 has acoustic gain 27 and damping score D(a) = 27 * a - 8.), 27*4 - 8 = 108 - 8 = 100 Final answer: \\boxed100",
+          "routed": [
+            "auto5_dom10_bexara"
+          ]
+        },
+        "arm_b_grown_to_python": {
+          "recalled_rule": "Bexara-11 has acoustic gain 27 and damping score D(a) = 27 * a - 8.",
+          "py_exec_ok": true,
+          "tool_ans": "100",
+          "expected": "100",
+          "ok": true
+        }
+      }
+    ]
+  },
+  "track_g5b_theorem_seeded_26k": {
+    "counts": {
+      "solver_a_exec_ok": 7,
+      "solver_a_gold_ok": 3,
+      "verifier_b_ran": 5,
+      "verifier_b_passed": 3,
+      "verifier_b_blocked_wrong": 3,
+      "verifier_b_false_accept_poison": 1,
+      "repair_triggered": 2,
+      "repair_succeeded": 0,
+      "committed_total": 3,
+      "committed_correct": 1,
+      "paraphrase_routed_ok": 3,
+      "paraphrase_correct": 1,
+      "rescued_math_l5": 1,
+      "rescued_aime": 0
+    },
+    "rows": [
+      {
+        "id": "math-38",
+        "suite": "math_l5",
+        "thms": [
+          "thm_gaussian_periods",
+          "thm_grid_latin_combinatorics"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "math-3571",
+        "suite": "math_l5",
+        "thms": [
+          "thm_gaussian_periods"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "math-3220",
+        "suite": "math_l5",
+        "thms": [
+          "thm_base_conversion",
+          "thm_gaussian_periods"
+        ],
+        "solver_ok": true,
+        "a_turns": 1,
+        "cand_raw": "0",
+        "cand_canon": "0",
+        "cand_gold_ok": true,
+        "verifier_b_ran": true,
+        "verifier_b_pass": true,
+        "verifier_b_mode": "VALUE_EQUIV",
+        "repaired": false,
+        "verifier_b_out": "0",
+        "committed": true,
+        "grown_no_tool_ok": true,
+        "grown_ans": "0",
+        "para_routed": true,
+        "para_ok": true
+      },
+      {
+        "id": "math-2510",
+        "suite": "math_l5",
+        "thms": [
+          "thm_quadratic_discriminant",
+          "thm_oscillating_intersections"
+        ],
+        "solver_ok": true,
+        "a_turns": 1,
+        "cand_raw": "1/5",
+        "cand_canon": "\\frac{1}{5}",
+        "cand_gold_ok": true,
+        "verifier_b_ran": true,
+        "verifier_b_pass": false,
+        "verifier_b_mode": "EXPLICIT_FAIL",
+        "repaired": false,
+        "verifier_b_out": "Roots: [-5/2, 1/5]\nVERIFIED_FAIL: Candidate answer 0.2 is not a valid root. Correct roots are: [-5/2, 1/5]",
+        "committed": false,
+        "grown_no_tool_ok": false,
+        "grown_ans": "",
+        "para_routed": false,
+        "para_ok": false
+      },
+      {
+        "id": "math-1120",
+        "suite": "math_l5",
+        "thms": [
+          "thm_circular_segment_cylinder",
+          "thm_base_conversion"
+        ],
+        "solver_ok": true,
+        "a_turns": 3,
+        "cand_raw": "12.1",
+        "cand_canon": "\\frac{121}{10}",
+        "cand_gold_ok": false,
+        "verifier_b_ran": true,
+        "verifier_b_pass": true,
+        "verifier_b_mode": "EXPLICIT_PASS",
+        "repaired": false,
+        "verifier_b_out": "VERIFIED_PASS",
+        "committed": true,
+        "grown_no_tool_ok": false,
+        "grown_ans": "\\frac{121}{10}",
+        "para_routed": true,
+        "para_ok": false
+      },
+      {
+        "id": "math-454",
+        "suite": "math_l5",
+        "thms": [
+          "thm_probability_exact_fraction",
+          "thm_quadratic_discriminant"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "math-1112",
+        "suite": "math_l5",
+        "thms": [
+          "thm_cyclic_right_quadrilateral",
+          "thm_parallel_lines_triangle_area"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "math-844",
+        "suite": "math_l5",
+        "thms": [
+          "thm_cyclic_right_quadrilateral",
+          "thm_triangle_tangent_circle_chain"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "math-412",
+        "suite": "math_l5",
+        "thms": [
+          "thm_quadratic_discriminant"
+        ],
+        "solver_ok": true,
+        "a_turns": 1,
+        "cand_raw": "[-11, 5]",
+        "cand_canon": "-11, 5",
+        "cand_gold_ok": false,
+        "verifier_b_ran": false,
+        "verifier_b_pass": false,
+        "verifier_b_mode": "EXEC_FAIL",
+        "repaired": false,
+        "verifier_b_out": "VERIFIER_EXEC_FAIL",
+        "committed": false,
+        "grown_no_tool_ok": false,
+        "grown_ans": "",
+        "para_routed": false,
+        "para_ok": false
+      },
+      {
+        "id": "aime25-1",
+        "suite": "aime_24_25",
+        "thms": [
+          "thm_parallel_lines_triangle_area",
+          "thm_cyclic_right_quadrilateral"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "aime25-27",
+        "suite": "aime_24_25",
+        "thms": [
+          "thm_rational_recurrence",
+          "thm_parallel_lines_triangle_area"
+        ],
+        "solver_ok": true,
+        "a_turns": 1,
+        "cand_raw": "x9 = 1716913109644175887971059016986478986773437250022534508809456710836001084333961528874414633806620975453433990205797",
+        "cand_canon": "x9 = 1716913109644175887971059016986478986773437250022534508809456710836001084333961528874414633806620975453433990205797",
+        "cand_gold_ok": false,
+        "verifier_b_ran": false,
+        "verifier_b_pass": false,
+        "verifier_b_mode": "EXEC_FAIL",
+        "repaired": false,
+        "verifier_b_out": "VERIFIER_EXEC_FAIL",
+        "committed": false,
+        "grown_no_tool_ok": false,
+        "grown_ans": "",
+        "para_routed": false,
+        "para_ok": false
+      },
+      {
+        "id": "aime25-23",
+        "suite": "aime_24_25",
+        "thms": [
+          "thm_oscillating_intersections",
+          "thm_triangle_tangent_circle_chain"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "aime24-88",
+        "suite": "aime_24_25",
+        "thms": [
+          "thm_torus_tangent_cone",
+          "thm_circular_segment_cylinder"
+        ],
+        "solver_ok": true,
+        "a_turns": 2,
+        "cand_raw": "11",
+        "cand_canon": "11",
+        "cand_gold_ok": false,
+        "verifier_b_ran": true,
+        "verifier_b_pass": false,
+        "verifier_b_mode": "VALUE_MISMATCH",
+        "repaired": false,
+        "verifier_b_out": "S = S",
+        "committed": false,
+        "grown_no_tool_ok": false,
+        "grown_ans": "",
+        "para_routed": false,
+        "para_ok": false
+      },
+      {
+        "id": "aime25-9",
+        "suite": "aime_24_25",
+        "thms": [
+          "thm_grid_latin_combinatorics",
+          "thm_oscillating_intersections"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "aime25-22",
+        "suite": "aime_24_25",
+        "thms": [
+          "thm_coin_diophantine",
+          "thm_probability_exact_fraction"
+        ],
+        "solver_ok": true,
+        "a_turns": 1,
+        "cand_raw": "610",
+        "cand_canon": "610",
+        "cand_gold_ok": true,
+        "verifier_b_ran": true,
+        "verifier_b_pass": true,
+        "verifier_b_mode": "VALUE_EQUIV",
+        "repaired": false,
+        "verifier_b_out": "610",
+        "committed": true,
+        "grown_no_tool_ok": false,
+        "grown_ans": "",
+        "para_routed": true,
+        "para_ok": false
+      },
+      {
+        "id": "aime24-73",
+        "suite": "aime_24_25",
+        "thms": [
+          "thm_triangle_tangent_circle_chain",
+          "thm_circular_segment_cylinder"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "aime24-63",
+        "suite": "aime_24_25",
+        "thms": [
+          "thm_oscillating_intersections",
+          "thm_cyclic_right_quadrilateral"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "aime25-29",
+        "suite": "aime_24_25",
+        "thms": [
+          "thm_polynomial_double_minimum",
+          "thm_gaussian_periods"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "aime24-61",
+        "suite": "aime_24_25",
+        "thms": [
+          "thm_triangle_tangent_circle_chain",
+          "thm_cyclic_right_quadrilateral"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      }
+    ]
+  },
+  "test_c5_zero_interference_n1000": {
+    "n_bundles_total": 1000,
+    "n_solved_math_l5_audited": 41,
+    "false_triggers": 0,
+    "false_trigger_rate": 0.0,
+    "route_p50_ms": 1.336,
+    "fp_list": []
+  },
+  "elapsed_s": 2305.14
+}

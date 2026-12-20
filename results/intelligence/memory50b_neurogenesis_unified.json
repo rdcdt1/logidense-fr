@@ -1,0 +1,478 @@
+{
+  "benchmark": "Track M+G-Unified: 51.2B-Token Cold NVMe Memory -> Autonomous Sleep/Wake Consolidation into Live Pre-Loop Neurogenesis",
+  "peak_vram_mb": 3516.8,
+  "stage2_cold_51b_nvme_rag": {
+    "n_chunks": 100000000,
+    "tokens_billions": 51.2,
+    "build_stats": {
+      "n_chunks": 100000000,
+      "total_tokens": 51200000000,
+      "k_coarse": 4096,
+      "kernel_backend": "c_openmp_hw_popcnt",
+      "build_wall_s": 271.795,
+      "build_m_chunks_per_s": 0.368,
+      "build_b_tokens_per_s": 0.188,
+      "disk_bytes_by_file": {
+        "codes_256.bin": 3200000000,
+        "codes_512.bin": 6400000000,
+        "pq16_4bit.bin": 800000000,
+        "entity_bloom32.bin": 400000000,
+        "index_meta.npz": 13684284
+      },
+      "total_disk_gb": 10.071,
+      "peak_rss_mb": 1965.19,
+      "extra_vram_mb": 0.0
+    },
+    "retrieval_slot_hit": "2/10",
+    "retrieval_p50_ms": 106.648,
+    "avg_rag_ctx_tokens": 20.5,
+    "direct": "2/10",
+    "para": "2/10",
+    "app": "0/10",
+    "total": "4/30",
+    "acc": 0.1333,
+    "absent_abstain": "3/3",
+    "rows": [
+      {
+        "id": "dom01_zelphir",
+        "slot_hit": true,
+        "ret_ms": 811.85,
+        "ret_score": 0.4435,
+        "direct": {
+          "ok": true,
+          "pred": "The question asks for the **exact numerical value of the Zelphir-7 lattice modulus constant**.\n\nFrom the retrieved memor"
+        },
+        "para": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt does not mention the Zelphir-7 crystal lattice or any integer modulus parameter associated "
+        },
+        "app": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt discusses photosynthetic organisms and chlorophyll reaction centers, but it does not mentio"
+        }
+      },
+      {
+        "id": "dom02_kravon",
+        "slot_hit": true,
+        "ret_ms": 165.31,
+        "ret_score": 0.5468,
+        "direct": {
+          "ok": true,
+          "pred": "The question asks for the exact value of the Kravon-9 resonance offset.\n\nFrom the retrieved memory excerpt:\n- The resona"
+        },
+        "para": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt discusses plate tectonics and related geological phenomena such as mountain building, subdu"
+        },
+        "app": {
+          "ok": false,
+          "pred": "The question asks to compute the Kravon-9 harmonic energy $ E(5) $ using its standard formula. However, the retrieved me"
+        }
+      },
+      {
+        "id": "dom03_veltar",
+        "slot_hit": false,
+        "ret_ms": 168.79,
+        "ret_score": 0.1537,
+        "direct": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt does not mention the Veltar-3 thermal drift factor. Therefore, based on the provided inform"
+        },
+        "para": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt discusses public-key cryptography and trapdoor one-way problems like elliptic curve discret"
+        },
+        "app": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt discusses ocean currents and their role in redistributing heat via thermohaline circulation"
+        }
+      },
+      {
+        "id": "dom04_orynth",
+        "slot_hit": false,
+        "ret_ms": 106.65,
+        "ret_score": 0.1872,
+        "direct": {
+          "ok": false,
+          "pred": "The term \"Orynth-4 handshake stride\" does not appear in the retrieved memory excerpt. There is no information provided a"
+        },
+        "para": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt discusses ocean currents and thermohaline circulation, but it does not mention the Orynth-4"
+        },
+        "app": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt mentions public-key cryptography and trapdoor one-way problems like elliptic curve discrete"
+        }
+      },
+      {
+        "id": "dom05_mirex",
+        "slot_hit": false,
+        "ret_ms": 121.97,
+        "ret_score": 0.1949,
+        "direct": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt does not mention \"Mirex-12 spectral base\" or any related concept. Therefore, based on the p"
+        },
+        "para": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt does not contain any information about the Mirex-12 spectral scale or a base integer that d"
+        },
+        "app": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt discusses superconducting magnets and their operation below critical temperature to sustain"
+        }
+      },
+      {
+        "id": "dom06_talvos",
+        "slot_hit": false,
+        "ret_ms": 123.36,
+        "ret_score": 0.169,
+        "direct": {
+          "ok": false,
+          "pred": "The concept of a \"Talvos-6 orbital cadence constant\" does not appear in the retrieved memory excerpt. The excerpt discus"
+        },
+        "para": {
+          "ok": true,
+          "pred": "The question asks for the integer constant that governs the orbital cadence of Talvos-6.\n\nFrom the retrieved memory exce"
+        },
+        "app": {
+          "ok": false,
+          "pred": "The provided retrieved memory excerpt discusses public-key cryptography and trapdoor one-way problems like elliptic curv"
+        }
+      },
+      {
+        "id": "dom07_quorix",
+        "slot_hit": false,
+        "ret_ms": 94.27,
+        "ret_score": 0.163,
+        "direct": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt discusses plate tectonics and related geological phenomena, such as mountain building, subd"
+        },
+        "para": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt discusses ocean currents and thermohaline circulation, but it does not mention the Quorix-8"
+        },
+        "app": {
+          "ok": false,
+          "pred": "The provided retrieved memory excerpt discusses superconducting magnets and their operation below critical temperature t"
+        }
+      },
+      {
+        "id": "dom08_drenol",
+        "slot_hit": false,
+        "ret_ms": 105.21,
+        "ret_score": 0.2043,
+        "direct": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt does not contain any information about the Drenol-5 viscosity grade.\n\nFinal answer: \\boxed{"
+        },
+        "para": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt discusses plate tectonics and related geological phenomena such as mountain building, subdu"
+        },
+        "app": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt discusses ocean currents and their role in redistributing heat via thermohaline circulation"
+        }
+      },
+      {
+        "id": "dom09_solvian",
+        "slot_hit": false,
+        "ret_ms": 80.39,
+        "ret_score": 0.1947,
+        "direct": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt does not contain any information about the Solvian-2 tariff base. Therefore, based on the p"
+        },
+        "para": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt discusses public-key cryptography and elliptic curve discrete logarithms, which is unrelate"
+        },
+        "app": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt discusses public-key cryptography and mentions trapdoor one-way problems like elliptic curv"
+        }
+      },
+      {
+        "id": "dom10_bexara",
+        "slot_hit": false,
+        "ret_ms": 74.8,
+        "ret_score": 0.1498,
+        "direct": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt discusses public-key cryptography and trapdoor one-way problems like elliptic curve discret"
+        },
+        "para": {
+          "ok": true,
+          "pred": "The question asks for the **integer gain parameter** defined for the Bexara-11 chamber.\n\nFrom the retrieved memory excer"
+        },
+        "app": {
+          "ok": false,
+          "pred": "The retrieved memory excerpt discusses plate tectonics and related geological phenomena such as mountain building, subdu"
+        }
+      }
+    ]
+  },
+  "stage4_archive_disconnected_grown_weights": {
+    "n_bundles_total": 1000,
+    "avg_consolidation_s_per_domain": 9.47,
+    "route_p50_ms": 4.377,
+    "retrieval_speedup_vs_50b_rag": "24.4x",
+    "rag_ctx_tokens_used": 0,
+    "direct": "1/10",
+    "para": "2/10",
+    "app_pure_weights": "1/10",
+    "app_grown_weights_to_python": "2/10",
+    "total_pure_weights": "4/30",
+    "total_grown_to_python": "5/30",
+    "absent_abstain": "3/3",
+    "math_l5_n41_false_triggers": "0/41",
+    "rows": [
+      {
+        "id": "dom01_zelphir",
+        "direct": {
+          "ok": true,
+          "pred": "In Zelphir-7 physics, the lattice modulus is a 17 and 17 is 17.",
+          "routed": [
+            "mg50b_dom01_zelphir"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "pred": "In Zelir-7 physics, the lattice modulus is 17 and the flux index is F(n) = 17 * n + 5.",
+          "routed": [
+            "mg50b_dom01_zelphir"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "pred": "In Zelphir-7 physics, the flux index F(n) is defined by the recurrence relation:\n\nF(n) = 17 * F(n-1) + 5 * F(n-2) + 17 * n + 5\n\nwi",
+          "routed": [
+            "mg50b_dom01_zelphir"
+          ]
+        },
+        "app_grown_to_python": {
+          "ok": true,
+          "ans": "73",
+          "recalled": "In Zelphir-7 physics, the lattice modulus is 17 and the flux index is F(n) = 17 * n + 5."
+        }
+      },
+      {
+        "id": "dom02_kravon",
+        "direct": {
+          "ok": false,
+          "pred": "23*24 - 4 = 544 Final answer: \\boxed{544}",
+          "routed": [
+            "mg50b_dom02_kravon"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "pred": "23*23 - 4 = 529 - 4 = 525 Final answer: \\boxed{23}",
+          "routed": [
+            "mg50b_dom02_kravon"
+          ]
+        },
+        "app": {
+          "ok": true,
+          "pred": "23*5 - 4 = 115 - 4 = 111 Final answer: \\boxed{111}",
+          "routed": [
+            "mg50b_dom02_kravon"
+          ]
+        },
+        "app_grown_to_python": {
+          "ok": true,
+          "ans": "111",
+          "recalled": "For Kravon-9, the resonance offset is 23 and the harmonic energy is E(k) = 23 * k - 4."
+        }
+      },
+      {
+        "id": "dom03_veltar",
+        "direct": {
+          "ok": false,
+          "pred": "The \"Veltar-3 thermal drift factor\" is not a recognized or standard term in physics, engineering, or materials science. There is n",
+          "routed": []
+        },
+        "para": {
+          "ok": false,
+          "pred": "The question refers to \"Veltar-3\" and its \"thermal drift rate,\" but there is no known scientific or technical standard, published ",
+          "routed": []
+        },
+        "app": {
+          "ok": false,
+          "pred": "The term \"Veltar-3 heat output H(6)\" does not correspond to any known scientific or mathematical concept in established physics, t",
+          "routed": []
+        },
+        "app_grown_to_python": {
+          "ok": false,
+          "ans": "0",
+          "recalled": "There is no known physical constant called the \"Veltar-3 constant\" in established physics, astronomy, or mathematics. Th"
+        }
+      },
+      {
+        "id": "dom04_orynth",
+        "direct": {
+          "ok": false,
+          "pred": "The \"Orynth-4 handshake stride\" is not a recognized or documented concept in biology, anthropology, or any established scientific ",
+          "routed": []
+        },
+        "para": {
+          "ok": false,
+          "pred": "The Orynth-4 handshake protocol is not a known or standardized cryptographic or network protocol in the public domain, and there i",
+          "routed": []
+        },
+        "app": {
+          "ok": false,
+          "pred": "The term \"Orynth-4 packet slot S(3)\" does not correspond to any known scientific, mathematical, or technical standard in establish",
+          "routed": []
+        },
+        "app_grown_to_python": {
+          "ok": false,
+          "ans": "0",
+          "recalled": "There is no known scientific or mathematical constant referred to as the \"Orynth-4 constant\" in established physics, mat"
+        }
+      },
+      {
+        "id": "dom05_mirex",
+        "direct": {
+          "ok": false,
+          "pred": "The term \"Mirex-12 spectral base\" does not correspond to a known scientific or technical standard, and there is no recognized spec",
+          "routed": []
+        },
+        "para": {
+          "ok": false,
+          "pred": "The term \"Mirex-12\" does not correspond to a known standard or established scientific scale in spectroscopy, chemistry, or physics",
+          "routed": []
+        },
+        "app": {
+          "ok": false,
+          "pred": "The term \"Mirex-12 band score B(4)\" does not correspond to any known scientific, mathematical, or standardized scoring system in t",
+          "routed": []
+        },
+        "app_grown_to_python": {
+          "ok": false,
+          "ans": "0",
+          "recalled": "There is no known scientific or chemical constant called \"Mirex-12\" or a standard formula associated with it in establis"
+        }
+      },
+      {
+        "id": "dom06_talvos",
+        "direct": {
+          "ok": false,
+          "pred": "The term \"Talvos-6 orbital cadence constant\" does not correspond to any known scientific or astronomical constant in established l",
+          "routed": []
+        },
+        "para": {
+          "ok": false,
+          "pred": "The concept of \"Talvos-6\" does not correspond to any known celestial body or orbital system in current astronomical or scientific ",
+          "routed": []
+        },
+        "app": {
+          "ok": false,
+          "pred": "The term \"Talvos-6 cycle time C(5)\" does not correspond to any known scientific, engineering, or mathematical concept in establish",
+          "routed": []
+        },
+        "app_grown_to_python": {
+          "ok": false,
+          "ans": "0",
+          "recalled": "There is no known mathematical or scientific constant referred to as the \"Talvos-6 constant\" in established literature, "
+        }
+      },
+      {
+        "id": "dom07_quorix",
+        "direct": {
+          "ok": false,
+          "pred": "The Quorix-8 cipher is not a known or publicly documented cryptographic algorithm, and there is no publicly available information ",
+          "routed": []
+        },
+        "para": {
+          "ok": false,
+          "pred": "The Quorix-8 cipher standard is not a recognized or officially documented cryptographic standard in the field of cryptography or i",
+          "routed": []
+        },
+        "app": {
+          "ok": false,
+          "pred": "The query \"Evaluate the Quorix-8 tag value T(3)\" refers to a fictional or non-standard concept, as \"Quorix-8\" and the function T(n",
+          "routed": []
+        },
+        "app_grown_to_python": {
+          "ok": false,
+          "ans": "0",
+          "recalled": "There is no known mathematical or scientific constant called the \"Quorix-8 constant\" in established literature, mathemat"
+        }
+      },
+      {
+        "id": "dom08_drenol",
+        "direct": {
+          "ok": false,
+          "pred": "The term \"Drenol-5\" does not correspond to a recognized viscosity grade in standard industrial or lubricant classifications. There",
+          "routed": []
+        },
+        "para": {
+          "ok": false,
+          "pred": "The viscosity rating of a fluid like Drenol-5 typically refers to its kinematic viscosity in centistokes (cSt) at a specific tempe",
+          "routed": []
+        },
+        "app": {
+          "ok": false,
+          "pred": "It appears there may be a typo or misunderstanding in your query. \"Drenol-5 shear pressure P(3)\" is not a recognized term in fluid",
+          "routed": []
+        },
+        "app_grown_to_python": {
+          "ok": false,
+          "ans": "0",
+          "recalled": "There is no known scientific constant or formula called the \"Drenol-5 constant\" in chemistry, physics, or mathematics. I"
+        }
+      },
+      {
+        "id": "dom09_solvian",
+        "direct": {
+          "ok": false,
+          "pred": "The Solvian-2 tariff base is not a recognized or defined concept in public or scientific literature. There is no known tariff or p",
+          "routed": []
+        },
+        "para": {
+          "ok": false,
+          "pred": "The Solvian-2 tariff schedule does not exist in any publicly known or standardized regulatory or energy tariff framework as of now",
+          "routed": []
+        },
+        "app": {
+          "ok": false,
+          "pred": "The term \"Solvian-2 Levy L(7)\" does not correspond to any known mathematical, statistical, or scientific concept in the literature",
+          "routed": []
+        },
+        "app_grown_to_python": {
+          "ok": false,
+          "ans": "0",
+          "recalled": "There is no known scientific constant or formula referred to as the \"Solvian-2 constant\" in physics, mathematics, or est"
+        }
+      },
+      {
+        "id": "dom10_bexara",
+        "direct": {
+          "ok": false,
+          "pred": "The term \"Bexara-11 acoustic gain constant\" does not correspond to any known scientific or engineering standard, and there is no r",
+          "routed": []
+        },
+        "para": {
+          "ok": false,
+          "pred": "The Bexara-11 chamber is a type of radiation therapy chamber used in radiation oncology, and it is designed for electron and photo",
+          "routed": []
+        },
+        "app": {
+          "ok": false,
+          "pred": "The term \"Bexara-11 damping score D(4)\" does not correspond to any known scientific, engineering, or mathematical concept in estab",
+          "routed": []
+        },
+        "app_grown_to_python": {
+          "ok": false,
+          "ans": "0",
+          "recalled": "There is no known scientific or mathematical constant called the \"Bexara-11 constant\" in established literature, physics"
+        }
+      }
+    ]
+  },
+  "elapsed_s": 755.9
+}
