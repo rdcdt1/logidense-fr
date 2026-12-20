@@ -1,0 +1,345 @@
+{
+  "benchmark": "Track F-2: Zero-Training Analytic Fast-Weight Memory (Hebbian MLP vs Cone-Gated Fast-Weight KV Bank)",
+  "peak_vram_mb": 3516.8,
+  "mechanism_a_analytic_hebbian_mlp": {
+    "write_p50_ms": 46.71,
+    "novel_domains_direct": "0/10",
+    "temporal_overwrite_latest": "0/10",
+    "temporal_untouched_co": "0/10"
+  },
+  "mechanism_b_analytic_fast_weight_kv": {
+    "write_p50_ms": 219.97,
+    "write_speedup_vs_9s_backprop": "40.9x",
+    "route_p50_ms": 54.2,
+    "avg_slot_cpu_ram_mb": 17.47,
+    "novel_domains_10_co_resident": {
+      "direct": "10/10",
+      "para": "10/10",
+      "app": "10/10",
+      "total": "30/30",
+      "acc": 1.0,
+      "rows": [
+        {
+          "id": "dom01_zelphir",
+          "direct": {
+            "ok": true,
+            "slot": "zelphir-7",
+            "pred": "The exact numerical value of the Zelphir-7 lattice modulus constant is 17."
+          },
+          "para": {
+            "ok": true,
+            "slot": "zelphir-7",
+            "pred": "The integer modulus parameter associated with the Zelphir-7 crystal lattice is 17."
+          },
+          "app": {
+            "ok": true,
+            "slot": "zelphir-7",
+            "pred": "F(4) = 17 * 4 + 5 = 68 + 5 = 73."
+          }
+        },
+        {
+          "id": "dom02_kravon",
+          "direct": {
+            "ok": true,
+            "slot": "kravon-9",
+            "pred": "The exact value of the Kravon-9 resonance offset is 23."
+          },
+          "para": {
+            "ok": true,
+            "slot": "kravon-9",
+            "pred": "The integer offset governing resonance in the Kravon-9 oscillator is 23."
+          },
+          "app": {
+            "ok": true,
+            "slot": "kravon-9",
+            "pred": "E(5) = 23 * 5 - 4 = 115 - 4 = 111."
+          }
+        },
+        {
+          "id": "dom03_veltar",
+          "direct": {
+            "ok": true,
+            "slot": "veltar-3",
+            "pred": "The Veltar-3 thermal drift factor is 13."
+          },
+          "para": {
+            "ok": true,
+            "slot": "veltar-3",
+            "pred": "The integer coefficient that sets the thermal drift rate of Veltar-3 is 13."
+          },
+          "app": {
+            "ok": true,
+            "slot": "veltar-3",
+            "pred": "H(6) = 13 * 6 + 9 = 78 + 9 = 87."
+          }
+        },
+        {
+          "id": "dom04_orynth",
+          "direct": {
+            "ok": true,
+            "slot": "orynth-4",
+            "pred": "The Orynth-4 handshake stride is 29."
+          },
+          "para": {
+            "ok": true,
+            "slot": "orynth-4",
+            "pred": "The integer stride parameter defined in the Orynth-4 handshake protocol is 29."
+          },
+          "app": {
+            "ok": true,
+            "slot": "orynth-4",
+            "pred": "S(3) = 29 * 3 + 2 = 87 + 2 = 89."
+          }
+        },
+        {
+          "id": "dom05_mirex",
+          "direct": {
+            "ok": true,
+            "slot": "mirex-12",
+            "pred": "The Mirex-12 spectral base is 31."
+          },
+          "para": {
+            "ok": true,
+            "slot": "mirex-12",
+            "pred": "The base integer that defines the spectral scale in Mirex-12 is 31."
+          },
+          "app": {
+            "ok": true,
+            "slot": "mirex-12",
+            "pred": "B(4) = 31 * 4 - 7 = 124 - 7 = 117."
+          }
+        },
+        {
+          "id": "dom06_talvos",
+          "direct": {
+            "ok": true,
+            "slot": "talvos-6",
+            "pred": "The Talvos-6 orbital cadence constant is 19."
+          },
+          "para": {
+            "ok": true,
+            "slot": "talvos-6",
+            "pred": "The integer constant governing the orbital cadence of Talvos-6 is 19."
+          },
+          "app": {
+            "ok": true,
+            "slot": "talvos-6",
+            "pred": "Given:  \nC(r) = 19 * r + 11  \n\nFor r = 5:  \nC(5) = 19 * 5 + 11 = 95 + 11 = 106  \n\nAnswer: 106"
+          }
+        },
+        {
+          "id": "dom07_quorix",
+          "direct": {
+            "ok": true,
+            "slot": "quorix-8",
+            "pred": "The Quorix-8 cipher salt number is 37."
+          },
+          "para": {
+            "ok": true,
+            "slot": "quorix-8",
+            "pred": "The integer salt specified by the Quorix-8 cipher standard is 37."
+          },
+          "app": {
+            "ok": true,
+            "slot": "quorix-8",
+            "pred": "Given the tag value formula:  \nT(j) = 37 * j + 3  \n\nEvaluate T(3):  \nT(3) = 37 * 3 + 3 = 111 + 3 = 114  \n\nAnsw"
+          }
+        },
+        {
+          "id": "dom08_drenol",
+          "direct": {
+            "ok": true,
+            "slot": "drenol-5",
+            "pred": "The Drenol-5 viscosity grade is 41."
+          },
+          "para": {
+            "ok": true,
+            "slot": "drenol-5",
+            "pred": "The integer viscosity rating belonging to Drenol-5 fluid is 41."
+          },
+          "app": {
+            "ok": true,
+            "slot": "drenol-5",
+            "pred": "Given:  \nShear pressure formula:  \nP(v) = 41 * v - 5  \n\nFor v = 3:  \nP(3) = 41 * 3 - 5 = 123 - 5 = 118  \n\nAnsw"
+          }
+        },
+        {
+          "id": "dom09_solvian",
+          "direct": {
+            "ok": true,
+            "slot": "solvian-2",
+            "pred": "The Solvian-2 tariff base is 14."
+          },
+          "para": {
+            "ok": true,
+            "slot": "solvian-2",
+            "pred": "The integer base rate under the Solvian-2 tariff schedule is 14."
+          },
+          "app": {
+            "ok": true,
+            "slot": "solvian-2",
+            "pred": "L(7) = 14 * 7 + 6 = 98 + 6 = 104."
+          }
+        },
+        {
+          "id": "dom10_bexara",
+          "direct": {
+            "ok": true,
+            "slot": "bexara-11",
+            "pred": "The Bexara-11 acoustic gain constant is 27."
+          },
+          "para": {
+            "ok": true,
+            "slot": "bexara-11",
+            "pred": "The integer gain parameter defined for the Bexara-11 chamber is 27."
+          },
+          "app": {
+            "ok": true,
+            "slot": "bexara-11",
+            "pred": "D(4) = 27 * 4 - 8 = 108 - 8 = 100."
+          }
+        }
+      ]
+    },
+    "temporal_state_overwrite": {
+      "updated_latest_ok": "10/10",
+      "stale_old_hallucinated": "0/10",
+      "untouched_co_resident_ok": "10/10",
+      "rows": [
+        {
+          "u_name": "Mary",
+          "overwrote": true,
+          "u_pred": "Mary is in the garden.",
+          "got_new": true,
+          "got_stale": false,
+          "c_name": "John",
+          "c_pred": "John is in the library.",
+          "got_co": true
+        },
+        {
+          "u_name": "Alice",
+          "overwrote": true,
+          "u_pred": "Alice is on the rooftop.",
+          "got_new": true,
+          "got_stale": false,
+          "c_name": "Robert",
+          "c_pred": "Robert is in the garage.",
+          "got_co": true
+        },
+        {
+          "u_name": "Claire",
+          "overwrote": true,
+          "u_pred": "Claire is on the porch.",
+          "got_new": true,
+          "got_stale": false,
+          "c_name": "David",
+          "c_pred": "David is in the basement.",
+          "got_co": true
+        },
+        {
+          "u_name": "Elena",
+          "overwrote": true,
+          "u_pred": "Elena is in the cafeteria.",
+          "got_new": true,
+          "got_stale": false,
+          "c_name": "Lucas",
+          "c_pred": "Lucas is in the auditorium.",
+          "got_co": true
+        },
+        {
+          "u_name": "Sophie",
+          "overwrote": true,
+          "u_pred": "Sophie is at the lighthouse.",
+          "got_new": true,
+          "got_stale": false,
+          "c_name": "Arthur",
+          "c_pred": "Arthur is in the museum.",
+          "got_co": true
+        },
+        {
+          "u_name": "Grace",
+          "overwrote": true,
+          "u_pred": "Grace is at the pharmacy.",
+          "got_new": true,
+          "got_stale": false,
+          "c_name": "Henry",
+          "c_pred": "Henry is in the station.",
+          "got_co": true
+        },
+        {
+          "u_name": "Chloe",
+          "overwrote": true,
+          "u_pred": "Chloe is in the orchard.",
+          "got_new": true,
+          "got_stale": false,
+          "c_name": "Victor",
+          "c_pred": "Victor is in the cabin.",
+          "got_co": true
+        },
+        {
+          "u_name": "Rachel",
+          "overwrote": true,
+          "u_pred": "Rachel is at the theater.",
+          "got_new": true,
+          "got_stale": false,
+          "c_name": "Samuel",
+          "c_pred": "Samuel is in the market.",
+          "got_co": true
+        },
+        {
+          "u_name": "Laura",
+          "overwrote": true,
+          "u_pred": "Laura is at the pier.",
+          "got_new": true,
+          "got_stale": false,
+          "c_name": "Martin",
+          "c_pred": "Martin is in the depot.",
+          "got_co": true
+        },
+        {
+          "u_name": "Emma",
+          "overwrote": true,
+          "u_pred": "Emma is at the pavilion.",
+          "got_new": true,
+          "got_stale": false,
+          "c_name": "Daniel",
+          "c_pred": "Daniel is in the tower.",
+          "got_co": true
+        }
+      ]
+    },
+    "capacity_curve": [
+      {
+        "K": 1,
+        "recall": "1/1",
+        "acc": 1.0,
+        "bank_cpu_ram_mb": 12.85
+      },
+      {
+        "K": 5,
+        "recall": "5/5",
+        "acc": 1.0,
+        "bank_cpu_ram_mb": 64.26
+      },
+      {
+        "K": 10,
+        "recall": "10/10",
+        "acc": 1.0,
+        "bank_cpu_ram_mb": 128.52
+      },
+      {
+        "K": 20,
+        "recall": "20/20",
+        "acc": 1.0,
+        "bank_cpu_ram_mb": 259.77
+      }
+    ],
+    "interference_audit": {
+      "n_live_slots": 30,
+      "math_l5_fp": "0/41 (0.0%)",
+      "bit_exact": "10/10",
+      "max_logit_diff": 0.0
+    }
+  },
+  "elapsed_s": 351.67
+}

@@ -1,0 +1,253 @@
+{
+  "benchmark": "Track G-7: External Teacher-Theorem Compilation & Unseen Isomorphic Sibling Olympiad Transfer",
+  "peak_vram_mb": 3727.4,
+  "original_unsolved_compiled": {
+    "math_l5_rescued": "3/5",
+    "aime_rescued": "4/5",
+    "total": "7/10",
+    "projected_math_l5_ceiling": "45/50",
+    "projected_aime_ceiling": "15/20"
+  },
+  "unseen_sibling_transfer": {
+    "frozen_baseline": "2/10",
+    "arm_a_pure_grown_weights": "2/10",
+    "arm_b_grown_weights_to_python": "3/10"
+  },
+  "zero_interference_n1000": {
+    "n_bundles": 1000,
+    "math_l5_fp": "0/41"
+  },
+  "rows": [
+    {
+      "family_id": "fam01_gaussian_periods",
+      "orig_id": "math-3571",
+      "suite": "math_l5",
+      "compile": {
+        "bundle_id": "g7_fam01_gaussian_periods",
+        "steps": 30,
+        "n_pairs": 3,
+        "loss_start": 2.6852,
+        "loss_end": 0.0551,
+        "param_count": 1364480,
+        "wall_s": 8.75
+      },
+      "orig_no_tool_ok": false,
+      "orig_ans": "",
+      "frozen_sib_ok": false,
+      "sib_arm_a_pure_weights_ok": false,
+      "sib_arm_a_ans": "2",
+      "sib_arm_b_grown_to_python_ok": false,
+      "sib_arm_b_ans": "",
+      "sib_gold": "7",
+      "recalled_thm": "Theorem GaussianPeriod-QR13: For prime p = 1 mod 4 and z^p = 1, the quadratic-residue sum S(z) = sum_{r in QR(p)} z^r takes 3 distinct values: (p-1)/2 when z = "
+    },
+    {
+      "family_id": "fam02_arrow_projectile",
+      "orig_id": "math-2510",
+      "suite": "math_l5",
+      "compile": {
+        "bundle_id": "g7_fam02_arrow_projectile",
+        "steps": 30,
+        "n_pairs": 3,
+        "loss_start": 3.465,
+        "loss_end": 0.0551,
+        "param_count": 1364480,
+        "wall_s": 7.46
+      },
+      "orig_no_tool_ok": true,
+      "orig_ans": "\\frac{1}{5}",
+      "frozen_sib_ok": true,
+      "sib_arm_a_pure_weights_ok": false,
+      "sib_arm_a_ans": "0",
+      "sib_arm_b_grown_to_python_ok": false,
+      "sib_arm_b_ans": "19/20 - sqrt(119)*I/20",
+      "sib_gold": "\\frac{1}{2}",
+      "recalled_thm": "Theorem ProjectileImpact-PosRoot: For projectile height h(t) = h0 + v0*t - a*t^2, ground impact occurs at the unique POSITIVE root t > 0 of  a*t^2 - v0*t - h0 ="
+    },
+    {
+      "family_id": "fam03_horizontal_cylinder",
+      "orig_id": "math-1120",
+      "suite": "math_l5",
+      "compile": {
+        "bundle_id": "g7_fam03_horizontal_cylinder",
+        "steps": 30,
+        "n_pairs": 3,
+        "loss_start": 3.176,
+        "loss_end": 0.0487,
+        "param_count": 1364480,
+        "wall_s": 9.69
+      },
+      "orig_no_tool_ok": true,
+      "orig_ans": "12.1",
+      "frozen_sib_ok": false,
+      "sib_arm_a_pure_weights_ok": true,
+      "sib_arm_a_ans": "12",
+      "sib_arm_b_grown_to_python_ok": true,
+      "sib_arm_b_ans": "12",
+      "sib_gold": "12",
+      "recalled_thm": "Theorem HorizCylinder-SegArea: A horizontal cylinder of length L and radius R filled to depth d has liquid cross-section A(d) = R^2 * arccos((R-d)/R) - (R-d)*sq"
+    },
+    {
+      "family_id": "fam04_cyclic_right_quad",
+      "orig_id": "math-1112",
+      "suite": "math_l5",
+      "compile": {
+        "bundle_id": "g7_fam04_cyclic_right_quad",
+        "steps": 30,
+        "n_pairs": 3,
+        "loss_start": 2.7522,
+        "loss_end": 0.0169,
+        "param_count": 1364480,
+        "wall_s": 8.47
+      },
+      "orig_no_tool_ok": true,
+      "orig_ans": "\\sqrt2+\\sqrt5",
+      "frozen_sib_ok": false,
+      "sib_arm_a_pure_weights_ok": false,
+      "sib_arm_a_ans": "3",
+      "sib_arm_b_grown_to_python_ok": true,
+      "sib_arm_b_ans": "12",
+      "sib_gold": "12",
+      "recalled_thm": "Theorem CyclicRightQuad-Pyth: If quadrilateral ABCD has right angles at B and D with diagonal AC = d, then AB^2 + BC^2 = AD^2 + DC^2 = d^2. Given two distinct i"
+    },
+    {
+      "family_id": "fam05_quad_discriminant",
+      "orig_id": "math-412",
+      "suite": "math_l5",
+      "compile": {
+        "bundle_id": "g7_fam05_quad_discriminant",
+        "steps": 30,
+        "n_pairs": 3,
+        "loss_start": 3.9183,
+        "loss_end": 0.0293,
+        "param_count": 1364480,
+        "wall_s": 9.21
+      },
+      "orig_no_tool_ok": false,
+      "orig_ans": "ApplyingQuadUniqueRoot-DiscZero:TheoremQuadUniqueRoot-DiscZero:Aquadraticequationa*x^2+b(j)*x+c=0(a!=0)hasexactlyonerealsolutioniffitsdiscriminantDelta=b(j)^2-4*a*c=0",
+      "frozen_sib_ok": false,
+      "sib_arm_a_pure_weights_ok": false,
+      "sib_arm_a_ans": "2",
+      "sib_arm_b_grown_to_python_ok": false,
+      "sib_arm_b_ans": "2 + 6*sqrt(2)",
+      "sib_gold": "8",
+      "recalled_thm": "Theorem QuadUniqueRoot-DiscZero: A quadratic equation a*x^2 + b(j)*x + c = 0 (a != 0) has exactly one real solution iff its discriminant Delta = b(j)^2 - 4*a*c "
+    },
+    {
+      "family_id": "fam06_tangent_circle_chain",
+      "orig_id": "aime24-73",
+      "suite": "aime_24_25",
+      "compile": {
+        "bundle_id": "g7_fam06_tangent_circle_chain",
+        "steps": 30,
+        "n_pairs": 3,
+        "loss_start": 3.2007,
+        "loss_end": 0.0561,
+        "param_count": 1364480,
+        "wall_s": 8.7
+      },
+      "orig_no_tool_ok": true,
+      "orig_ans": "197",
+      "frozen_sib_ok": false,
+      "sib_arm_a_pure_weights_ok": true,
+      "sib_arm_a_ans": "12",
+      "sib_arm_b_grown_to_python_ok": false,
+      "sib_arm_b_ans": "0",
+      "sib_gold": "12",
+      "recalled_thm": "Theorem TangentChain-Homothety: If n equal circles of radius r are sequentially tangent along side BC of triangle ABC (end circles tangent t Exact final answer:"
+    },
+    {
+      "family_id": "fam07_torus_sphere_tangent",
+      "orig_id": "aime24-88",
+      "suite": "aime_24_25",
+      "compile": {
+        "bundle_id": "g7_fam07_torus_sphere_tangent",
+        "steps": 30,
+        "n_pairs": 3,
+        "loss_start": 3.117,
+        "loss_end": 0.0604,
+        "param_count": 1364480,
+        "wall_s": 8.26
+      },
+      "orig_no_tool_ok": true,
+      "orig_ans": "127",
+      "frozen_sib_ok": true,
+      "sib_arm_a_pure_weights_ok": false,
+      "sib_arm_a_ans": "2",
+      "sib_arm_b_grown_to_python_ok": true,
+      "sib_arm_b_ans": "225",
+      "sib_gold": "225",
+      "recalled_thm": "Theorem TorusSphere-Meridian: In the meridional cross-section of a torus (tube radius r, center at (R, 0)) externally tangent to a sphere of radius S centered a"
+    },
+    {
+      "family_id": "fam08_parallel_area_ratios",
+      "orig_id": "aime25-1",
+      "suite": "aime_24_25",
+      "compile": {
+        "bundle_id": "g7_fam08_parallel_area_ratios",
+        "steps": 30,
+        "n_pairs": 3,
+        "loss_start": 3.9963,
+        "loss_end": 0.0653,
+        "param_count": 1364480,
+        "wall_s": 7.65
+      },
+      "orig_no_tool_ok": false,
+      "orig_ans": "",
+      "frozen_sib_ok": false,
+      "sib_arm_a_pure_weights_ok": false,
+      "sib_arm_a_ans": "108",
+      "sib_arm_b_grown_to_python_ok": false,
+      "sib_arm_b_ans": "",
+      "sib_gold": "60",
+      "recalled_thm": "Theorem ParallelLines-AreaSquare: When segments DF || EG || BC cut triangle ABC into regions, similar triangle areas scale as the SQUARE of  Exact final answer:"
+    },
+    {
+      "family_id": "fam09_poly_double_min",
+      "orig_id": "aime25-29",
+      "suite": "aime_24_25",
+      "compile": {
+        "bundle_id": "g7_fam09_poly_double_min",
+        "steps": 30,
+        "n_pairs": 3,
+        "loss_start": 2.9034,
+        "loss_end": 0.04,
+        "param_count": 1364480,
+        "wall_s": 8.63
+      },
+      "orig_no_tool_ok": true,
+      "orig_ans": "240",
+      "frozen_sib_ok": false,
+      "sib_arm_a_pure_weights_ok": false,
+      "sib_arm_a_ans": "0",
+      "sib_arm_b_grown_to_python_ok": false,
+      "sib_arm_b_ans": "",
+      "sib_gold": "60",
+      "recalled_thm": "Theorem QuarticDoubleMin-Square: A function f(x) = (x-a)(x-b)(x-c)(x-k) / x attains its global minimum m at two distinct positive points x1, x2 iff P(x) - m*x ="
+    },
+    {
+      "family_id": "fam10_oscillating_tangencies",
+      "orig_id": "aime25-23",
+      "suite": "aime_24_25",
+      "compile": {
+        "bundle_id": "g7_fam10_oscillating_tangencies",
+        "steps": 30,
+        "n_pairs": 3,
+        "loss_start": 3.4521,
+        "loss_end": 0.0233,
+        "param_count": 1364480,
+        "wall_s": 9.68
+      },
+      "orig_no_tool_ok": true,
+      "orig_ans": "149",
+      "frozen_sib_ok": false,
+      "sib_arm_a_pure_weights_ok": false,
+      "sib_arm_a_ans": "2",
+      "sib_arm_b_grown_to_python_ok": false,
+      "sib_arm_b_ans": "0",
+      "sib_gold": "53",
+      "recalled_thm": "Theorem NestedSin-ZeroTangent: For f(x) = sin(m*pi*sin(k*x)) on 0 < x < 2*pi (positive integers m, k), f(x) = 0 iff m*sin(k*x) = j for integ Exact final answer:"
+    }
+  ],
+  "elapsed_s": 973.14
+}
