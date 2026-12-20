@@ -595,6 +595,8 @@ def run_track_g5b_theorem_seeded_self_growth(
     ctrl: GrowBeforeLoopController,
     lib: GrowingNeuroLibrary,
     dev: torch.device,
+    *,
+    isolate_verifier_b: bool = False,
 ) -> dict[str, Any]:
     print("\n=== [Track G-5b: General Theorem-Library Seeded Dual-Verified Self-Neurogenesis on 19 Unsolved 26.6k Failures] ===", flush=True)
     by_suite = load_sealed_lockbox_v2()
@@ -650,7 +652,8 @@ def run_track_g5b_theorem_seeded_self_growth(
         cand_raw = re.sub(r"^[A-Za-z_ ]+=\s*", "", a_stdout.splitlines()[-1].strip())[:120]
         cand_canon = canonicalize_math_answer(cand_raw)
 
-        vb_ran, vb_pass, vb_mode, vb_out = _run_independent_verifier_b_g5(model, tok, dev, q_text, cand_raw, thms)
+        vb_thms = [] if isolate_verifier_b else thms
+        vb_ran, vb_pass, vb_mode, vb_out = _run_independent_verifier_b_g5(model, tok, dev, q_text, cand_raw, vb_thms)
         if vb_ran:
             stats_cnt["verifier_b_ran"] += 1
 
@@ -668,7 +671,7 @@ def run_track_g5b_theorem_seeded_self_growth(
             if a2_ok:
                 cand2_raw = re.sub(r"^[A-Za-z_ ]+=\s*", "", a2_stdout.splitlines()[-1].strip())[:120]
                 if not answers_mathematically_equal(cand2_raw, cand_raw):
-                    vb2_ran, vb2_pass, vb2_mode, vb2_out = _run_independent_verifier_b_g5(model, tok, dev, q_text, cand2_raw, thms)
+                    vb2_ran, vb2_pass, vb2_mode, vb2_out = _run_independent_verifier_b_g5(model, tok, dev, q_text, cand2_raw, vb_thms)
                     if vb2_ran and vb2_pass:
                         cand_raw = cand2_raw
                         cand_canon = canonicalize_math_answer(cand2_raw)
@@ -715,8 +718,8 @@ def run_track_g5b_theorem_seeded_self_growth(
             ttt_bundle.set_anchors(lib.center_and_normalize(h_c))
 
             ttt_target = (
-                f"Applying the dual-verified mathematical reduction ({a_stdout[:160]}), "
-                f"the exact final answer is \\boxed{{{cand_canon}}}."
+                f"Exact dual-verified final answer: \\boxed{{{cand_canon}}}. "
+                f"(Verification output: {a_stdout[:90]})"
             )
             p_ids_l = tok.encode(std_pstr, add_special_tokens=False)
             c_ids_l = tok.encode(ttt_target, add_special_tokens=False)[:180] + [int(eos_id)]
@@ -852,6 +855,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base-model", default="marlin:///home/rdcdt/models/Qwen3-4B-Instruct-2507")
     ap.add_argument("--loop-adapter", default="adapters/coda_pingpong_rlvr_v1/final")
+    ap.add_argument("--isolate-verifier-b", action="store_true", help="Law #13 fix: hide Solver A's theorem card from Verifier B")
+    ap.add_argument("--skip-g5a", action="store_true", help="Skip Track G-5a and run Track G-5b/G-6 + Test C directly")
     ap.add_argument("--out", default="results/intelligence/self_neurogenesis_g5.json")
     args = ap.parse_args()
 
@@ -878,12 +883,17 @@ def main() -> None:
     lib.set_global_mean(torch.stack(calib_hs, dim=0).mean(dim=0))
     _cleanup_cuda()
 
-    g5a = run_track_g5a_standardized_and_tool_grown(model, tok, ctrl, lib, dev, n_domains=10)
-    g5b = run_track_g5b_theorem_seeded_self_growth(model, tok, ctrl, lib, dev)
+    g5a = None if args.skip_g5a else run_track_g5a_standardized_and_tool_grown(model, tok, ctrl, lib, dev, n_domains=10)
+    g5b = run_track_g5b_theorem_seeded_self_growth(model, tok, ctrl, lib, dev, isolate_verifier_b=bool(args.isolate_verifier_b))
     c5 = run_test_c5_zero_interference(model, tok, ctrl, lib, dev)
 
     out_obj = {
-        "benchmark": "Track G-5a + G-5b: Standardized Self-Compiler + Grown-Weights->Python + Theorem-Seeded Self-Neurogenesis",
+        "benchmark": (
+            "Track G-6: Law #13 Context-Isolated Verifier B + Theorem-Seeded Self-Neurogenesis"
+            if args.isolate_verifier_b
+            else "Track G-5a + G-5b: Standardized Self-Compiler + Grown-Weights->Python + Theorem-Seeded Self-Neurogenesis"
+        ),
+        "isolate_verifier_b": bool(args.isolate_verifier_b),
         "peak_vram_mb": _peak_vram_mb(),
         "track_g5a_tool_grown_knowledge": g5a,
         "track_g5b_theorem_seeded_26k": g5b,

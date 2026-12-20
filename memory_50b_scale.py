@@ -867,6 +867,7 @@ class Hierarchical50BMemoryIndex:
         # Common background entities (df > 256 across 100M chunks) are pruned; rare entities add
         # exact shard hints to Level-0 neural nprobe so Arm C overcomes high-dim Voronoi misses!
         self.rare_entity_shards: dict[int, set[int]] = {}
+        self.rare_entity_chunks: dict[int, set[int]] = {}
         self.rare_entity_df_cap: int = 256
 
         # Read-only / r+ mmaps
@@ -1300,6 +1301,11 @@ class Hierarchical50BMemoryIndex:
                         self.rare_entity_shards[ek] = {sid}
                     elif len(s_set) < self.rare_entity_df_cap:
                         s_set.add(sid)
+                    c_set = self.rare_entity_chunks.get(ek)
+                    if c_set is None:
+                        self.rare_entity_chunks[ek] = {slot}
+                    elif len(c_set) < self.rare_entity_df_cap:
+                        c_set.add(slot)
             self.injected_vectors[slot] = v / (float(np.linalg.norm(v)) + 1e-8)
             assigned_ids.append(slot)
 
@@ -1482,6 +1488,37 @@ class Hierarchical50BMemoryIndex:
         t_route = (time.perf_counter() - t0) * 1000.0
         q_code512 = _pack_sign_bits_u64((self.rot_W @ q_vec_512).astype(np.float32))
         c_ids, _, c_dists, c_ov = self._scan_ivf_shards(self._mm_codes512, q_code512, shards, topk=max(cand_k, top_k))
+        # Level-2b Inverted Rare-Entity Chunk Posting Union (fixes Law #14 short-query 32-bit Bloom collisions at 100M chunks!)
+        if use_inverted_chunk_postings and q_entities and self.rare_entity_chunks:
+            chunk_votes: dict[int, float] = {}
+            for e in q_entities:
+                c_set = self.rare_entity_chunks.get(_entity_key(e))
+                if c_set and len(c_set) < self.rare_entity_df_cap:
+                    idf_w = 1.0 / math.log2(len(c_set) + 1.5)
+                    for cid_e in c_set:
+                        chunk_votes[cid_e] = chunk_votes.get(cid_e, 0.0) + idf_w
+            if chunk_votes:
+                exist_c = set(int(x) for x in c_ids)
+                extra_cids = [
+                    cid_e for cid_e, _ in sorted(chunk_votes.items(), key=lambda kv: kv[1], reverse=True)
+                    if cid_e not in exist_c
+                ][:64]
+                if extra_cids:
+                    ex_arr = np.array(extra_cids, dtype=np.int64)
+                    # Real NVMe mmap 512-bit Hamming distance & 32-bit Bloom overlap!
+                    ex_codes = np.asarray(self._mm_codes512[ex_arr], dtype=np.uint64)
+                    xor_bits = np.bitwise_xor(ex_codes, q_code512[None, :])
+                    # Popcount via lookup table over uint8 view
+                    ex_dists = np.unpackbits(xor_bits.view(np.uint8), axis=1).sum(axis=1).astype(np.uint16)
+                    if self._mm_bloom32 is not None and q_bloom32 != 0:
+                        ex_bl = np.bitwise_and(np.asarray(self._mm_bloom32[ex_arr], dtype=np.uint32), np.uint32(q_bloom32 & 0xFFFFFFFF))
+                        ex_ov = np.unpackbits(ex_bl.view(np.uint8).reshape(-1, 4), axis=1).sum(axis=1).astype(np.uint8)
+                    else:
+                        ex_ov = np.zeros(len(extra_cids), dtype=np.uint8)
+                    c_ids = np.concatenate([c_ids, ex_arr])
+                    c_dists = np.concatenate([c_dists, ex_dists])
+                    c_ov = np.concatenate([c_ov, ex_ov])
+
         r_ids, r_scores = self._rerank_residual_pq16(
             q_vec_512, c_ids, c_dists, c_ov, q_bloom_bits=0, bloom_rerank_weight=0.0, top_k=top_k
         )
@@ -1508,6 +1545,7 @@ class Hierarchical50BMemoryIndex:
         bloom_scan_weight: float = 95.0,
         bloom_rerank_weight: float = 0.55,
         min_bloom_frac: float = 0.50,
+        use_inverted_chunk_postings: bool = False,
     ) -> dict[str, Any]:
         """Arm C: Hybrid 2-Hop (512-bit Binary IVF + Level 2 Inverted Rare-Entity Router & 32-bit Bloom + PQ-16 Rerank)."""
         assert self._mm_codes512 is not None and self.rot_W is not None
@@ -1557,12 +1595,51 @@ class Hierarchical50BMemoryIndex:
                 min_bloom_bits=0,
             )
 
+        # Level-2b Inverted Rare-Entity Chunk Posting Union (fixes Law #14 short-query 32-bit Bloom/PQ-16 tail collisions at 100M chunks!)
+        inv_reserved_ids: list[int] = []
+        if use_inverted_chunk_postings and q_entities and self.rare_entity_chunks:
+            chunk_votes: dict[int, float] = {}
+            for e in q_entities:
+                c_set = self.rare_entity_chunks.get(_entity_key(e))
+                if c_set and len(c_set) < self.rare_entity_df_cap:
+                    idf_w = 1.0 / math.log2(len(c_set) + 1.5)
+                    for cid_e in c_set:
+                        chunk_votes[cid_e] = chunk_votes.get(cid_e, 0.0) + idf_w
+            if chunk_votes:
+                inv_reserved_ids = [
+                    cid_e for cid_e, _ in sorted(chunk_votes.items(), key=lambda kv: kv[1], reverse=True)
+                ][:16]
+                exist_c = set(int(x) for x in c_ids)
+                extra_cids = [cid_e for cid_e in inv_reserved_ids if cid_e not in exist_c]
+                if extra_cids:
+                    ex_arr = np.array(extra_cids, dtype=np.int64)
+                    # Real NVMe mmap 512-bit Hamming distance & 32-bit Bloom overlap!
+                    ex_codes = np.asarray(self._mm_codes512[ex_arr], dtype=np.uint64)
+                    xor_bits = np.bitwise_xor(ex_codes, q_code512[None, :])
+                    ex_dists = np.unpackbits(xor_bits.view(np.uint8), axis=1).sum(axis=1).astype(np.uint16)
+                    if self._mm_bloom32 is not None and q_bloom32 != 0:
+                        ex_bl = np.bitwise_and(np.asarray(self._mm_bloom32[ex_arr], dtype=np.uint32), np.uint32(q_bloom32 & 0xFFFFFFFF))
+                        ex_ov = np.unpackbits(ex_bl.view(np.uint8).reshape(-1, 4), axis=1).sum(axis=1).astype(np.uint8)
+                    else:
+                        ex_ov = np.zeros(len(extra_cids), dtype=np.uint8)
+                    c_ids = np.concatenate([c_ids, ex_arr])
+                    c_dists = np.concatenate([c_dists, ex_dists])
+                    c_ov = np.concatenate([c_ov, ex_ov])
+
         r_ids, r_scores = self._rerank_residual_pq16(
             q_vec_512, c_ids, c_dists, c_ov,
             q_bloom_bits=q_bits,
             bloom_rerank_weight=bloom_rerank_weight if q_bits > 0 else 0.0,
             top_k=top_k,
         )
+        # Preserve top Level-2b exact rare-entity chunk postings into Level-3 rerank so 100M-chunk PQ-16 tail noise never evicts them!
+        if inv_reserved_ids:
+            r_set = set(int(x) for x in r_ids)
+            missing_inv = [cid_e for cid_e in inv_reserved_ids if cid_e not in r_set]
+            if missing_inv:
+                keep_n = max(0, top_k - len(missing_inv))
+                r_ids = np.concatenate([r_ids[:keep_n], np.array(missing_inv, dtype=np.int64)])
+                r_scores = np.concatenate([r_scores[:keep_n], np.full(len(missing_inv), 0.25, dtype=np.float32)])
         wall_ms = (time.perf_counter() - t0) * 1000.0
         return {
             "ids": r_ids,

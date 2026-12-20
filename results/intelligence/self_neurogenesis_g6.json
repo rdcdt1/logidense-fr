@@ -1,0 +1,350 @@
+{
+  "benchmark": "Track G-6: Law #13 Context-Isolated Verifier B + Theorem-Seeded Self-Neurogenesis",
+  "isolate_verifier_b": true,
+  "peak_vram_mb": 4039.3,
+  "track_g5a_tool_grown_knowledge": null,
+  "track_g5b_theorem_seeded_26k": {
+    "counts": {
+      "solver_a_exec_ok": 9,
+      "solver_a_gold_ok": 4,
+      "verifier_b_ran": 3,
+      "verifier_b_passed": 2,
+      "verifier_b_blocked_wrong": 5,
+      "verifier_b_false_accept_poison": 0,
+      "repair_triggered": 1,
+      "repair_succeeded": 0,
+      "committed_total": 2,
+      "committed_correct": 2,
+      "paraphrase_routed_ok": 2,
+      "paraphrase_correct": 2,
+      "rescued_math_l5": 1,
+      "rescued_aime": 1
+    },
+    "rows": [
+      {
+        "id": "math-38",
+        "suite": "math_l5",
+        "thms": [
+          "thm_gaussian_periods",
+          "thm_grid_latin_combinatorics"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "math-3571",
+        "suite": "math_l5",
+        "thms": [
+          "thm_gaussian_periods"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "math-3220",
+        "suite": "math_l5",
+        "thms": [
+          "thm_base_conversion",
+          "thm_gaussian_periods"
+        ],
+        "solver_ok": true,
+        "a_turns": 1,
+        "cand_raw": "0",
+        "cand_canon": "0",
+        "cand_gold_ok": true,
+        "verifier_b_ran": true,
+        "verifier_b_pass": true,
+        "verifier_b_mode": "EXPLICIT_PASS",
+        "repaired": false,
+        "verifier_b_out": "n = 11111110111101111\nm = 11111110111101111\nn - m = 0\nVERIFIED_PASS",
+        "committed": true,
+        "grown_no_tool_ok": true,
+        "grown_ans": "0",
+        "para_routed": true,
+        "para_ok": true
+      },
+      {
+        "id": "math-2510",
+        "suite": "math_l5",
+        "thms": [
+          "thm_quadratic_discriminant",
+          "thm_oscillating_intersections"
+        ],
+        "solver_ok": true,
+        "a_turns": 1,
+        "cand_raw": "1/5",
+        "cand_canon": "\\frac{1}{5}",
+        "cand_gold_ok": true,
+        "verifier_b_ran": true,
+        "verifier_b_pass": false,
+        "verifier_b_mode": "VALUE_MISMATCH",
+        "repaired": false,
+        "verifier_b_out": "[-5/2, 1/5]",
+        "committed": false,
+        "grown_no_tool_ok": false,
+        "grown_ans": "",
+        "para_routed": false,
+        "para_ok": false
+      },
+      {
+        "id": "math-1120",
+        "suite": "math_l5",
+        "thms": [
+          "thm_circular_segment_cylinder",
+          "thm_base_conversion"
+        ],
+        "solver_ok": true,
+        "a_turns": 2,
+        "cand_raw": "12.1",
+        "cand_canon": "\\frac{121}{10}",
+        "cand_gold_ok": false,
+        "verifier_b_ran": false,
+        "verifier_b_pass": false,
+        "verifier_b_mode": "EXEC_FAIL",
+        "repaired": false,
+        "verifier_b_out": "VERIFIER_EXEC_FAIL",
+        "committed": false,
+        "grown_no_tool_ok": false,
+        "grown_ans": "",
+        "para_routed": false,
+        "para_ok": false
+      },
+      {
+        "id": "math-454",
+        "suite": "math_l5",
+        "thms": [
+          "thm_probability_exact_fraction",
+          "thm_quadratic_discriminant"
+        ],
+        "solver_ok": true,
+        "a_turns": 3,
+        "cand_raw": "31/90",
+        "cand_canon": "\\frac{31}{90}",
+        "cand_gold_ok": true,
+        "verifier_b_ran": false,
+        "verifier_b_pass": false,
+        "verifier_b_mode": "EXEC_FAIL",
+        "repaired": false,
+        "verifier_b_out": "VERIFIER_EXEC_FAIL",
+        "committed": false,
+        "grown_no_tool_ok": false,
+        "grown_ans": "",
+        "para_routed": false,
+        "para_ok": false
+      },
+      {
+        "id": "math-1112",
+        "suite": "math_l5",
+        "thms": [
+          "thm_cyclic_right_quadrilateral",
+          "thm_parallel_lines_triangle_area"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "math-844",
+        "suite": "math_l5",
+        "thms": [
+          "thm_cyclic_right_quadrilateral",
+          "thm_triangle_tangent_circle_chain"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "math-412",
+        "suite": "math_l5",
+        "thms": [
+          "thm_quadratic_discriminant"
+        ],
+        "solver_ok": true,
+        "a_turns": 1,
+        "cand_raw": "[-11, 5]",
+        "cand_canon": "-11, 5",
+        "cand_gold_ok": false,
+        "verifier_b_ran": false,
+        "verifier_b_pass": false,
+        "verifier_b_mode": "EXEC_FAIL",
+        "repaired": false,
+        "verifier_b_out": "VERIFIER_EXEC_FAIL",
+        "committed": false,
+        "grown_no_tool_ok": false,
+        "grown_ans": "",
+        "para_routed": false,
+        "para_ok": false
+      },
+      {
+        "id": "aime25-1",
+        "suite": "aime_24_25",
+        "thms": [
+          "thm_parallel_lines_triangle_area",
+          "thm_cyclic_right_quadrilateral"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "aime25-27",
+        "suite": "aime_24_25",
+        "thms": [
+          "thm_rational_recurrence",
+          "thm_parallel_lines_triangle_area"
+        ],
+        "solver_ok": true,
+        "a_turns": 1,
+        "cand_raw": "x9 = 1716913109644175887971059016986478986773437250022534508809456710836001084333961528874414633806620975453433990205797",
+        "cand_canon": "x9 = 1716913109644175887971059016986478986773437250022534508809456710836001084333961528874414633806620975453433990205797",
+        "cand_gold_ok": false,
+        "verifier_b_ran": false,
+        "verifier_b_pass": false,
+        "verifier_b_mode": "EXEC_FAIL",
+        "repaired": false,
+        "verifier_b_out": "VERIFIER_EXEC_FAIL",
+        "committed": false,
+        "grown_no_tool_ok": false,
+        "grown_ans": "",
+        "para_routed": false,
+        "para_ok": false
+      },
+      {
+        "id": "aime25-23",
+        "suite": "aime_24_25",
+        "thms": [
+          "thm_oscillating_intersections",
+          "thm_triangle_tangent_circle_chain"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "aime24-88",
+        "suite": "aime_24_25",
+        "thms": [
+          "thm_torus_tangent_cone",
+          "thm_circular_segment_cylinder"
+        ],
+        "solver_ok": true,
+        "a_turns": 2,
+        "cand_raw": "11",
+        "cand_canon": "11",
+        "cand_gold_ok": false,
+        "verifier_b_ran": false,
+        "verifier_b_pass": false,
+        "verifier_b_mode": "EXEC_FAIL",
+        "repaired": false,
+        "verifier_b_out": "VERIFIER_EXEC_FAIL",
+        "committed": false,
+        "grown_no_tool_ok": false,
+        "grown_ans": "",
+        "para_routed": false,
+        "para_ok": false
+      },
+      {
+        "id": "aime25-9",
+        "suite": "aime_24_25",
+        "thms": [
+          "thm_grid_latin_combinatorics",
+          "thm_oscillating_intersections"
+        ],
+        "solver_ok": true,
+        "a_turns": 3,
+        "cand_raw": "108",
+        "cand_canon": "108",
+        "cand_gold_ok": false,
+        "verifier_b_ran": false,
+        "verifier_b_pass": false,
+        "verifier_b_mode": "EXEC_FAIL",
+        "repaired": false,
+        "verifier_b_out": "VERIFIER_EXEC_FAIL",
+        "committed": false,
+        "grown_no_tool_ok": false,
+        "grown_ans": "",
+        "para_routed": false,
+        "para_ok": false
+      },
+      {
+        "id": "aime25-22",
+        "suite": "aime_24_25",
+        "thms": [
+          "thm_coin_diophantine",
+          "thm_probability_exact_fraction"
+        ],
+        "solver_ok": true,
+        "a_turns": 1,
+        "cand_raw": "610",
+        "cand_canon": "610",
+        "cand_gold_ok": true,
+        "verifier_b_ran": true,
+        "verifier_b_pass": true,
+        "verifier_b_mode": "VALUE_EQUIV",
+        "repaired": false,
+        "verifier_b_out": "610",
+        "committed": true,
+        "grown_no_tool_ok": true,
+        "grown_ans": "610",
+        "para_routed": true,
+        "para_ok": true
+      },
+      {
+        "id": "aime24-73",
+        "suite": "aime_24_25",
+        "thms": [
+          "thm_triangle_tangent_circle_chain",
+          "thm_circular_segment_cylinder"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "aime24-63",
+        "suite": "aime_24_25",
+        "thms": [
+          "thm_oscillating_intersections",
+          "thm_cyclic_right_quadrilateral"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "aime25-29",
+        "suite": "aime_24_25",
+        "thms": [
+          "thm_polynomial_double_minimum",
+          "thm_gaussian_periods"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      },
+      {
+        "id": "aime24-61",
+        "suite": "aime_24_25",
+        "thms": [
+          "thm_triangle_tangent_circle_chain",
+          "thm_cyclic_right_quadrilateral"
+        ],
+        "solver_ok": false,
+        "committed": false,
+        "rescued": false
+      }
+    ]
+  },
+  "test_c5_zero_interference_n1000": {
+    "n_bundles_total": 1000,
+    "n_solved_math_l5_audited": 41,
+    "false_triggers": 0,
+    "false_trigger_rate": 0.0,
+    "route_p50_ms": 1.411,
+    "fp_list": []
+  },
+  "elapsed_s": 1756.94
+}

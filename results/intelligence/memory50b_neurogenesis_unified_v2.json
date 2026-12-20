@@ -1,0 +1,526 @@
+{
+  "benchmark": "Track M+G-Unified: 51.2B-Token Cold NVMe Memory -> Autonomous Sleep/Wake Consolidation into Live Pre-Loop Neurogenesis",
+  "peak_vram_mb": 3516.8,
+  "stage2_cold_51b_nvme_rag": {
+    "n_chunks": 100000000,
+    "tokens_billions": 51.2,
+    "build_stats": {
+      "n_chunks": 100000000,
+      "total_tokens": 51200000000,
+      "k_coarse": 4096,
+      "kernel_backend": "c_openmp_hw_popcnt",
+      "build_wall_s": 116.16,
+      "build_m_chunks_per_s": 0.861,
+      "build_b_tokens_per_s": 0.441,
+      "disk_bytes_by_file": {
+        "codes_256.bin": 3200000000,
+        "codes_512.bin": 6400000000,
+        "pq16_4bit.bin": 800000000,
+        "entity_bloom32.bin": 400000000,
+        "index_meta.npz": 13684284
+      },
+      "total_disk_gb": 10.071,
+      "peak_rss_mb": 1967.78,
+      "extra_vram_mb": 0.0
+    },
+    "retrieval_slot_hit": "10/10",
+    "retrieval_p50_ms": 121.958,
+    "avg_rag_ctx_tokens": 28.9,
+    "direct": "10/10",
+    "para": "9/10",
+    "app": "10/10",
+    "total": "29/30",
+    "acc": 0.9667,
+    "absent_abstain": "3/3",
+    "rows": [
+      {
+        "id": "dom01_zelphir",
+        "slot_hit": true,
+        "ret_ms": 873.42,
+        "ret_score": 0.4435,
+        "direct": {
+          "ok": true,
+          "pred": "The question asks for the **exact numerical value of the Zelphir-7 lattice modulus constant**.\n\nFrom the retrieved memor"
+        },
+        "para": {
+          "ok": true,
+          "pred": "The integer modulus parameter associated with the Zelphir-7 crystal lattice is given in the retrieved memory excerpt as "
+        },
+        "app": {
+          "ok": true,
+          "pred": "We are given the flux index formula for Zelphir-7:\n\n$$\nF(n) = 17 \\cdot n + 5\n$$\n\nWe need to compute $ F(4) $.\n\n### Step "
+        }
+      },
+      {
+        "id": "dom02_kravon",
+        "slot_hit": true,
+        "ret_ms": 124.83,
+        "ret_score": 0.5468,
+        "direct": {
+          "ok": true,
+          "pred": "The question asks for the exact value of the Kravon-9 resonance offset.\n\nFrom the retrieved memory excerpt:\n- The resona"
+        },
+        "para": {
+          "ok": true,
+          "pred": "The question asks: *\"Which integer offset governs resonance in the Kravon-9 oscillator?\"*\n\nFrom the retrieved memory exc"
+        },
+        "app": {
+          "ok": true,
+          "pred": "We are given the harmonic energy formula for Kravon-9:\n\n$$\nE(k) = 23 \\cdot k - 4\n$$\n\nWe are asked to compute $ E(5) $.\n\n"
+        }
+      },
+      {
+        "id": "dom03_veltar",
+        "slot_hit": true,
+        "ret_ms": 96.89,
+        "ret_score": 0.775,
+        "direct": {
+          "ok": true,
+          "pred": "The Veltar-3 thermal drift factor is given directly in the retrieved memory excerpt as **13**.\n\nFinal answer: $\\boxed{13"
+        },
+        "para": {
+          "ok": false,
+          "pred": "We are given the heat output function for Veltar-3:\n\n$$\nH(t) = 13t + 9\n$$\n\nThe question asks: **What integer coefficient"
+        },
+        "app": {
+          "ok": true,
+          "pred": "We are given the heat output function for Veltar-3:\n\n$$\nH(t) = 13t + 9\n$$\n\nWe need to calculate $ H(6) $, which means su"
+        }
+      },
+      {
+        "id": "dom04_orynth",
+        "slot_hit": true,
+        "ret_ms": 158.85,
+        "ret_score": 0.775,
+        "direct": {
+          "ok": true,
+          "pred": "The Orynth-4 handshake stride is given directly in the retrieved memory excerpt.\n\nIt states: \"Orynth-4 uses handshake st"
+        },
+        "para": {
+          "ok": true,
+          "pred": "The question asks for the **integer stride parameter** defined in the Orynth-4 handshake protocol.\n\nFrom the retrieved m"
+        },
+        "app": {
+          "ok": true,
+          "pred": "We are given the formula for the Orynth-4 packet slot:\n\n$$\nS(m) = 29 \\cdot m + 2\n$$\n\nWe need to find $ S(3) $.\n\n### Step"
+        }
+      },
+      {
+        "id": "dom05_mirex",
+        "slot_hit": true,
+        "ret_ms": 89.61,
+        "ret_score": 0.775,
+        "direct": {
+          "ok": true,
+          "pred": "The question asks for the **Mirex-12 spectral base**.\n\nFrom the retrieved memory excerpt:\n\n> Mirex-12 has spectral base "
+        },
+        "para": {
+          "ok": true,
+          "pred": "The question asks: *Which base integer defines the spectral scale in Mirex-12?*\n\nFrom the retrieved memory excerpt:\n\n- M"
+        },
+        "app": {
+          "ok": true,
+          "pred": "We are given the band score function for Mirex-12:\n\n$$\nB(x) = 31x - 7\n$$\n\nWe need to compute $ B(4) $.\n\n### Step 1: Subs"
+        }
+      },
+      {
+        "id": "dom06_talvos",
+        "slot_hit": true,
+        "ret_ms": 124.94,
+        "ret_score": 0.775,
+        "direct": {
+          "ok": true,
+          "pred": "The Talvos-6 orbital cadence constant is given directly in the retrieved memory excerpt.\n\nIt states: \"Talvos-6 has orbit"
+        },
+        "para": {
+          "ok": true,
+          "pred": "The question asks for the integer constant that governs the orbital cadence of Talvos-6.\n\nFrom the retrieved memory exce"
+        },
+        "app": {
+          "ok": true,
+          "pred": "We are given the formula for the Talvos-6 cycle time:\n\n$$\nC(r) = 19 \\cdot r + 11\n$$\n\nWe need to calculate $ C(5) $.\n\n###"
+        }
+      },
+      {
+        "id": "dom07_quorix",
+        "slot_hit": true,
+        "ret_ms": 122.35,
+        "ret_score": 0.6,
+        "direct": {
+          "ok": true,
+          "pred": "The Quorix-8 cipher salt number is given directly in the retrieved memory excerpt.\n\nIt states: \"Quorix-8 has cipher salt"
+        },
+        "para": {
+          "ok": true,
+          "pred": "The question asks: **Which integer salt is specified by the Quorix-8 cipher standard?**\n\nFrom the **Retrieved Memory Exc"
+        },
+        "app": {
+          "ok": true,
+          "pred": "We are given the formula for the Quorix-8 tag value:\n\n$$\nT(j) = 37 \\cdot j + 3\n$$\n\nWe need to evaluate $ T(3) $.\n\n### St"
+        }
+      },
+      {
+        "id": "dom08_drenol",
+        "slot_hit": true,
+        "ret_ms": 102.49,
+        "ret_score": 0.775,
+        "direct": {
+          "ok": true,
+          "pred": "The Drenol-5 viscosity grade is given directly in the retrieved memory excerpt.\n\nIt states: \"Drenol-5 has viscosity grad"
+        },
+        "para": {
+          "ok": true,
+          "pred": "We are given:\n\n- Drenol-5 has a **viscosity grade 41**.\n- The shear pressure is given by the formula:  \n  $ P(v) = 41v -"
+        },
+        "app": {
+          "ok": true,
+          "pred": "We are given the shear pressure function for Drenol-5:\n\n$$\nP(v) = 41 \\cdot v - 5\n$$\n\nWe are asked to find $ P(3) $, the "
+        }
+      },
+      {
+        "id": "dom09_solvian",
+        "slot_hit": true,
+        "ret_ms": 87.46,
+        "ret_score": 0.775,
+        "direct": {
+          "ok": true,
+          "pred": "The Solvian-2 tariff base is given directly in the retrieved memory excerpt.\n\nIt states: \"Solvian-2 has tariff base 14 a"
+        },
+        "para": {
+          "ok": true,
+          "pred": "The question asks: **Which integer base rate applies under the Solvian-2 tariff schedule?**\n\nFrom the retrieved memory e"
+        },
+        "app": {
+          "ok": true,
+          "pred": "We are given the levy function for Solvian-2:\n\n$$\nL(u) = 14u + 6\n$$\n\nWe are asked to compute $ L(7) $.\n\n### Step 1: Subs"
+        }
+      },
+      {
+        "id": "dom10_bexara",
+        "slot_hit": true,
+        "ret_ms": 99.65,
+        "ret_score": 0.6,
+        "direct": {
+          "ok": true,
+          "pred": "The question asks for the **Bexara-11 acoustic gain constant**.\n\nFrom the retrieved memory excerpt:\n\n- Bexara-11 has **a"
+        },
+        "para": {
+          "ok": true,
+          "pred": "The question asks for the **integer gain parameter** defined for the Bexara-11 chamber.\n\nFrom the retrieved memory excer"
+        },
+        "app": {
+          "ok": true,
+          "pred": "We are given the formula for the damping score of Bexara-11:\n\n$$\nD(a) = 27 \\cdot a - 8\n$$\n\nWe are asked to calculate $ D"
+        }
+      }
+    ]
+  },
+  "stage4_archive_disconnected_grown_weights": {
+    "n_bundles_total": 1000,
+    "avg_consolidation_s_per_domain": 8.82,
+    "route_p50_ms": 4.476,
+    "retrieval_speedup_vs_50b_rag": "27.2x",
+    "rag_ctx_tokens_used": 0,
+    "direct": "8/10",
+    "para": "9/10",
+    "app_pure_weights": "2/10",
+    "app_grown_weights_to_python": "9/10",
+    "total_pure_weights": "19/30",
+    "total_grown_to_python": "26/30",
+    "absent_abstain": "3/3",
+    "math_l5_n41_false_triggers": "0/41",
+    "rows": [
+      {
+        "id": "dom01_zelphir",
+        "direct": {
+          "ok": true,
+          "pred": "17*17 + 5 = 294",
+          "routed": [
+            "mg50b_dom01_zelphir"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "pred": "17*",
+          "routed": [
+            "mg50b_dom01_zelphir"
+          ]
+        },
+        "app": {
+          "ok": true,
+          "pred": "17*4 + 5 = 73 Final answer: \\boxed73",
+          "routed": [
+            "mg50b_dom01_zelphir"
+          ]
+        },
+        "app_grown_to_python": {
+          "ok": false,
+          "ans": "",
+          "recalled": "17*F(n) + 5 = 17 * F(n) + 5"
+        }
+      },
+      {
+        "id": "dom02_kravon",
+        "direct": {
+          "ok": false,
+          "pred": "For Kravon-9, the resonance offset is 23 and the harmonic energy is 23 * 23 - 4 = 529 - 4 = 525.",
+          "routed": [
+            "mg50b_dom02_kravon"
+          ]
+        },
+        "para": {
+          "ok": false,
+          "pred": "23*23 - 4 = 529 - 4 = 525 Final answer: \\boxed{525}",
+          "routed": [
+            "mg50b_dom02_kravon"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "pred": "23*5 - 4 = 115 Final answer: \\boxed{115}",
+          "routed": [
+            "mg50b_dom02_kravon"
+          ]
+        },
+        "app_grown_to_python": {
+          "ok": true,
+          "ans": "111",
+          "recalled": "For Kravon-9, the resonance offset is 23 and the harmonic energy is E(k) = 23 * k - 4."
+        }
+      },
+      {
+        "id": "dom03_veltar",
+        "direct": {
+          "ok": true,
+          "pred": "The Veltar-3 thermal drift factor is 13 and heat output is H(t) = 13 * t + 9.",
+          "routed": [
+            "mg50b_dom03_veltar"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "pred": "The Veltar-3 thermal drift factor is 13 and heat output is H(t) = 13 * t + 9.",
+          "routed": [
+            "mg50b_dom03_veltar"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "pred": "The Veltar-3 thermal drift factor is 13 and heat output is H(t) = 13 * t + 9.",
+          "routed": [
+            "mg50b_dom03_veltar"
+          ]
+        },
+        "app_grown_to_python": {
+          "ok": true,
+          "ans": "87",
+          "recalled": "The Veltar-3 thermal drift factor is 13 and heat output is H(t) = 13 * t + 9."
+        }
+      },
+      {
+        "id": "dom04_orynth",
+        "direct": {
+          "ok": true,
+          "pred": "Orynth-4 uses handshake stride 29 and packet slot S(m) = 29 * m + 2.",
+          "routed": [
+            "mg50b_dom04_orynth"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "pred": "Orynth-4 uses handshake stride 29 and packet slot S(m) = 29 * m + 2.",
+          "routed": [
+            "mg50b_dom04_orynth"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "pred": "Orynth-4 uses handshake stride 29 and packet slot S(m) = 29 * m + 2.",
+          "routed": [
+            "mg50b_dom04_orynth"
+          ]
+        },
+        "app_grown_to_python": {
+          "ok": true,
+          "ans": "89",
+          "recalled": "Orynth-4 uses handshake stride 29 and packet slot S(m) = 29 * m + 2."
+        }
+      },
+      {
+        "id": "dom05_mirex",
+        "direct": {
+          "ok": true,
+          "pred": "Mirex-12 has spectral base 31.",
+          "routed": [
+            "mg50b_dom05_mirex"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "pred": "Mirex-12 has spectral base 31.",
+          "routed": [
+            "mg50b_dom05_mirex"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "pred": "Mirex-12 has spectral base 31 and band score B(x) = 31 * x - 7.",
+          "routed": [
+            "mg50b_dom05_mirex"
+          ]
+        },
+        "app_grown_to_python": {
+          "ok": true,
+          "ans": "117",
+          "recalled": "Mirex-12 has spectral base 31 and band score B(x) = 31 * x - 7."
+        }
+      },
+      {
+        "id": "dom06_talvos",
+        "direct": {
+          "ok": true,
+          "pred": "Talvos-6 has orbital cadence constant 19 and cycle time C(r) = 19 * r + 11.",
+          "routed": [
+            "mg50b_dom06_talvos"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "pred": "Talvos-6 has orbital cadence constant 19 and cycle time C(r) = 19 * r + 11.",
+          "routed": [
+            "mg50b_dom06_talvos"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "pred": "Talvos-6 has orbital cadence constant cycle time C(r) = 19 * r + 11.",
+          "routed": [
+            "mg50b_dom06_talvos"
+          ]
+        },
+        "app_grown_to_python": {
+          "ok": true,
+          "ans": "106",
+          "recalled": "Talvos-6 has orbital cadence constant 19 and cycle time C(r) = 19 * r + 11."
+        }
+      },
+      {
+        "id": "dom07_quorix",
+        "direct": {
+          "ok": true,
+          "pred": "Quorix-8 has cipher salt 37 and tag value T(j) = 37 * j + 3.",
+          "routed": [
+            "mg50b_dom07_quorix"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "pred": "Quorix-8 has cipher salt 37 and tag value T(j) = 37 * j + 3.",
+          "routed": [
+            "mg50b_dom07_quorix"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "pred": "Quorix-8 has cipher salt 37 and tag value T(j) = 37 * j + 3.",
+          "routed": [
+            "mg50b_dom07_quorix"
+          ]
+        },
+        "app_grown_to_python": {
+          "ok": true,
+          "ans": "114",
+          "recalled": "Quorix-8 has cipher salt 37 and tag value T(j) = 37 * j + 3."
+        }
+      },
+      {
+        "id": "dom08_drenol",
+        "direct": {
+          "ok": true,
+          "pred": "Drenol-5 has viscosity grade 41.",
+          "routed": [
+            "mg50b_dom08_drenol"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "pred": "Drenol-5 has viscosity grade 41 and shear pressure P(v) = 41 * v - 5.",
+          "routed": [
+            "mg50b_dom08_drenol"
+          ]
+        },
+        "app": {
+          "ok": true,
+          "pred": "Drenol-5 has viscosity grade 41 and shear pressure P(3) = 41 * 3 - 5 = 118 Final answer: \\boxed{118}",
+          "routed": [
+            "mg50b_dom08_drenol"
+          ]
+        },
+        "app_grown_to_python": {
+          "ok": true,
+          "ans": "118",
+          "recalled": "Drenol-5 has viscosity grade 41 and shear pressure P(v) = 41 * v - 5."
+        }
+      },
+      {
+        "id": "dom09_solvian",
+        "direct": {
+          "ok": true,
+          "pred": "Solvian-2 has tariff base 14.",
+          "routed": [
+            "mg50b_dom09_solvian"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "pred": "Solvian-2 has tariff base rate 14.",
+          "routed": [
+            "mg50b_dom09_solvian"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "pred": "Solvian-2 Levy L(7) has tariff base 14 and levy L(u) = 14 * u + 6.",
+          "routed": [
+            "mg50b_dom09_solvian"
+          ]
+        },
+        "app_grown_to_python": {
+          "ok": true,
+          "ans": "104",
+          "recalled": "Solvian-2 has tariff base 14 and levy L(u) = 14 * u + 6."
+        }
+      },
+      {
+        "id": "dom10_bexara",
+        "direct": {
+          "ok": false,
+          "pred": "Bexara-11 has acoustic gain 27 and damping score D(a) = 27 * 8 - 8 = 208.",
+          "routed": [
+            "mg50b_dom10_bexara"
+          ]
+        },
+        "para": {
+          "ok": true,
+          "pred": "Bexara-11 has acoustic gain 27.",
+          "routed": [
+            "mg50b_dom10_bexara"
+          ]
+        },
+        "app": {
+          "ok": false,
+          "pred": "Bexara-11 has acoustic gain 27 and damping score D(a) = 27 * a - 8.",
+          "routed": [
+            "mg50b_dom10_bexara"
+          ]
+        },
+        "app_grown_to_python": {
+          "ok": true,
+          "ans": "100",
+          "recalled": "Bexara-11 has acoustic gain 27 and damping score D(a) = 27 * a - 8."
+        }
+      }
+    ]
+  },
+  "elapsed_s": 656.82
+}

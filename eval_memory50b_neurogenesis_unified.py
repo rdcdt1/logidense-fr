@@ -101,6 +101,7 @@ def main() -> None:
     ap.add_argument("--n-domains", type=int, default=10)
     ap.add_argument("--nprobe", type=int, default=16)
     ap.add_argument("--seed", type=int, default=2026)
+    ap.add_argument("--use-inverted-entity-index", action="store_true", default=True)
     ap.add_argument("--out", default="results/intelligence/memory50b_neurogenesis_unified.json")
     args = ap.parse_args()
 
@@ -190,7 +191,8 @@ def main() -> None:
             q_vec = _to_pca512(_encode_qwen_stem(query))
             q_bl = encode_entities_bloom32(q_ents)
             res = index.retrieve_arm_c_hybrid_2hop(
-                q_vec, q_bl, q_entities=q_ents, nprobe=min(args.nprobe, k_eff), top_k=64, min_bloom_frac=0.45
+                q_vec, q_bl, q_entities=q_ents, nprobe=min(args.nprobe, k_eff), top_k=64, min_bloom_frac=0.45,
+                use_inverted_chunk_postings=bool(args.use_inverted_entity_index),
             )
             q_set = set(q_ents)
             best_sc, best_cid, best_txt = -1.0, -1, ""
