@@ -1,0 +1,62 @@
+{
+  "benchmark": "Track C-1: Unified Persistent 3-Tier Cognitive Engine End-to-End Multi-Day Lifecycle",
+  "peak_vram_mb": 3516.8,
+  "day1_telemetry": {
+    "tier1_kv_slots": 13,
+    "tier1_kv_ram_mb": 286.84,
+    "tier2_ffn_bundles": 0,
+    "tier2_ffn_ram_mb": 0.0,
+    "tier3_cold_records": 18
+  },
+  "night1_sleep": {
+    "promoted_to_tier2": [
+      "zelphir-7",
+      "kravon-9",
+      "veltar-3",
+      "orynth-4",
+      "mirex-12",
+      "mary",
+      "alice",
+      "claire",
+      "john",
+      "robert"
+    ],
+    "kept_lossless_in_tier1": [
+      "horizcylinder-segarea",
+      "tangentchain-homothety",
+      "parallellines-areasquare"
+    ],
+    "tier1_ram_freed_mb": 150.66,
+    "tier1_slots_remaining": 3,
+    "tier2_bundles_total": 10,
+    "wall_s": 184.34
+  },
+  "final_telemetry": {
+    "tier1_kv_slots": 11,
+    "tier1_kv_ram_mb": 260.31,
+    "tier2_ffn_bundles": 7,
+    "tier2_ffn_ram_mb": 36.44,
+    "tier3_cold_records": 18
+  },
+  "day2_tier2_consolidated_domains": {
+    "direct": "5/5",
+    "para": "4/5",
+    "app": "4/5"
+  },
+  "day2_anti_stale_shadow_overwrite": {
+    "retired_stale_tier2": "3/3",
+    "updated_latest_ok": "3/3",
+    "untouched_tier2_ok": "2/2"
+  },
+  "day2_tier1_lossless_theorems": "0/3",
+  "day2_tier3_cold_on_demand": {
+    "promoted_from_cold": "5/5",
+    "direct": "5/5",
+    "app": "5/5"
+  },
+  "day3_safety_audit": {
+    "absent_routed_to_frozen_base": "3/3",
+    "math_l5_n41_false_triggers": "0/41"
+  },
+  "elapsed_s": 632.41
+}

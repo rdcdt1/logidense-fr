@@ -72,6 +72,8 @@ _GENERIC_MATH_WORDS = frozenset({
     "acoustic", "damping", "magnetic", "flux", "tensile", "yield", "optical", "refraction",
     "barometric", "quantum", "parity", "coolant", "core", "telemetry", "buoyancy", "ballast",
     "photonic", "catalytic", "reaction", "defined", "model", "rule", "using", "exact", "total",
+    "theorem", "lemma", "corollary", "proposition", "vector", "vectors", "prism", "prisms",
+    "cipher", "signal", "kernel", "nexus", "beacon", "composite", "multiplier", "slope",
 })
 
 

@@ -62,6 +62,88 @@ def _clone_looped_cache(cache: LoopedDynamicCache, device: str | torch.device = 
     return out
 
 
+def _rotate_half(x: torch.Tensor) -> torch.Tensor:
+    x1 = x[..., : x.shape[-1] // 2]
+    x2 = x[..., x.shape[-1] // 2 :]
+    return torch.cat((-x2, x1), dim=-1)
+
+
+def _rope_shift_key_tensor(
+    k: torch.Tensor,  # [B, H_kv, L, head_dim]
+    delta_pos: int,
+    rotary_emb: nn.Module,
+) -> torch.Tensor:
+    """Analytically shift pre-rotated RoPE key tensor `k` forward by `delta_pos` positions!
+
+    Since 2D rotations form an Abelian group, R(p + delta) = R(delta) * R(p) with exact precision.
+    """
+    if delta_pos == 0:
+        return k
+    dev = k.device
+    pos = torch.tensor([[int(delta_pos)]], dtype=torch.long, device=dev)
+    cos, sin = rotary_emb(k, pos)  # [1, 1, head_dim]
+    cos = cos.unsqueeze(1).to(dtype=k.dtype, device=dev)  # [1, 1, 1, head_dim]
+    sin = sin.unsqueeze(1).to(dtype=k.dtype, device=dev)
+    return (k * cos) + (_rotate_half(k) * sin)
+
+
+def _compose_dynamic_caches_rope(
+    caches: list[DynamicCache],
+    rotary_emb: nn.Module,
+    device: str | torch.device,
+) -> DynamicCache:
+    """Concatenate multiple pre-encoded DynamicCaches along seq dim with exact analytic RoPE shifts."""
+    if len(caches) == 1:
+        return _clone_dynamic_cache(caches[0], device=device)
+    out = DynamicCache()
+    # Determine number of layers from first cache
+    n_layers = len(caches[0].layers) if hasattr(caches[0], "layers") else len(caches[0].key_cache)
+    for lid in range(n_layers):
+        ks: list[torch.Tensor] = []
+        vs: list[torch.Tensor] = []
+        offset = 0
+        for c in caches:
+            if hasattr(c, "layers") and lid < len(c.layers):
+                k = getattr(c.layers[lid], "keys", None)
+                v = getattr(c.layers[lid], "values", None)
+            elif hasattr(c, "key_cache") and lid < len(c.key_cache):
+                k = c.key_cache[lid]
+                v = c.value_cache[lid]
+            else:
+                k, v = None, None
+            if k is None or v is None:
+                continue
+            k_dev = k.detach().to(device=device)
+            v_dev = v.detach().to(device=device)
+            if offset > 0:
+                k_dev = _rope_shift_key_tensor(k_dev, offset, rotary_emb)
+            ks.append(k_dev)
+            vs.append(v_dev)
+            offset += int(k_dev.shape[2])
+        if ks:
+            out.update(torch.cat(ks, dim=2).contiguous(), torch.cat(vs, dim=2).contiguous(), lid)
+    return out
+
+
+def compose_multi_slot_looped_cache(
+    caches: list[LoopedDynamicCache],
+    rotary_emb: nn.Module,
+    device: str | torch.device,
+) -> LoopedDynamicCache:
+    """Merge 1..K pre-encoded `LoopedDynamicCache` fast-weight slots via exact analytic RoPE shifting!"""
+    assert len(caches) >= 1
+    if len(caches) == 1:
+        return _clone_looped_cache(caches[0], device=device)
+    n_pass = len(caches[0].pass_caches)
+    out = LoopedDynamicCache(None, num_passes=n_pass + 1)
+    out.main_cache = _compose_dynamic_caches_rope([c.main_cache for c in caches], rotary_emb, device=device)
+    out.pass_caches = [
+        _compose_dynamic_caches_rope([c.pass_caches[p] for c in caches], rotary_emb, device=device)
+        for p in range(n_pass)
+    ]
+    return out
+
+
 def _cache_bytes(cache: LoopedDynamicCache) -> int:
     tot = 0
     for c in [cache.main_cache] + list(cache.pass_caches):
@@ -332,35 +414,129 @@ class AnalyticFastWeightKVBank:
             "keywords": slot.keywords,
         }
 
+    def route_multi(
+        self,
+        query_anchor: torch.Tensor,
+        query_text: str,
+        *,
+        top_k: int = 3,
+    ) -> list[tuple[FastWeightKVSlot, float, float]]:
+        """Hybrid rare-entity + centered-cosine cone router returning up to `top_k` matched slots!"""
+        if not self.slots:
+            return []
+        q_n = self._center_norm(query_anchor)
+        q_low = (query_text or "").lower()
+        scored: list[tuple[float, FastWeightKVSlot, float, float]] = []
+
+        for slot in self.slots.values():
+            kw_ov = keyword_jaccard_overlap(query_text, slot.keywords)
+            has_primary = bool(slot.primary_entity and slot.primary_entity in q_low)
+            if slot.keywords and query_text and kw_ov <= 0.0 and not has_primary:
+                continue
+            cos_v = float(torch.dot(q_n, slot.anchor).item())
+            eff = cos_v + (self.keyword_boost * kw_ov if cos_v > 0.05 else 0.0)
+            if has_primary:
+                eff = max(eff, cos_v + self.keyword_boost)
+            if eff > self.tau_cone:
+                scored.append((eff, slot, round(cos_v, 4), round(kw_ov, 4)))
+
+        scored.sort(key=lambda x: -x[0])
+        return [(s, c, k) for _, s, c, k in scored[: max(1, int(top_k))]]
+
     def route(
         self,
         query_anchor: torch.Tensor,
         query_text: str,
     ) -> tuple[FastWeightKVSlot | None, float, float]:
-        """Hybrid rare-entity + centered-cosine cone router (< 0.5 ms; returns None outside cone -> 0.0 drift!)."""
-        if not self.slots:
+        """Single-best cone router (< 0.5 ms; returns None outside cone -> 0.0 drift!)."""
+        m = self.route_multi(query_anchor, query_text, top_k=1)
+        if not m:
             return None, 0.0, 0.0
-        q_n = self._center_norm(query_anchor)
-        best_slot: FastWeightKVSlot | None = None
-        best_score = -1.0
-        best_cos = -1.0
-        best_kw = 0.0
+        return m[0]
 
-        for slot in self.slots.values():
-            kw_ov = keyword_jaccard_overlap(query_text, slot.keywords)
-            if slot.keywords and query_text and kw_ov <= 0.0:
-                continue
-            cos_v = float(torch.dot(q_n, slot.anchor).item())
-            eff = cos_v + (self.keyword_boost * kw_ov if cos_v > 0.05 else 0.0)
-            # Direct exact primary-entity match guarantees clean routing even on very short queries!
-            if slot.primary_entity and slot.primary_entity in (query_text or "").lower():
-                eff = max(eff, cos_v + self.keyword_boost)
-            if eff > self.tau_cone and eff > best_score:
-                best_score = eff
-                best_slot = slot
-                best_cos = cos_v
-                best_kw = kw_ov
-        return best_slot, round(best_cos, 4), round(best_kw, 4)
+    @torch.no_grad()
+    def generate_with_multislot_kv_memory(
+        self,
+        user_question: str,
+        tok: Any,
+        *,
+        top_k: int = 3,
+        explicit_slot_ids: list[str] | None = None,
+        max_new_tokens: int = 160,
+        loop_cd_omega: float = 0.15,
+        use_cone_gate: bool = True,
+    ) -> tuple[str, dict[str, Any]]:
+        """Mount up to `top_k` matched Fast-Weight KV slots via exact analytic RoPE shifting & decode T=3!"""
+        dev = self._device()
+        t0 = time.perf_counter()
+        if explicit_slot_ids is not None:
+            matched_slots = [self.slots[sid] for sid in explicit_slot_ids if sid in self.slots]
+            cos_v, kw_v = 1.0, 1.0
+        elif use_cone_gate:
+            q_anc = self.extract_content_anchor(user_question, tok)
+            m = self.route_multi(q_anc, user_question, top_k=top_k)
+            matched_slots = [x[0] for x in m]
+            cos_v = m[0][1] if m else 0.0
+            kw_v = m[0][2] if m else 0.0
+        else:
+            matched_slots = list(self.slots.values())[:top_k]
+            cos_v, kw_v = 1.0, 1.0
+        route_ms = (time.perf_counter() - t0) * 1000.0
+
+        eos_raw = tok.eos_token_id
+        eos_ids = {int(eos_raw)} if isinstance(eos_raw, int) else {int(e) for e in (eos_raw or [])}
+
+        if not matched_slots:
+            q_str = (
+                f"<|im_start|>system\nAnswer concisely.<|im_end|>\n"
+                f"<|im_start|>user\n{user_question}<|im_end|>\n<|im_start|>assistant\n"
+            )
+            ids = torch.tensor([tok.encode(q_str, add_special_tokens=False)], dtype=torch.long, device=dev)
+            out = self.model.generate(
+                input_ids=ids, max_new_tokens=max_new_tokens, num_passes=self.num_passes,
+                loop_cd_omega=loop_cd_omega, temperature=0.0, eos_token_id=list(eos_ids),
+                pad_token_id=int(tok.pad_token_id or 0), use_cudagraph=False,
+            )
+            txt = tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True).strip()
+            return txt, {"activated_slots": [], "cos": cos_v, "kw": kw_v, "route_ms": round(route_ms, 3)}
+
+        t_merge = time.perf_counter()
+        pkv_gpu = compose_multi_slot_looped_cache(
+            [s.kv_cache_cpu for s in matched_slots],
+            self.qwen_model.rotary_emb,
+            device=dev,
+        )
+        merge_ms = (time.perf_counter() - t_merge) * 1000.0
+
+        q_str = f"<|im_start|>user\n{user_question}<|im_end|>\n<|im_start|>assistant\n"
+        q_ids = torch.tensor([tok.encode(q_str, add_special_tokens=False)], dtype=torch.long, device=dev)
+
+        out = self.model.forward(
+            input_ids=q_ids, past_key_values=pkv_gpu, use_cache=True,
+            num_passes=self.num_passes, loop_cd_omega=loop_cd_omega, logits_to_keep=1,
+        )
+        pkv_gpu = out["past_key_values"]
+        next_tok = int(out["logits"][0, -1, :].argmax().item())
+        gen_toks: list[int] = []
+        for _ in range(int(max_new_tokens)):
+            if next_tok in eos_ids:
+                break
+            gen_toks.append(next_tok)
+            step_ids = torch.tensor([[next_tok]], dtype=torch.long, device=dev)
+            out = self.model.forward(
+                input_ids=step_ids, past_key_values=pkv_gpu, use_cache=True,
+                num_passes=self.num_passes, loop_cd_omega=loop_cd_omega, logits_to_keep=1,
+            )
+            pkv_gpu = out["past_key_values"]
+            next_tok = int(out["logits"][0, -1, :].argmax().item())
+        del pkv_gpu
+        txt = tok.decode(gen_toks, skip_special_tokens=True).strip()
+        return txt, {
+            "activated_slots": [s.slot_id for s in matched_slots],
+            "cos": cos_v, "kw": kw_v,
+            "route_ms": round(route_ms, 3),
+            "merge_ms": round(merge_ms, 3),
+        }
 
     @torch.no_grad()
     def generate_with_kv_memory(

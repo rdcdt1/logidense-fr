@@ -1,0 +1,268 @@
+{
+  "benchmark": "Track F-3: Multi-Slot RoPE-Shifted Lossless Fast-Weight KV Composition & Olympiad Theorem Library",
+  "peak_vram_mb": 3516.8,
+  "test1_law16_olympiad_siblings": {
+    "write_p50_ms": 364.38,
+    "frozen_baseline": "2/10",
+    "track_g7_ffn_baseline": "2/10 pure (3/10 Grown->Py)",
+    "arm_a_pure_kv": "5/10",
+    "arm_b_kv_to_python": "6/10",
+    "rows": [
+      {
+        "family_id": "fam01_gaussian_periods",
+        "gold": "7",
+        "routed_slot": [
+          "gaussianperiod-qr13"
+        ],
+        "arm_a_pure_kv_ok": false,
+        "arm_a_ans": "8",
+        "arm_b_kv_to_py_ok": false,
+        "arm_b_ans": ""
+      },
+      {
+        "family_id": "fam02_arrow_projectile",
+        "gold": "\\frac{1}{2}",
+        "routed_slot": [
+          "projectileimpact-posroot"
+        ],
+        "arm_a_pure_kv_ok": false,
+        "arm_a_ans": "0",
+        "arm_b_kv_to_py_ok": false,
+        "arm_b_ans": "19/20 - sqrt(119)*I/20"
+      },
+      {
+        "family_id": "fam03_horizontal_cylinder",
+        "gold": "12",
+        "routed_slot": [
+          "horizcylinder-segarea"
+        ],
+        "arm_a_pure_kv_ok": false,
+        "arm_a_ans": "24",
+        "arm_b_kv_to_py_ok": true,
+        "arm_b_ans": "12"
+      },
+      {
+        "family_id": "fam04_cyclic_right_quad",
+        "gold": "12",
+        "routed_slot": [
+          "cyclicrightquad-pyth"
+        ],
+        "arm_a_pure_kv_ok": true,
+        "arm_a_ans": "24/2",
+        "arm_b_kv_to_py_ok": true,
+        "arm_b_ans": "12"
+      },
+      {
+        "family_id": "fam05_quad_discriminant",
+        "gold": "8",
+        "routed_slot": [
+          "quaduniqueroot-disczero"
+        ],
+        "arm_a_pure_kv_ok": true,
+        "arm_a_ans": "8",
+        "arm_b_kv_to_py_ok": true,
+        "arm_b_ans": "8"
+      },
+      {
+        "family_id": "fam06_tangent_circle_chain",
+        "gold": "12",
+        "routed_slot": [
+          "tangentchain-homothety"
+        ],
+        "arm_a_pure_kv_ok": true,
+        "arm_a_ans": "12",
+        "arm_b_kv_to_py_ok": true,
+        "arm_b_ans": "12"
+      },
+      {
+        "family_id": "fam07_torus_sphere_tangent",
+        "gold": "225",
+        "routed_slot": [
+          "torussphere-meridian"
+        ],
+        "arm_a_pure_kv_ok": true,
+        "arm_a_ans": "225",
+        "arm_b_kv_to_py_ok": true,
+        "arm_b_ans": "225"
+      },
+      {
+        "family_id": "fam08_parallel_area_ratios",
+        "gold": "60",
+        "routed_slot": [
+          "parallellines-areasquare"
+        ],
+        "arm_a_pure_kv_ok": true,
+        "arm_a_ans": "60",
+        "arm_b_kv_to_py_ok": true,
+        "arm_b_ans": "60"
+      },
+      {
+        "family_id": "fam09_poly_double_min",
+        "gold": "60",
+        "routed_slot": [
+          "quarticdoublemin-square"
+        ],
+        "arm_a_pure_kv_ok": false,
+        "arm_a_ans": "-2",
+        "arm_b_kv_to_py_ok": false,
+        "arm_b_ans": ""
+      },
+      {
+        "family_id": "fam10_oscillating_tangencies",
+        "gold": "53",
+        "routed_slot": [
+          "nestedsin-zerotangent"
+        ],
+        "arm_a_pure_kv_ok": false,
+        "arm_a_ans": "1",
+        "arm_b_kv_to_py_ok": false,
+        "arm_b_ans": ""
+      }
+    ]
+  },
+  "test2_3slot_rope_compositional": {
+    "n_atomic_slots": 30,
+    "all3_routed": "10/10",
+    "rope_merge_p50_ms": 103.51,
+    "compositional_exact_ok": "8/10",
+    "rows": [
+      {
+        "id": "comp01",
+        "routed": [
+          "prism-33",
+          "kestrel-11",
+          "orchid-22"
+        ],
+        "all3_routed": true,
+        "merge_ms": 120.262,
+        "ok": true,
+        "expected": "33",
+        "pred": "Given:  \n- The Prism-33 composite score formula is $ S(x) = a \\cdot x + b $  \n- $ a = 7 $ (from Kestrel-11)  \n- $ b = 5 "
+      },
+      {
+        "id": "comp02",
+        "routed": [
+          "nexus-36",
+          "vortex-14",
+          "cobalt-25"
+        ],
+        "all3_routed": true,
+        "merge_ms": 103.51,
+        "ok": true,
+        "expected": "51",
+        "pred": "Given:  \n- The formula for the Nexus-36 composite score is $ S(x) = a \\cdot x + b $  \n- $ a = 9 $ (from Vortex-14)  \n- $"
+      },
+      {
+        "id": "comp03",
+        "routed": [
+          "beacon-39",
+          "sable-17",
+          "quartz-28"
+        ],
+        "all3_routed": true,
+        "merge_ms": 109.232,
+        "ok": true,
+        "expected": "63",
+        "pred": "Given:  \n- The formula for the Beacon-39 composite score is $ S(x) = a \\cdot x + b $  \n- $ a = 11 $ (from Sable-17)  \n- "
+      },
+      {
+        "id": "comp04",
+        "routed": [
+          "vector-42",
+          "amber-31",
+          "tundra-19"
+        ],
+        "all3_routed": true,
+        "merge_ms": 98.364,
+        "ok": false,
+        "expected": "56",
+        "pred": "Given:  \n- The formula is $ S(x) = a \\cdot x + b $  \n- $ a = 14 $ (from Tundra-19)  \n- $ b = 14 $ (from Amber-31)  \n\nCom"
+      },
+      {
+        "id": "comp05",
+        "routed": [
+          "matrix-45",
+          "zephyr-21",
+          "marble-34"
+        ],
+        "all3_routed": true,
+        "merge_ms": 98.856,
+        "ok": false,
+        "expected": "33",
+        "pred": "Given:  \n- The formula for the Matrix-45 composite score is $ S(x) = a \\cdot x + b $  \n- $ a = -6 $ (from Zephyr-21)  \n-"
+      },
+      {
+        "id": "comp06",
+        "routed": [
+          "tensor-48",
+          "helix-23",
+          "topaz-37"
+        ],
+        "all3_routed": true,
+        "merge_ms": 112.648,
+        "ok": true,
+        "expected": "73",
+        "pred": "Given:  \n- The formula for the Tensor-48 composite score is $ S(x) = a \\cdot x + b $  \n- $ a = 8 $ (from Helix-23)  \n- $"
+      },
+      {
+        "id": "comp07",
+        "routed": [
+          "cipher-52",
+          "garnet-41",
+          "canyon-26"
+        ],
+        "all3_routed": true,
+        "merge_ms": 93.9,
+        "ok": true,
+        "expected": "43",
+        "pred": "Given:  \n- The Cipher-52 composite score formula is $ S(x) = a \\cdot x + b $  \n- $ a = 12 $ (from Canyon-26)  \n- $ b = -"
+      },
+      {
+        "id": "comp08",
+        "routed": [
+          "signal-55",
+          "onyx-44",
+          "glacier-29"
+        ],
+        "all3_routed": true,
+        "merge_ms": 88.277,
+        "ok": true,
+        "expected": "82",
+        "pred": "Given:  \n- Signal-55 composite score formula: $ S(x) = a \\cdot x + b $  \n- $ a = 15 $ (from Glacier-29)  \n- $ b = 7 $ (f"
+      },
+      {
+        "id": "comp09",
+        "routed": [
+          "kernel-58",
+          "jasper-47",
+          "mirage-32"
+        ],
+        "all3_routed": true,
+        "merge_ms": 82.791,
+        "ok": true,
+        "expected": "64",
+        "pred": "Given:  \n- The Kernel-58 composite score formula is $ S(x) = a \\cdot x + b $  \n- $ a = 5 $ (from Mirage-32)  \n- $ b = 19"
+      },
+      {
+        "id": "comp10",
+        "routed": [
+          "lattice-61",
+          "aurora-35",
+          "beryl-51"
+        ],
+        "all3_routed": true,
+        "merge_ms": 108.876,
+        "ok": true,
+        "expected": "75",
+        "pred": "Given:  \n- The Lattice-61 composite score formula is $ S(x) = a \\cdot x + b $  \n- $ a = 14 $ (from Aurora-35)  \n- $ b = "
+      }
+    ]
+  },
+  "test3_zero_interference": {
+    "n_live_kv_slots": 40,
+    "math_l5_fp": "2/41",
+    "bit_exact": "10/10",
+    "max_logit_diff": 0.0
+  },
+  "elapsed_s": 938.69
+}

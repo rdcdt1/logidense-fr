@@ -26,6 +26,8 @@ from analytic_fast_weight_kv import (
     AnalyticFastWeightKVBank,
     AnalyticHebbianMLP,
     _clone_looped_cache,
+    _rope_shift_key_tensor,
+    compose_multi_slot_looped_cache,
 )
 from pingpong_looped_qwen3 import PingPongConfig, PingPongLoopedQwen3
 
@@ -136,8 +138,49 @@ def test_3_hebbian_mlp_smoke() -> None:
     print(f"[PASS] test_3_hebbian_mlp_smoke (slots=1, gen_len={out.shape[1]})")
 
 
+def test_4_multislot_rope_shift_exactness_and_3slot_routing() -> None:
+    model = _build_tiny_model(seed=4)
+    tok = _DummyTok()
+    rot = model.qwen_model.rotary_emb
+
+    # 1. Mathematical exactness: RoPE(p) rotated by delta == RoPE(p + delta) to < 1e-6!
+    k_raw = torch.randn(1, 2, 7, 16)
+    p0 = torch.arange(0, 7, dtype=torch.long).unsqueeze(0)
+    p_shift = torch.arange(11, 18, dtype=torch.long).unsqueeze(0)
+    c0, s0 = rot(k_raw, p0)
+    cs, ss = rot(k_raw, p_shift)
+    from analytic_fast_weight_kv import _rotate_half
+    k_at_0 = (k_raw * c0.unsqueeze(1)) + (_rotate_half(k_raw) * s0.unsqueeze(1))
+    k_at_11_ref = (k_raw * cs.unsqueeze(1)) + (_rotate_half(k_raw) * ss.unsqueeze(1))
+    k_at_11_shifted = _rope_shift_key_tensor(k_at_0, delta_pos=11, rotary_emb=rot)
+    rope_err = float((k_at_11_ref - k_at_11_shifted).abs().max().item())
+    assert rope_err < 1e-5, f"RoPE shift exactness failed: {rope_err}"
+
+    # 2. Multi-slot 3-way composition & routing test!
+    bank = AnalyticFastWeightKVBank(model, anchor_layer=5, num_passes=3)
+    bank.write_fact("AlphaNode-1 multiplier is 7.", tok, slot_key_override="alphanode-1")
+    bank.write_fact("BetaNode-2 offset is 5.", tok, slot_key_override="betanode-2")
+    bank.write_fact("GammaRule-3 formula combines AlphaNode-1 and BetaNode-2.", tok, slot_key_override="gammarule-3")
+
+    q = "Using GammaRule-3 with AlphaNode-1 and BetaNode-2, compute the output."
+    m = bank.route_multi(bank.extract_content_anchor(q, tok), q, top_k=3)
+    matched_ids = {s.slot_id for s, _, _ in m}
+    assert matched_ids == {"alphanode-1", "betanode-2", "gammarule-3"}, f"3-slot routing failed: {matched_ids}"
+
+    merged = compose_multi_slot_looped_cache([s.kv_cache_cpu for s, _, _ in m], rot, device="cpu")
+    exp_len = sum(s.n_mem_tokens for s, _, _ in m)
+    assert merged.get_seq_length() == exp_len, f"Bad merged seq len: {merged.get_seq_length()} != {exp_len}"
+    txt, info = bank.generate_with_multislot_kv_memory(q, tok, top_k=3, max_new_tokens=4)
+    assert len(info["activated_slots"]) == 3
+    print(
+        f"[PASS] test_4_multislot_rope_shift_exactness_and_3slot_routing "
+        f"(rope_shift_err={rope_err:.2e}, 3slots_merged_len={exp_len})"
+    )
+
+
 if __name__ == "__main__":
     test_1_o1_entity_overwrite_and_co_resident_preservation()
     test_2_kv_cache_prefix_parity_under_t3_looped_decoding()
     test_3_hebbian_mlp_smoke()
-    print("\nALL 3/3 TRACK F-2 (ANALYTIC FAST-WEIGHT MEMORY) CPU TESTS PASSED!")
+    test_4_multislot_rope_shift_exactness_and_3slot_routing()
+    print("\nALL 4/4 TRACK F-2/F-3 (MULTI-SLOT ROPE FAST-WEIGHT KV) CPU TESTS PASSED!")
