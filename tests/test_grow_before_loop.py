@@ -23,6 +23,8 @@ from grow_before_loop import (
     NeuroNodeBundle,
     extract_domain_keywords,
     extract_rare_entity_keywords,
+    extract_structural_tokens,
+    structural_jaccard,
 )
 from pingpong_looped_qwen3 import PingPongConfig, PingPongLoopedQwen3
 
@@ -297,9 +299,51 @@ def test_4_rare_entity_keyword_filter_and_content_anchor_isolation() -> None:
     )
 
 
+def test_5_structural_signature_blocks_same_domain_anisotropy() -> None:
+    """Verify Track G-4 Law #11 fix: even at cos=1.0, structural signature blocks unrelated math & passes paraphrases."""
+    lib = GrowingNeuroLibrary(hidden_size=64, anchor_layer=5)
+    q_orig = "Billy shoots an arrow from 10 feet above the ground. The height is h(t) = -16t^2 + 32t + 10. Find t."
+    q_para = "Compute t: Billy shoots an arrow from 10 feet above the ground with height h(t) = -16t^2 + 32t + 10."
+    q_other = "Consider two binary strings 110010101 and 110100011. Find the number of alternating substrings."
+
+    # Worst-case domain anisotropy: ALL three queries share the EXACT SAME unit vector (cos = 1.0)!
+    same_vec = torch.ones(64)
+    cfg = NeuroBundleConfig(
+        bundle_id="math_circuit_2510",
+        mode="autonomous_circuit_ttt",
+        hidden_size=64,
+        ffn_layers=[6],
+        n_neurons_per_layer=4,
+        skip_edges=[[4, 7]],
+        skip_rank=4,
+        tau_cone=0.72,
+        keyword_boost=0.0,
+        keywords=[],
+        signature_tokens=extract_structural_tokens(q_orig),
+        min_sig_jaccard=0.45,
+    )
+    b = NeuroNodeBundle(cfg)
+    b.set_anchors(lib.center_and_normalize(same_vec))
+    lib.add_bundle(b)
+
+    m_orig = lib.route(same_vec, query_text=q_orig, top_k=1)
+    m_para = lib.route(same_vec, query_text=q_para, top_k=1)
+    m_oth = lib.route(same_vec, query_text=q_other, top_k=1)
+    assert len(m_orig) == 1, f"Exact problem failed to route: {m_orig}"
+    assert len(m_para) == 1, f"Paraphrased problem failed to route: {m_para}"
+    assert len(m_oth) == 0, f"Unrelated math problem false-triggered at cos=1.0: {m_oth}"
+    jc_para = structural_jaccard(extract_structural_tokens(q_para), cfg.signature_tokens)
+    jc_oth = structural_jaccard(extract_structural_tokens(q_other), cfg.signature_tokens)
+    print(
+        f"[PASS] test_5_structural_signature_blocks_same_domain_anisotropy "
+        f"(cos=1.0: orig=1, para=1[jc={jc_para:.2f}], unrelated=0[jc={jc_oth:.2f}])"
+    )
+
+
 if __name__ == "__main__":
     test_1_zero_init_exactness_and_gradient_isolation()
     test_2_1000_bundle_cone_routing_speed_and_zero_false_triggers()
     test_3_end_to_end_preloop_generation_inside_vs_outside_cone()
     test_4_rare_entity_keyword_filter_and_content_anchor_isolation()
-    print("\nALL 4/4 TRACK G-1/G-3 CPU TESTS PASSED!")
+    test_5_structural_signature_blocks_same_domain_anisotropy()
+    print("\nALL 5/5 TRACK G-1/G-3/G-4 CPU TESTS PASSED!")

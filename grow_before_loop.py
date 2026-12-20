@@ -123,6 +123,38 @@ def extract_domain_keywords(text: str, max_kw: int = 16) -> list[str]:
     return [w for _, w in scored[:max_kw]]
 
 
+def extract_structural_tokens(text: str, max_tokens: int = 96) -> list[str]:
+    """Extract normalized content words, numbers, and adjacent bigrams for structural cone gating.
+
+    Eliminates Law #11 (Hidden-State Domain Anisotropy: unrelated math problems sharing cos=0.82..0.99)
+    while preserving strong overlap under rewordings/paraphrases of the same problem!
+    """
+    raw = re.findall(r"[A-Za-z]{3,}|\d+(?:\.\d+)?", (text or "").lower())
+    unigrams = [t for t in raw if t not in _STOPWORDS]
+    toks: list[str] = []
+    seen: set[str] = set()
+    for t in unigrams:
+        if t not in seen:
+            seen.add(t)
+            toks.append(t)
+    for i in range(len(unigrams) - 1):
+        bg = f"{unigrams[i]}_{unigrams[i + 1]}"
+        if bg not in seen:
+            seen.add(bg)
+            toks.append(bg)
+    return toks[:max_tokens]
+
+
+def structural_jaccard(query_tokens: Sequence[str], bundle_tokens: Sequence[str]) -> float:
+    if not query_tokens or not bundle_tokens:
+        return 0.0
+    qs = set(query_tokens)
+    bs = set(bundle_tokens)
+    inter = len(qs & bs)
+    union = len(qs | bs)
+    return float(inter) / float(max(1, union))
+
+
 def keyword_jaccard_overlap(query_text: str, bundle_keywords: Sequence[str]) -> float:
     if not bundle_keywords:
         return 0.0
@@ -185,6 +217,8 @@ class NeuroBundleConfig:
     tau_cone: float = 0.52
     keyword_boost: float = 0.35
     keywords: list[str] = field(default_factory=list)
+    signature_tokens: list[str] = field(default_factory=list)
+    min_sig_jaccard: float = 0.0
     meta: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -306,6 +340,7 @@ class GrowingNeuroLibrary:
                 best_cos_by_id[owner] = float(s)
 
         matched: list[tuple[str, float, float, float]] = []
+        q_sig_cache: list[str] | None = None
         for bid, cos_val in best_cos_by_id.items():
             b = self.bundles[bid]
             tau = float(b.cfg.tau_cone if tau_override is None else tau_override)
@@ -317,6 +352,14 @@ class GrowingNeuroLibrary:
                 continue
             eff_score = cos_val + (float(b.cfg.keyword_boost) * kw_ov if cos_val > 0.15 else 0.0)
             if eff_score > tau:
+                # Structural signature guard (Track G-4 Law #11 fix): eliminates same-domain
+                # hidden-state anisotropy FPs (cos 0.82-0.99 across unrelated math problems!)
+                if b.cfg.min_sig_jaccard > 0.0 and b.cfg.signature_tokens and query_text:
+                    if q_sig_cache is None:
+                        q_sig_cache = extract_structural_tokens(query_text)
+                    sig_j = structural_jaccard(q_sig_cache, b.cfg.signature_tokens)
+                    if sig_j < float(b.cfg.min_sig_jaccard):
+                        continue
                 gate = min(1.0, max(0.0, (eff_score - tau) / max(1e-4, 1.0 - tau)))
                 gate_eff = 1.0 if eff_score >= tau + 0.12 else max(0.35, gate)
                 matched.append((bid, round(gate_eff, 4), round(cos_val, 4), round(kw_ov, 4)))
