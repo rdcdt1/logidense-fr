@@ -157,3 +157,37 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
 ## 8. Track M-50B — 51.2-Billion-Token (`100M`-Chunk) Memory Stress Test
 - Full report: [MEMORY_50B_REPORT.md](file:///c:/Users/Iphone/logidense-fr/results/niah_memory/MEMORY_50B_REPORT.md) (`4/4` CPU tests PASS, [scale JSON](file:///c:/Users/Iphone/logidense-fr/results/niah_memory/memory_50b_scale_bench.json), [live Qwen3-4B NIAH JSON](file:///c:/Users/Iphone/logidense-fr/results/niah_memory/memory_50b_live_qwen_niah.json)).
 - **Headline:** At **`51.20B` tokens (`100M` chunks, `10.071 GiB` real NVMe mmap, `0.0 MB` extra VRAM)**, pure neural IVF collapses (`41.7%` paraphrase, `0.0%` `D=50` look-alike, `0.0%` 2-hop, `753.6 ms` cold disk thrash), whereas **Hybrid 2-Hop (`512-bit + PQ-16 + 400 MB RAM Bloom32`)** holds **`100.0%` exact / paraphrase / 2-hop**, **`79.2% / 100.0%` `D=50` R@1/R@10**, **`0.0%` absent FPR**, **`139.4 ms` p50**, and **`10/12 (83.3%)` live `Qwen3-4B` NIAH + `3/3 (100%)` absent abstention** at `3,687.6 MB` total VRAM (`p50 = 316.5 ms`).
+
+---
+
+## 9. Track V4.1-KV — DeepSeek-V4.1 `FP4-E2M1` / `INT8` KV Cache + `CSA2` Cross-Pass KV Reuse Backport
+
+- **Files:** [kv_v41_compress.py](file:///c:/Users/Iphone/logidense-fr/kv_v41_compress.py), [test_kv_v41_compress.py](file:///c:/Users/Iphone/logidense-fr/tests/test_kv_v41_compress.py) (`5/5` CPU tests PASS), [bench_kv_v41_compress.py](file:///c:/Users/Iphone/logidense-fr/bench_kv_v41_compress.py), [kv_v41_compress_bench.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/kv_v41_compress_bench.json), [kv_v41_parity_audit.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/kv_v41_parity_audit.json).
+- **Zero-Bug Verification:** Custom Triton 3.8 non-contiguous dequant kernels passed `0.0` bit-exact diff vs PyTorch CUDA (`int8`, `int4`, `fp4_e2m1`), `bf16 + none` matched stock `model.generate()` `4/4 (100%)` at `B=4` left-padded, and `CUDAGraph` vs `Eager` across the `512` bucket boundary passed **`0/128` diffs** on `B=2` left-padded for `bf16+none`, `int8+none`, and `int8+all`.
+
+### Live RTX 4070 Systems Scaling (`Coda-PP-v1 T=3, omega=0.15`, Bucketed `CUDAGraph`)
+
+| Workload / Config | Batch `B` | Max Cache Len | KV VRAM | Peak VRAM | `agg tok/s` | Teacher-Forced `KL(ref\|\|arm)` (`top1`) |
+|---|---:|---:|---:|---:|---:|---:|
+| `bf16 + none` *(baseline)* | `4` | `2,224` | `2,432.5 MB` | `5,266.8 MB` | `70.7` | `0.00000` (`100.0%`) |
+| `int8 + none` | `4` | `2,224` | `1,327.0 MB` (`1.83×`) | `4,117.7 MB` | `68.4` | `0.00084` (`99.32%`) |
+| `int8 + all` | `8` | `2,224` | `1,398.7 MB` (`3.48×`) | `4,588.2 MB` | **`85.0`** | `0.00225` (`99.32%`) |
+| `fp4_e2m1 + all` | `8` | `2,224` | `773.2 MB` (`6.29×`) | `3,948.5 MB` | `84.1` | `0.05672` (`95.24%`) |
+| `int8 + none` *(native `8k`!)* | `1` | `8,208` | `1,224.4 MB` | `4,078.5 MB` | `20.3` | `0.00084` (`99.32%`) |
+| `fp4_e2m1 + all` *(native `8k`!)* | `1` | `8,208` | **`356.7 MB`** (`6.6×`) | **`3,446.8 MB`** | `19.4` | `0.05672` (`95.24%`) |
+| `int8 + all` *(native `16k`!)* | `1` | `16,400` | `1,289.3 MB` | `4,399.4 MB` | `20.3` | `0.00225` (`99.32%`) |
+| `fp4_e2m1 + all` *(native `16k`!)* | `1` | `16,400` | **`712.7 MB`** | **`3,825.5 MB`** | `19.6` | `0.05672` (`95.24%`) |
+
+### Real Sealed Lockbox V2 `math_l5` (`n=50 @ 2,048t`) Accuracy Parity Audit
+
+| Arm (`Coda-PP-v1 T=3, w=0.15`) | `math_l5` Acc | Truncated | Finished Prec | Paired McNemar vs `bf16 + none` |
+|---|---:|---:|---:|---|
+| **`bf16 + none` (`Coda-PP-v1` exact)** | **`62.0% (31/50)`** | **`19`** | **`93.5% (29/31)`** | — |
+| `Base T=1 (bf16)` *(reference)* | `46.0% (23/50)` | `25` | `84.0% (21/25)` | `+0/-8` (`p = 0.00781`) |
+| **`int8 + none`** *(NO reuse, `KL=0.00084`)* | `48.0% (24/50)` | `24` | `84.6% (22/26)` | **`+0/-7` (`p = 0.01562`)** |
+| **`fp4_e2m1 + all`** *(`KL=0.0567`, `6.3×` KV)* | `46.0% (23/50)` | `27` | `87.0% (20/23)` | **`+1/-9` (`p = 0.02148`)** |
+| **`int8 + all`** *(`KL=0.00225`, `3.5×` KV)* | `42.0% (21/50)` | `27` | `87.0% (20/23)` | **`+0/-10` (`p = 0.00195`)** |
+
+- **Law #8 (Ultra-Low-KL Sensitivity of Post-Hoc KV Compression under `T=3 + LoopCD`):**
+  - Unifies Tracks **I-1**, **I-4**, and **V4.1-KV**: `Coda-PP-v1`'s `+16.0 pp` lead at `2,048t` operates on a razor-thin `KL(T=1 || T=3) = 0.0034` manifold amplified by `LoopCD-Hidden (omega = 0.15)`. Even bug-free post-hoc `INT8` KV quantization (`44.8 dB` SNR, `KL = 0.00084`, `99.32%` single-step top-1 match!) perturbs greedy autoregressive trajectories across `2,000` tokens enough to push truncation from `19 → 24` and collapse `math_l5` from `62.0% → 48.0%` (`p = 0.0156`), while adding post-hoc Cross-Pass KV Reuse drops it further to `42–46%` (`p <= 0.0215`, matching `Base T=1`).
+  - **Production Rule:** Keep **BF16 `LoopedStaticCache` + Bucketed `CUDAGraph`** (Track S-1, `0` diffs, `50–71 tok/s`) for exact `Coda-PP-v1` `T=3` reasoning quality. Use `CompressedLoopedStaticCache` (`int8`/`fp4_e2m1`) when extreme native context (`8k–16k` `CUDAGraph` at `3.4–4.4 GB` VRAM) or `T=1` high-batch throughput is prioritized, or pair it with KV-quantization-aware RLVR training (`KV-QAT`) so the loop adapts to compressed KV natively (just as DeepSeek-V4.1 co-trains CSA2 & FP4 KV).

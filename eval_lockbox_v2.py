@@ -229,6 +229,8 @@ def evaluate_v2_suite(
     max_new: int,
     disable_thinking: bool,
     preds_jsonl: str,
+    kv_dtype: str = "bf16",
+    kv_reuse: str = "none",
 ) -> dict[str, Any]:
     t0 = time.time()
     dev = next(model.workspace_entry.parameters()).device if is_looped else next(model.parameters()).device
@@ -256,16 +258,33 @@ def evaluate_v2_suite(
         ).to(dev)
         in_len = int(enc["input_ids"].shape[1])
         if is_looped:
-            out_ids = model.generate(
-                input_ids=enc["input_ids"],
-                attention_mask=enc["attention_mask"],
-                max_new_tokens=max_new,
-                num_passes=num_passes,
-                loop_cd_omega=omega,
-                temperature=0.0,
-                eos_token_id=tok.eos_token_id,
-                pad_token_id=pad_id,
-            )
+            if kv_dtype != "bf16" or kv_reuse != "none":
+                from kv_v41_compress import generate_with_compressed_kv
+                out_ids, _kv_stats = generate_with_compressed_kv(
+                    model,
+                    enc["input_ids"],
+                    attention_mask=enc["attention_mask"],
+                    max_new_tokens=max_new,
+                    num_passes=num_passes,
+                    loop_cd_omega=omega,
+                    kv_dtype=kv_dtype,
+                    kv_reuse_mode=kv_reuse,
+                    use_cudagraph=True,
+                    use_triton=True,
+                    eos_token_id=tok.eos_token_id,
+                    pad_token_id=pad_id,
+                )
+            else:
+                out_ids = model.generate(
+                    input_ids=enc["input_ids"],
+                    attention_mask=enc["attention_mask"],
+                    max_new_tokens=max_new,
+                    num_passes=num_passes,
+                    loop_cd_omega=omega,
+                    temperature=0.0,
+                    eos_token_id=tok.eos_token_id,
+                    pad_token_id=pad_id,
+                )
         else:
             out_ids = model.generate(
                 input_ids=enc["input_ids"],
@@ -346,6 +365,8 @@ def main() -> None:
     ap.add_argument("--out-dir", default=os.path.join(ROOT, "results", "lockbox_v2_77777"))
     ap.add_argument("--label", default="lockbox_v2_eval")
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--kv-dtype", default="bf16", choices=["bf16", "int8", "int4", "fp4_e2m1"], help="Track V4.1-KV static cache precision")
+    ap.add_argument("--kv-reuse", default="none", choices=["none", "coda", "fwd_coda", "all"], help="Track V4.1-KV CSA2 cross-pass reuse mode")
     ap.add_argument("--tiny-smoke", action="store_true")
     args = ap.parse_args()
 
@@ -451,6 +472,8 @@ def main() -> None:
         "num_passes": args.num_passes if use_loop else 1,
         "loop_cd_omega": str(args.loop_cd_omega) if use_loop else "0.0",
         "max_new": args.max_new,
+        "kv_dtype": args.kv_dtype,
+        "kv_reuse": args.kv_reuse,
         "suites": {},
     }
     if args.resume and os.path.exists(out_json):
@@ -500,6 +523,8 @@ def main() -> None:
             num_passes=args.num_passes, omega=omega_s, bs=args.bs,
             max_new=args.max_new, disable_thinking=args.disable_thinking,
             preds_jsonl=preds_p,
+            kv_dtype=args.kv_dtype,
+            kv_reuse=args.kv_reuse,
         )
         results["suites"][s] = rep
         _flush()

@@ -1,0 +1,31 @@
+{
+  "label": "coda_pp_v1_v41kv_int8_all_b8_2048_n50",
+  "lockbox_version": "v2_77777",
+  "base_model": "marlin:///home/rdcdt/models/Qwen3-4B-Instruct-2507",
+  "adapter": null,
+  "loop_adapter": "adapters/coda_pingpong_rlvr_v1/final",
+  "num_passes": 3,
+  "loop_cd_omega": "0.15",
+  "max_new": 2048,
+  "kv_dtype": "int8",
+  "kv_reuse": "all",
+  "suites": {
+    "math_l5": {
+      "suite": "math_l5",
+      "n": 50,
+      "ok": 21,
+      "pass1": 0.42,
+      "avg_toks": 1508.0,
+      "trunc_rate": 0.54,
+      "omega": 0.15,
+      "elapsed_min": 43.78,
+      "by_subfamily": {
+        "math_l5": {
+          "n": 50,
+          "ok": 21,
+          "pass1": 0.42
+        }
+      }
+    }
+  }
+}
