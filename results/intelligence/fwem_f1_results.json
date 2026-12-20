@@ -1,0 +1,553 @@
+{
+  "benchmark": "Track F-1: Cone-Gated Fast Weight External Memory (MIT arXiv:2612.27029) Live RTX 4070 Evaluation",
+  "peak_vram_mb": 4622.3,
+  "train_weightproj_on": {
+    "use_weight_proj": true,
+    "slow_params": 12028165,
+    "total_episodes": 240,
+    "wall_s": 924.15,
+    "s1_start_end": [
+      3.7794,
+      0.7187
+    ],
+    "s2_start_end": [
+      0.7297,
+      0.4446
+    ],
+    "s3_start_end": [
+      0.4652,
+      0.4024
+    ]
+  },
+  "eval_weightproj_on": {
+    "label": "Cone-Gated FWEM (WeightProj=ON)",
+    "use_weight_proj": true,
+    "write_p50_ms": 110.47,
+    "write_speedup_vs_9s_backprop": "81.5x",
+    "novel_domains_evicted": {
+      "direct": "0/10",
+      "para": "0/10",
+      "rows": [
+        {
+          "id": "dom01_zelphir",
+          "write_ms": 133.92,
+          "dir_ok": false,
+          "para_ok": false,
+          "dir_pred": "The Zelphir-7 lattice modulus constant does not exist in the known physical or materials s"
+        },
+        {
+          "id": "dom02_kravon",
+          "write_ms": 135.51,
+          "dir_ok": false,
+          "para_ok": false,
+          "dir_pred": "The Kravon-9 resonance offset is 13."
+        },
+        {
+          "id": "dom03_veltar",
+          "write_ms": 111.47,
+          "dir_ok": false,
+          "para_ok": false,
+          "dir_pred": "The Veltar-3 thermal drift factor is 12."
+        },
+        {
+          "id": "dom04_orynth",
+          "write_ms": 129.67,
+          "dir_ok": false,
+          "para_ok": false,
+          "dir_pred": "The Orynth-4 handshake stride is not a recognized or documented concept in the provided kn"
+        },
+        {
+          "id": "dom05_mirex",
+          "write_ms": 96.3,
+          "dir_ok": false,
+          "para_ok": false,
+          "dir_pred": "The Mirex-12 spectral base is 120."
+        },
+        {
+          "id": "dom06_talvos",
+          "write_ms": 124.57,
+          "dir_ok": false,
+          "para_ok": false,
+          "dir_pred": "The Talvos-6 orbital cadence constant is 137."
+        },
+        {
+          "id": "dom07_quorix",
+          "write_ms": 100.34,
+          "dir_ok": false,
+          "para_ok": false,
+          "dir_pred": "The Quorix-8 cipher does not have a publicly known or standardized salt number. The concep"
+        },
+        {
+          "id": "dom08_drenol",
+          "write_ms": 148.17,
+          "dir_ok": false,
+          "para_ok": false,
+          "dir_pred": "The Drenol-5 viscosity grade is 5, indicating a specific viscosity level in the Drenol ser"
+        },
+        {
+          "id": "dom09_solvian",
+          "write_ms": 90.37,
+          "dir_ok": false,
+          "para_ok": false,
+          "dir_pred": "The Solvian-2 tariff base is 120."
+        },
+        {
+          "id": "dom10_bexara",
+          "write_ms": 108.47,
+          "dir_ok": false,
+          "para_ok": false,
+          "dir_pred": "The Bexara-11 acoustic gain constant is 133."
+        }
+      ]
+    },
+    "temporal_state_overwrite": {
+      "updated_latest_ok": "0/10",
+      "stale_old_hallucinated": "0/10",
+      "untouched_co_resident_ok": "0/10",
+      "rows": [
+        {
+          "u_name": "Mary",
+          "u_old": "kitchen",
+          "u_new": "garden",
+          "u_pred": "Mary is in the chapel.",
+          "got_new": false,
+          "got_stale_old": false,
+          "c_name": "John",
+          "c_place": "library",
+          "c_pred": "John is in the observatory.",
+          "got_co": false
+        },
+        {
+          "u_name": "Alice",
+          "u_old": "office",
+          "u_new": "rooftop",
+          "u_pred": "Alice is in the attic.",
+          "got_new": false,
+          "got_stale_old": false,
+          "c_name": "Robert",
+          "c_place": "garage",
+          "c_pred": "I know Robert.",
+          "got_co": false
+        },
+        {
+          "u_name": "Claire",
+          "u_old": "bedroom",
+          "u_new": "porch",
+          "u_pred": "Claire is in the observatory.",
+          "got_new": false,
+          "got_stale_old": false,
+          "c_name": "David",
+          "c_place": "basement",
+          "c_pred": "David is in the observatory.",
+          "got_co": false
+        },
+        {
+          "u_name": "Elena",
+          "u_old": "lobby",
+          "u_new": "cafeteria",
+          "u_pred": "Elena is in the observatory.",
+          "got_new": false,
+          "got_stale_old": false,
+          "c_name": "Lucas",
+          "c_place": "auditorium",
+          "c_pred": "Lucas is in the observatory.",
+          "got_co": false
+        },
+        {
+          "u_name": "Sophie",
+          "u_old": "harbor",
+          "u_new": "lighthouse",
+          "u_pred": "Sophie is in the observatory.",
+          "got_new": false,
+          "got_stale_old": false,
+          "c_name": "Arthur",
+          "c_place": "museum",
+          "c_pred": "Arthur is in the chapel.",
+          "got_co": false
+        },
+        {
+          "u_name": "Grace",
+          "u_old": "clinic",
+          "u_new": "pharmacy",
+          "u_pred": "Grace is in the attic.",
+          "got_new": false,
+          "got_stale_old": false,
+          "c_name": "Henry",
+          "c_place": "station",
+          "c_pred": "Henry is in the observatory.",
+          "got_co": false
+        },
+        {
+          "u_name": "Chloe",
+          "u_old": "meadow",
+          "u_new": "orchard",
+          "u_pred": "Chloe is in the observatory.",
+          "got_new": false,
+          "got_stale_old": false,
+          "c_name": "Victor",
+          "c_place": "cabin",
+          "c_pred": "Victor is in the observatory.",
+          "got_co": false
+        },
+        {
+          "u_name": "Rachel",
+          "u_old": "plaza",
+          "u_new": "theater",
+          "u_pred": "Rachel is in the observatory.",
+          "got_new": false,
+          "got_stale_old": false,
+          "c_name": "Samuel",
+          "c_place": "market",
+          "c_pred": "Samuel is in the chapel.",
+          "got_co": false
+        },
+        {
+          "u_name": "Laura",
+          "u_old": "dock",
+          "u_new": "pier",
+          "u_pred": "Laura is in the observatory.",
+          "got_new": false,
+          "got_stale_old": false,
+          "c_name": "Martin",
+          "c_place": "depot",
+          "c_pred": "Martin is in the observatory.",
+          "got_co": false
+        },
+        {
+          "u_name": "Emma",
+          "u_old": "temple",
+          "u_new": "pavilion",
+          "u_pred": "Emma is in the observatory.",
+          "got_new": false,
+          "got_stale_old": false,
+          "c_name": "Daniel",
+          "c_place": "tower",
+          "c_pred": "Daniel is in the observatory.",
+          "got_co": false
+        }
+      ]
+    },
+    "capacity_and_norm_curve": [
+      {
+        "K": 1,
+        "recall": "0/1",
+        "acc": 0.0,
+        "w1_max_row_norm": 4.0,
+        "w1_mean_row_norm": 4.0,
+        "w2_max_col_norm": 4.0,
+        "w2_mean_col_norm": 4.0,
+        "write_count": 1
+      },
+      {
+        "K": 5,
+        "recall": "0/5",
+        "acc": 0.0,
+        "w1_max_row_norm": 4.0,
+        "w1_mean_row_norm": 4.0,
+        "w2_max_col_norm": 4.0,
+        "w2_mean_col_norm": 4.0,
+        "write_count": 5
+      },
+      {
+        "K": 10,
+        "recall": "0/10",
+        "acc": 0.0,
+        "w1_max_row_norm": 4.0,
+        "w1_mean_row_norm": 4.0,
+        "w2_max_col_norm": 4.0,
+        "w2_mean_col_norm": 4.0,
+        "write_count": 10
+      },
+      {
+        "K": 20,
+        "recall": "0/20",
+        "acc": 0.0,
+        "w1_max_row_norm": 4.0,
+        "w1_mean_row_norm": 4.0,
+        "w2_max_col_norm": 4.0,
+        "w2_mean_col_norm": 4.0,
+        "write_count": 20
+      }
+    ],
+    "interference_audit": {
+      "n_solved_math_l5": 41,
+      "raw_global_fwem_fp": "41/41 (100%)",
+      "raw_global_max_logit_diff": 10.25,
+      "raw_global_mean_logit_diff": 8.48125,
+      "cone_gated_fwem_fp": "0/41 (0.0%)",
+      "cone_gated_max_logit_diff": 0.0,
+      "cone_gated_bit_exact": "10/10"
+    }
+  },
+  "train_weightproj_off": {
+    "use_weight_proj": false,
+    "slow_params": 12028165,
+    "total_episodes": 240,
+    "wall_s": 908.06,
+    "s1_start_end": [
+      3.7794,
+      0.7187
+    ],
+    "s2_start_end": [
+      0.7311,
+      0.4377
+    ],
+    "s3_start_end": [
+      0.4032,
+      0.4024
+    ]
+  },
+  "eval_weightproj_off": {
+    "label": "Cone-Gated FWEM (WeightProj=OFF Ablation)",
+    "use_weight_proj": false,
+    "write_p50_ms": 90.94,
+    "write_speedup_vs_9s_backprop": "99.0x",
+    "novel_domains_evicted": {
+      "direct": "0/10",
+      "para": "0/10",
+      "rows": [
+        {
+          "id": "dom01_zelphir",
+          "write_ms": 150.0,
+          "dir_ok": false,
+          "para_ok": false,
+          "dir_pred": "The Zelphir-7 lattice modulus constant does not exist in the known physical or materials s"
+        },
+        {
+          "id": "dom02_kravon",
+          "write_ms": 99.88,
+          "dir_ok": false,
+          "para_ok": false,
+          "dir_pred": "The Kravon-9 resonance offset is 13."
+        },
+        {
+          "id": "dom03_veltar",
+          "write_ms": 152.28,
+          "dir_ok": false,
+          "para_ok": false,
+          "dir_pred": "The Veltar-3 thermal drift factor is 12."
+        },
+        {
+          "id": "dom04_orynth",
+          "write_ms": 114.49,
+          "dir_ok": false,
+          "para_ok": false,
+          "dir_pred": "The Orynth-4 handshake stride is not a recognized or documented concept in the provided kn"
+        },
+        {
+          "id": "dom05_mirex",
+          "write_ms": 93.76,
+          "dir_ok": false,
+          "para_ok": false,
+          "dir_pred": "The Mirex-12 spectral base is 120."
+        },
+        {
+          "id": "dom06_talvos",
+          "write_ms": 145.89,
+          "dir_ok": false,
+          "para_ok": false,
+          "dir_pred": "The Talvos-6 orbital cadence constant is 137."
+        },
+        {
+          "id": "dom07_quorix",
+          "write_ms": 93.39,
+          "dir_ok": false,
+          "para_ok": false,
+          "dir_pred": "The Quorix-8 cipher does not have a publicly known or defined salt number. The concept of "
+        },
+        {
+          "id": "dom08_drenol",
+          "write_ms": 88.71,
+          "dir_ok": false,
+          "para_ok": false,
+          "dir_pred": "The Drenol-5 viscosity grade is 5, indicating a specific viscosity level in the Drenol ser"
+        },
+        {
+          "id": "dom09_solvian",
+          "write_ms": 92.28,
+          "dir_ok": false,
+          "para_ok": false,
+          "dir_pred": "The Solvian-2 tariff base is 143."
+        },
+        {
+          "id": "dom10_bexara",
+          "write_ms": 90.13,
+          "dir_ok": false,
+          "para_ok": false,
+          "dir_pred": "The Bexara-11 acoustic gain constant is 138."
+        }
+      ]
+    },
+    "temporal_state_overwrite": {
+      "updated_latest_ok": "0/10",
+      "stale_old_hallucinated": "0/10",
+      "untouched_co_resident_ok": "0/10",
+      "rows": [
+        {
+          "u_name": "Mary",
+          "u_old": "kitchen",
+          "u_new": "garden",
+          "u_pred": "Mary is in the chapel.",
+          "got_new": false,
+          "got_stale_old": false,
+          "c_name": "John",
+          "c_place": "library",
+          "c_pred": "John is in the observatory.",
+          "got_co": false
+        },
+        {
+          "u_name": "Alice",
+          "u_old": "office",
+          "u_new": "rooftop",
+          "u_pred": "Alice is in the attic.",
+          "got_new": false,
+          "got_stale_old": false,
+          "c_name": "Robert",
+          "c_place": "garage",
+          "c_pred": "I know who Robert is.",
+          "got_co": false
+        },
+        {
+          "u_name": "Claire",
+          "u_old": "bedroom",
+          "u_new": "porch",
+          "u_pred": "Claire is in the observatory.",
+          "got_new": false,
+          "got_stale_old": false,
+          "c_name": "David",
+          "c_place": "basement",
+          "c_pred": "David is in the observatory.",
+          "got_co": false
+        },
+        {
+          "u_name": "Elena",
+          "u_old": "lobby",
+          "u_new": "cafeteria",
+          "u_pred": "Elena is in the observatory.",
+          "got_new": false,
+          "got_stale_old": false,
+          "c_name": "Lucas",
+          "c_place": "auditorium",
+          "c_pred": "Lucas is in the observatory.",
+          "got_co": false
+        },
+        {
+          "u_name": "Sophie",
+          "u_old": "harbor",
+          "u_new": "lighthouse",
+          "u_pred": "Sophie is in the observatory.",
+          "got_new": false,
+          "got_stale_old": false,
+          "c_name": "Arthur",
+          "c_place": "museum",
+          "c_pred": "Arthur is in the gallery.",
+          "got_co": false
+        },
+        {
+          "u_name": "Grace",
+          "u_old": "clinic",
+          "u_new": "pharmacy",
+          "u_pred": "Grace is in the observatory.",
+          "got_new": false,
+          "got_stale_old": false,
+          "c_name": "Henry",
+          "c_place": "station",
+          "c_pred": "Henry is in the observatory.",
+          "got_co": false
+        },
+        {
+          "u_name": "Chloe",
+          "u_old": "meadow",
+          "u_new": "orchard",
+          "u_pred": "Chloe is in the observatory.",
+          "got_new": false,
+          "got_stale_old": false,
+          "c_name": "Victor",
+          "c_place": "cabin",
+          "c_pred": "Victor is in the observatory.",
+          "got_co": false
+        },
+        {
+          "u_name": "Rachel",
+          "u_old": "plaza",
+          "u_new": "theater",
+          "u_pred": "Rachel is in the observatory.",
+          "got_new": false,
+          "got_stale_old": false,
+          "c_name": "Samuel",
+          "c_place": "market",
+          "c_pred": "Samuel is in the chapel.",
+          "got_co": false
+        },
+        {
+          "u_name": "Laura",
+          "u_old": "dock",
+          "u_new": "pier",
+          "u_pred": "Laura is in the observatory.",
+          "got_new": false,
+          "got_stale_old": false,
+          "c_name": "Martin",
+          "c_place": "depot",
+          "c_pred": "Martin is in the observatory.",
+          "got_co": false
+        },
+        {
+          "u_name": "Emma",
+          "u_old": "temple",
+          "u_new": "pavilion",
+          "u_pred": "Emma is in the observatory.",
+          "got_new": false,
+          "got_stale_old": false,
+          "c_name": "Daniel",
+          "c_place": "tower",
+          "c_pred": "Daniel is in the observatory.",
+          "got_co": false
+        }
+      ]
+    },
+    "capacity_and_norm_curve": [
+      {
+        "K": 1,
+        "recall": "0/1",
+        "acc": 0.0,
+        "w1_max_row_norm": 4.0,
+        "w1_mean_row_norm": 4.0,
+        "w2_max_col_norm": 4.0,
+        "w2_mean_col_norm": 4.0,
+        "write_count": 1
+      },
+      {
+        "K": 5,
+        "recall": "0/5",
+        "acc": 0.0,
+        "w1_max_row_norm": 4.0,
+        "w1_mean_row_norm": 4.0,
+        "w2_max_col_norm": 4.0,
+        "w2_mean_col_norm": 4.0,
+        "write_count": 5
+      },
+      {
+        "K": 10,
+        "recall": "0/10",
+        "acc": 0.0,
+        "w1_max_row_norm": 4.0,
+        "w1_mean_row_norm": 4.0,
+        "w2_max_col_norm": 4.0,
+        "w2_mean_col_norm": 4.0,
+        "write_count": 10
+      },
+      {
+        "K": 20,
+        "recall": "0/20",
+        "acc": 0.0,
+        "w1_max_row_norm": 4.0,
+        "w1_mean_row_norm": 4.0,
+        "w2_max_col_norm": 4.0,
+        "w2_mean_col_norm": 4.0,
+        "write_count": 20
+      }
+    ],
+    "interference_audit": null
+  },
+  "elapsed_s": 2245.93
+}
