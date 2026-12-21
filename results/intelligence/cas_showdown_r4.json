@@ -1,0 +1,1059 @@
+{
+  "benchmark": "Track R-4b: Sealed Lockbox V2 Inline-[CAS] Showdown (Coda-PP-v1 vs Coda-PP-v4)",
+  "peak_vram_mb": 3897.4,
+  "comparison": {
+    "math_l5": {
+      "v1_pass1": 0.26,
+      "v4_pass1": 0.3,
+      "delta_pp": 4.0,
+      "wins_v4_over_v1": 7,
+      "losses_v4_vs_v1": 5,
+      "mcnemar_p": 0.7744
+    }
+  },
+  "coda_pp_v4_cas": {
+    "label": "Coda-PP-v4-CAS",
+    "loop_adapter": "adapters/coda_pp_v4_cas_tightkl/final",
+    "suites": {
+      "math_l5": {
+        "n": 50,
+        "ok": 15,
+        "pass1": 0.3,
+        "avg_toks": 1110.9,
+        "trunc_rate": 0.38,
+        "cas_used_rate": 0.94,
+        "cas_calls": 383,
+        "cas_ok": 206,
+        "cas_prec": 0.5379,
+        "elapsed_min": 60.42,
+        "per_id": {
+          "math-1293": false,
+          "math-2756": false,
+          "math-3207": false,
+          "math-38": false,
+          "math-358": true,
+          "math-2471": true,
+          "math-832": false,
+          "math-559": false,
+          "math-2118": true,
+          "math-2799": false,
+          "math-3571": false,
+          "math-1572": false,
+          "math-2449": true,
+          "math-957": false,
+          "math-54": true,
+          "math-3220": false,
+          "math-613": false,
+          "math-2510": true,
+          "math-614": false,
+          "math-393": false,
+          "math-2600": false,
+          "math-1580": false,
+          "math-244": false,
+          "math-791": true,
+          "math-762": false,
+          "math-430": false,
+          "math-1120": false,
+          "math-3449": false,
+          "math-359": true,
+          "math-513": false,
+          "math-2183": true,
+          "math-593": true,
+          "math-1544": false,
+          "math-1015": false,
+          "math-1680": false,
+          "math-1435": false,
+          "math-118": true,
+          "math-3329": false,
+          "math-454": false,
+          "math-2880": false,
+          "math-3498": false,
+          "math-443": false,
+          "math-71": true,
+          "math-843": true,
+          "math-1112": false,
+          "math-1703": true,
+          "math-908": false,
+          "math-844": false,
+          "math-412": false,
+          "math-2087": true
+        },
+        "rows": [
+          {
+            "id": "math-1293",
+            "ok": false,
+            "ans": "",
+            "toks": 1114,
+            "trunc": false,
+            "cas_calls": 12,
+            "cas_ok": 1
+          },
+          {
+            "id": "math-2756",
+            "ok": false,
+            "ans": "\\frac{\\sqrt{3}}{2}",
+            "toks": 661,
+            "trunc": false,
+            "cas_calls": 12,
+            "cas_ok": 3
+          },
+          {
+            "id": "math-3207",
+            "ok": false,
+            "ans": "[CAS]divisors(1932",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 11
+          },
+          {
+            "id": "math-38",
+            "ok": false,
+            "ans": "[CAS]f(\u00b11.8)\u2248(1.8^6-20*(3.24)+100)/315-3.4\u2248(10.69-64.8",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 4
+          },
+          {
+            "id": "math-358",
+            "ok": true,
+            "ans": "-3",
+            "toks": 127,
+            "trunc": false,
+            "cas_calls": 3,
+            "cas_ok": 3
+          },
+          {
+            "id": "math-2471",
+            "ok": true,
+            "ans": "0",
+            "toks": 1625,
+            "trunc": false,
+            "cas_calls": 2,
+            "cas_ok": 0
+          },
+          {
+            "id": "math-832",
+            "ok": false,
+            "ans": "288\\sqrt{2}",
+            "toks": 80,
+            "trunc": false,
+            "cas_calls": 2,
+            "cas_ok": 2
+          },
+          {
+            "id": "math-559",
+            "ok": false,
+            "ans": "[CAS]gcd(99",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 9
+          },
+          {
+            "id": "math-2118",
+            "ok": true,
+            "ans": "13",
+            "toks": 252,
+            "trunc": false,
+            "cas_calls": 3,
+            "cas_ok": 3
+          },
+          {
+            "id": "math-2799",
+            "ok": false,
+            "ans": "28\\pi",
+            "toks": 81,
+            "trunc": false,
+            "cas_calls": 3,
+            "cas_ok": 3
+          },
+          {
+            "id": "math-3571",
+            "ok": false,
+            "ans": "Butthiscountsthesumoverallzoff(z)^2,whichisnotwhatwe",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 1,
+            "cas_ok": 1
+          },
+          {
+            "id": "math-1572",
+            "ok": false,
+            "ans": "",
+            "toks": 769,
+            "trunc": false,
+            "cas_calls": 12,
+            "cas_ok": 0
+          },
+          {
+            "id": "math-2449",
+            "ok": true,
+            "ans": "3",
+            "toks": 313,
+            "trunc": false,
+            "cas_calls": 8,
+            "cas_ok": 6
+          },
+          {
+            "id": "math-957",
+            "ok": false,
+            "ans": "",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 4
+          },
+          {
+            "id": "math-54",
+            "ok": true,
+            "ans": "205",
+            "toks": 1111,
+            "trunc": false,
+            "cas_calls": 12,
+            "cas_ok": 2
+          },
+          {
+            "id": "math-3220",
+            "ok": false,
+            "ans": "",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 6
+          },
+          {
+            "id": "math-613",
+            "ok": false,
+            "ans": "",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 5
+          },
+          {
+            "id": "math-2510",
+            "ok": true,
+            "ans": "\\frac{1}{5}",
+            "toks": 47,
+            "trunc": false,
+            "cas_calls": 1,
+            "cas_ok": 1
+          },
+          {
+            "id": "math-614",
+            "ok": false,
+            "ans": "",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 12
+          },
+          {
+            "id": "math-393",
+            "ok": false,
+            "ans": "1",
+            "toks": 49,
+            "trunc": false,
+            "cas_calls": 2,
+            "cas_ok": 2
+          },
+          {
+            "id": "math-2600",
+            "ok": false,
+            "ans": "[C",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 11
+          },
+          {
+            "id": "math-1580",
+            "ok": false,
+            "ans": "48",
+            "toks": 104,
+            "trunc": false,
+            "cas_calls": 1,
+            "cas_ok": 1
+          },
+          {
+            "id": "math-244",
+            "ok": false,
+            "ans": "",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 7
+          },
+          {
+            "id": "math-791",
+            "ok": true,
+            "ans": "150",
+            "toks": 52,
+            "trunc": false,
+            "cas_calls": 2,
+            "cas_ok": 2
+          },
+          {
+            "id": "math-762",
+            "ok": false,
+            "ans": "",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 12
+          },
+          {
+            "id": "math-430",
+            "ok": false,
+            "ans": "sol[a]+sol[b]+sol[c]=>-6+9+180",
+            "toks": 89,
+            "trunc": false,
+            "cas_calls": 0,
+            "cas_ok": 0
+          },
+          {
+            "id": "math-1120",
+            "ok": false,
+            "ans": "0.8",
+            "toks": 137,
+            "trunc": false,
+            "cas_calls": 7,
+            "cas_ok": 7
+          },
+          {
+            "id": "math-3449",
+            "ok": false,
+            "ans": "",
+            "toks": 534,
+            "trunc": false,
+            "cas_calls": 12,
+            "cas_ok": 0
+          },
+          {
+            "id": "math-359",
+            "ok": true,
+            "ans": "32",
+            "toks": 54,
+            "trunc": false,
+            "cas_calls": 2,
+            "cas_ok": 2
+          },
+          {
+            "id": "math-513",
+            "ok": false,
+            "ans": "327",
+            "toks": 132,
+            "trunc": false,
+            "cas_calls": 6,
+            "cas_ok": 6
+          },
+          {
+            "id": "math-2183",
+            "ok": true,
+            "ans": "\\sin^2t",
+            "toks": 1099,
+            "trunc": false,
+            "cas_calls": 12,
+            "cas_ok": 9
+          },
+          {
+            "id": "math-593",
+            "ok": true,
+            "ans": "28",
+            "toks": 1178,
+            "trunc": false,
+            "cas_calls": 1,
+            "cas_ok": 1
+          },
+          {
+            "id": "math-1544",
+            "ok": false,
+            "ans": "[CAS]f(1,52)=(52/153)*(153/154)*(154/155)*...*(152/153)=>f(1,",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 0
+          },
+          {
+            "id": "math-1015",
+            "ok": false,
+            "ans": "",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 0
+          },
+          {
+            "id": "math-1680",
+            "ok": false,
+            "ans": "",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 11
+          },
+          {
+            "id": "math-1435",
+            "ok": false,
+            "ans": "-32",
+            "toks": 153,
+            "trunc": false,
+            "cas_calls": 4,
+            "cas_ok": 4
+          },
+          {
+            "id": "math-118",
+            "ok": true,
+            "ans": "14",
+            "toks": 1816,
+            "trunc": false,
+            "cas_calls": 12,
+            "cas_ok": 8
+          },
+          {
+            "id": "math-3329",
+            "ok": false,
+            "ans": "",
+            "toks": 947,
+            "trunc": false,
+            "cas_calls": 12,
+            "cas_ok": 0
+          },
+          {
+            "id": "math-454",
+            "ok": false,
+            "ans": "#d1=1,d2=1\u2192onlyonesuchpair?",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 0,
+            "cas_ok": 0
+          },
+          {
+            "id": "math-2880",
+            "ok": false,
+            "ans": "[CAS]f1(10**100)+f2(10**100)=>2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 4
+          },
+          {
+            "id": "math-3498",
+            "ok": false,
+            "ans": "11",
+            "toks": 106,
+            "trunc": false,
+            "cas_calls": 0,
+            "cas_ok": 0
+          },
+          {
+            "id": "math-443",
+            "ok": false,
+            "ans": "-x+",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 2,
+            "cas_ok": 1
+          },
+          {
+            "id": "math-71",
+            "ok": true,
+            "ans": "(-\\infty,-2)\\cup(-2,2)\\cup(2,\\infty)",
+            "toks": 556,
+            "trunc": false,
+            "cas_calls": 12,
+            "cas_ok": 4
+          },
+          {
+            "id": "math-843",
+            "ok": true,
+            "ans": "160",
+            "toks": 906,
+            "trunc": false,
+            "cas_calls": 4,
+            "cas_ok": 2
+          },
+          {
+            "id": "math-1112",
+            "ok": false,
+            "ans": "Butnosuchintegerlegexistsinarighttrianglewithhypotenuse3",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 2
+          },
+          {
+            "id": "math-1703",
+            "ok": true,
+            "ans": "401",
+            "toks": 1935,
+            "trunc": false,
+            "cas_calls": 12,
+            "cas_ok": 8
+          },
+          {
+            "id": "math-908",
+            "ok": false,
+            "ans": "-Volumeoffrustum:V_F=V_{\\text{total}}-V_C=\\frac{1}{3}\\pi(3)^2(4)-12",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 11
+          },
+          {
+            "id": "math-844",
+            "ok": false,
+            "ans": "1521",
+            "toks": 250,
+            "trunc": false,
+            "cas_calls": 6,
+            "cas_ok": 5
+          },
+          {
+            "id": "math-412",
+            "ok": false,
+            "ans": "-11,5",
+            "toks": 247,
+            "trunc": false,
+            "cas_calls": 6,
+            "cas_ok": 5
+          },
+          {
+            "id": "math-2087",
+            "ok": true,
+            "ans": "32\\%",
+            "toks": 110,
+            "trunc": false,
+            "cas_calls": 5,
+            "cas_ok": 5
+          }
+        ]
+      }
+    }
+  },
+  "coda_pp_v1_cas": {
+    "label": "Coda-PP-v1-CAS",
+    "loop_adapter": "adapters/coda_pingpong_rlvr_v1/final",
+    "suites": {
+      "math_l5": {
+        "n": 50,
+        "ok": 13,
+        "pass1": 0.26,
+        "avg_toks": 1101.4,
+        "trunc_rate": 0.4,
+        "cas_used_rate": 0.92,
+        "cas_calls": 366,
+        "cas_ok": 187,
+        "cas_prec": 0.5109,
+        "elapsed_min": 59.68,
+        "per_id": {
+          "math-1293": false,
+          "math-2756": false,
+          "math-3207": false,
+          "math-38": false,
+          "math-358": true,
+          "math-2471": true,
+          "math-832": false,
+          "math-559": false,
+          "math-2118": true,
+          "math-2799": false,
+          "math-3571": false,
+          "math-1572": false,
+          "math-2449": false,
+          "math-957": true,
+          "math-54": false,
+          "math-3220": false,
+          "math-613": false,
+          "math-2510": true,
+          "math-614": false,
+          "math-393": true,
+          "math-2600": false,
+          "math-1580": false,
+          "math-244": false,
+          "math-791": true,
+          "math-762": false,
+          "math-430": false,
+          "math-1120": false,
+          "math-3449": false,
+          "math-359": false,
+          "math-513": false,
+          "math-2183": true,
+          "math-593": false,
+          "math-1544": true,
+          "math-1015": true,
+          "math-1680": false,
+          "math-1435": false,
+          "math-118": false,
+          "math-3329": false,
+          "math-454": false,
+          "math-2880": true,
+          "math-3498": false,
+          "math-443": false,
+          "math-71": true,
+          "math-843": false,
+          "math-1112": false,
+          "math-1703": false,
+          "math-908": false,
+          "math-844": false,
+          "math-412": false,
+          "math-2087": true
+        },
+        "rows": [
+          {
+            "id": "math-1293",
+            "ok": false,
+            "ans": "",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 1
+          },
+          {
+            "id": "math-2756",
+            "ok": false,
+            "ans": "[CAS]y=0.951=>0.860-",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 2
+          },
+          {
+            "id": "math-3207",
+            "ok": false,
+            "ans": "",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 11
+          },
+          {
+            "id": "math-38",
+            "ok": false,
+            "ans": "",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 0
+          },
+          {
+            "id": "math-358",
+            "ok": true,
+            "ans": "-3",
+            "toks": 127,
+            "trunc": false,
+            "cas_calls": 3,
+            "cas_ok": 3
+          },
+          {
+            "id": "math-2471",
+            "ok": true,
+            "ans": "0",
+            "toks": 1130,
+            "trunc": false,
+            "cas_calls": 2,
+            "cas_ok": 0
+          },
+          {
+            "id": "math-832",
+            "ok": false,
+            "ans": "Butthatcan't",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 4,
+            "cas_ok": 3
+          },
+          {
+            "id": "math-559",
+            "ok": false,
+            "ans": "200",
+            "toks": 592,
+            "trunc": false,
+            "cas_calls": 12,
+            "cas_ok": 8
+          },
+          {
+            "id": "math-2118",
+            "ok": true,
+            "ans": "13",
+            "toks": 353,
+            "trunc": false,
+            "cas_calls": 5,
+            "cas_ok": 5
+          },
+          {
+            "id": "math-2799",
+            "ok": false,
+            "ans": "28\\pi",
+            "toks": 81,
+            "trunc": false,
+            "cas_calls": 3,
+            "cas_ok": 3
+          },
+          {
+            "id": "math-3571",
+            "ok": false,
+            "ans": "3isagenerator?3^1=3,3^2=9,3^3=10,3^4=",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 1,
+            "cas_ok": 1
+          },
+          {
+            "id": "math-1572",
+            "ok": false,
+            "ans": "",
+            "toks": 718,
+            "trunc": false,
+            "cas_calls": 12,
+            "cas_ok": 5
+          },
+          {
+            "id": "math-2449",
+            "ok": false,
+            "ans": "4",
+            "toks": 304,
+            "trunc": false,
+            "cas_calls": 7,
+            "cas_ok": 7
+          },
+          {
+            "id": "math-957",
+            "ok": true,
+            "ans": "143",
+            "toks": 1639,
+            "trunc": false,
+            "cas_calls": 12,
+            "cas_ok": 2
+          },
+          {
+            "id": "math-54",
+            "ok": false,
+            "ans": "",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 1
+          },
+          {
+            "id": "math-3220",
+            "ok": false,
+            "ans": "",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 3
+          },
+          {
+            "id": "math-613",
+            "ok": false,
+            "ans": "39",
+            "toks": 552,
+            "trunc": false,
+            "cas_calls": 6,
+            "cas_ok": 5
+          },
+          {
+            "id": "math-2510",
+            "ok": true,
+            "ans": "\\frac{1}{5}",
+            "toks": 47,
+            "trunc": false,
+            "cas_calls": 1,
+            "cas_ok": 1
+          },
+          {
+            "id": "math-614",
+            "ok": false,
+            "ans": "",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 12
+          },
+          {
+            "id": "math-393",
+            "ok": true,
+            "ans": "9",
+            "toks": 418,
+            "trunc": false,
+            "cas_calls": 1,
+            "cas_ok": 0
+          },
+          {
+            "id": "math-2600",
+            "ok": false,
+            "ans": "Sotoavoid",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 10
+          },
+          {
+            "id": "math-1580",
+            "ok": false,
+            "ans": "48",
+            "toks": 110,
+            "trunc": false,
+            "cas_calls": 1,
+            "cas_ok": 1
+          },
+          {
+            "id": "math-244",
+            "ok": false,
+            "ans": "",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 7
+          },
+          {
+            "id": "math-791",
+            "ok": true,
+            "ans": "150",
+            "toks": 52,
+            "trunc": false,
+            "cas_calls": 2,
+            "cas_ok": 2
+          },
+          {
+            "id": "math-762",
+            "ok": false,
+            "ans": "4",
+            "toks": 121,
+            "trunc": false,
+            "cas_calls": 5,
+            "cas_ok": 5
+          },
+          {
+            "id": "math-430",
+            "ok": false,
+            "ans": "267",
+            "toks": 1309,
+            "trunc": false,
+            "cas_calls": 12,
+            "cas_ok": 7
+          },
+          {
+            "id": "math-1120",
+            "ok": false,
+            "ans": "2.0",
+            "toks": 127,
+            "trunc": false,
+            "cas_calls": 6,
+            "cas_ok": 6
+          },
+          {
+            "id": "math-3449",
+            "ok": false,
+            "ans": "",
+            "toks": 531,
+            "trunc": false,
+            "cas_calls": 12,
+            "cas_ok": 0
+          },
+          {
+            "id": "math-359",
+            "ok": false,
+            "ans": "22",
+            "toks": 71,
+            "trunc": false,
+            "cas_calls": 5,
+            "cas_ok": 5
+          },
+          {
+            "id": "math-513",
+            "ok": false,
+            "ans": "841",
+            "toks": 132,
+            "trunc": false,
+            "cas_calls": 6,
+            "cas_ok": 6
+          },
+          {
+            "id": "math-2183",
+            "ok": true,
+            "ans": "\\sin^2t",
+            "toks": 455,
+            "trunc": false,
+            "cas_calls": 1,
+            "cas_ok": 0
+          },
+          {
+            "id": "math-593",
+            "ok": false,
+            "ans": "nok-subsetofpairsformsak-cycleinthepermutationofadults",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 0,
+            "cas_ok": 0
+          },
+          {
+            "id": "math-1544",
+            "ok": true,
+            "ans": "364",
+            "toks": 406,
+            "trunc": false,
+            "cas_calls": 6,
+            "cas_ok": 2
+          },
+          {
+            "id": "math-1015",
+            "ok": true,
+            "ans": "12",
+            "toks": 224,
+            "trunc": false,
+            "cas_calls": 4,
+            "cas_ok": 2
+          },
+          {
+            "id": "math-1680",
+            "ok": false,
+            "ans": "",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 8
+          },
+          {
+            "id": "math-1435",
+            "ok": false,
+            "ans": "So",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 9
+          },
+          {
+            "id": "math-118",
+            "ok": false,
+            "ans": "",
+            "toks": 600,
+            "trunc": false,
+            "cas_calls": 12,
+            "cas_ok": 1
+          },
+          {
+            "id": "math-3329",
+            "ok": false,
+            "ans": "",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 0
+          },
+          {
+            "id": "math-454",
+            "ok": false,
+            "ans": "#0:(\u22121,+1):2,(+1,\u22121):",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 0,
+            "cas_ok": 0
+          },
+          {
+            "id": "math-2880",
+            "ok": true,
+            "ans": "11",
+            "toks": 793,
+            "trunc": false,
+            "cas_calls": 12,
+            "cas_ok": 5
+          },
+          {
+            "id": "math-3498",
+            "ok": false,
+            "ans": "11",
+            "toks": 106,
+            "trunc": false,
+            "cas_calls": 0,
+            "cas_ok": 0
+          },
+          {
+            "id": "math-443",
+            "ok": false,
+            "ans": "-\\binom{5}{d}\\",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 2,
+            "cas_ok": 1
+          },
+          {
+            "id": "math-71",
+            "ok": true,
+            "ans": "(-\\infty,-2)\\cup(-2,2)\\cup(2,\\infty)",
+            "toks": 533,
+            "trunc": false,
+            "cas_calls": 12,
+            "cas_ok": 5
+          },
+          {
+            "id": "math-843",
+            "ok": false,
+            "ans": "80",
+            "toks": 838,
+            "trunc": false,
+            "cas_calls": 12,
+            "cas_ok": 4
+          },
+          {
+            "id": "math-1112",
+            "ok": false,
+            "ans": "",
+            "toks": 1340,
+            "trunc": false,
+            "cas_calls": 12,
+            "cas_ok": 3
+          },
+          {
+            "id": "math-1703",
+            "ok": false,
+            "ans": "[Cas]gcd(8",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 12,
+            "cas_ok": 9
+          },
+          {
+            "id": "math-908",
+            "ok": false,
+            "ans": "The",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 0,
+            "cas_ok": 0
+          },
+          {
+            "id": "math-844",
+            "ok": false,
+            "ans": "\u0394x=13\\sqrt{3}/2,\u0394y=12\\sqrt{3}-6\\sqrt{3}=6\\sqrt",
+            "toks": 2048,
+            "trunc": true,
+            "cas_calls": 7,
+            "cas_ok": 6
+          },
+          {
+            "id": "math-412",
+            "ok": false,
+            "ans": "-11,5",
+            "toks": 290,
+            "trunc": false,
+            "cas_calls": 7,
+            "cas_ok": 5
+          },
+          {
+            "id": "math-2087",
+            "ok": true,
+            "ans": "32\\%",
+            "toks": 110,
+            "trunc": false,
+            "cas_calls": 5,
+            "cas_ok": 5
+          }
+        ]
+      }
+    }
+  },
+  "elapsed_s": 7248.19
+}

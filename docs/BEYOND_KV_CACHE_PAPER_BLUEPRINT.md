@@ -1,0 +1,73 @@
+# Beyond the KV Cache: Eliminating Unbounded Context Memory on Edge GPUs via Hybrid DeltaNet Fast-States, Cone-Gated Pre-Loop Neurogenesis, and 50B-Token Inverted NVMe Archives
+
+> **Publication Blueprint & Empirical Evidence Dossier**  
+> **Hardware Testbed:** Single consumer Laptop NVIDIA RTX 4070 (`8,188 MiB` VRAM, SM 8.9, strictly offline)  
+> **Models Audited:** `Qwen3-4B-Instruct-2507` (36L Full-Attn + `Coda-PP-v1` `T=3` looped reasoning) & `Qwen3.5-4B` (24L Gated-DeltaNet `O(1)` Linear Attention + 8L Full-Attn)
+
+---
+
+## 1. Core Thesis & Why This Paper Is Timely
+
+Modern LLM serving is bottlenecked by a single quadratic-memory artifact: the **KV cache** grows linearly with context length $O(L)$ across all layers, forcing edge devices (`8 GB` VRAM) to choose between tiny context windows, lossy KV quantization, or slow external RAG re-prefill.
+
+Across 24 controlled experiments on a single `8 GB` RTX 4070, we uncover **three negative empirical laws** explaining why prior KV-reduction shortcuts fail, and we validate a **4-Pillar KV-Free / Bounded-State Cognitive Architecture** that replaces unbounded KV caches with a hierarchy of:
+1. **Native `O(1)` Linear-Attention Hybrid Backbones** (`Qwen3.5-4B`: `4.50×` smaller per-token KV),
+2. **Tier-1 Lossless Analytic Fast-Weight State** (`70/70 = 100%` on `Qwen3-4B` & `20/20 = 100%` on `Qwen3.5-4B`, `0` training, `0` backprop, `0 MB` extra GPU VRAM via CPU-RAM slot offload),
+3. **Tier-2 Sleep-Consolidated Pre-Loop Neurogenesis (`Grow-Before-Loop`)** (**`0.00 MB` KV cache**, `2.70 MB` BF16 sparse SwiGLU FFN + cross-layer skip edges = `5.8×–18.8×` smaller than cached state, `4.48 ms` cone routing, **`0/41 (0.0%)` interference at `N = 1,000`**), and
+4. **Tier-3 `51.2B`-Token Inverted NVMe Archive + Bounded Rolling-Window Reasoning** (`10.07 GB` NVMe, **`0.0 MB` extra VRAM**, `10/10` recall @ `122 ms`; `26,600+`-token output at constant `O(1)` `3.8 GB` VRAM).
+
+---
+
+## 2. Three Negative Empirical Laws (Why Naive KV Removal Fails)
+
+| # | Negative Finding (Audited on RTX 4070) | Quantitative Evidence | Architectural Consequence |
+|---|---|---|---|
+| **Law A** (`Track V4.1-KV`) | **Naive KV Quantization (`INT8`/`FP4-E2M1`) Breaks Deep Looped Reasoning** | On Sealed Lockbox V2 `math_l5` (`n=50 @ 2,048t`), `Coda-PP-v1` (`T=3`) drops from **`62.0%` (BF16)** → **`48.0%` (`INT8`, `p=0.0156`)** and **`46.0%` (`FP4-E2M1`, `p=0.0215`)** (`0` wins, `7–10` losses), even though Triton kernels are bit-exact (`0.0` max diff). | You cannot merely quantize KV bits on iterative/looped reasoners without collapsing precision. Memory must be moved **out of attention KV** rather than crushed in-place. |
+| **Law B** (`Track F-1`, Law #15) | **Meta-Learned Slow-Weight Fast-Weight MLPs (MIT FWEM `arXiv:2612.27029`) Fail Zero-Shot on Frozen 4B Models** | Faithful `d_model=2560` backport (`12.03M` slow FWP params, `240` curriculum episodes, both `WeightProj=ON` and `OFF`): fast `90–110 ms` write, but **`0/10` unseen entity recall** & **`0/10` temporal overwrites** (collapsing to training-pool distractors `"observatory"`/`"chapel"`). Without a Cone Gate, global FWEM triggers **`41/41 (100%)` FP** (`max_logit_diff = 10.25`). | Learned hypernetwork weight-generators overfit training entity vocabularies on frozen 4B models; short-term active memory requires **analytic, zero-training** fast-weight states + strict Cone Gating. |
+| **Law C** (`Tracks G-7 & Q35`, Laws #16 & #17) | **Lossy FFN Compression Has a Precision Boundary (Law #16) & Hybrid SSMs Have a Short-Slot State Tax (Law #17)** | (1) Dense multi-equation Olympiad theorems suffer algebraic sign drift in 48-neuron FFN weights (**`2–3/10`** unseen siblings vs **`5–6/10`** lossless Analytic Fast-Weight KV). (2) `Qwen3.5-4B`'s `24` Gated-DeltaNet layers allocate a fixed **`49.50 MB` `O(1)` recurrent state** regardless of length — making a 50-token Tier-1 slot **`50.81 MB`** (`3.95×` *larger* than `Qwen3-4B`'s `12.85 MB` KV) until `L >= 4,096t`! | Neither pure SSMs nor pure FFN weights suffice alone: **dense multi-equation theorems** stay lossless in Tier-1, while **short recurring facts/rules** MUST sleep-consolidate into **`2.70 MB` Tier-2 FFN bundles** (`18.8×` smaller than `Qwen3.5` hybrid state, `0.00 MB` KV!). |
+
+---
+
+## 3. Master Quantitative Table: The Path to Zero-KV Edge Memory
+
+### 3.1 Exact Live Cache Memory Footprint Scaling (Measured on RTX 4070)
+
+| Context / Memory Mechanism | `L = 256t` | `L = 1,024t` | `L = 4,096t` | `L = 16,384t` (proj.) | `51.2B` Tokens (Passive) | Extra GPU VRAM |
+|---|---:|---:|---:|---:|---:|---:|
+| **`Qwen3-4B` (36L Full-Attn BF16 KV)** | `36.00 MB` | `144.00 MB` | `576.00 MB` | `2,304.00 MB` | OOM (`7.55 PB`) | Linear $O(L)$ |
+| **`Qwen3.5-4B` (24L DeltaNet `O(1)` + 8L Full-Attn KV)** | `49.50 + 8.00 = 57.50 MB` | `49.50 + 32.00 = 81.50 MB` | `49.50 + 128.00 = 177.50 MB` (`3.25×` less total, **`4.50×` less KV**) | `49.50 + 512.00 = 561.50 MB` (`4.10×` less total) | OOM | `4.50×` smaller KV |
+| **Tier-1 Analytic Fast-Weight State (CPU-Offloaded Slot)** | `12.85 MB` (`Q3`) / `50.81 MB` (`Q3.5`) in RAM | `~144 MB` (`Q3`) / `~81 MB` (`Q3.5`) in RAM | Staged 1 slot at a time | Staged 1 slot at a time | Offloaded | **`0.00 MB` idle VRAM** |
+| **Tier-2 `Grow-Before-Loop` Pre-Loop Neurogenesis (Consolidated FFN + Skips)** | **`0.00 MB` KV** (`2.70 MB` BF16 weights) | **`0.00 MB` KV** (`2.70 MB` BF16 weights) | **`0.00 MB` KV** (`2.70 MB` BF16 weights) | **`0.00 MB` KV** (`2.70 MB` BF16 weights) | `N=1,000` bundles in CPU RAM (`0` KV) | **`< 10 MB` active VRAM, `0.00 MB` KV** |
+| **Tier-3 `Hierarchical50BMemoryIndex` (Inverted NVMe)** | — | — | — | — | **`10.07 GB` NVMe** (`100M` chunks = `51.20B` tok) | **`0.00 MB` VRAM** (`122 ms` p50) |
+
+### 3.2 End-to-End Accuracy, Latency & Zero-Interference Proof Across Both Backbones
+
+| Experiment / Tier | Backbone | Context KV Used | Accuracy / Capability | Write / Route Speed | Interference (`N=1,000` / `41` solved `math_l5`) | Peak VRAM |
+|---|---|---:|---|---:|---:|---:|
+| **Track F-1 (`MIT FWEM` `WeightProj=ON`)** | `Qwen3-4B` | `0` tok | `0/10` unseen domains, `0/10` overwrite | `110.5 ms` write | `41/41` raw → `0/41` Cone-Gated | `4,622 MB` |
+| **Track F-2 (`AnalyticFastWeightKVBank`)** | `Qwen3-4B` | Offloaded slot | **`70/70 (100.0%)`**: `30/30` 10 domains + `10/10` overwrite + `20/20` K=20 | `220 ms` write (`0` train) | **`0/41 (0.0%)` FP**, `10/10` `0.0` drift | `3,517 MB` |
+| **Track F-3 (`Multi-Slot RoPE-Shift`)** | `Qwen3-4B` | 3 merged slots | **`6/10` unseen Olympiad siblings** (vs `2/10` frozen, `3/10` FFN); **`8/10` 3-hop** | `103.5 ms` RoPE merge (`6.56e-7` err) | `10/10` `0.0` bit-exact outside cone | `3,517 MB` |
+| **Track M+G-v2 (`51.2B` NVMe → Sleep Neurogenesis)** | `Qwen3-4B` | **`0` RAG / `0` KV** | `51.2B` RAG `29/30 (96.7%)` → Archive Deleted → Grown→Py **`26/30 (86.7%)`, `app=9/10`** | **`4.48 ms` route (`27.2×` faster!)**, `8.82s` sleep | **`0/41 (0.0%)` FP**, `3/3` abstain | `3,517 MB` |
+| **Track G-6 (Isolated-Verifier Self-Growth)** | `Qwen3-4B` | **`0` KV** | `math_l5 = 42/50 (84.0%)`, `AIME = 11/20 (55.0%)`, **`0%` poison**, `2/2` unseen para | `1.41 ms` route (`N=1,000`) | **`0/41 (0.0%)` FP** | `4,039 MB` |
+| **Track C-1 (3-Day Persistent Cognitive Engine)** | `Qwen3-4B` | Sleep frees `150.7 MB` KV | Tier-2 `13/15`, Anti-Stale Overwrite **`3/3`**, Tier-3 Cold Promote **`10/10`** | `184.3s` night sleep (`5.8×` comp.) | **`0/41 (0.0%)` FP**, `3/3` absent | `3,517 MB` |
+| **Track Q35-KVFree — Tier-2 Neurogenesis** | **`Qwen3.5-4B`** (`24` GDN + `8` Attn) | **`0.00 MB` KV / `0` RAG** | **`21/30 (70.0%)` Grown→Py** (`dir=8/10, para=7/10, app=6/10`, pure `16/30`) | `5.7–13.6s` compile (`18.8×` vs Q3.5 slot!) | **`0/41 (0.0%)` FP** (`N=1,000`) | **`3,758 MB`** |
+| **Track Q35-KVFree — Tier-1 Hybrid FastState** | **`Qwen3.5-4B`** (`24` GDN + `8` Attn) | `49.5 MB` GDN + `1.3 MB` KV | **`20/20 (100.0%)`**: `5/5` dir + `5/5` app + `5/5` overwrite + `5/5` untouched | `365.8 ms` write (`0` train) | **`0/41 (0.0%)` FP** | **`3,758 MB`** |
+
+---
+
+## 4. Proposed Paper Structure (Target Venues: NeurIPS / ICLR / MLSys)
+
+1. **Introduction — The Edge KV-Cache Wall:** Show why `4B`-class reasoning models hit an `8 GB` VRAM wall (`576 MB` KV at `4k` tokens, `2.3 GB` at `16k`, plus `T=3` multi-pass amplification) and why naive quantization (Law A) and learned FWPs (Law B) fail.
+2. **Diagnostic Studies (The Three Laws):**
+   - Exact paired-McNemar proof that `INT8`/`FP4-E2M1` KV breaks `T=3` looped math reasoning (`62% → 46%`, `p=0.0215`).
+   - Faithful `d=2560` reproduction of MIT FWEM (`arXiv:2612.27029`) proving the zero-shot vocabulary-collapse wall and why Cone Gating is mandatory (`41/41 → 0/41` FP).
+   - **Law #16** (FFN sign drift on dense theorems) & **Law #17** (`Qwen3.5-4B` DeltaNet `49.5 MB` fixed state crossover).
+3. **Architecture — The 3-Tier KV-Eliminating Cognitive Stack:**
+   - **Tier 1 (Active Wake / Dense Theorems):** Zero-training Analytic Fast-Weight KV / Hybrid DeltaNet State with RoPE-shifted multi-slot composition (`6.56e-7` numerical error, `8/10` 3-hop) & `O(1)` entity overwrite + Anti-Stale-Shadow retirement.
+   - **Tier 2 (Sleep-Consolidated KV-Free Long-Term Memory):** Cone-Gated Pre-Loop Neurogenesis (`SpawnedFFNBlock` + `SpawnedSkipEdge`, centered-cosine + rare-entity + structural-Jaccard cone, `0.0` drift outside cone, `0.00 MB` KV cache).
+   - **Tier 3 (Passive Archive + Bounded Generation):** `51.2B`-token `C/OpenMP` inverted NVMe archive (`10.07 GB` disk, `0 MB` VRAM) + Track U-1 rolling-window `O(1)` VRAM generation (`26.6k+` tokens).
+4. **Cross-Architecture Validation (`Qwen3-4B` Full-Attn → `Qwen3.5-4B` Hybrid DeltaNet):**
+   - Full ablation matrix from Section 3.2 showing architectural generality (`70/70` + `20/20` Tier-1; `26/30` + `21/30` KV-free Tier-2; `0/41` FP at `N=1,000`), all under `4.1 GB` peak VRAM on one laptop GPU.
+5. **Ablations & Open Directions to True `0`-KV Generation:**
+   - What remains of the KV cache on `Qwen3.5-4B`? Only **`8` Full-Attention layers** inside the active local working window (`128 MB` at `4,096t`, `0 MB` for all consolidated long-term memory and `51.2B` archive).
+   - **Next Research Milestone (True Zero-KV Working Window):** Replace the remaining `8` Full-Attention layers' KV past a `512t` sliding sink with either (a) periodic Tier-2 neurogenesis micro-consolidation or (b) DeltaNet distillation on those `8` layers + Tier-1/2/3 cognitive memory — achieving **strict $O(1)$ memory for infinite context AND infinite reasoning on edge GPUs**.

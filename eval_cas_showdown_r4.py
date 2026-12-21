@@ -31,10 +31,10 @@ if ROOT not in sys.path:
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("HF_DEACTIVATE_ASYNC_LOAD", "1")
 
-from cas_alu import PersistentCasWorker, build_cas_messages, generate_batch_with_cas_alu
+from cas_alu import PersistentCasWorker, build_cas_messages, generate_with_cas_alu
 from eval_grow_before_loop import _cleanup_cuda, _exact_mcnemar_p, _peak_vram_mb
 from eval_lockbox_v2 import _format_chat, grade_item_v2, load_sealed_lockbox_v2
-from pingpong_looped_qwen3 import PingPongConfig, PingPongLoopedQwen3
+from pingpong_looped_qwen3 import LoopedStaticCache, PingPongConfig, PingPongLoopedQwen3
 from train_looped_rlvr import load_raw_4bit_base
 
 
@@ -47,6 +47,7 @@ def _eval_arm(
     worker: PersistentCasWorker,
     *,
     bs: int = 4,
+    suite_specs: list[tuple[str, int, int]] | None = None,
 ) -> dict[str, Any]:
     with open(os.path.join(loop_adapter_dir, "loop_config.json"), "r", encoding="utf-8") as f:
         meta = json.load(f)
@@ -56,15 +57,56 @@ def _eval_arm(
     model.eval()
 
     out_arm: dict[str, Any] = {"label": label, "loop_adapter": loop_adapter_dir, "suites": {}}
-    for suite, n_lim, max_new in [("math_l5", 50, 2048), ("aime_24_25", 20, 4096)]:
+    specs = suite_specs or [("math_l5", 50, 2048), ("aime_24_25", 20, 4096)]
+    for suite, n_lim, max_new in specs:
         t0 = time.perf_counter()
         items = by_suite[suite][:n_lim]
         prompts = [_format_chat(tok, build_cas_messages(it, suite), disable_thinking=False) for it in items]
-        outs = generate_batch_with_cas_alu(
-            model=model, tok=tok, prompt_strs=prompts, bs=bs,
-            is_looped=True, num_passes=3, omega=0.15, max_new_tokens=max_new,
-            temperature=0.0, cas_backend=worker, enable_cas=True, enable_thrash_guard=True, max_cas_calls=16,
-        )
+
+        # Allocate ONE shared LoopedStaticCache + ONE CUDAGraph per suite/arm (0 graph-pool leaks,
+        # constant ~3.7 GB VRAM across all 50 items, ~2x faster because 0 per-item graph re-captures!).
+        max_p_len = max(len(tok.encode(pr, add_special_tokens=False)) for pr in prompts)
+        shared_cap = max_p_len + max_new + 96
+        shared_cache = LoopedStaticCache(model.config, num_passes=3, max_cache_len=shared_cap)
+        dev = next(model.parameters()).device
+        with torch.no_grad():
+            dummy_ids = torch.ones((1, 1), dtype=torch.long, device=dev)
+            dummy_pos = torch.zeros((1, 1), dtype=torch.long, device=dev)
+            model(
+                input_ids=dummy_ids, attention_mask=None, position_ids=dummy_pos,
+                past_key_values=shared_cache, use_cache=True, num_passes=3,
+                loop_cd_omega=0.15, logit_slice=slice(-1, None), cache_position=dummy_pos[0],
+            )
+            shared_cg = model.create_cudagraph_decode_step(
+                shared_cache, batch_size=1, num_passes=3, loop_cd_omega=0.15
+            )
+        print(f"    [{label:14s} {suite:10s}] Captured ONE shared CUDAGraph (cap={shared_cap}t, vram={_peak_vram_mb():.0f}MB)", flush=True)
+
+        outs: list[dict[str, Any]] = []
+        running_ok = 0
+        for idx_i, (it_i, pr_i) in enumerate(zip(items, prompts), start=1):
+            t_b = time.perf_counter()
+            r_i = generate_with_cas_alu(
+                model=model, tok=tok, prompt_str=pr_i,
+                is_looped=True, num_passes=3, omega=0.15, max_new_tokens=max_new,
+                temperature=0.0, cas_backend=worker, enable_cas=True, enable_thrash_guard=True,
+                max_cas_calls=12, reset_cas_session=True, use_cudagraph=True,
+                shared_static_cache=shared_cache, shared_cg_step=shared_cg,
+            )
+            outs.append(r_i)
+            ok_i, _ = grade_item_v2(it_i, suite, str(r_i.get("text", "")))
+            running_ok += int(ok_i)
+            nt_i = int(r_i.get("n_tokens", r_i.get("new_tokens", 0)))
+            el_b = time.perf_counter() - t_b
+            if idx_i % 5 == 0 or idx_i == len(items) or idx_i <= 3:
+                print(
+                    f"    [{label:14s} {suite:10s} {idx_i:2d}/{n_lim}] acc={running_ok}/{idx_i} ({100*running_ok/idx_i:.1f}%) | "
+                    f"last={nt_i:4d}t/{el_b:4.1f}s ({nt_i/max(0.1,el_b):4.1f} tok/s) cas={r_i.get('cas_calls',0)}(ok={r_i.get('cas_ok',0)}) | "
+                    f"vram={_peak_vram_mb():.0f}MB",
+                    flush=True,
+                )
+        del shared_cg, shared_cache
+        _cleanup_cuda()
         ok_n = 0
         trunc_n = 0
         cas_used = 0
@@ -77,7 +119,7 @@ def _eval_arm(
             txt = str(r.get("text", ""))
             ok, ans = grade_item_v2(it, suite, txt)
             ok_n += int(ok)
-            nt = int(r.get("new_tokens", 0))
+            nt = int(r.get("n_tokens", r.get("new_tokens", 0)))
             toks_sum += nt
             tr = nt >= max_new
             trunc_n += int(tr)
@@ -116,9 +158,14 @@ def main() -> None:
     ap.add_argument("--base-model", default="marlin:///home/rdcdt/models/Qwen3-4B-Instruct-2507")
     ap.add_argument("--v1-adapter", default="adapters/coda_pingpong_rlvr_v1/final")
     ap.add_argument("--v4-adapter", default="adapters/coda_pp_v4_cas_tightkl/final")
-    ap.add_argument("--bs", type=int, default=4)
+    ap.add_argument("--bs", type=int, default=2)
+    ap.add_argument("--suites", default="math_l5,aime_24_25", help="Comma-separated suites: math_l5, aime_24_25")
     ap.add_argument("--out", default="results/intelligence/cas_showdown_r4.json")
     args = ap.parse_args()
+
+    all_specs = {"math_l5": ("math_l5", 50, 2048), "aime_24_25": ("aime_24_25", 20, 4096)}
+    chosen_specs = [all_specs[s.strip()] for s in args.suites.split(",") if s.strip() in all_specs]
+    chosen_names = [s[0] for s in chosen_specs]
 
     t_all = time.perf_counter()
     torch.cuda.reset_peak_memory_stats()
@@ -127,13 +174,13 @@ def main() -> None:
     worker = PersistentCasWorker()
 
     try:
-        v4_res = _eval_arm(base_m, tok, args.v4_adapter, "Coda-PP-v4-CAS", by_suite, worker, bs=args.bs)
-        v1_res = _eval_arm(base_m, tok, args.v1_adapter, "Coda-PP-v1-CAS", by_suite, worker, bs=args.bs)
+        v4_res = _eval_arm(base_m, tok, args.v4_adapter, "Coda-PP-v4-CAS", by_suite, worker, bs=args.bs, suite_specs=chosen_specs)
+        v1_res = _eval_arm(base_m, tok, args.v1_adapter, "Coda-PP-v1-CAS", by_suite, worker, bs=args.bs, suite_specs=chosen_specs)
     finally:
         worker.close()
 
     comp: dict[str, Any] = {}
-    for suite in ("math_l5", "aime_24_25"):
+    for suite in chosen_names:
         p1 = v1_res["suites"][suite]["per_id"]
         p4 = v4_res["suites"][suite]["per_id"]
         wins = sum(1 for k in p1 if p4[k] and not p1[k])

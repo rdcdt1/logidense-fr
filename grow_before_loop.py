@@ -594,13 +594,13 @@ class GrowBeforeLoopController:
                 if hasattr(self.model, "_prepare_masks_and_pos"):
                     masks, pos_emb, pos_ids = self.model._prepare_masks_and_pos(embeds, None, pos_ids, None)
                 else:
-                    masks = {"full_attention": None, "sliding_attention": None}
+                    masks = {"full_attention": None, "sliding_attention": None, "linear_attention": None}
 
                 # Temporarily ensure hooks don't interfere while building frozen prefix `0 .. min_layer - 1`
                 h = embeds
                 for lid in range(0, min_layer):
                     layer = self.layers[lid]
-                    attn_type = getattr(layer, "attention_type", "full_attention")
+                    attn_type = getattr(layer, "block_type", getattr(layer, "attention_type", "full_attention"))
                     lmask = masks.get(attn_type) if isinstance(masks, dict) else masks
                     out_l = layer(
                         h, attention_mask=lmask, position_ids=pos_ids,
@@ -634,7 +634,7 @@ class GrowBeforeLoopController:
 
                 for lid in range(min_layer, len(self.layers)):
                     layer = self.layers[lid]
-                    attn_type = getattr(layer, "attention_type", "full_attention")
+                    attn_type = getattr(layer, "block_type", getattr(layer, "attention_type", "full_attention"))
                     lmask = masks.get(attn_type) if isinstance(masks, dict) else masks
                     out_l = layer(
                         h, attention_mask=lmask, position_ids=pos_ids,

@@ -1,0 +1,436 @@
+{
+  "benchmark": "Track Q35-KVFree: Hybrid Gated-DeltaNet Qwen3.5-4B + 3-Tier KV-Free Cognitive Memory",
+  "peak_vram_mb": 3758.3,
+  "test1_kv_cache_scaling": [
+    {
+      "seq_len": 256,
+      "qwen3_36L_kv_mb": 36.0,
+      "qwen35_24L_gdn_const_mb": 49.5,
+      "qwen35_8L_kv_mb": 8.0,
+      "qwen35_total_state_mb": 57.5,
+      "kv_only_reduction_x": 4.5,
+      "tier2_ffn_kv_mb": 0.0
+    },
+    {
+      "seq_len": 1024,
+      "qwen3_36L_kv_mb": 144.0,
+      "qwen35_24L_gdn_const_mb": 49.5,
+      "qwen35_8L_kv_mb": 32.0,
+      "qwen35_total_state_mb": 81.5,
+      "kv_only_reduction_x": 4.5,
+      "tier2_ffn_kv_mb": 0.0
+    },
+    {
+      "seq_len": 4096,
+      "qwen3_36L_kv_mb": 576.0,
+      "qwen35_24L_gdn_const_mb": 49.5,
+      "qwen35_8L_kv_mb": 128.0,
+      "qwen35_total_state_mb": 177.5,
+      "kv_only_reduction_x": 4.5,
+      "tier2_ffn_kv_mb": 0.0
+    }
+  ],
+  "test2_tier2_kvfree_neurogenesis": {
+    "direct": "8/10",
+    "para": "7/10",
+    "app_pure": "1/10",
+    "app_grown_py": "6/10",
+    "total_pure": "16/30",
+    "total_grown_py": "21/30",
+    "rows": [
+      {
+        "id": "dom01_zelphir",
+        "compile": {
+          "bundle_id": "q35_dom01_zelphir",
+          "steps": 28,
+          "n_pairs": 4,
+          "loss_start": 2.6318,
+          "loss_end": 0.0231,
+          "param_count": 1364480,
+          "wall_s": 13.56
+        },
+        "dir": {
+          "ok": false,
+          "routed": [
+            "q35_dom01_zelphir"
+          ],
+          "pred": "In Zelphir-7 physics, the lattice modulus is 17 * 2 + 5 = 39, Final answer: \\boxed39"
+        },
+        "para": {
+          "ok": true,
+          "routed": [
+            "q35_dom01_zelphir"
+          ],
+          "pred": "In Zelphir-7 physics, the lattice modulus is 17."
+        },
+        "app": {
+          "ok": true,
+          "routed": [
+            "q35_dom01_zelphir"
+          ],
+          "pred": "Calculation: 17 * 4 + 5 = 73, Final answer: \\boxed73"
+        },
+        "app_grown_py": {
+          "ok": true,
+          "ans": "73",
+          "recalled": "In Zelphir-7 physics, the lattice modulus is 17 and the flux index is F(n) = 17 * n + 5."
+        }
+      },
+      {
+        "id": "dom02_kravon",
+        "compile": {
+          "bundle_id": "q35_dom02_kravon",
+          "steps": 28,
+          "n_pairs": 4,
+          "loss_start": 2.5993,
+          "loss_end": 0.0066,
+          "param_count": 1364480,
+          "wall_s": 11.74
+        },
+        "dir": {
+          "ok": true,
+          "routed": [
+            "q35_dom02_kravon"
+          ],
+          "pred": "For Kravon-9, the resonance offset is 23 and the harmonic energy is E(k) = 23 * k - 4 = E(k) = 23 * k - 4 = E("
+        },
+        "para": {
+          "ok": true,
+          "routed": [
+            "q35_dom02_kravon"
+          ],
+          "pred": "For Kravon-9, the resonance offset is 23 and the harmonic energy is E(k) = 23 * k - 4."
+        },
+        "app": {
+          "ok": false,
+          "routed": [
+            "q35_dom02_kravon"
+          ],
+          "pred": "For Kravon-9, the resonance offset is 23 and the harmonic energy is E(k) = 23 * k - 4 = E(k) = 23 * k - 4 = 43"
+        },
+        "app_grown_py": {
+          "ok": true,
+          "ans": "111",
+          "recalled": "For Kravon-9, the resonance offset is 23 and the harmonic energy is E(k) = 23 * k - 4 = E(k) = 23 * "
+        }
+      },
+      {
+        "id": "dom03_veltar",
+        "compile": {
+          "bundle_id": "q35_dom03_veltar",
+          "steps": 28,
+          "n_pairs": 4,
+          "loss_start": 2.6189,
+          "loss_end": 0.0145,
+          "param_count": 1364480,
+          "wall_s": 10.28
+        },
+        "dir": {
+          "ok": true,
+          "routed": [
+            "q35_dom03_veltar"
+          ],
+          "pred": "The Veltar-3 thermal drift factor is 13 and heat output is H(t) = 13 * t + 9."
+        },
+        "para": {
+          "ok": true,
+          "routed": [
+            "q35_dom03_veltar"
+          ],
+          "pred": "The Veltar-3 thermal drift factor is 13 and heat output is H(t) = 13 * t + 9."
+        },
+        "app": {
+          "ok": false,
+          "routed": [
+            "q35_dom03_veltar"
+          ],
+          "pred": "The Veltar-3 thermal drift factor is 13 and heat output is H(t) = 13 * t + 9."
+        },
+        "app_grown_py": {
+          "ok": true,
+          "ans": "87",
+          "recalled": "The Veltar-3 thermal drift factor is 13 and heat output is H(t) = 13 * t + 9."
+        }
+      },
+      {
+        "id": "dom04_orynth",
+        "compile": {
+          "bundle_id": "q35_dom04_orynth",
+          "steps": 28,
+          "n_pairs": 4,
+          "loss_start": 3.2367,
+          "loss_end": 0.0442,
+          "param_count": 1364480,
+          "wall_s": 10.0
+        },
+        "dir": {
+          "ok": true,
+          "routed": [
+            "q35_dom04_orynth"
+          ],
+          "pred": "Orynth-444 uses handshake stride 29 and packet slot S(m) = 29 * m + 2."
+        },
+        "para": {
+          "ok": false,
+          "routed": [
+            "q35_dom04_orynth"
+          ],
+          "pred": "Calculation: 29 * 1 + 2 = 31, Final answer: \\boxed31"
+        },
+        "app": {
+          "ok": false,
+          "routed": [
+            "q35_dom04_orynth"
+          ],
+          "pred": "Calculation: 29 * 3 + 2 = 90, Final answer: \\boxed90"
+        },
+        "app_grown_py": {
+          "ok": true,
+          "ans": "89",
+          "recalled": "Orynth-444 uses handshake stride 29 and packet slot S(m) = 29 * m + 2."
+        }
+      },
+      {
+        "id": "dom05_mirex",
+        "compile": {
+          "bundle_id": "q35_dom05_mirex",
+          "steps": 28,
+          "n_pairs": 4,
+          "loss_start": 2.6778,
+          "loss_end": 0.0743,
+          "param_count": 1364480,
+          "wall_s": 5.87
+        },
+        "dir": {
+          "ok": true,
+          "routed": [
+            "q35_dom05_mirex"
+          ],
+          "pred": "Mirex-12 has spectral base 31 and band score 31."
+        },
+        "para": {
+          "ok": true,
+          "routed": [
+            "q35_dom05_mirex"
+          ],
+          "pred": "Mirex-12 has spectral base 31 and band score 31."
+        },
+        "app": {
+          "ok": false,
+          "routed": [
+            "q35_dom05_mirex"
+          ],
+          "pred": "Mirex-12 has spectral base 31 and band score 31."
+        },
+        "app_grown_py": {
+          "ok": false,
+          "ans": "31",
+          "recalled": "Mirex-12 has spectral base 31 and band score B(x) = 31."
+        }
+      },
+      {
+        "id": "dom06_talvos",
+        "compile": {
+          "bundle_id": "q35_dom06_talvos",
+          "steps": 28,
+          "n_pairs": 4,
+          "loss_start": 2.7544,
+          "loss_end": 0.0167,
+          "param_count": 1364480,
+          "wall_s": 11.56
+        },
+        "dir": {
+          "ok": true,
+          "routed": [
+            "q35_dom06_talvos"
+          ],
+          "pred": "Talvos-6 has orbital cadence constant 19 and cycle time C(r) = 19 * r + 11."
+        },
+        "para": {
+          "ok": true,
+          "routed": [
+            "q35_dom06_talvos"
+          ],
+          "pred": "Talvos-6 has orbital cadence constant 19 and cycle time C(r) = 19 * r + 11."
+        },
+        "app": {
+          "ok": false,
+          "routed": [
+            "q35_dom06_talvos"
+          ],
+          "pred": "Talvos-6 has orbital cadence constant 19 and cycle time C(r) = 19 * r + 11."
+        },
+        "app_grown_py": {
+          "ok": true,
+          "ans": "106",
+          "recalled": "Talvos-6 has orbital cadence constant 19 and cycle time C(r) = 19 * r + 11."
+        }
+      },
+      {
+        "id": "dom07_quorix",
+        "compile": {
+          "bundle_id": "q35_dom07_quorix",
+          "steps": 28,
+          "n_pairs": 4,
+          "loss_start": 2.705,
+          "loss_end": 0.0451,
+          "param_count": 1364480,
+          "wall_s": 7.14
+        },
+        "dir": {
+          "ok": true,
+          "routed": [
+            "q35_dom07_quorix"
+          ],
+          "pred": "Calculation: T = 37 and tag value T(j) = 37 * j + 3."
+        },
+        "para": {
+          "ok": true,
+          "routed": [
+            "q35_dom07_quorix"
+          ],
+          "pred": "Calculation: T = 37 and tag value T(j) = 37 * j + 3."
+        },
+        "app": {
+          "ok": false,
+          "routed": [
+            "q35_dom07_quorix"
+          ],
+          "pred": "Calculation: T(3) = 37. Final answer: \\37"
+        },
+        "app_grown_py": {
+          "ok": false,
+          "ans": "",
+          "recalled": "Calculation: T = 37 and tag value T(j) = 37. Final answer: \\37"
+        }
+      },
+      {
+        "id": "dom08_drenol",
+        "compile": {
+          "bundle_id": "q35_dom08_drenol",
+          "steps": 28,
+          "n_pairs": 4,
+          "loss_start": 2.8231,
+          "loss_end": 0.0634,
+          "param_count": 1364480,
+          "wall_s": 5.89
+        },
+        "dir": {
+          "ok": true,
+          "routed": [
+            "q35_dom08_drenol"
+          ],
+          "pred": "Drenol-41 and Drenol-44 have viscosity grade 41 and 44 respectively. Drenol-5 has viscosity grade 41 and 44."
+        },
+        "para": {
+          "ok": false,
+          "routed": [
+            "q35_dom08_drenol"
+          ],
+          "pred": "Drenol-41 and Drenol-44 have viscosity grade 41 and 44 respectively. Drenol-5 has shear pressure P(v) = 41 * 4"
+        },
+        "app": {
+          "ok": false,
+          "routed": [
+            "q35_dom08_drenol"
+          ],
+          "pred": "Drenol-5 has viscosity grade 41 and shear pressure P(41) = 41 * 41 - 5 = 1605."
+        },
+        "app_grown_py": {
+          "ok": false,
+          "ans": "1676",
+          "recalled": "Drenol-5 has viscosity grade 41 and shear pressure P(v) = 41 * 41 - 5 = 1641. Final answer: \\boxed16"
+        }
+      },
+      {
+        "id": "dom09_solvian",
+        "compile": {
+          "bundle_id": "q35_dom09_solvian",
+          "steps": 28,
+          "n_pairs": 4,
+          "loss_start": 2.7876,
+          "loss_end": 0.0468,
+          "param_count": 1364480,
+          "wall_s": 5.72
+        },
+        "dir": {
+          "ok": true,
+          "routed": [
+            "q35_dom09_solvian"
+          ],
+          "pred": "Solvian-2 has tariff base 14."
+        },
+        "para": {
+          "ok": true,
+          "routed": [
+            "q35_dom09_solvian"
+          ],
+          "pred": "Solvian-2 has tariff base 14 and levy L(u) = 14."
+        },
+        "app": {
+          "ok": false,
+          "routed": [
+            "q35_dom09_solvian"
+          ],
+          "pred": "Solvian-2 has tariff base 14 and levy L(u) = 14 * u + 6."
+        },
+        "app_grown_py": {
+          "ok": false,
+          "ans": "14",
+          "recalled": "Solvian-2 has tariff base 14 and levy L(u) = 14."
+        }
+      },
+      {
+        "id": "dom10_bexara",
+        "compile": {
+          "bundle_id": "q35_dom10_bexara",
+          "steps": 28,
+          "n_pairs": 4,
+          "loss_start": 2.8986,
+          "loss_end": 0.0705,
+          "param_count": 1364480,
+          "wall_s": 10.08
+        },
+        "dir": {
+          "ok": false,
+          "routed": [
+            "q35_dom10_bexara"
+          ],
+          "pred": "Calculation: 27 * * 1 - 8 = 19. Final answer: \\boxed19"
+        },
+        "para": {
+          "ok": false,
+          "routed": [
+            "q35_dom10_bexara"
+          ],
+          "pred": "Calculation: 27 * 1 - 8 = 19. Final answer: \\boxed19"
+        },
+        "app": {
+          "ok": false,
+          "routed": [
+            "q35_dom10_bexara"
+          ],
+          "pred": "Calculation: 4 * 4 - 8 = 8. Final answer: \\boxed8"
+        },
+        "app_grown_py": {
+          "ok": true,
+          "ans": "100",
+          "recalled": "Bexara-11 has acoustic gain 27 and damping score D(a) = 27 * a - 8."
+        }
+      }
+    ]
+  },
+  "test3_tier1_hybrid_fast_state": {
+    "write_p50_ms": 365.79,
+    "avg_slot_mb": 50.81,
+    "domains_direct": "5/5",
+    "domains_app": "5/5",
+    "overwrite_latest": "5/5",
+    "untouched_co": "5/5"
+  },
+  "test4_zero_interference_n1000": {
+    "n_bundles": 1000,
+    "math_l5_fp": "0/41"
+  },
+  "elapsed_s": 482.01
+}
