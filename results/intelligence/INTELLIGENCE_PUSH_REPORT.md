@@ -482,3 +482,31 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
 - **Monotonic Held-Out Compounding Curve (`10` unseen Olympiad sibling families, `0` held-out leakage):**
   - **`Day 0 (Frozen): 0/10 (0%)`** → **`Day 1: 0/10`** → **`Day 2: 1/10 (10%)`** → **`Day 3: 1/10 (10%)`** → **`Day 4: 3/10 (30%)`** → **`Day 5: 3/10 (30%)`** (`routed: 0 → 0 → 1 → 2 → 4 → 5/10`).
   - **Autonomous Tier Allocation:** `5` commits (`4` promoted to **`0.00 MB` KV Tier-2 Neurogenesis**, `1` caught by Sleep Round-Trip Gate and preserved in Tier-1 Lossless Fallback; `1` poison on a relaxed `not b_ok` commit — proving strict `ver_agree=True` is mandatory!), **`math_l5 FP = 0/41 (0.0%)`**!
+
+---
+
+## 30. Track Q35-SVD-v2 — Long-Document `60.0×` DeltaNet SVD Scaling & Law #19b (Non-Commutative Decay)
+
+- **Files:** [qwen35_deltanet_svd.py](file:///c:/Users/Iphone/logidense-fr/qwen35_deltanet_svd.py) (`delta_compress_qwen35_fact`, `delta_superpose_qwen35_slots`), [test_qwen35_svd.py](file:///c:/Users/Iphone/logidense-fr/tests/test_qwen35_svd.py) (`4/4` CPU tests PASS), [eval_qwen35_svd_v2.py](file:///c:/Users/Iphone/logidense-fr/eval_qwen35_svd_v2.py), [qwen35_svd_v2_law19_longdoc.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_svd_v2_law19_longdoc.json) (`Peak VRAM = 2,816.6 MB`, `14.3 min`).
+- **Test 2 — Long-Document SVD Compression Scaling (`L = 267, 492, 946, 1,890` tokens, needle @ `50%` depth):**
+  - **`24/24 (100.0%)` EXACT NEEDLE RECALL** across ALL 4 document lengths × ALL 6 ranks (`FP32 r=0`, `INT8 r=64, 32, 16, 8, 4`) — compressing `Qwen3.5-4B`'s `48.0 MB` 24-layer Gated-DeltaNet state **`60.0×` down to `0.8 MB` (`SVD r=4 INT8`)** even on a **`1,890`-token** document (`108.6 MB → 60.9 MB` total)!
+- **Test 1 — Delta-Centered Superposition (`S_sys + Σ ΔS_k`) & Law #19b:**
+  - Delta slots shrink to **`1.39 MB` (`36.7×` smaller than `51 MB`)** (`r=4 INT8`) and **`3.68 MB` (`13.9×`)** (`r=16 INT8`), lifting 3-hop accuracy from `0/10 → 2/10` (`r=16 INT8`), while exposing **Law #19b (Non-Commutative Gated-DeltaNet Decay)**: unlike purely additive linear attention, Gated-DeltaNet applies data-dependent Householder decay `α_t(I - β_t k_t k_t^T)` that is non-commutative across independent slots (whereas Track F-3 full-attention RoPE-shifted KV concatenation achieves `8/10`!).
+
+---
+
+## 31. Track Q35-O1-v2 — End-to-End `1k → 16k` NIAH at STRICT `O(1)` `18.00 MB` Fixed GPU KV (`2,766 MB` Flat VRAM!)
+
+- **Files:** [eval_qwen35_o1_end2end_niah.py](file:///c:/Users/Iphone/logidense-fr/eval_qwen35_o1_end2end_niah.py), [qwen35_o1_end2end_niah.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_o1_end2end_niah.json) (`Peak GPU VRAM = 2,766.2 MB` FLAT from `1k` to `16k`!, `27.5 min`).
+- **Closing Law #18's NIAH Gap End-to-End:** Streams `1,024 / 2,048 / 4,096 / 8,192 / 16,384` token documents under `O(1)` `Sink64+Win512` (`18.00 MB` FIXED GPU KV!) + automatic `< 0.2 ms` eviction-time spill of rare-entity chunks into `SVD r=4 INT8` CPU-RAM slots (`0 MB` idle GPU VRAM):
+
+| Document Length (`4` Depths Each: `15%, 40%, 65%, 90%`) | `Q35-O1` (Evict Only) | **`Q35-O1-v2` (`O(1)` + SVD Spill)** | Peak GPU KV Cache | vs `Qwen3.5` Full KV | vs `Qwen3-4B` Full KV | Peak GPU VRAM |
+|---|---:|---:|---:|---:|---:|---:|
+| `L =  1,024t` | `2/4` | **`4/4 (100%)`** | **`18.00 MB`** | `1.8×` less | `8.0×` less | `2,766 MB` |
+| `L =  2,048t` | `1/4` | **`4/4 (100%)`** | **`18.00 MB`** | `3.6×` less | `16.0×` less | `2,766 MB` |
+| `L =  4,096t` | `1/4` | **`4/4 (100%)`** | **`18.00 MB`** | `7.1×` less | `32.0×` less | `2,766 MB` |
+| `L =  8,192t` | `0/4` | **`4/4 (100%)`** | **`18.00 MB`** | `14.2×` less | `64.0×` less | `2,766 MB` |
+| `L = 16,384t` | — | **`3/4 (75%)`** | **`18.00 MB`** | **`28.4×` less** | **`128.0×` less** | **`2,766 MB`** |
+| **TOTAL (`1k → 16k`)** | `4/16` (`0/12` evicted) | **`19/20 (95.0%)` (`16/16 = 100%` to `8k`; `15/16` evicted rescued!)** | **`18.00 MB` FIXED!** | **Strict $O(1)$** | **Strict $O(1)$** | **`2,766.2 MB` FLAT!** |
+
+- **Zero-Interference Audit (`41` solved `math_l5`):** **`FP = 0/41 (0.0%)`**! Combined with Track Q35-O1 (`10/20` vs `11/20` `math_l5`, `p=1.0`), this delivers a complete end-to-end **`O(1)` GPU-VRAM system** covering both multi-step reasoning and `16k` verbatim recall on an `8 GB` laptop GPU!

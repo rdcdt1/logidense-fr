@@ -369,3 +369,152 @@ def superpose_qwen35_slots(
         "merged_kv_len": merged_kv_len,
         "merge_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
+
+
+@torch.no_grad()
+def delta_compress_qwen35_fact(
+    full_cache: Any,
+    sys_cache: Any,
+    *,
+    slot_id: str = "delta_slot",
+    rank: int = 4,
+    quant: str = "int8",
+) -> CompressedHybridSlot:
+    """Law #19 Fix: Store ONLY the bare-fact delta `ΔS_k = S_k - S_sys` (SVD+INT8) and bare-fact
+    8L KV slice `K[:, :, L_sys:, :]` (eliminating duplicate `<|im_start|>system` headers & 3x S_sys blowup!)."""
+    gdn_states: dict[int, dict[str, Any]] = {}
+    full_kv: dict[int, tuple[torch.Tensor, torch.Tensor]] = {}
+    fact_len = 0
+    frob_errs: list[float] = []
+
+    for idx, (lyr, sys_lyr) in enumerate(zip(getattr(full_cache, "layers", []), getattr(sys_cache, "layers", []))):
+        # 8 Full-Attention layers: slice ONLY the new bare-fact tokens after `L_sys`!
+        ks = getattr(lyr, "keys", None)
+        vs = getattr(lyr, "values", None)
+        sys_ks = getattr(sys_lyr, "keys", None)
+        if isinstance(ks, torch.Tensor) and ks.ndim == 4 and ks.numel() > 0:
+            l_sys = int(sys_ks.shape[-2]) if (isinstance(sys_ks, torch.Tensor) and sys_ks.ndim == 4) else 0
+            k_fact = ks[:, :, l_sys:, :].detach().to(device="cpu", dtype=torch.bfloat16).contiguous()
+            v_fact = vs[:, :, l_sys:, :].detach().to(device="cpu", dtype=torch.bfloat16).contiguous()
+            fact_len = int(k_fact.shape[-2])
+            full_kv[idx] = (k_fact, v_fact)
+            continue
+
+        # 24 Gated-DeltaNet layers: compute delta `ΔS = S_full - S_sys` (rank <= fact_len ~ 12!)
+        rs_box = getattr(lyr, "recurrent_states", None)
+        srs_box = getattr(sys_lyr, "recurrent_states", None)
+        rs = rs_box[0] if (isinstance(rs_box, list) and rs_box) else (rs_box.get(0) if isinstance(rs_box, dict) else None)
+        srs = srs_box[0] if (isinstance(srs_box, list) and srs_box) else (srs_box.get(0) if isinstance(srs_box, dict) else None)
+        if isinstance(rs, torch.Tensor) and isinstance(srs, torch.Tensor):
+            ds = rs.detach().float() - srs.detach().to(device=rs.device, dtype=torch.float32)
+            if rank <= 0:
+                gdn_states[idx] = {"mode": "raw_fp32", "s": ds.cpu().contiguous()}
+            else:
+                u, sig, vt = torch.linalg.svd(ds, full_matrices=False)
+                r_eff = min(int(rank), int(sig.shape[-1]))
+                sqrt_s = sig[..., :r_eff].clamp(min=0.0).sqrt()
+                u_r = u[..., :r_eff] * sqrt_s.unsqueeze(-2)
+                v_r = vt[..., :r_eff, :] * sqrt_s.unsqueeze(-1)
+                if quant == "int8":
+                    uq, usc = _quantize_int8_symmetric(u_r, dim=-2)
+                    vq, vsc = _quantize_int8_symmetric(v_r, dim=-1)
+                    gdn_states[idx] = {
+                        "mode": "svd_int8",
+                        "uq": uq.cpu(), "usc": usc.cpu(),
+                        "vq": vq.cpu(), "vsc": vsc.cpu(),
+                    }
+                    rec = torch.matmul(_dequantize_int8_symmetric(uq, usc), _dequantize_int8_symmetric(vq, vsc))
+                else:
+                    dt = torch.float32 if quant == "fp32" else torch.bfloat16
+                    u_c, v_c = u_r.to(dt), v_r.to(dt)
+                    gdn_states[idx] = {"mode": f"svd_{quant}", "u": u_c.cpu().contiguous(), "v": v_c.cpu().contiguous()}
+                    rec = torch.matmul(u_c.float(), v_c.float())
+                frob_errs.append(float((ds - rec).norm() / ds.norm().clamp(min=1e-8)))
+
+    return CompressedHybridSlot(
+        slot_id=slot_id,
+        rank=int(rank),
+        quant=str(quant),
+        seq_len=fact_len,
+        gdn_states=gdn_states,
+        conv_states={},
+        full_kv=full_kv,
+        gdn_bytes=_tensor_nbytes(gdn_states),
+        conv_bytes=0,
+        kv_bytes=_tensor_nbytes(full_kv),
+        rel_frob_err=round(sum(frob_errs) / max(1, len(frob_errs)), 5),
+    )
+
+
+@torch.no_grad()
+def delta_superpose_qwen35_slots(
+    sys_cache: Any,
+    delta_slots: Sequence[CompressedHybridSlot],
+    rotary_emb: Any,
+    *,
+    mode: str = "delta_gdn_plus_rope_kv",  # "delta_gdn_only_zero_fact_kv" or "delta_gdn_plus_rope_kv"
+    delta_scale: float = 1.0,
+    device: str | torch.device = "cuda",
+    dtype: torch.dtype = torch.bfloat16,
+) -> tuple[Any, dict[str, Any]]:
+    """Law #19 Fix: Delta-Centered `O(1)` Superposition!
+
+      - On ALL `24` DeltaNet layers: `S_merged = S_sys + delta_scale * sum_k ΔS_k` (EXACT `1x S_sys`!)
+      - On ONLY the `8` Full-Attn layers: `[K_sys, K_f1, R(L_f1)K_f2, R(L_f1+L_f2)K_f3]` — ONE clean
+        system header + contiguous partial-RoPE-shifted bare facts!
+    """
+    t0 = time.perf_counter()
+    dev = torch.device(device)
+    out = copy.deepcopy(sys_cache)
+    merged_kv_len = 0
+
+    for idx, lyr in enumerate(getattr(out, "layers", [])):
+        # 24 Gated-DeltaNet layers -> S_sys + sum_k ΔS_k!
+        if idx in delta_slots[0].gdn_states:
+            s_base = lyr.recurrent_states[0].detach().to(device=dev, dtype=torch.float32).clone()
+            for sl in delta_slots:
+                ds_k = _reconstruct_gdn_matrix(sl.gdn_states[idx], dev)
+                s_base = s_base + float(delta_scale) * ds_k
+            lyr.recurrent_states[0] = s_base
+            lyr.is_recurrent_states_initialized[0] = True
+            c0 = lyr.conv_states[0].detach().to(device=dev, dtype=dtype)
+            lyr.conv_states[0] = torch.zeros_like(c0)
+            lyr.is_conv_states_initialized[0] = True
+            lyr.has_previous_state[0] = True
+            lyr.device = dev
+            continue
+
+        # 8 Full-Attention layers -> [K_sys, bare_fact_1, R(L1) bare_fact_2, ...]
+        if idx in delta_slots[0].full_kv:
+            k_sys = lyr.keys.detach().to(device=dev, dtype=dtype).clone()
+            v_sys = lyr.values.detach().to(device=dev, dtype=dtype).clone()
+            if mode == "delta_gdn_only_zero_fact_kv":
+                lyr.keys = k_sys
+                lyr.values = v_sys
+                merged_kv_len = int(k_sys.shape[-2])
+            else:
+                k_parts = [k_sys]
+                v_parts = [v_sys]
+                fact_offset = 0
+                for sl in delta_slots:
+                    k_f, v_f = sl.full_kv[idx]
+                    k_fg = k_f.to(device=dev, dtype=dtype)
+                    v_fg = v_f.to(device=dev, dtype=dtype)
+                    if fact_offset > 0:
+                        k_fg = rope_shift_partial_key(k_fg, fact_offset, rotary_emb)
+                    k_parts.append(k_fg)
+                    v_parts.append(v_fg)
+                    fact_offset += int(k_fg.shape[-2])
+                lyr.keys = torch.cat(k_parts, dim=-2).contiguous()
+                lyr.values = torch.cat(v_parts, dim=-2).contiguous()
+                merged_kv_len = int(lyr.keys.shape[-2])
+            lyr.is_initialized = True
+            lyr.device = dev
+            lyr.dtype = dtype
+
+    return out, {
+        "mode": mode,
+        "n_slots": len(delta_slots),
+        "merged_kv_len": merged_kv_len,
+        "merge_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+    }

@@ -21,6 +21,8 @@ if ROOT not in sys.path:
 from qwen35_deltanet_svd import (
     compress_qwen35_cache_svd,
     decompress_slot_to_qwen35_cache,
+    delta_compress_qwen35_fact,
+    delta_superpose_qwen35_slots,
     rope_shift_partial_key,
     superpose_qwen35_slots,
 )
@@ -144,8 +146,41 @@ def test_3_analytic_o1_deltanet_superposition() -> None:
     print(f"[PASS] test_3_analytic_o1_deltanet_superposition (gdn_sum_err={err0:.2e}, mode0_kv=0, mode1_kv={st1['merged_kv_len']})")
 
 
+def test_4_delta_centered_superposition_exactness() -> None:
+    cfg = Qwen3_5TextConfig(
+        vocab_size=256, hidden_size=256, num_hidden_layers=4,
+        num_attention_heads=4, num_key_value_heads=4, head_dim=256,
+        partial_rotary_factor=0.25,
+    )
+    rot = Qwen3_5TextRotaryEmbedding(config=cfg)
+    sys_c = _make_synthetic_q35_cache(100, n_tok=10)
+    # Build 2 facts continuing from `sys_c`: S_k = S_sys + ΔS_k, KV = [K_sys, K_fact]
+    import copy
+    c_a = copy.deepcopy(sys_c)
+    c_b = copy.deepcopy(sys_c)
+    da = torch.randn((1, 32, 128, 4)) @ torch.randn((1, 32, 4, 128)) * 0.05
+    db = torch.randn((1, 32, 128, 4)) @ torch.randn((1, 32, 4, 128)) * 0.05
+    for i in range(3):
+        c_a.layers[i].recurrent_states[0] = sys_c.layers[i].recurrent_states[0] + da
+        c_b.layers[i].recurrent_states[0] = sys_c.layers[i].recurrent_states[0] + db
+    c_a.layers[3].keys = torch.cat([sys_c.layers[3].keys, torch.randn((1, 4, 8, 256), dtype=torch.bfloat16)], dim=-2)
+    c_a.layers[3].values = torch.cat([sys_c.layers[3].values, torch.randn((1, 4, 8, 256), dtype=torch.bfloat16)], dim=-2)
+    c_b.layers[3].keys = torch.cat([sys_c.layers[3].keys, torch.randn((1, 4, 7, 256), dtype=torch.bfloat16)], dim=-2)
+    c_b.layers[3].values = torch.cat([sys_c.layers[3].values, torch.randn((1, 4, 7, 256), dtype=torch.bfloat16)], dim=-2)
+
+    sl_a = delta_compress_qwen35_fact(c_a, sys_c, slot_id="a", rank=4, quant="int8")
+    sl_b = delta_compress_qwen35_fact(c_b, sys_c, slot_id="b", rank=4, quant="int8")
+    merged, st = delta_superpose_qwen35_slots(sys_c, [sl_a, sl_b], rot, mode="delta_gdn_plus_rope_kv", device="cpu")
+    expected = sys_c.layers[0].recurrent_states[0] + da + db
+    rel_err = float((merged.layers[0].recurrent_states[0] - expected).norm() / expected.norm())
+    assert rel_err < 0.02, f"Delta-centered superposition error too high: {rel_err}"
+    assert st["merged_kv_len"] == 10 + 8 + 7, f"Expected 25 KV tokens, got {st['merged_kv_len']}"
+    print(f"[PASS] test_4_delta_centered_superposition_exactness (rel_err={rel_err:.4f}, merged_kv={st['merged_kv_len']}t, 1x S_sys!)")
+
+
 if __name__ == "__main__":
     test_1_svd_compression_and_error()
     test_2_partial_rope_shift_exactness()
     test_3_analytic_o1_deltanet_superposition()
-    print("\nALL 3/3 TRACK Q35-SVD CPU TESTS PASSED!")
+    test_4_delta_centered_superposition_exactness()
+    print("\nALL 4/4 TRACK Q35-SVD CPU TESTS PASSED!")

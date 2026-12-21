@@ -1,0 +1,588 @@
+{
+  "benchmark": "Track Q35-SVD-v2: Solving Law #19 (Delta-Centered Superposition) & Long-Document SVD Scaling on Qwen3.5-4B",
+  "peak_vram_mb": 2816.6,
+  "test1_law19_delta_superposition": {
+    "delta_r4_int8_gdn_only_zero_fact_kv": {
+      "exact_ok": "1/10",
+      "acc": 0.1,
+      "avg_delta_slot_mb": 1.39,
+      "compression_vs_51mb_x": 36.69,
+      "avg_frob_err": 0.2492,
+      "merge_p50_ms": 69.56,
+      "merged_kv_len": 11,
+      "rows": [
+        {
+          "id": "comp01",
+          "gold": "33",
+          "ok": true,
+          "merged_kv_len": 11,
+          "pred": "Based on the authoritative current episodic memory provided:\n\n1.  **Identify the formula**: The memory states:"
+        },
+        {
+          "id": "comp02",
+          "gold": "51",
+          "ok": false,
+          "merged_kv_len": 11,
+          "pred": "Based on the authoritative current episodic memory provided, the calculation for $F(6)$ using the parameters *"
+        },
+        {
+          "id": "comp03",
+          "gold": "63",
+          "ok": false,
+          "merged_kv_len": 11,
+          "pred": "To compute the exact integer value of $F(5)$ using the provided authoritative memory lines, we follow these st"
+        },
+        {
+          "id": "comp04",
+          "gold": "56",
+          "ok": false,
+          "merged_kv_len": 11,
+          "pred": "To compute the exact integer value of $F(7)$, we apply the formula derived from the authoritative memory lines"
+        },
+        {
+          "id": "comp05",
+          "gold": "33",
+          "ok": false,
+          "merged_kv_len": 11,
+          "pred": "Based on the authoritative current episodic memory provided:\n\n1.  **Identify the formula**: The memory states:"
+        },
+        {
+          "id": "comp06",
+          "gold": "73",
+          "ok": false,
+          "merged_kv_len": 11,
+          "pred": "Based on the authoritative current episodic memory provided:\n\n**Memory Line:** \"Answer concisely using all aut"
+        },
+        {
+          "id": "comp07",
+          "gold": "43",
+          "ok": false,
+          "merged_kv_len": 11,
+          "pred": "Based on the authoritative current episodic memory provided, here is the computation for $F(4)$:\n\n**1. Identif"
+        },
+        {
+          "id": "comp08",
+          "gold": "82",
+          "ok": false,
+          "merged_kv_len": 11,
+          "pred": "Based on the authoritative current episodic memory provided, the calculation for $F(5)$ is defined by the foll"
+        },
+        {
+          "id": "comp09",
+          "gold": "64",
+          "ok": false,
+          "merged_kv_len": 11,
+          "pred": "Based on the authoritative current episodic memory provided, the computation for $F(9)$ using Mirage-32, Jaspe"
+        },
+        {
+          "id": "comp10",
+          "gold": "75",
+          "ok": false,
+          "merged_kv_len": 11,
+          "pred": "Based on the authoritative current episodic memory provided, the calculation for $F(6)$ using Aurora-35, Beryl"
+        }
+      ]
+    },
+    "delta_r4_int8_gdn_plus_rope_kv": {
+      "exact_ok": "0/10",
+      "acc": 0.0,
+      "avg_delta_slot_mb": 1.39,
+      "compression_vs_51mb_x": 36.69,
+      "avg_frob_err": 0.2492,
+      "merge_p50_ms": 75.6,
+      "merged_kv_len": 74,
+      "rows": [
+        {
+          "id": "comp01",
+          "gold": "33",
+          "ok": false,
+          "merged_kv_len": 74,
+          "pred": "Based on the authoritative memory provided:\n\n1.  **Identify the formula**: The Prism-33 composite formula is g"
+        },
+        {
+          "id": "comp02",
+          "gold": "51",
+          "ok": false,
+          "merged_kv_len": 72,
+          "pred": "To compute the exact integer value of $F(6)$, we apply the provided Nexus-36 composite formula:\n\n$$F(x) = (\\te"
+        },
+        {
+          "id": "comp03",
+          "gold": "63",
+          "ok": false,
+          "merged_kv_len": 71,
+          "pred": "To compute the exact integer value of $F(5)$, we apply the provided formula and values:\n\n**1. Identify the par"
+        },
+        {
+          "id": "comp04",
+          "gold": "56",
+          "ok": false,
+          "merged_kv_len": 71,
+          "pred": "To compute the exact integer value of $F(7)$, we apply the provided formula and authoritative memory values:\n\n"
+        },
+        {
+          "id": "comp05",
+          "gold": "33",
+          "ok": false,
+          "merged_kv_len": 73,
+          "pred": "To compute the exact integer value of $F(3)$ using the provided formula and parameters:\n\n**1. Identify the For"
+        },
+        {
+          "id": "comp06",
+          "gold": "73",
+          "ok": false,
+          "merged_kv_len": 71,
+          "pred": "To compute the exact integer value of $F(8)$, we apply the provided formula and authoritative memory values:\n\n"
+        },
+        {
+          "id": "comp07",
+          "gold": "43",
+          "ok": false,
+          "merged_kv_len": 72,
+          "pred": "To compute the exact integer value of $F(4)$, we apply the provided formula and bias offset:\n\n**Formula:**\n$F("
+        },
+        {
+          "id": "comp08",
+          "gold": "82",
+          "ok": false,
+          "merged_kv_len": 71,
+          "pred": "To compute the exact integer value of $F(5)$, we apply the provided formula and values:\n\n**Formula:**\n$F(x) = "
+        },
+        {
+          "id": "comp09",
+          "gold": "64",
+          "ok": false,
+          "merged_kv_len": 70,
+          "pred": "To compute the exact integer value of $F(9)$, we apply the provided formula and parameters:\n\n**1. Identify the"
+        },
+        {
+          "id": "comp10",
+          "gold": "75",
+          "ok": false,
+          "merged_kv_len": 73,
+          "pred": "To compute the exact integer value of $F(6)$, we apply the provided formula and parameters:\n\n**1. Identify the"
+        }
+      ]
+    },
+    "delta_r16_int8_gdn_plus_rope_kv": {
+      "exact_ok": "2/10",
+      "acc": 0.2,
+      "avg_delta_slot_mb": 3.68,
+      "compression_vs_51mb_x": 13.86,
+      "avg_frob_err": 0.0504,
+      "merge_p50_ms": 73.74,
+      "merged_kv_len": 74,
+      "rows": [
+        {
+          "id": "comp01",
+          "gold": "33",
+          "ok": false,
+          "merged_kv_len": 74,
+          "pred": "To compute the exact integer value of $F(4)$, we apply the provided formula and the authoritative memory value"
+        },
+        {
+          "id": "comp02",
+          "gold": "51",
+          "ok": false,
+          "merged_kv_len": 72,
+          "pred": "To compute the exact integer value of $F(6)$, we apply the provided Nexus-36 composite formula:\n\n$$F(x) = (\\te"
+        },
+        {
+          "id": "comp03",
+          "gold": "63",
+          "ok": false,
+          "merged_kv_len": 71,
+          "pred": "To compute the exact integer value of $F(5)$, we apply the provided formula and values:\n\n**1. Identify the par"
+        },
+        {
+          "id": "comp04",
+          "gold": "56",
+          "ok": false,
+          "merged_kv_len": 71,
+          "pred": "To compute the exact integer value of $F(7)$, we use the provided formula and the authoritative memory values:"
+        },
+        {
+          "id": "comp05",
+          "gold": "33",
+          "ok": false,
+          "merged_kv_len": 73,
+          "pred": "To compute the exact integer value of $F(3)$ using the provided formula:\n\n**Formula:**\n$F(x) = (Zephyr-21) \\ti"
+        },
+        {
+          "id": "comp06",
+          "gold": "73",
+          "ok": true,
+          "merged_kv_len": 71,
+          "pred": "To compute the exact integer value of $F(8)$, we apply the given formula:\n\n$$F(x) = (\\text{Helix-23}) \\times x"
+        },
+        {
+          "id": "comp07",
+          "gold": "43",
+          "ok": false,
+          "merged_kv_len": 72,
+          "pred": "To compute the exact integer value of $F(4)$, we apply the provided formula and bias offset:\n\n**Formula:**\n$F("
+        },
+        {
+          "id": "comp08",
+          "gold": "82",
+          "ok": false,
+          "merged_kv_len": 71,
+          "pred": "To compute the exact integer value of $F(5)$, we apply the provided formula and the authoritative memory value"
+        },
+        {
+          "id": "comp09",
+          "gold": "64",
+          "ok": false,
+          "merged_kv_len": 70,
+          "pred": "To compute the exact integer value of $F(9)$, we apply the provided formula and values:\n\n**1. Identify the par"
+        },
+        {
+          "id": "comp10",
+          "gold": "75",
+          "ok": true,
+          "merged_kv_len": 73,
+          "pred": "To compute the exact integer value of $F(6)$, we apply the given formula and parameters:\n\n**Formula:**\n$$F(x) "
+        }
+      ]
+    }
+  },
+  "test2_longdoc_svd_scaling": [
+    {
+      "target_L": 256,
+      "actual_L": 267,
+      "rank": 0,
+      "quant": "fp32",
+      "gdn_mb": 48.0,
+      "kv_mb": 8.34,
+      "total_mb": 57.844,
+      "gdn_compression_x": 1.0,
+      "total_compression_x": 1.0,
+      "rel_frob_err": 0.0,
+      "hit": true,
+      "pred": "NOVA-419"
+    },
+    {
+      "target_L": 256,
+      "actual_L": 267,
+      "rank": 64,
+      "quant": "int8",
+      "gdn_mb": 12.19,
+      "kv_mb": 8.34,
+      "total_mb": 21.656,
+      "gdn_compression_x": 3.94,
+      "total_compression_x": 2.67,
+      "rel_frob_err": 0.02598,
+      "hit": true,
+      "pred": "NOVA-419"
+    },
+    {
+      "target_L": 256,
+      "actual_L": 267,
+      "rank": 32,
+      "quant": "int8",
+      "gdn_mb": 6.09,
+      "kv_mb": 8.34,
+      "total_mb": 15.562,
+      "gdn_compression_x": 7.88,
+      "total_compression_x": 3.72,
+      "rel_frob_err": 0.0439,
+      "hit": true,
+      "pred": "NOVA-419"
+    },
+    {
+      "target_L": 256,
+      "actual_L": 267,
+      "rank": 16,
+      "quant": "int8",
+      "gdn_mb": 3.05,
+      "kv_mb": 8.34,
+      "total_mb": 12.516,
+      "gdn_compression_x": 15.75,
+      "total_compression_x": 4.62,
+      "rel_frob_err": 0.08586,
+      "hit": true,
+      "pred": "NOVA-419"
+    },
+    {
+      "target_L": 256,
+      "actual_L": 267,
+      "rank": 8,
+      "quant": "int8",
+      "gdn_mb": 1.52,
+      "kv_mb": 8.34,
+      "total_mb": 10.992,
+      "gdn_compression_x": 31.51,
+      "total_compression_x": 5.26,
+      "rel_frob_err": 0.14766,
+      "hit": true,
+      "pred": "NOVA-419"
+    },
+    {
+      "target_L": 256,
+      "actual_L": 267,
+      "rank": 4,
+      "quant": "int8",
+      "gdn_mb": 0.76,
+      "kv_mb": 8.34,
+      "total_mb": 10.23,
+      "gdn_compression_x": 63.02,
+      "total_compression_x": 5.65,
+      "rel_frob_err": 0.22147,
+      "hit": true,
+      "pred": "NOVA-419"
+    },
+    {
+      "target_L": 512,
+      "actual_L": 492,
+      "rank": 0,
+      "quant": "fp32",
+      "gdn_mb": 48.0,
+      "kv_mb": 15.38,
+      "total_mb": 64.875,
+      "gdn_compression_x": 1.0,
+      "total_compression_x": 1.0,
+      "rel_frob_err": 0.0,
+      "hit": true,
+      "pred": "NOVA-532"
+    },
+    {
+      "target_L": 512,
+      "actual_L": 492,
+      "rank": 64,
+      "quant": "int8",
+      "gdn_mb": 12.19,
+      "kv_mb": 15.38,
+      "total_mb": 28.688,
+      "gdn_compression_x": 3.94,
+      "total_compression_x": 2.26,
+      "rel_frob_err": 0.02713,
+      "hit": true,
+      "pred": "NOVA-532"
+    },
+    {
+      "target_L": 512,
+      "actual_L": 492,
+      "rank": 32,
+      "quant": "int8",
+      "gdn_mb": 6.09,
+      "kv_mb": 15.38,
+      "total_mb": 22.594,
+      "gdn_compression_x": 7.88,
+      "total_compression_x": 2.87,
+      "rel_frob_err": 0.04977,
+      "hit": true,
+      "pred": "NOVA-532"
+    },
+    {
+      "target_L": 512,
+      "actual_L": 492,
+      "rank": 16,
+      "quant": "int8",
+      "gdn_mb": 3.05,
+      "kv_mb": 15.38,
+      "total_mb": 19.547,
+      "gdn_compression_x": 15.75,
+      "total_compression_x": 3.32,
+      "rel_frob_err": 0.09621,
+      "hit": true,
+      "pred": "NOVA-532"
+    },
+    {
+      "target_L": 512,
+      "actual_L": 492,
+      "rank": 8,
+      "quant": "int8",
+      "gdn_mb": 1.52,
+      "kv_mb": 15.38,
+      "total_mb": 18.023,
+      "gdn_compression_x": 31.51,
+      "total_compression_x": 3.6,
+      "rel_frob_err": 0.16112,
+      "hit": true,
+      "pred": "NOVA-532"
+    },
+    {
+      "target_L": 512,
+      "actual_L": 492,
+      "rank": 4,
+      "quant": "int8",
+      "gdn_mb": 0.76,
+      "kv_mb": 15.38,
+      "total_mb": 17.262,
+      "gdn_compression_x": 63.02,
+      "total_compression_x": 3.76,
+      "rel_frob_err": 0.23687,
+      "hit": true,
+      "pred": "NOVA-532"
+    },
+    {
+      "target_L": 1024,
+      "actual_L": 946,
+      "rank": 0,
+      "quant": "fp32",
+      "gdn_mb": 48.0,
+      "kv_mb": 29.56,
+      "total_mb": 79.062,
+      "gdn_compression_x": 1.0,
+      "total_compression_x": 1.0,
+      "rel_frob_err": 0.0,
+      "hit": true,
+      "pred": "NOVA-645"
+    },
+    {
+      "target_L": 1024,
+      "actual_L": 946,
+      "rank": 64,
+      "quant": "int8",
+      "gdn_mb": 12.19,
+      "kv_mb": 29.56,
+      "total_mb": 42.875,
+      "gdn_compression_x": 3.94,
+      "total_compression_x": 1.84,
+      "rel_frob_err": 0.0277,
+      "hit": true,
+      "pred": "NOVA-645"
+    },
+    {
+      "target_L": 1024,
+      "actual_L": 946,
+      "rank": 32,
+      "quant": "int8",
+      "gdn_mb": 6.09,
+      "kv_mb": 29.56,
+      "total_mb": 36.781,
+      "gdn_compression_x": 7.88,
+      "total_compression_x": 2.15,
+      "rel_frob_err": 0.05236,
+      "hit": true,
+      "pred": "NOVA-645"
+    },
+    {
+      "target_L": 1024,
+      "actual_L": 946,
+      "rank": 16,
+      "quant": "int8",
+      "gdn_mb": 3.05,
+      "kv_mb": 29.56,
+      "total_mb": 33.734,
+      "gdn_compression_x": 15.75,
+      "total_compression_x": 2.34,
+      "rel_frob_err": 0.10128,
+      "hit": true,
+      "pred": "NOVA-645"
+    },
+    {
+      "target_L": 1024,
+      "actual_L": 946,
+      "rank": 8,
+      "quant": "int8",
+      "gdn_mb": 1.52,
+      "kv_mb": 29.56,
+      "total_mb": 32.211,
+      "gdn_compression_x": 31.51,
+      "total_compression_x": 2.45,
+      "rel_frob_err": 0.16875,
+      "hit": true,
+      "pred": "NOVA-645"
+    },
+    {
+      "target_L": 1024,
+      "actual_L": 946,
+      "rank": 4,
+      "quant": "int8",
+      "gdn_mb": 0.76,
+      "kv_mb": 29.56,
+      "total_mb": 31.449,
+      "gdn_compression_x": 63.02,
+      "total_compression_x": 2.51,
+      "rel_frob_err": 0.24681,
+      "hit": true,
+      "pred": "NOVA-645"
+    },
+    {
+      "target_L": 2048,
+      "actual_L": 1890,
+      "rank": 0,
+      "quant": "fp32",
+      "gdn_mb": 48.0,
+      "kv_mb": 59.06,
+      "total_mb": 108.562,
+      "gdn_compression_x": 1.0,
+      "total_compression_x": 1.0,
+      "rel_frob_err": 0.0,
+      "hit": true,
+      "pred": "NOVA-758"
+    },
+    {
+      "target_L": 2048,
+      "actual_L": 1890,
+      "rank": 64,
+      "quant": "int8",
+      "gdn_mb": 12.19,
+      "kv_mb": 59.06,
+      "total_mb": 72.375,
+      "gdn_compression_x": 3.94,
+      "total_compression_x": 1.5,
+      "rel_frob_err": 0.02819,
+      "hit": true,
+      "pred": "NOVA-758"
+    },
+    {
+      "target_L": 2048,
+      "actual_L": 1890,
+      "rank": 32,
+      "quant": "int8",
+      "gdn_mb": 6.09,
+      "kv_mb": 59.06,
+      "total_mb": 66.281,
+      "gdn_compression_x": 7.88,
+      "total_compression_x": 1.64,
+      "rel_frob_err": 0.05381,
+      "hit": true,
+      "pred": "NOVA-758"
+    },
+    {
+      "target_L": 2048,
+      "actual_L": 1890,
+      "rank": 16,
+      "quant": "int8",
+      "gdn_mb": 3.05,
+      "kv_mb": 59.06,
+      "total_mb": 63.234,
+      "gdn_compression_x": 15.75,
+      "total_compression_x": 1.72,
+      "rel_frob_err": 0.10422,
+      "hit": true,
+      "pred": "NOVA-758"
+    },
+    {
+      "target_L": 2048,
+      "actual_L": 1890,
+      "rank": 8,
+      "quant": "int8",
+      "gdn_mb": 1.52,
+      "kv_mb": 59.06,
+      "total_mb": 61.711,
+      "gdn_compression_x": 31.51,
+      "total_compression_x": 1.76,
+      "rel_frob_err": 0.17355,
+      "hit": true,
+      "pred": "NOVA-758"
+    },
+    {
+      "target_L": 2048,
+      "actual_L": 1890,
+      "rank": 4,
+      "quant": "int8",
+      "gdn_mb": 0.76,
+      "kv_mb": 59.06,
+      "total_mb": 60.949,
+      "gdn_compression_x": 63.02,
+      "total_compression_x": 1.78,
+      "rel_frob_err": 0.2538,
+      "hit": true,
+      "pred": "NOVA-758"
+    }
+  ],
+  "elapsed_s": 859.28
+}
