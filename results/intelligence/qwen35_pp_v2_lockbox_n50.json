@@ -1,0 +1,1686 @@
+{
+  "benchmark": "Track Q35-PP-v2: Sealed Lockbox V2 Paired Showdown (Qwen3.5-4B Base T=1 vs Coda-PP-v2 T=3)",
+  "adapter": "adapters/qwen35_coda_pp_rlvr_v2/round2",
+  "n": 50,
+  "max_new": 1536,
+  "peak_vram_mb": 4181.6,
+  "comparison": {
+    "math_l5": {
+      "base_t1": 0.56,
+      "pp_v2_t3": 0.58,
+      "delta_pp": 2.0,
+      "wins": 4,
+      "losses": 3,
+      "mcnemar_p": 1.0
+    },
+    "mmlu_pro_stem": {
+      "base_t1": 0.58,
+      "pp_v2_t3": 0.56,
+      "delta_pp": -2.0,
+      "wins": 3,
+      "losses": 4,
+      "mcnemar_p": 1.0
+    }
+  },
+  "base_t1": {
+    "math_l5": {
+      "n": 50,
+      "ok": 28,
+      "pass1": 0.56,
+      "avg_toks": 1096.7,
+      "trunc_rate": 0.42,
+      "finished_n": 29,
+      "finished_prec": 0.9655,
+      "elapsed_min": 18.11,
+      "per_id": {
+        "math-1293": false,
+        "math-2756": false,
+        "math-3207": true,
+        "math-38": false,
+        "math-358": true,
+        "math-2471": true,
+        "math-832": false,
+        "math-559": false,
+        "math-2118": true,
+        "math-2799": true,
+        "math-3571": false,
+        "math-1572": true,
+        "math-2449": true,
+        "math-957": true,
+        "math-54": true,
+        "math-3220": false,
+        "math-613": true,
+        "math-2510": false,
+        "math-614": false,
+        "math-393": false,
+        "math-2600": false,
+        "math-1580": false,
+        "math-244": true,
+        "math-791": true,
+        "math-762": true,
+        "math-430": true,
+        "math-1120": true,
+        "math-3449": true,
+        "math-359": true,
+        "math-513": false,
+        "math-2183": true,
+        "math-593": false,
+        "math-1544": false,
+        "math-1015": true,
+        "math-1680": true,
+        "math-1435": true,
+        "math-118": true,
+        "math-3329": true,
+        "math-454": false,
+        "math-2880": false,
+        "math-3498": false,
+        "math-443": true,
+        "math-71": true,
+        "math-843": false,
+        "math-1112": false,
+        "math-1703": true,
+        "math-908": false,
+        "math-844": false,
+        "math-412": true,
+        "math-2087": true
+      },
+      "rows": [
+        {
+          "id": "math-1293",
+          "ok": false,
+          "ans": "Weneedtofindthesmallestintegernsucht",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-2756",
+          "ok": false,
+          "ans": "Couldthe\"sidelength6\"bethelengthofth",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-3207",
+          "ok": true,
+          "ans": "11",
+          "toks": 863,
+          "trunc": false
+        },
+        {
+          "id": "math-38",
+          "ok": false,
+          "ans": "",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-358",
+          "ok": true,
+          "ans": "-3",
+          "toks": 536,
+          "trunc": false
+        },
+        {
+          "id": "math-2471",
+          "ok": true,
+          "ans": "0",
+          "toks": 830,
+          "trunc": false
+        },
+        {
+          "id": "math-832",
+          "ok": false,
+          "ans": "WhataboutAEandBF",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-559",
+          "ok": false,
+          "ans": "Weneedtocountthenumberofintegerskint",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-2118",
+          "ok": true,
+          "ans": "13",
+          "toks": 888,
+          "trunc": false
+        },
+        {
+          "id": "math-2799",
+          "ok": true,
+          "ans": "256\\pi",
+          "toks": 634,
+          "trunc": false
+        },
+        {
+          "id": "math-3571",
+          "ok": false,
+          "ans": "Theinnersum",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-1572",
+          "ok": true,
+          "ans": "301",
+          "toks": 922,
+          "trunc": false
+        },
+        {
+          "id": "math-2449",
+          "ok": true,
+          "ans": "3",
+          "toks": 452,
+          "trunc": false
+        },
+        {
+          "id": "math-957",
+          "ok": true,
+          "ans": "143",
+          "toks": 1086,
+          "trunc": false
+        },
+        {
+          "id": "math-54",
+          "ok": true,
+          "ans": "205",
+          "toks": 802,
+          "trunc": false
+        },
+        {
+          "id": "math-3220",
+          "ok": false,
+          "ans": "Pos8:0+0+",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-613",
+          "ok": true,
+          "ans": "29",
+          "toks": 816,
+          "trunc": false
+        },
+        {
+          "id": "math-2510",
+          "ok": false,
+          "ans": "0.2",
+          "toks": 596,
+          "trunc": false
+        },
+        {
+          "id": "math-614",
+          "ok": false,
+          "ans": "*Game3:WinnerisW_3.LoserisL_3(gets3r",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-393",
+          "ok": false,
+          "ans": "Ineedgtohavedegree8.Sog(x)cannothave",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-2600",
+          "ok": false,
+          "ans": "-x<-",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-1580",
+          "ok": false,
+          "ans": "2-digit:33,72,75,27,",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-244",
+          "ok": true,
+          "ans": "-i",
+          "toks": 753,
+          "trunc": false
+        },
+        {
+          "id": "math-791",
+          "ok": true,
+          "ans": "150",
+          "toks": 624,
+          "trunc": false
+        },
+        {
+          "id": "math-762",
+          "ok": true,
+          "ans": "\\frac{4}{3}",
+          "toks": 584,
+          "trunc": false
+        },
+        {
+          "id": "math-430",
+          "ok": true,
+          "ans": "261",
+          "toks": 521,
+          "trunc": false
+        },
+        {
+          "id": "math-1120",
+          "ok": true,
+          "ans": "12.1",
+          "toks": 1018,
+          "trunc": false
+        },
+        {
+          "id": "math-3449",
+          "ok": true,
+          "ans": "957",
+          "toks": 1028,
+          "trunc": false
+        },
+        {
+          "id": "math-359",
+          "ok": true,
+          "ans": "32",
+          "toks": 292,
+          "trunc": false
+        },
+        {
+          "id": "math-513",
+          "ok": false,
+          "ans": "Actually,ifwehavetwopairs,thesetof3k",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-2183",
+          "ok": true,
+          "ans": "\\sin^2t",
+          "toks": 1169,
+          "trunc": false
+        },
+        {
+          "id": "math-593",
+          "ok": false,
+          "ans": "Foreveryk\\in\\{1,2,3,4\\},thereisnosub",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-1544",
+          "ok": false,
+          "ans": "From(x+y)f(x,y",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-1015",
+          "ok": true,
+          "ans": "12",
+          "toks": 520,
+          "trunc": false
+        },
+        {
+          "id": "math-1680",
+          "ok": true,
+          "ans": "50",
+          "toks": 1077,
+          "trunc": false
+        },
+        {
+          "id": "math-1435",
+          "ok": true,
+          "ans": "-16",
+          "toks": 929,
+          "trunc": false
+        },
+        {
+          "id": "math-118",
+          "ok": true,
+          "ans": "14",
+          "toks": 822,
+          "trunc": false
+        },
+        {
+          "id": "math-3329",
+          "ok": true,
+          "ans": "298",
+          "toks": 1096,
+          "trunc": false
+        },
+        {
+          "id": "math-454",
+          "ok": false,
+          "ans": "-S=5(\\equiv2):Need-2.Occurswithprob\\",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-2880",
+          "ok": false,
+          "ans": "However,wearegiventhatf",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-3498",
+          "ok": false,
+          "ans": "\\[D=1\\cdot\\begin{vmatrix}5&4\\\\2&-5\\e",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-443",
+          "ok": true,
+          "ans": "372",
+          "toks": 975,
+          "trunc": false
+        },
+        {
+          "id": "math-71",
+          "ok": true,
+          "ans": "(-\\infty,-2)\\cup(-2,2)\\cup(2,\\infty)",
+          "toks": 601,
+          "trunc": false
+        },
+        {
+          "id": "math-843",
+          "ok": false,
+          "ans": "2.x",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-1112",
+          "ok": false,
+          "ans": "IfAB",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-1703",
+          "ok": true,
+          "ans": "401",
+          "toks": 1400,
+          "trunc": false
+        },
+        {
+          "id": "math-908",
+          "ok": false,
+          "ans": "\\frac{5}{8}=\\frac{\\frac{s^3}{1-s^3}",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-844",
+          "ok": false,
+          "ans": "-Theoriginalrectangleareaisthesumoft",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-412",
+          "ok": true,
+          "ans": "5,-11",
+          "toks": 471,
+          "trunc": false
+        },
+        {
+          "id": "math-2087",
+          "ok": true,
+          "ans": "32\\%",
+          "toks": 274,
+          "trunc": false
+        }
+      ]
+    },
+    "mmlu_pro_stem": {
+      "n": 50,
+      "ok": 29,
+      "pass1": 0.58,
+      "avg_toks": 1143.9,
+      "trunc_rate": 0.38,
+      "finished_n": 31,
+      "finished_prec": 0.8387,
+      "elapsed_min": 18.83,
+      "per_id": {
+        "mmlupro-stem-4602": true,
+        "mmlupro-stem-1185": false,
+        "mmlupro-stem-717": true,
+        "mmlupro-stem-3803": false,
+        "mmlupro-stem-2563": false,
+        "mmlupro-stem-2625": true,
+        "mmlupro-stem-1757": false,
+        "mmlupro-stem-2211": false,
+        "mmlupro-stem-379": true,
+        "mmlupro-stem-1542": false,
+        "mmlupro-stem-3383": false,
+        "mmlupro-stem-4905": true,
+        "mmlupro-stem-4197": true,
+        "mmlupro-stem-1837": true,
+        "mmlupro-stem-167": true,
+        "mmlupro-stem-1461": false,
+        "mmlupro-stem-4801": false,
+        "mmlupro-stem-1132": false,
+        "mmlupro-stem-1562": false,
+        "mmlupro-stem-3367": true,
+        "mmlupro-stem-4060": true,
+        "mmlupro-stem-4355": true,
+        "mmlupro-stem-139": false,
+        "mmlupro-stem-3527": false,
+        "mmlupro-stem-337": true,
+        "mmlupro-stem-3315": false,
+        "mmlupro-stem-1206": false,
+        "mmlupro-stem-2445": false,
+        "mmlupro-stem-682": true,
+        "mmlupro-stem-2872": true,
+        "mmlupro-stem-3077": true,
+        "mmlupro-stem-4793": true,
+        "mmlupro-stem-2286": true,
+        "mmlupro-stem-3096": false,
+        "mmlupro-stem-2395": false,
+        "mmlupro-stem-3456": true,
+        "mmlupro-stem-5156": false,
+        "mmlupro-stem-3730": true,
+        "mmlupro-stem-442": true,
+        "mmlupro-stem-3917": false,
+        "mmlupro-stem-5154": true,
+        "mmlupro-stem-5002": true,
+        "mmlupro-stem-1194": true,
+        "mmlupro-stem-1038": true,
+        "mmlupro-stem-4671": true,
+        "mmlupro-stem-1265": true,
+        "mmlupro-stem-3481": false,
+        "mmlupro-stem-1848": true,
+        "mmlupro-stem-3437": true,
+        "mmlupro-stem-3580": true
+      },
+      "rows": [
+        {
+          "id": "mmlupro-stem-4602",
+          "ok": true,
+          "ans": "E",
+          "toks": 1196,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-1185",
+          "ok": false,
+          "ans": "F",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-717",
+          "ok": true,
+          "ans": "E",
+          "toks": 937,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-3803",
+          "ok": false,
+          "ans": "A",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-2563",
+          "ok": false,
+          "ans": "H",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-2625",
+          "ok": true,
+          "ans": "F",
+          "toks": 1096,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-1757",
+          "ok": false,
+          "ans": "D",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-2211",
+          "ok": false,
+          "ans": "A",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-379",
+          "ok": true,
+          "ans": "E",
+          "toks": 965,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-1542",
+          "ok": false,
+          "ans": "F",
+          "toks": 682,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-3383",
+          "ok": false,
+          "ans": "F",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-4905",
+          "ok": true,
+          "ans": "G",
+          "toks": 1147,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-4197",
+          "ok": true,
+          "ans": "I",
+          "toks": 1318,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-1837",
+          "ok": true,
+          "ans": "A",
+          "toks": 793,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-167",
+          "ok": true,
+          "ans": "E",
+          "toks": 542,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-1461",
+          "ok": false,
+          "ans": "C",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-4801",
+          "ok": false,
+          "ans": "J",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-1132",
+          "ok": false,
+          "ans": "D",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-1562",
+          "ok": false,
+          "ans": "F",
+          "toks": 1466,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-3367",
+          "ok": true,
+          "ans": "I",
+          "toks": 1047,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-4060",
+          "ok": true,
+          "ans": "E",
+          "toks": 678,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-4355",
+          "ok": true,
+          "ans": "D",
+          "toks": 1163,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-139",
+          "ok": false,
+          "ans": "G",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-3527",
+          "ok": false,
+          "ans": "A",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-337",
+          "ok": true,
+          "ans": "A",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-3315",
+          "ok": false,
+          "ans": "I",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-1206",
+          "ok": false,
+          "ans": "B",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-2445",
+          "ok": false,
+          "ans": "G",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-682",
+          "ok": true,
+          "ans": "B",
+          "toks": 609,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-2872",
+          "ok": true,
+          "ans": "E",
+          "toks": 808,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-3077",
+          "ok": true,
+          "ans": "H",
+          "toks": 1239,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-4793",
+          "ok": true,
+          "ans": "E",
+          "toks": 416,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-2286",
+          "ok": true,
+          "ans": "F",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-3096",
+          "ok": false,
+          "ans": "B",
+          "toks": 586,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-2395",
+          "ok": false,
+          "ans": "C",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-3456",
+          "ok": true,
+          "ans": "G",
+          "toks": 714,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-5156",
+          "ok": false,
+          "ans": "G",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-3730",
+          "ok": true,
+          "ans": "E",
+          "toks": 367,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-442",
+          "ok": true,
+          "ans": "F",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-3917",
+          "ok": false,
+          "ans": "G",
+          "toks": 786,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-5154",
+          "ok": true,
+          "ans": "D",
+          "toks": 1332,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-5002",
+          "ok": true,
+          "ans": "J",
+          "toks": 950,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-1194",
+          "ok": true,
+          "ans": "B",
+          "toks": 711,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-1038",
+          "ok": true,
+          "ans": "B",
+          "toks": 1407,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-4671",
+          "ok": true,
+          "ans": "I",
+          "toks": 602,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-1265",
+          "ok": true,
+          "ans": "D",
+          "toks": 1092,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-3481",
+          "ok": false,
+          "ans": "F",
+          "toks": 1096,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-1848",
+          "ok": true,
+          "ans": "B",
+          "toks": 457,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-3437",
+          "ok": true,
+          "ans": "I",
+          "toks": 1138,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-3580",
+          "ok": true,
+          "ans": "J",
+          "toks": 673,
+          "trunc": false
+        }
+      ]
+    }
+  },
+  "coda_pp_v2_t3": {
+    "math_l5": {
+      "n": 50,
+      "ok": 29,
+      "pass1": 0.58,
+      "avg_toks": 1092.1,
+      "trunc_rate": 0.38,
+      "finished_n": 31,
+      "finished_prec": 0.9355,
+      "elapsed_min": 46.9,
+      "per_id": {
+        "math-1293": true,
+        "math-2756": false,
+        "math-3207": true,
+        "math-38": false,
+        "math-358": true,
+        "math-2471": true,
+        "math-832": false,
+        "math-559": false,
+        "math-2118": true,
+        "math-2799": true,
+        "math-3571": false,
+        "math-1572": true,
+        "math-2449": true,
+        "math-957": true,
+        "math-54": true,
+        "math-3220": false,
+        "math-613": false,
+        "math-2510": false,
+        "math-614": false,
+        "math-393": true,
+        "math-2600": false,
+        "math-1580": false,
+        "math-244": true,
+        "math-791": true,
+        "math-762": true,
+        "math-430": true,
+        "math-1120": true,
+        "math-3449": true,
+        "math-359": true,
+        "math-513": false,
+        "math-2183": true,
+        "math-593": false,
+        "math-1544": false,
+        "math-1015": true,
+        "math-1680": true,
+        "math-1435": true,
+        "math-118": true,
+        "math-3329": true,
+        "math-454": false,
+        "math-2880": true,
+        "math-3498": false,
+        "math-443": false,
+        "math-71": true,
+        "math-843": true,
+        "math-1112": false,
+        "math-1703": true,
+        "math-908": false,
+        "math-844": false,
+        "math-412": false,
+        "math-2087": true
+      },
+      "rows": [
+        {
+          "id": "math-1293",
+          "ok": true,
+          "ans": "3",
+          "toks": 1440,
+          "trunc": false
+        },
+        {
+          "id": "math-2756",
+          "ok": false,
+          "ans": "V=\\pi(b/2\\pi)^2a=\\frac",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-3207",
+          "ok": true,
+          "ans": "11",
+          "toks": 1063,
+          "trunc": false
+        },
+        {
+          "id": "math-38",
+          "ok": false,
+          "ans": "Interval(-1,1",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-358",
+          "ok": true,
+          "ans": "-3",
+          "toks": 645,
+          "trunc": false
+        },
+        {
+          "id": "math-2471",
+          "ok": true,
+          "ans": "0",
+          "toks": 805,
+          "trunc": false
+        },
+        {
+          "id": "math-832",
+          "ok": false,
+          "ans": "Thecross-sectionsparallelto",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-559",
+          "ok": false,
+          "ans": "-Numberofmultiplesof5in",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-2118",
+          "ok": true,
+          "ans": "13",
+          "toks": 1147,
+          "trunc": false
+        },
+        {
+          "id": "math-2799",
+          "ok": true,
+          "ans": "256\\pi",
+          "toks": 751,
+          "trunc": false
+        },
+        {
+          "id": "math-3571",
+          "ok": false,
+          "ans": "SoS(z)=",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-1572",
+          "ok": true,
+          "ans": "301",
+          "toks": 986,
+          "trunc": false
+        },
+        {
+          "id": "math-2449",
+          "ok": true,
+          "ans": "3",
+          "toks": 457,
+          "trunc": false
+        },
+        {
+          "id": "math-957",
+          "ok": true,
+          "ans": "143",
+          "toks": 1056,
+          "trunc": false
+        },
+        {
+          "id": "math-54",
+          "ok": true,
+          "ans": "205",
+          "toks": 740,
+          "trunc": false
+        },
+        {
+          "id": "math-3220",
+          "ok": false,
+          "ans": "",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-613",
+          "ok": false,
+          "ans": "Wait,10+",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-2510",
+          "ok": false,
+          "ans": "0.2",
+          "toks": 615,
+          "trunc": false
+        },
+        {
+          "id": "math-614",
+          "ok": false,
+          "ans": "Resultingorder:4,2,3,5",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-393",
+          "ok": true,
+          "ans": "9",
+          "toks": 548,
+          "trunc": false
+        },
+        {
+          "id": "math-2600",
+          "ok": false,
+          "ans": "-TheconditionL_1\\leqR_2ensuresthe",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-1580",
+          "ok": false,
+          "ans": "4.Pattern(0,1,2)permutations:",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-244",
+          "ok": true,
+          "ans": "-i",
+          "toks": 766,
+          "trunc": false
+        },
+        {
+          "id": "math-791",
+          "ok": true,
+          "ans": "150",
+          "toks": 411,
+          "trunc": false
+        },
+        {
+          "id": "math-762",
+          "ok": true,
+          "ans": "\\frac{4}{3}",
+          "toks": 596,
+          "trunc": false
+        },
+        {
+          "id": "math-430",
+          "ok": true,
+          "ans": "261",
+          "toks": 544,
+          "trunc": false
+        },
+        {
+          "id": "math-1120",
+          "ok": true,
+          "ans": "12.1",
+          "toks": 1389,
+          "trunc": false
+        },
+        {
+          "id": "math-3449",
+          "ok": true,
+          "ans": "957",
+          "toks": 1030,
+          "trunc": false
+        },
+        {
+          "id": "math-359",
+          "ok": true,
+          "ans": "32",
+          "toks": 275,
+          "trunc": false
+        },
+        {
+          "id": "math-513",
+          "ok": false,
+          "ans": "\\frac{55}{230}",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-2183",
+          "ok": true,
+          "ans": "\\sin^2t",
+          "toks": 998,
+          "trunc": false
+        },
+        {
+          "id": "math-593",
+          "ok": false,
+          "ans": "Sincethetotalnumberofelementsis10,th",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-1544",
+          "ok": false,
+          "ans": "(2+4)f(2,4)=4f(2,6)\\implies6(4)=4f(2",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-1015",
+          "ok": true,
+          "ans": "12",
+          "toks": 554,
+          "trunc": false
+        },
+        {
+          "id": "math-1680",
+          "ok": true,
+          "ans": "50",
+          "toks": 716,
+          "trunc": false
+        },
+        {
+          "id": "math-1435",
+          "ok": true,
+          "ans": "-16",
+          "toks": 786,
+          "trunc": false
+        },
+        {
+          "id": "math-118",
+          "ok": true,
+          "ans": "14",
+          "toks": 754,
+          "trunc": false
+        },
+        {
+          "id": "math-3329",
+          "ok": true,
+          "ans": "298",
+          "toks": 1078,
+          "trunc": false
+        },
+        {
+          "id": "math-454",
+          "ok": false,
+          "ans": "Total",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-2880",
+          "ok": true,
+          "ans": "11",
+          "toks": 1297,
+          "trunc": false
+        },
+        {
+          "id": "math-3498",
+          "ok": false,
+          "ans": "\\[=\\mathbf{i}(5(-5)-2(4))-\\mathbf{j}",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-443",
+          "ok": false,
+          "ans": "N=(\\text{Case1})+(\\text{Case2})+(\\te",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-71",
+          "ok": true,
+          "ans": "(-\\infty,-2)\\cup(-2,2)\\cup(2,\\infty)",
+          "toks": 463,
+          "trunc": false
+        },
+        {
+          "id": "math-843",
+          "ok": true,
+          "ans": "160",
+          "toks": 1145,
+          "trunc": false
+        },
+        {
+          "id": "math-1112",
+          "ok": false,
+          "ans": "Theareaisthesumoftheareasof\\triangle",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-1703",
+          "ok": true,
+          "ans": "401",
+          "toks": 1535,
+          "trunc": false
+        },
+        {
+          "id": "math-908",
+          "ok": false,
+          "ans": "(\\frac{",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-844",
+          "ok": false,
+          "ans": "SinceVPconnectstheapexesofthesealtit",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "math-412",
+          "ok": false,
+          "ans": "-11,5",
+          "toks": 558,
+          "trunc": false
+        },
+        {
+          "id": "math-2087",
+          "ok": true,
+          "ans": "32\\%",
+          "toks": 274,
+          "trunc": false
+        }
+      ]
+    },
+    "mmlu_pro_stem": {
+      "n": 50,
+      "ok": 28,
+      "pass1": 0.56,
+      "avg_toks": 1110.4,
+      "trunc_rate": 0.32,
+      "finished_n": 34,
+      "finished_prec": 0.7647,
+      "elapsed_min": 44.82,
+      "per_id": {
+        "mmlupro-stem-4602": true,
+        "mmlupro-stem-1185": false,
+        "mmlupro-stem-717": true,
+        "mmlupro-stem-3803": true,
+        "mmlupro-stem-2563": false,
+        "mmlupro-stem-2625": true,
+        "mmlupro-stem-1757": false,
+        "mmlupro-stem-2211": true,
+        "mmlupro-stem-379": true,
+        "mmlupro-stem-1542": false,
+        "mmlupro-stem-3383": false,
+        "mmlupro-stem-4905": true,
+        "mmlupro-stem-4197": true,
+        "mmlupro-stem-1837": false,
+        "mmlupro-stem-167": true,
+        "mmlupro-stem-1461": false,
+        "mmlupro-stem-4801": false,
+        "mmlupro-stem-1132": false,
+        "mmlupro-stem-1562": false,
+        "mmlupro-stem-3367": true,
+        "mmlupro-stem-4060": true,
+        "mmlupro-stem-4355": true,
+        "mmlupro-stem-139": false,
+        "mmlupro-stem-3527": false,
+        "mmlupro-stem-337": false,
+        "mmlupro-stem-3315": false,
+        "mmlupro-stem-1206": false,
+        "mmlupro-stem-2445": false,
+        "mmlupro-stem-682": true,
+        "mmlupro-stem-2872": true,
+        "mmlupro-stem-3077": false,
+        "mmlupro-stem-4793": true,
+        "mmlupro-stem-2286": false,
+        "mmlupro-stem-3096": false,
+        "mmlupro-stem-2395": false,
+        "mmlupro-stem-3456": true,
+        "mmlupro-stem-5156": true,
+        "mmlupro-stem-3730": true,
+        "mmlupro-stem-442": true,
+        "mmlupro-stem-3917": false,
+        "mmlupro-stem-5154": true,
+        "mmlupro-stem-5002": true,
+        "mmlupro-stem-1194": true,
+        "mmlupro-stem-1038": true,
+        "mmlupro-stem-4671": true,
+        "mmlupro-stem-1265": true,
+        "mmlupro-stem-3481": false,
+        "mmlupro-stem-1848": true,
+        "mmlupro-stem-3437": true,
+        "mmlupro-stem-3580": true
+      },
+      "rows": [
+        {
+          "id": "mmlupro-stem-4602",
+          "ok": true,
+          "ans": "E",
+          "toks": 1193,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-1185",
+          "ok": false,
+          "ans": "F",
+          "toks": 1384,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-717",
+          "ok": true,
+          "ans": "E",
+          "toks": 1083,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-3803",
+          "ok": true,
+          "ans": "I",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-2563",
+          "ok": false,
+          "ans": "H",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-2625",
+          "ok": true,
+          "ans": "F",
+          "toks": 1214,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-1757",
+          "ok": false,
+          "ans": "G",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-2211",
+          "ok": true,
+          "ans": "E",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-379",
+          "ok": true,
+          "ans": "E",
+          "toks": 812,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-1542",
+          "ok": false,
+          "ans": "F",
+          "toks": 742,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-3383",
+          "ok": false,
+          "ans": "B",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-4905",
+          "ok": true,
+          "ans": "G",
+          "toks": 1110,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-4197",
+          "ok": true,
+          "ans": "I",
+          "toks": 1183,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-1837",
+          "ok": false,
+          "ans": "B",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-167",
+          "ok": true,
+          "ans": "E",
+          "toks": 605,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-1461",
+          "ok": false,
+          "ans": "C",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-4801",
+          "ok": false,
+          "ans": "I",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-1132",
+          "ok": false,
+          "ans": "E",
+          "toks": 1217,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-1562",
+          "ok": false,
+          "ans": "F",
+          "toks": 1060,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-3367",
+          "ok": true,
+          "ans": "I",
+          "toks": 696,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-4060",
+          "ok": true,
+          "ans": "E",
+          "toks": 647,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-4355",
+          "ok": true,
+          "ans": "D",
+          "toks": 1384,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-139",
+          "ok": false,
+          "ans": "G",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-3527",
+          "ok": false,
+          "ans": "D",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-337",
+          "ok": false,
+          "ans": "D",
+          "toks": 798,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-3315",
+          "ok": false,
+          "ans": "",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-1206",
+          "ok": false,
+          "ans": "G",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-2445",
+          "ok": false,
+          "ans": "G",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-682",
+          "ok": true,
+          "ans": "B",
+          "toks": 743,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-2872",
+          "ok": true,
+          "ans": "E",
+          "toks": 756,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-3077",
+          "ok": false,
+          "ans": "E",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-4793",
+          "ok": true,
+          "ans": "E",
+          "toks": 377,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-2286",
+          "ok": false,
+          "ans": "B",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-3096",
+          "ok": false,
+          "ans": "B",
+          "toks": 877,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-2395",
+          "ok": false,
+          "ans": "C",
+          "toks": 1536,
+          "trunc": true
+        },
+        {
+          "id": "mmlupro-stem-3456",
+          "ok": true,
+          "ans": "G",
+          "toks": 632,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-5156",
+          "ok": true,
+          "ans": "F",
+          "toks": 1101,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-3730",
+          "ok": true,
+          "ans": "E",
+          "toks": 417,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-442",
+          "ok": true,
+          "ans": "F",
+          "toks": 870,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-3917",
+          "ok": false,
+          "ans": "H",
+          "toks": 758,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-5154",
+          "ok": true,
+          "ans": "D",
+          "toks": 1475,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-5002",
+          "ok": true,
+          "ans": "J",
+          "toks": 854,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-1194",
+          "ok": true,
+          "ans": "B",
+          "toks": 708,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-1038",
+          "ok": true,
+          "ans": "B",
+          "toks": 1387,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-4671",
+          "ok": true,
+          "ans": "I",
+          "toks": 710,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-1265",
+          "ok": true,
+          "ans": "D",
+          "toks": 923,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-3481",
+          "ok": false,
+          "ans": "F",
+          "toks": 1188,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-1848",
+          "ok": true,
+          "ans": "B",
+          "toks": 449,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-3437",
+          "ok": true,
+          "ans": "I",
+          "toks": 998,
+          "trunc": false
+        },
+        {
+          "id": "mmlupro-stem-3580",
+          "ok": true,
+          "ans": "J",
+          "toks": 591,
+          "trunc": false
+        }
+      ]
+    }
+  },
+  "elapsed_s": 7777.96
+}

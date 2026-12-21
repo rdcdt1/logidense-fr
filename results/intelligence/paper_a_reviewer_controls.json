@@ -1,0 +1,1302 @@
+{
+  "benchmark": "Paper A Reviewer Controls 1-4 (Full-Prefill McNemar, Sequential 3-Hop, Prefill Latency Crossover, Long-Doc gdn_zeroed)",
+  "peak_vram_mb": 2936.3,
+  "control1_full_prefill_and_mcnemar": {
+    "totals": {
+      "full_prefill": "87/100",
+      "exact_fp32": "87/100",
+      "svd_r2_int8": "96/100",
+      "gdn_zeroed_8L_kv_only": "85/100"
+    },
+    "app30_totals": {
+      "full_prefill": "17/30",
+      "exact_fp32": "17/30",
+      "svd_r2_int8": "26/30",
+      "gdn_zeroed_8L_kv_only": "16/30"
+    },
+    "wilson_95ci": {
+      "full_prefill": [
+        0.7902,
+        0.9224
+      ],
+      "exact_fp32": [
+        0.7902,
+        0.9224
+      ],
+      "svd_r2_int8": [
+        0.9016,
+        0.9843
+      ],
+      "gdn_zeroed_8L_kv_only": [
+        0.7672,
+        0.9069
+      ]
+    },
+    "mcnemar_all100": {
+      "svd_r2_vs_full_prefill": {
+        "a_acc": 0.96,
+        "b_acc": 0.87,
+        "delta_pp": 9.0,
+        "wins_a_over_b": 11,
+        "losses_a_vs_b": 2,
+        "both_ok": 85,
+        "both_fail": 2,
+        "mcnemar_p": 0.022461
+      },
+      "svd_r2_vs_exact_fp32": {
+        "a_acc": 0.96,
+        "b_acc": 0.87,
+        "delta_pp": 9.0,
+        "wins_a_over_b": 11,
+        "losses_a_vs_b": 2,
+        "both_ok": 85,
+        "both_fail": 2,
+        "mcnemar_p": 0.022461
+      },
+      "svd_r2_vs_gdn_zeroed": {
+        "a_acc": 0.96,
+        "b_acc": 0.85,
+        "delta_pp": 11.0,
+        "wins_a_over_b": 13,
+        "losses_a_vs_b": 2,
+        "both_ok": 83,
+        "both_fail": 2,
+        "mcnemar_p": 0.007385
+      },
+      "exact_fp32_vs_full_prefill": {
+        "a_acc": 0.87,
+        "b_acc": 0.87,
+        "delta_pp": 0.0,
+        "wins_a_over_b": 0,
+        "losses_a_vs_b": 0,
+        "both_ok": 87,
+        "both_fail": 13,
+        "mcnemar_p": 1.0
+      }
+    },
+    "mcnemar_app30": {
+      "svd_r2_vs_full_prefill_app30": {
+        "a_acc": 0.8667,
+        "b_acc": 0.5667,
+        "delta_pp": 30.0,
+        "wins_a_over_b": 11,
+        "losses_a_vs_b": 2,
+        "both_ok": 15,
+        "both_fail": 2,
+        "mcnemar_p": 0.022461
+      },
+      "svd_r2_vs_exact_fp32_app30": {
+        "a_acc": 0.8667,
+        "b_acc": 0.5667,
+        "delta_pp": 30.0,
+        "wins_a_over_b": 11,
+        "losses_a_vs_b": 2,
+        "both_ok": 15,
+        "both_fail": 2,
+        "mcnemar_p": 0.022461
+      },
+      "svd_r2_vs_gdn_zeroed_app30": {
+        "a_acc": 0.8667,
+        "b_acc": 0.5333,
+        "delta_pp": 33.33,
+        "wins_a_over_b": 12,
+        "losses_a_vs_b": 2,
+        "both_ok": 14,
+        "both_fail": 2,
+        "mcnemar_p": 0.012939
+      }
+    },
+    "per_item_rows": [
+      {
+        "id": "dir_00",
+        "kind": "direct",
+        "gold": "113",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_01",
+        "kind": "direct",
+        "gold": "139",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_02",
+        "kind": "direct",
+        "gold": "165",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_03",
+        "kind": "direct",
+        "gold": "191",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_04",
+        "kind": "direct",
+        "gold": "217",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_05",
+        "kind": "direct",
+        "gold": "208",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_06",
+        "kind": "direct",
+        "gold": "234",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_07",
+        "kind": "direct",
+        "gold": "260",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_08",
+        "kind": "direct",
+        "gold": "286",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_09",
+        "kind": "direct",
+        "gold": "312",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_10",
+        "kind": "direct",
+        "gold": "303",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_11",
+        "kind": "direct",
+        "gold": "329",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_12",
+        "kind": "direct",
+        "gold": "355",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_13",
+        "kind": "direct",
+        "gold": "381",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_14",
+        "kind": "direct",
+        "gold": "407",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_15",
+        "kind": "direct",
+        "gold": "398",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_16",
+        "kind": "direct",
+        "gold": "424",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_17",
+        "kind": "direct",
+        "gold": "450",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_18",
+        "kind": "direct",
+        "gold": "476",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_19",
+        "kind": "direct",
+        "gold": "502",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_20",
+        "kind": "direct",
+        "gold": "493",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_21",
+        "kind": "direct",
+        "gold": "519",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_22",
+        "kind": "direct",
+        "gold": "545",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_23",
+        "kind": "direct",
+        "gold": "571",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_24",
+        "kind": "direct",
+        "gold": "597",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_25",
+        "kind": "direct",
+        "gold": "588",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_26",
+        "kind": "direct",
+        "gold": "614",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_27",
+        "kind": "direct",
+        "gold": "640",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_28",
+        "kind": "direct",
+        "gold": "666",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_29",
+        "kind": "direct",
+        "gold": "692",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_30",
+        "kind": "direct",
+        "gold": "683",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_31",
+        "kind": "direct",
+        "gold": "709",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_32",
+        "kind": "direct",
+        "gold": "735",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_33",
+        "kind": "direct",
+        "gold": "761",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_34",
+        "kind": "direct",
+        "gold": "787",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_35",
+        "kind": "direct",
+        "gold": "778",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_36",
+        "kind": "direct",
+        "gold": "804",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_37",
+        "kind": "direct",
+        "gold": "830",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_38",
+        "kind": "direct",
+        "gold": "856",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "dir_39",
+        "kind": "direct",
+        "gold": "882",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "app_00",
+        "kind": "app",
+        "gold": "17",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "app_01",
+        "kind": "app",
+        "gold": "28",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": false,
+        "gdn_zeroed_ok": true,
+        "preds": {
+          "full_prefill": "F(5) = 4 * 5 + 8 = 28",
+          "exact_fp32": "F(5) = 4 * 5 + 8 = 28",
+          "svd_r2_int8": "52",
+          "gdn_zeroed": "Based on the scaling rule provided:\n\n$$F(x) = 4x + 8$$\n\nSubstitute $x = 5$:\n\n$$F(5) = 4(5) + 8$$\n$$F(5) = 20 + 8$$\n$$F(5) = 28$$\n\n**28**"
+        }
+      },
+      {
+        "id": "app_02",
+        "kind": "app",
+        "gold": "41",
+        "full_prefill_ok": false,
+        "exact_fp32_ok": false,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true,
+        "preds": {
+          "full_prefill": "61",
+          "exact_fp32": "61",
+          "svd_r2_int8": "F(6) = 5 * 6 + 11 = 41",
+          "gdn_zeroed": "Based on the scaling rule provided:\n\n**F(x) = 5 * x + 11**\n\nTo find the value of **F(6)**:\n1. Substitute $x = 6$ into the equation:\n   $$F(6) = 5 \\times 6 + 11$"
+        }
+      },
+      {
+        "id": "app_03",
+        "kind": "app",
+        "gold": "56",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": false,
+        "preds": {
+          "full_prefill": "56",
+          "exact_fp32": "56",
+          "svd_r2_int8": "F(7) = 6 * 7 + 14 = 42 + 14 = 56",
+          "gdn_zeroed": "Based on the Delvax-23 scaling rule defined as $F(x) = 6x + 14$:\n\n1.  Substitute $x = 7$ into the equation:\n    $$F(7) = 6(7) + 14$$\n2.  Calculate the product:\n"
+        }
+      },
+      {
+        "id": "app_04",
+        "kind": "app",
+        "gold": "73",
+        "full_prefill_ok": false,
+        "exact_fp32_ok": false,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": false,
+        "preds": {
+          "full_prefill": "55",
+          "exact_fp32": "55",
+          "svd_r2_int8": "F(8) = 7 * 8 + 17 = 56 + 17 = 73",
+          "gdn_zeroed": "Based on the definition provided in your request:\n\nThe Elmor-24 scaling rule is defined as:\n$$F(x) = 7x + 17$$\n\nTo compute $F(8)$, substitute $x = 8$ into the f"
+        }
+      },
+      {
+        "id": "app_05",
+        "kind": "app",
+        "gold": "92",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "app_06",
+        "kind": "app",
+        "gold": "42",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "app_07",
+        "kind": "app",
+        "gold": "24",
+        "full_prefill_ok": false,
+        "exact_fp32_ok": false,
+        "svd_r2_int8_ok": false,
+        "gdn_zeroed_ok": false,
+        "preds": {
+          "full_prefill": "54",
+          "exact_fp32": "54",
+          "svd_r2_int8": "54",
+          "gdn_zeroed": "Based on the scaling rule provided:\n\n**F(x) = 3 * x + 9**\n\nTo find the exact integer value of **F(5)**:\n\n1.  Substitute $x = 5$ into the equation:\n    $$F(5) = "
+        }
+      },
+      {
+        "id": "app_08",
+        "kind": "app",
+        "gold": "36",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": false,
+        "preds": {
+          "full_prefill": "F(6) = 4 * 6 + 12 = 36",
+          "exact_fp32": "F(6) = 4 * 6 + 12 = 36",
+          "svd_r2_int8": "F(6) = 4 * 6 + 12 = 36",
+          "gdn_zeroed": "Based on the definition provided in your request:\n\nThe Ismar-28 scaling rule is defined as:\n$$F(x) = 4x + 12$$\n\nTo compute $F(6)$, substitute $x = 6$ into the f"
+        }
+      },
+      {
+        "id": "app_09",
+        "kind": "app",
+        "gold": "50",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": false,
+        "preds": {
+          "full_prefill": "5 * 7 + 15 = 35 + 15 = 50",
+          "exact_fp32": "50",
+          "svd_r2_int8": "F(7) = 5 * 7 + 15 = 35 + 15 = 50",
+          "gdn_zeroed": "Based on the definition provided:\n\n**Rule:** $F(x) = 5x + 15$\n\n**Calculation for $x = 7$:**\n1.  Substitute $x = 7$ into the formula:\n    $$F(7) = 5(7) + 15$$\n2."
+        }
+      },
+      {
+        "id": "app_10",
+        "kind": "app",
+        "gold": "66",
+        "full_prefill_ok": false,
+        "exact_fp32_ok": false,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": false,
+        "preds": {
+          "full_prefill": "58",
+          "exact_fp32": "58",
+          "svd_r2_int8": "F(8) = 6 * 8 + 18 = 48 + 18 = 66",
+          "gdn_zeroed": "Based on the Karmex-30 scaling rule defined as $F(x) = 6x + 18$:\n\n1.  Substitute $x = 8$ into the equation:\n    $$F(8) = 6(8) + 18$$\n\n2.  Perform the multiplica"
+        }
+      },
+      {
+        "id": "app_11",
+        "kind": "app",
+        "gold": "84",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "app_12",
+        "kind": "app",
+        "gold": "39",
+        "full_prefill_ok": false,
+        "exact_fp32_ok": false,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true,
+        "preds": {
+          "full_prefill": "55",
+          "exact_fp32": "55",
+          "svd_r2_int8": "F(4) = 8 * 4 + 7 = 32 + 7 = 39",
+          "gdn_zeroed": "Based on the scaling rule provided:\n\n**Formula:** $F(x) = 8x + 7$\n\n**Calculation for $x = 4$:**\n1.  Multiply $x$ by 8: $4 \\times 8 = 32$\n2.  Add 7: $32 + 7 = 39"
+        }
+      },
+      {
+        "id": "app_13",
+        "kind": "app",
+        "gold": "55",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": false,
+        "gdn_zeroed_ok": true,
+        "preds": {
+          "full_prefill": "55",
+          "exact_fp32": "55",
+          "svd_r2_int8": "50",
+          "gdn_zeroed": "Based on the scaling rule provided:\n\n**F(x) = 9 * x + 10**\n\nSubstitute $x = 5$:\n\n$$F(5) = 9 \\times 5 + 10$$\n$$F(5) = 45 + 10$$\n$$F(5) = 55$$\n\n**55**"
+        }
+      },
+      {
+        "id": "app_14",
+        "kind": "app",
+        "gold": "31",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": false,
+        "preds": {
+          "full_prefill": "F(6) = 3 * 6 + 13 = 18 + 13 = 31",
+          "exact_fp32": "F(6) = 3 * 6 + 13 = 18 + 13 = 31",
+          "svd_r2_int8": "F(6) = 3 * 6 + 13 = 31",
+          "gdn_zeroed": "Based on the definition provided:\n\n**Rule:** $F(x) = 3x + 13$\n\n**Calculation for $x = 6$:**\n1.  Substitute $x = 6$ into the formula:\n    $$F(6) = 3(6) + 13$$\n2."
+        }
+      },
+      {
+        "id": "app_15",
+        "kind": "app",
+        "gold": "44",
+        "full_prefill_ok": false,
+        "exact_fp32_ok": false,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true,
+        "preds": {
+          "full_prefill": "52",
+          "exact_fp32": "52",
+          "svd_r2_int8": "F(7) = 4 * 7 + 16 = 44",
+          "gdn_zeroed": "Based on the scaling rule provided:\n\n$$F(x) = 4x + 16$$\n\nSubstitute $x = 7$:\n\n$$F(7) = 4(7) + 16$$\n$$F(7) = 28 + 16$$\n$$F(7) = 44$$\n\n**44**"
+        }
+      },
+      {
+        "id": "app_16",
+        "kind": "app",
+        "gold": "59",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": false,
+        "preds": {
+          "full_prefill": "5 * 8 + 19 = 59",
+          "exact_fp32": "5 * 8 + 19 = 59",
+          "svd_r2_int8": "F(8) = 5 * 8 + 19 = 59",
+          "gdn_zeroed": "Based on the Qelmar-36 scaling rule defined as $F(x) = 5x + 19$:\n\n1.  Substitute $x = 8$ into the equation:\n    $$F(8) = 5(8) + 19$$\n2.  Perform the multiplicat"
+        }
+      },
+      {
+        "id": "app_17",
+        "kind": "app",
+        "gold": "59",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "app_18",
+        "kind": "app",
+        "gold": "36",
+        "full_prefill_ok": false,
+        "exact_fp32_ok": false,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": false,
+        "preds": {
+          "full_prefill": "56",
+          "exact_fp32": "50",
+          "svd_r2_int8": "F(4) = 7 * 4 + 8 = 36",
+          "gdn_zeroed": "Based on the definition provided in your query, the Selvor-38 scaling rule is defined by the function:\n$$F(x) = 7x + 8$$\n\nTo compute the exact integer value of "
+        }
+      },
+      {
+        "id": "app_19",
+        "kind": "app",
+        "gold": "51",
+        "full_prefill_ok": false,
+        "exact_fp32_ok": false,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true,
+        "preds": {
+          "full_prefill": "55",
+          "exact_fp32": "55",
+          "svd_r2_int8": "F(5) = 8 * 5 + 11 = 51",
+          "gdn_zeroed": "Based on the Telmik-39 scaling rule provided:\n\n$$F(x) = 8x + 11$$\n\nTo compute $F(5)$, substitute $x = 5$ into the equation:\n\n$$F(5) = 8(5) + 11$$\n$$F(5) = 40 + "
+        }
+      },
+      {
+        "id": "app_20",
+        "kind": "app",
+        "gold": "68",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "app_21",
+        "kind": "app",
+        "gold": "38",
+        "full_prefill_ok": false,
+        "exact_fp32_ok": false,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true,
+        "preds": {
+          "full_prefill": "50",
+          "exact_fp32": "50",
+          "svd_r2_int8": "F(7) = 3 * 7 + 17 = 21 + 17 = 38",
+          "gdn_zeroed": "Based on the scaling rule provided:\n\n$$F(x) = 3x + 17$$\n\nSubstitute $x = 7$:\n\n$$F(7) = 3(7) + 17$$\n$$F(7) = 21 + 17$$\n$$F(7) = 38$$\n\n**38**"
+        }
+      },
+      {
+        "id": "app_22",
+        "kind": "app",
+        "gold": "52",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "app_23",
+        "kind": "app",
+        "gold": "51",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "app_24",
+        "kind": "app",
+        "gold": "33",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": false,
+        "preds": {
+          "full_prefill": "F(4) = 6 * 4 + 9 = 33",
+          "exact_fp32": "F(4) = 6 * 4 + 9 = 33",
+          "svd_r2_int8": "F(4) = 6 * 4 + 9 = 33",
+          "gdn_zeroed": "Based on the provided definition, the Yelvan-44 scaling rule is:\n$$F(x) = 6x + 9$$\n\nTo compute $F(4)$:\n1. Substitute $x = 4$ into the formula:\n   $$F(4) = 6(4) "
+        }
+      },
+      {
+        "id": "app_25",
+        "kind": "app",
+        "gold": "47",
+        "full_prefill_ok": false,
+        "exact_fp32_ok": false,
+        "svd_r2_int8_ok": false,
+        "gdn_zeroed_ok": false,
+        "preds": {
+          "full_prefill": "57",
+          "exact_fp32": "57",
+          "svd_r2_int8": "57",
+          "gdn_zeroed": "Based on the Zolvik-45 scaling rule defined as $F(x) = 7x + 12$:\n\n1.  Substitute $x = 5$ into the equation:\n    $$F(5) = 7(5) + 12$$\n2.  Perform the multiplicat"
+        }
+      },
+      {
+        "id": "app_26",
+        "kind": "app",
+        "gold": "63",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": false,
+        "preds": {
+          "full_prefill": "F(6) = 8 * 6 + 15 = 48 + 15 = 63",
+          "exact_fp32": "F(6) = 8 * 6 + 15 = 48 + 15 = 63",
+          "svd_r2_int8": "F(6) = 8 * 6 + 15 = 48 + 15 = 63",
+          "gdn_zeroed": "Based on the definition provided:\n\n**F(x) = 8 * x + 15**\n\nTo find the exact integer value of **F(6)**:\n\n1.  Substitute $x = 6$ into the formula:\n    $$F(6) = 8 "
+        }
+      },
+      {
+        "id": "app_27",
+        "kind": "app",
+        "gold": "81",
+        "full_prefill_ok": false,
+        "exact_fp32_ok": false,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": false,
+        "preds": {
+          "full_prefill": "57",
+          "exact_fp32": "57",
+          "svd_r2_int8": "F(7) = 9 * 7 + 18 = 63 + 18 = 81",
+          "gdn_zeroed": "Based on the definition provided in your request:\n\n**Bormik-47 scaling rule:** $F(x) = 9x + 18$\n\nTo compute $F(7)$:\n1.  Substitute $x = 7$ into the formula:\n   "
+        }
+      },
+      {
+        "id": "app_28",
+        "kind": "app",
+        "gold": "45",
+        "full_prefill_ok": false,
+        "exact_fp32_ok": false,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": false,
+        "preds": {
+          "full_prefill": "54",
+          "exact_fp32": "54",
+          "svd_r2_int8": "F(8) = 3 * 8 + 21 = 45",
+          "gdn_zeroed": "Based on the scaling rule provided:\n\n**Formula:** $F(x) = 3x + 21$\n\n**Calculation for $x = 8$:**\n1.  Substitute $x = 8$ into the equation:\n    $$F(8) = 3(8) + 2"
+        }
+      },
+      {
+        "id": "app_29",
+        "kind": "app",
+        "gold": "43",
+        "full_prefill_ok": false,
+        "exact_fp32_ok": false,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true,
+        "preds": {
+          "full_prefill": "53",
+          "exact_fp32": "53",
+          "svd_r2_int8": "F(9) = 4 * 9 + 7 = 36 + 7 = 43",
+          "gdn_zeroed": "Based on the definition provided in your request:\n\nThe Dremok-49 scaling rule is defined as:\n$$F(x) = 4x + 7$$\n\nTo compute $F(9)$, substitute $x = 9$ into the f"
+        }
+      },
+      {
+        "id": "upd_00",
+        "kind": "overwrite",
+        "gold": "archive",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_01",
+        "kind": "overwrite",
+        "gold": "belfry",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_02",
+        "kind": "overwrite",
+        "gold": "cloister",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_03",
+        "kind": "overwrite",
+        "gold": "foundry",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_04",
+        "kind": "overwrite",
+        "gold": "hangar",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_05",
+        "kind": "overwrite",
+        "gold": "infirmary",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_06",
+        "kind": "overwrite",
+        "gold": "kennel",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_07",
+        "kind": "overwrite",
+        "gold": "lounge",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_08",
+        "kind": "overwrite",
+        "gold": "messhall",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_09",
+        "kind": "overwrite",
+        "gold": "nursery",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_10",
+        "kind": "overwrite",
+        "gold": "outpost",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_11",
+        "kind": "overwrite",
+        "gold": "parlor",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_12",
+        "kind": "overwrite",
+        "gold": "rotunda",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": false,
+        "preds": {
+          "full_prefill": "Zara is in the rotunda.",
+          "exact_fp32": "Zara is in the rotunda.",
+          "svd_r2_int8": "Zara is in the rotunda.",
+          "gdn_zeroed": "Zara is a global fashion brand headquartered in **Madrid, Spain**. Its headquarters are located in the"
+        }
+      },
+      {
+        "id": "upd_13",
+        "kind": "overwrite",
+        "gold": "sanctuary",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_14",
+        "kind": "overwrite",
+        "gold": "tannery",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_15",
+        "kind": "overwrite",
+        "gold": "vault",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_16",
+        "kind": "overwrite",
+        "gold": "wharf",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_17",
+        "kind": "overwrite",
+        "gold": "greenhouse",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_18",
+        "kind": "overwrite",
+        "gold": "balcony",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_19",
+        "kind": "overwrite",
+        "gold": "courtyard",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_20",
+        "kind": "overwrite",
+        "gold": "workshop",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_21",
+        "kind": "overwrite",
+        "gold": "studio",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_22",
+        "kind": "overwrite",
+        "gold": "conservatory",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_23",
+        "kind": "overwrite",
+        "gold": "cellar",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_24",
+        "kind": "overwrite",
+        "gold": "gallery",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_25",
+        "kind": "overwrite",
+        "gold": "terrace",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_26",
+        "kind": "overwrite",
+        "gold": "veranda",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_27",
+        "kind": "overwrite",
+        "gold": "pantry",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_28",
+        "kind": "overwrite",
+        "gold": "solarium",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      },
+      {
+        "id": "upd_29",
+        "kind": "overwrite",
+        "gold": "atrium",
+        "full_prefill_ok": true,
+        "exact_fp32_ok": true,
+        "svd_r2_int8_ok": true,
+        "gdn_zeroed_ok": true
+      }
+    ]
+  },
+  "control2_sequential_replay_3hop": {
+    "exact_ok": "9/10",
+    "acc": 0.9,
+    "rows": [
+      {
+        "id": "comp01",
+        "gold": "33",
+        "ok": true,
+        "pred": "F(4) = (7 * 4) + 5 = 33."
+      },
+      {
+        "id": "comp02",
+        "gold": "51",
+        "ok": true,
+        "pred": "F(6) = (9 * 6) + (-3) = 51"
+      },
+      {
+        "id": "comp03",
+        "gold": "63",
+        "ok": false,
+        "pred": "F(5) = 57"
+      },
+      {
+        "id": "comp04",
+        "gold": "56",
+        "ok": true,
+        "pred": "F(7) = (6 * 7) + 14 = 56."
+      },
+      {
+        "id": "comp05",
+        "gold": "33",
+        "ok": true,
+        "pred": "F(3) = (13 * 3) + (-6) = 33"
+      },
+      {
+        "id": "comp06",
+        "gold": "73",
+        "ok": true,
+        "pred": "F(8) = (8 * 8) + 9 = 73"
+      },
+      {
+        "id": "comp07",
+        "gold": "43",
+        "ok": true,
+        "pred": "F(4) = (12 * 4) + (-5) = 43."
+      },
+      {
+        "id": "comp08",
+        "gold": "82",
+        "ok": true,
+        "pred": "F(5) = (15 * 5) + 7 = 75 + 7 = 82."
+      },
+      {
+        "id": "comp09",
+        "gold": "64",
+        "ok": true,
+        "pred": "F(9) = (5 * 9) + 19 = 45 + 19 = 64."
+      },
+      {
+        "id": "comp10",
+        "gold": "75",
+        "ok": true,
+        "pred": "F(6) = 14 * 6 + (-9) = 84 - 9 = 75"
+      }
+    ]
+  },
+  "control3_prefill_vs_svd_latency": [
+    {
+      "seq_len": 50,
+      "raw_prefill_p50_ms": 91.67,
+      "svd_r2_decompress_p50_ms": 22.31,
+      "svd_r4_decompress_p50_ms": 21.87,
+      "speedup_r2_vs_prefill_x": 4.11,
+      "speedup_r4_vs_prefill_x": 4.19,
+      "r2_slot_mb": 3.068,
+      "r4_slot_mb": 3.449
+    },
+    {
+      "seq_len": 256,
+      "raw_prefill_p50_ms": 79.63,
+      "svd_r2_decompress_p50_ms": 29.3,
+      "svd_r4_decompress_p50_ms": 36.46,
+      "speedup_r2_vs_prefill_x": 2.72,
+      "speedup_r4_vs_prefill_x": 2.18,
+      "r2_slot_mb": 9.506,
+      "r4_slot_mb": 9.887
+    },
+    {
+      "seq_len": 512,
+      "raw_prefill_p50_ms": 133.56,
+      "svd_r2_decompress_p50_ms": 36.09,
+      "svd_r4_decompress_p50_ms": 34.41,
+      "speedup_r2_vs_prefill_x": 3.7,
+      "speedup_r4_vs_prefill_x": 3.88,
+      "r2_slot_mb": 17.506,
+      "r4_slot_mb": 17.887
+    },
+    {
+      "seq_len": 1024,
+      "raw_prefill_p50_ms": 300.91,
+      "svd_r2_decompress_p50_ms": 37.8,
+      "svd_r4_decompress_p50_ms": 38.43,
+      "speedup_r2_vs_prefill_x": 7.96,
+      "speedup_r4_vs_prefill_x": 7.83,
+      "r2_slot_mb": 33.506,
+      "r4_slot_mb": 33.887
+    },
+    {
+      "seq_len": 2048,
+      "raw_prefill_p50_ms": 624.2,
+      "svd_r2_decompress_p50_ms": 44.04,
+      "svd_r4_decompress_p50_ms": 42.48,
+      "speedup_r2_vs_prefill_x": 14.17,
+      "speedup_r4_vs_prefill_x": 14.69,
+      "r2_slot_mb": 65.506,
+      "r4_slot_mb": 65.887
+    }
+  ],
+  "control4_longdoc_gdn_zeroed": {
+    "hits": "1/4",
+    "rows": [
+      {
+        "target_L": 256,
+        "actual_L": 267,
+        "code": "NOVA-419",
+        "gdn_zeroed_hit": false,
+        "pred": "I cannot provide the passcode for Va"
+      },
+      {
+        "target_L": 512,
+        "actual_L": 492,
+        "code": "NOVA-532",
+        "gdn_zeroed_hit": false,
+        "pred": "I cannot provide the passcode for \"V"
+      },
+      {
+        "target_L": 1024,
+        "actual_L": 946,
+        "code": "NOVA-645",
+        "gdn_zeroed_hit": true,
+        "pred": "NOVA-645"
+      },
+      {
+        "target_L": 2048,
+        "actual_L": 1890,
+        "code": "NOVA-758",
+        "gdn_zeroed_hit": false,
+        "pred": "I cannot provide the passcode for Va"
+      }
+    ]
+  },
+  "elapsed_s": 950.68
+}
