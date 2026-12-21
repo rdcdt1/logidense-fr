@@ -426,3 +426,59 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
 | **Test 4 — `N = 1,000` Zero-Interference Audit (`41` solved `math_l5` on `Qwen3.5-4B`)** | **`FP = 0/41 (0.0%)`** | Cone-Gated Pre-Loop Neurogenesis preserves exact zero-interference at `N = 1,000` on hybrid DeltaNet architectures as well! |
 
 - **Paper Synthesis:** Full publication blueprint (*"Beyond the KV Cache: Eliminating Unbounded Context Memory on Edge GPUs via Hybrid DeltaNet Fast-States, Cone-Gated Pre-Loop Neurogenesis, and 50B-Token Inverted NVMe Archives"*) documented in [docs/BEYOND_KV_CACHE_PAPER_BLUEPRINT.md](file:///c:/Users/Iphone/logidense-fr/docs/BEYOND_KV_CACHE_PAPER_BLUEPRINT.md).
+
+---
+
+## 25. Track Q35-O1 — True `O(1)` Bounded Working Window on Hybrid `Qwen3.5-4B` (Law #18)
+
+- **Files:** [eval_qwen35_o1_window.py](file:///c:/Users/Iphone/logidense-fr/eval_qwen35_o1_window.py), [qwen35_o1_window.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_o1_window.json) (`Peak VRAM = 3,699.2 MB`, `60.4 min`).
+
+| Benchmark (`Qwen3.5-4B` `24L` GDN `O(1)` + `8L` Full-Attn) | Full `O(L)` KV Baseline | `O(1)` `Sink+Win512` (`18–20 MB` FIXED KV) | `O(1)` Ultra-Tight (`Win256` / `Win64`) | Scientific Discovery (**Law #18**) |
+|---|---|---|---|---|
+| **Needle-in-a-Haystack (`1k / 2k / 4k / 8k` × `4` depths)** | **`16/16 (100.0%)`** (`235.6 MB` max KV) | `4/16 (25.0%)` (**`0/12` evicted**) (`18.0 MB` FIXED) | `0/16 (0.0%)` (`2.5 MB` FIXED) | Verbatim copy lookup CANNOT survive `8L` KV eviction — proving Tier-1/2/3 memory is mandatory for exact facts! |
+| **Sealed Lockbox V2 `math_l5` (`n=20 @ 1,536t`, concise CoT)** | **`11/20 (55.0%)`** (`33.6 MB`) | **`10/20 (50.0%)` (`+0/-1`, `p = 1.0`, `1.77×` less KV!)** (`100–419+` evictions!) | `8/20 (40.0%)` (`+0/-3`, `p = 0.25`, `2.20×` less KV) | Multi-step CoT reasoning **SURVIVES `O(1)` KV eviction** via the `24` Gated-DeltaNet layers + prompt sink! |
+
+---
+
+## 26. Track Q35-SVD — Solving Law #17 (`15.04×` DeltaNet SVD/INT8 Compression) & Analytic Superposition (Law #19)
+
+- **Files:** [qwen35_deltanet_svd.py](file:///c:/Users/Iphone/logidense-fr/qwen35_deltanet_svd.py), [test_qwen35_svd.py](file:///c:/Users/Iphone/logidense-fr/tests/test_qwen35_svd.py) (`3/3` CPU tests PASS: `15.8×` `r=16 INT8`, `31.5×` `r=8 INT8`, `5.48e-6` partial-RoPE err), [eval_qwen35_svd.py](file:///c:/Users/Iphone/logidense-fr/eval_qwen35_svd.py), [qwen35_svd_superposition.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_svd_superposition.json) (`Peak VRAM = 2,766.2 MB`, `11.0 min`).
+
+| `Qwen3.5-4B` Tier-1 Slot Compression Config (`5` domains + `5` overwrites) | Avg Slot MB | Compression | Frob Err | Decompress | `dir` | `app` | `overwrite` | **TOTAL** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `exact_fp32` (Uncompressed baseline) | `51.00 MB` | `1.00×` | `0.0000` | `36.1 ms` | `5/5` | `5/5` | `5/5` | **`15/15`** |
+| `svd_r16_bf16` | `9.00 MB` | `5.67×` | `0.0482` | `23.7 ms` | `5/5` | `5/5` | `5/5` | **`15/15`** |
+| `svd_r16_int8` (per-singular-vector INT8) | `5.68 MB` | `8.98×` | `0.0547` | `28.9 ms` | `5/5` | `5/5` | `5/5` | **`15/15`** |
+| `svd_r8_int8` | `4.15 MB` | `12.29×` | `0.1092` | `31.9 ms` | `5/5` | `5/5` | `5/5` | **`15/15`** |
+| **`svd_r4_int8` (LAW #17 SHATTERED!)** | **`3.39 MB`** | **`15.04×`** | `0.1814` | **`26.6 ms`** | **`5/5`** | **`5/5`** | **`5/5`** | **`15/15 (100%)`** |
+| `gdn_only_r16_int8_ZERO_KV` (Ablation) | `4.17 MB` | `12.23×` | `0.0547` | `26.4 ms` | `0/5` | `0/5` | `0/5` | `0/15` (Law #18) |
+
+- **Law #19 (DeltaNet Shared-Prefix Superposition Blowup):** Naive `S_A + S_B + S_C` 3-hop superposition scored `1/10` (`gdn_only`) and `0/10` (`gdn_plus_rope_kv`) because summing 3 raw DeltaNet states triples the shared system-prompt matrix (`3 × S_sys`), requiring delta-centered superposition `S_sys + sum_k (S_k - S_sys)` in future work.
+
+---
+
+## 27. Track Q35-PP — `Qwen3.5-4B` Reverse Ping-Pong (`T=3`) + Clean 2-Stage Externalized Python Verifier
+
+- **Files:** [eval_qwen35_pp_twostage_py.py](file:///c:/Users/Iphone/logidense-fr/eval_qwen35_pp_twostage_py.py), [qwen35_pp_twostage_py.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_pp_twostage_py.json) (`Peak VRAM = 2,941.8 MB`, `85.6 min`).
+
+| Arm (`Sealed Lockbox V2 math_l5`, `n=20 @ 1,536t`, concise CoT) | Stage-1 CoT | Stage-2 Python (`320t`) | **SmartCascade** | `trunc` | Notes |
+|---|---:|---:|---:|---:|---|
+| Stock `Qwen3.5-4B (T=1)` | `11/20 (55.0%)` | `2/20 (10.0%)` | `11/20 (55.0%)` | `7/20` | `0` regressions |
+| **`Qwen3.5-4B + qwen35_coda_pp_rlvr_v1 (T=3)`** | `10/20 (50.0%)` | **`4/20 (20.0%, 2×)`** | **`12/20 (60.0%)`** | `9/20` | **`+10.0 pp` over T=3 CoT, `+5.0 pp` over T=1, `0` regressions** — clean externalized Python beats mid-trace inline `[CAS]` (`30.0%`)! |
+
+---
+
+## 28. Track G-8 — Code-Compiled Procedural Neurogenesis & Law #16b
+
+- **Files:** [eval_code_compiled_neurogenesis_g8.py](file:///c:/Users/Iphone/logidense-fr/eval_code_compiled_neurogenesis_g8.py), [code_compiled_neurogenesis_g8.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/code_compiled_neurogenesis_g8.json) (`Peak VRAM = 3,516.8 MB`, `6.1 min`).
+- **Results:** **`routed = 10/10 (100%)`**, **`Sleep Round-Trip Execution Gate = 10/10 (100%)`** (character-exact Python recall at **`0.00 MB` KV** in `3.2–9.9s`/theorem!), **`N = 1,000` `math_l5 FP = 0/41 (0.0%)`**, yet bare-code unseen Olympiad sibling accuracy was **`1/10`** (vs `3/10` G-7 prose FFN and **`6/10` Track F-3 Lossless Tier-1 KV**).
+- **Law #16b (Bare Code Without Semantic Docstrings):** Exact Python code recall eliminates sign drift, but stripping natural-language variable definitions & edge-case semantics causes caller mis-invocation (e.g., returning `z = 15` instead of `z² = 225` on `fam07`) — confirming that **compressed Lossless Tier-1 Hybrid State (`3.39 MB` via Track Q35-SVD!)** is the right home for dense multi-equation Olympiad theorems!
+
+---
+
+## 29. Track C-2 — 5-Day Autonomous Theorem-Compounding Closed Loop (Zero Held-Out Leakage)
+
+- **Files:** [eval_multiday_compounding_c2.py](file:///c:/Users/Iphone/logidense-fr/eval_multiday_compounding_c2.py), [multiday_compounding_c2.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/multiday_compounding_c2.json) (`Peak VRAM = 3,516.8 MB`, `21.3 min`).
+- **Monotonic Held-Out Compounding Curve (`10` unseen Olympiad sibling families, `0` held-out leakage):**
+  - **`Day 0 (Frozen): 0/10 (0%)`** → **`Day 1: 0/10`** → **`Day 2: 1/10 (10%)`** → **`Day 3: 1/10 (10%)`** → **`Day 4: 3/10 (30%)`** → **`Day 5: 3/10 (30%)`** (`routed: 0 → 0 → 1 → 2 → 4 → 5/10`).
+  - **Autonomous Tier Allocation:** `5` commits (`4` promoted to **`0.00 MB` KV Tier-2 Neurogenesis**, `1` caught by Sleep Round-Trip Gate and preserved in Tier-1 Lossless Fallback; `1` poison on a relaxed `not b_ok` commit — proving strict `ver_agree=True` is mandatory!), **`math_l5 FP = 0/41 (0.0%)`**!

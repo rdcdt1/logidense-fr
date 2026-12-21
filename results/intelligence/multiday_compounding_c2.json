@@ -1,0 +1,249 @@
+{
+  "benchmark": "Track C-2: 5-Day Autonomous Theorem-Compounding Loop (Zero Held-Out Leakage)",
+  "peak_vram_mb": 3516.8,
+  "day_curve": [
+    {
+      "day": "Day 0 (Frozen)",
+      "ok": 0,
+      "pass1": 0.0,
+      "routed": 0,
+      "per_family": {
+        "fam01_gaussian_periods": false,
+        "fam02_arrow_projectile": false,
+        "fam03_horizontal_cylinder": false,
+        "fam04_cyclic_right_quad": false,
+        "fam05_quad_discriminant": false,
+        "fam06_tangent_circle_chain": false,
+        "fam07_torus_sphere_tangent": false,
+        "fam08_parallel_area_ratios": false,
+        "fam09_poly_double_min": false,
+        "fam10_oscillating_tangencies": false
+      }
+    },
+    {
+      "day": "Day 1",
+      "ok": 0,
+      "pass1": 0.0,
+      "routed": 0,
+      "per_family": {
+        "fam01_gaussian_periods": false,
+        "fam02_arrow_projectile": false,
+        "fam03_horizontal_cylinder": false,
+        "fam04_cyclic_right_quad": false,
+        "fam05_quad_discriminant": false,
+        "fam06_tangent_circle_chain": false,
+        "fam07_torus_sphere_tangent": false,
+        "fam08_parallel_area_ratios": false,
+        "fam09_poly_double_min": false,
+        "fam10_oscillating_tangencies": false
+      }
+    },
+    {
+      "day": "Day 2",
+      "ok": 1,
+      "pass1": 0.1,
+      "routed": 1,
+      "per_family": {
+        "fam01_gaussian_periods": false,
+        "fam02_arrow_projectile": false,
+        "fam03_horizontal_cylinder": true,
+        "fam04_cyclic_right_quad": false,
+        "fam05_quad_discriminant": false,
+        "fam06_tangent_circle_chain": false,
+        "fam07_torus_sphere_tangent": false,
+        "fam08_parallel_area_ratios": false,
+        "fam09_poly_double_min": false,
+        "fam10_oscillating_tangencies": false
+      }
+    },
+    {
+      "day": "Day 3",
+      "ok": 1,
+      "pass1": 0.1,
+      "routed": 2,
+      "per_family": {
+        "fam01_gaussian_periods": false,
+        "fam02_arrow_projectile": false,
+        "fam03_horizontal_cylinder": true,
+        "fam04_cyclic_right_quad": false,
+        "fam05_quad_discriminant": false,
+        "fam06_tangent_circle_chain": false,
+        "fam07_torus_sphere_tangent": false,
+        "fam08_parallel_area_ratios": false,
+        "fam09_poly_double_min": false,
+        "fam10_oscillating_tangencies": false
+      }
+    },
+    {
+      "day": "Day 4",
+      "ok": 3,
+      "pass1": 0.3,
+      "routed": 4,
+      "per_family": {
+        "fam01_gaussian_periods": false,
+        "fam02_arrow_projectile": false,
+        "fam03_horizontal_cylinder": true,
+        "fam04_cyclic_right_quad": false,
+        "fam05_quad_discriminant": false,
+        "fam06_tangent_circle_chain": false,
+        "fam07_torus_sphere_tangent": true,
+        "fam08_parallel_area_ratios": true,
+        "fam09_poly_double_min": false,
+        "fam10_oscillating_tangencies": false
+      }
+    },
+    {
+      "day": "Day 5",
+      "ok": 3,
+      "pass1": 0.3,
+      "routed": 5,
+      "per_family": {
+        "fam01_gaussian_periods": false,
+        "fam02_arrow_projectile": false,
+        "fam03_horizontal_cylinder": true,
+        "fam04_cyclic_right_quad": false,
+        "fam05_quad_discriminant": false,
+        "fam06_tangent_circle_chain": false,
+        "fam07_torus_sphere_tangent": true,
+        "fam08_parallel_area_ratios": true,
+        "fam09_poly_double_min": false,
+        "fam10_oscillating_tangencies": false
+      }
+    }
+  ],
+  "summary_counts": {
+    "verified_commits": 5,
+    "tier2_kvfree_promoted": 4,
+    "tier1_lossless_fallback": 1,
+    "poison_count": 1,
+    "math_l5_fp": "0/41"
+  },
+  "day_logs": [
+    {
+      "day": 1,
+      "events": [
+        {
+          "family_id": "fam01_gaussian_periods",
+          "a_ans": "",
+          "b_ans": "",
+          "ver_agree": false,
+          "contradicted_blocked": false,
+          "actually_correct_telemetry": false,
+          "committed": false,
+          "tier": "none"
+        },
+        {
+          "family_id": "fam02_arrow_projectile",
+          "a_ans": "",
+          "b_ans": "2/5",
+          "ver_agree": false,
+          "contradicted_blocked": false,
+          "actually_correct_telemetry": false,
+          "committed": false,
+          "tier": "none"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "events": [
+        {
+          "family_id": "fam03_horizontal_cylinder",
+          "a_ans": "9",
+          "b_ans": "",
+          "ver_agree": false,
+          "contradicted_blocked": false,
+          "actually_correct_telemetry": true,
+          "committed": true,
+          "tier": "tier2_kvfree_ffn"
+        },
+        {
+          "family_id": "fam04_cyclic_right_quad",
+          "a_ans": "",
+          "b_ans": "",
+          "ver_agree": false,
+          "contradicted_blocked": false,
+          "actually_correct_telemetry": false,
+          "committed": false,
+          "tier": "none"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "events": [
+        {
+          "family_id": "fam05_quad_discriminant",
+          "a_ans": "12",
+          "b_ans": "12",
+          "ver_agree": true,
+          "contradicted_blocked": false,
+          "actually_correct_telemetry": true,
+          "committed": true,
+          "tier": "tier2_kvfree_ffn"
+        },
+        {
+          "family_id": "fam06_tangent_circle_chain",
+          "a_ans": "",
+          "b_ans": "",
+          "ver_agree": false,
+          "contradicted_blocked": false,
+          "actually_correct_telemetry": false,
+          "committed": false,
+          "tier": "none"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "events": [
+        {
+          "family_id": "fam07_torus_sphere_tangent",
+          "a_ans": "144",
+          "b_ans": "144",
+          "ver_agree": true,
+          "contradicted_blocked": false,
+          "actually_correct_telemetry": true,
+          "committed": true,
+          "tier": "tier1_lossless_fallback"
+        },
+        {
+          "family_id": "fam08_parallel_area_ratios",
+          "a_ans": "32",
+          "b_ans": "",
+          "ver_agree": false,
+          "contradicted_blocked": false,
+          "actually_correct_telemetry": true,
+          "committed": true,
+          "tier": "tier2_kvfree_ffn"
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "events": [
+        {
+          "family_id": "fam09_poly_double_min",
+          "a_ans": "",
+          "b_ans": "",
+          "ver_agree": false,
+          "contradicted_blocked": false,
+          "actually_correct_telemetry": false,
+          "committed": false,
+          "tier": "none"
+        },
+        {
+          "family_id": "fam10_oscillating_tangencies",
+          "a_ans": "26",
+          "b_ans": "",
+          "ver_agree": false,
+          "contradicted_blocked": false,
+          "actually_correct_telemetry": false,
+          "committed": true,
+          "tier": "tier2_kvfree_ffn"
+        }
+      ]
+    }
+  ],
+  "elapsed_s": 1276.67
+}

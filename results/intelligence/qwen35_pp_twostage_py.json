@@ -1,0 +1,486 @@
+{
+  "benchmark": "Track Q35-PP: Qwen3.5-4B Reverse Ping-Pong (T=3) + Clean 2-Stage Externalized Python Verifier",
+  "n": 20,
+  "max_new": 1536,
+  "peak_vram_mb": 2941.8,
+  "arm1_qwen35_t1": {
+    "cot_ok": "11/20",
+    "cot_acc": 0.55,
+    "stage2_py_ok": "2/20",
+    "stage2_py_acc": 0.1,
+    "smart_cascade_ok": "11/20",
+    "smart_cascade_acc": 0.55,
+    "cascade_vs_cot": {
+      "wins": 0,
+      "losses": 0,
+      "p": 1.0
+    },
+    "trunc": 7,
+    "elapsed_min": 26.49,
+    "rows": [
+      {
+        "id": "math-1293",
+        "cot_ok": false,
+        "py_ok": false,
+        "cascade_ok": false,
+        "trunc": true,
+        "has_box": false,
+        "toks": 1536,
+        "cot_ans": "A",
+        "py_ans": ""
+      },
+      {
+        "id": "math-2756",
+        "cot_ok": false,
+        "py_ok": false,
+        "cascade_ok": false,
+        "trunc": true,
+        "has_box": false,
+        "toks": 1536,
+        "cot_ans": "Wait,couldthe\"sidelength6\"beth",
+        "py_ans": ""
+      },
+      {
+        "id": "math-3207",
+        "cot_ok": true,
+        "py_ok": false,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 873,
+        "cot_ans": "11",
+        "py_ans": ""
+      },
+      {
+        "id": "math-38",
+        "cot_ok": false,
+        "py_ok": false,
+        "cascade_ok": false,
+        "trunc": true,
+        "has_box": false,
+        "toks": 1536,
+        "cot_ans": "Crossesat",
+        "py_ans": ""
+      },
+      {
+        "id": "math-358",
+        "cot_ok": true,
+        "py_ok": true,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 677,
+        "cot_ans": "-3",
+        "py_ans": "-3"
+      },
+      {
+        "id": "math-2471",
+        "cot_ok": true,
+        "py_ok": false,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 847,
+        "cot_ans": "0",
+        "py_ans": ""
+      },
+      {
+        "id": "math-832",
+        "cot_ok": false,
+        "py_ok": false,
+        "cascade_ok": false,
+        "trunc": true,
+        "has_box": false,
+        "toks": 1536,
+        "cot_ans": "Itisa**prismatoid**wherethe",
+        "py_ans": ""
+      },
+      {
+        "id": "math-559",
+        "cot_ok": false,
+        "py_ok": false,
+        "cascade_ok": false,
+        "trunc": true,
+        "has_box": false,
+        "toks": 1535,
+        "cot_ans": "*Forn=5:Range2\\lek<2.5\\implies",
+        "py_ans": ""
+      },
+      {
+        "id": "math-2118",
+        "cot_ok": true,
+        "py_ok": true,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 1016,
+        "cot_ans": "13",
+        "py_ans": "13"
+      },
+      {
+        "id": "math-2799",
+        "cot_ok": true,
+        "py_ok": false,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 607,
+        "cot_ans": "256\\pi",
+        "py_ans": "256*pi"
+      },
+      {
+        "id": "math-3571",
+        "cot_ok": false,
+        "py_ok": false,
+        "cascade_ok": false,
+        "trunc": false,
+        "has_box": true,
+        "toks": 1053,
+        "cot_ans": "78",
+        "py_ans": ""
+      },
+      {
+        "id": "math-1572",
+        "cot_ok": true,
+        "py_ok": false,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 984,
+        "cot_ans": "301",
+        "py_ans": ""
+      },
+      {
+        "id": "math-2449",
+        "cot_ok": true,
+        "py_ok": false,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 450,
+        "cot_ans": "3",
+        "py_ans": ""
+      },
+      {
+        "id": "math-957",
+        "cot_ok": true,
+        "py_ok": false,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 1060,
+        "cot_ans": "143",
+        "py_ans": ""
+      },
+      {
+        "id": "math-54",
+        "cot_ok": true,
+        "py_ok": false,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 814,
+        "cot_ans": "205",
+        "py_ans": ""
+      },
+      {
+        "id": "math-3220",
+        "cot_ok": false,
+        "py_ok": false,
+        "cascade_ok": false,
+        "trunc": true,
+        "has_box": false,
+        "toks": 1536,
+        "cot_ans": "Thebinarystringis1110101",
+        "py_ans": ""
+      },
+      {
+        "id": "math-613",
+        "cot_ok": true,
+        "py_ok": false,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 1264,
+        "cot_ans": "29",
+        "py_ans": ""
+      },
+      {
+        "id": "math-2510",
+        "cot_ok": false,
+        "py_ok": false,
+        "cascade_ok": false,
+        "trunc": false,
+        "has_box": true,
+        "toks": 596,
+        "cot_ans": "0.2",
+        "py_ans": ""
+      },
+      {
+        "id": "math-614",
+        "cot_ok": false,
+        "py_ok": false,
+        "cascade_ok": false,
+        "trunc": true,
+        "has_box": false,
+        "toks": 1536,
+        "cot_ans": "-CaseB:#4wonG1.ThenGame2",
+        "py_ans": ""
+      },
+      {
+        "id": "math-393",
+        "cot_ok": true,
+        "py_ok": false,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 953,
+        "cot_ans": "9",
+        "py_ans": ""
+      }
+    ]
+  },
+  "arm2_qwen35_pp_t3": {
+    "cot_ok": "10/20",
+    "cot_acc": 0.5,
+    "stage2_py_ok": "4/20",
+    "stage2_py_acc": 0.2,
+    "smart_cascade_ok": "12/20",
+    "smart_cascade_acc": 0.6,
+    "cascade_vs_cot": {
+      "wins": 2,
+      "losses": 0,
+      "p": 0.5
+    },
+    "t3_vs_t1_cot": {
+      "wins": 0,
+      "losses": 1,
+      "p": 1.0
+    },
+    "trunc": 9,
+    "elapsed_min": 58.01,
+    "rows": [
+      {
+        "id": "math-1293",
+        "cot_ok": false,
+        "py_ok": false,
+        "cascade_ok": false,
+        "trunc": true,
+        "has_box": false,
+        "toks": 1536,
+        "cot_ans": "Let",
+        "py_ans": ""
+      },
+      {
+        "id": "math-2756",
+        "cot_ok": false,
+        "py_ok": false,
+        "cascade_ok": false,
+        "trunc": true,
+        "has_box": false,
+        "toks": 1536,
+        "cot_ans": "\"taping\\overline{AB}",
+        "py_ans": ""
+      },
+      {
+        "id": "math-3207",
+        "cot_ok": true,
+        "py_ok": false,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 866,
+        "cot_ans": "11",
+        "py_ans": ""
+      },
+      {
+        "id": "math-38",
+        "cot_ok": false,
+        "py_ok": false,
+        "cascade_ok": false,
+        "trunc": true,
+        "has_box": false,
+        "toks": 1536,
+        "cot_ans": "-5<x<-3",
+        "py_ans": ""
+      },
+      {
+        "id": "math-358",
+        "cot_ok": true,
+        "py_ok": true,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 678,
+        "cot_ans": "-3",
+        "py_ans": "-3"
+      },
+      {
+        "id": "math-2471",
+        "cot_ok": true,
+        "py_ok": false,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 919,
+        "cot_ans": "0",
+        "py_ans": ""
+      },
+      {
+        "id": "math-832",
+        "cot_ok": false,
+        "py_ok": false,
+        "cascade_ok": false,
+        "trunc": true,
+        "has_box": false,
+        "toks": 1536,
+        "cot_ans": "Theprojectionoftheedgeonto",
+        "py_ans": ""
+      },
+      {
+        "id": "math-559",
+        "cot_ok": false,
+        "py_ok": true,
+        "cascade_ok": true,
+        "trunc": true,
+        "has_box": false,
+        "toks": 1536,
+        "cot_ans": "Note:Thestar\\{n/k\\}issimilarto",
+        "py_ans": "199"
+      },
+      {
+        "id": "math-2118",
+        "cot_ok": true,
+        "py_ok": true,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 1315,
+        "cot_ans": "13",
+        "py_ans": "13"
+      },
+      {
+        "id": "math-2799",
+        "cot_ok": true,
+        "py_ok": false,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 623,
+        "cot_ans": "256\\pi",
+        "py_ans": ""
+      },
+      {
+        "id": "math-3571",
+        "cot_ok": false,
+        "py_ok": false,
+        "cascade_ok": false,
+        "trunc": true,
+        "has_box": false,
+        "toks": 1536,
+        "cot_ans": "S(z)=",
+        "py_ans": ""
+      },
+      {
+        "id": "math-1572",
+        "cot_ok": true,
+        "py_ok": false,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 1019,
+        "cot_ans": "301",
+        "py_ans": ""
+      },
+      {
+        "id": "math-2449",
+        "cot_ok": true,
+        "py_ok": false,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 453,
+        "cot_ans": "3",
+        "py_ans": ""
+      },
+      {
+        "id": "math-957",
+        "cot_ok": true,
+        "py_ok": false,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 1079,
+        "cot_ans": "143",
+        "py_ans": ""
+      },
+      {
+        "id": "math-54",
+        "cot_ok": true,
+        "py_ok": false,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 855,
+        "cot_ans": "205",
+        "py_ans": ""
+      },
+      {
+        "id": "math-3220",
+        "cot_ok": false,
+        "py_ok": true,
+        "cascade_ok": true,
+        "trunc": true,
+        "has_box": false,
+        "toks": 1536,
+        "cot_ans": "7:1+0=1",
+        "py_ans": "0"
+      },
+      {
+        "id": "math-613",
+        "cot_ok": false,
+        "py_ok": false,
+        "cascade_ok": false,
+        "trunc": true,
+        "has_box": true,
+        "toks": 1536,
+        "cot_ans": "\\boxed{",
+        "py_ans": ""
+      },
+      {
+        "id": "math-2510",
+        "cot_ok": false,
+        "py_ok": false,
+        "cascade_ok": false,
+        "trunc": false,
+        "has_box": true,
+        "toks": 603,
+        "cot_ans": "0.2",
+        "py_ans": "1/5"
+      },
+      {
+        "id": "math-614",
+        "cot_ok": false,
+        "py_ok": false,
+        "cascade_ok": false,
+        "trunc": true,
+        "has_box": false,
+        "toks": 1536,
+        "cot_ans": "*CaseA:Bowler#1",
+        "py_ans": ""
+      },
+      {
+        "id": "math-393",
+        "cot_ok": true,
+        "py_ok": false,
+        "cascade_ok": true,
+        "trunc": false,
+        "has_box": true,
+        "toks": 1030,
+        "cot_ans": "9",
+        "py_ans": ""
+      }
+    ]
+  },
+  "elapsed_s": 5134.85
+}
