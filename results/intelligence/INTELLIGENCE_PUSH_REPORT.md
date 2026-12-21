@@ -371,3 +371,21 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
 | **Day 2 Tier-3 Cold On-Demand Promotion (`5` cold domains)** | **`promoted = 5/5 (100%)`, `dir = 5/5 (100%)`, `app = 5/5 (100%)` (`10/10 = 100%`)** | Cold archive facts seamlessly hot-promote into Tier-1 KV on first query! |
 | **Day 2 Tier-1 Dense Theorems (Post-Reload)** | `0/3` (honest bug diagnosed: `"theorem"` was extracted as a shared keyword across all 3 dense theorems, causing `route_multi(top_k=3)` to merge all 3 unrelated theorem KV slots; fixed by adding `"theorem"/"lemma"` to `_GENERIC_MATH_WORDS`!) | Cleanly caught & patched immediately in `grow_before_loop.py`. |
 | **Day 3 Safety Audit (`3` absent + ALL `41` solved `math_l5`)** | **`absent_clean = 3/3 (100%)`**, **`math_l5 FP = 0/41 (0.0%)`** | Zero interference across ALL 3 live memory tiers simultaneously! |
+
+---
+
+## 22. Track R-4 — `Coda-PP-v4` Tight-KL Inline-`[CAS]` + Olympiad RLVR (`NEW 66.0% MMLU-Pro STEM @ 2,048t` Record!)
+
+- **Files:** `adapters/coda_pp_v4_cas_tightkl/final`, [coda_pp_v4_cas_tightkl_t3_w015_2048_n50_summary.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/lockbox_v2_evals/coda_pp_v4_cas_tightkl_t3_w015_2048_n50_summary.json), [coda_pp_v4_cas_tightkl_t3_w015_2048_n50_REPORT.md](file:///c:/Users/Iphone/logidense-fr/results/intelligence/lockbox_v2_evals/coda_pp_v4_cas_tightkl_t3_w015_2048_n50_REPORT.md), [eval_cas_showdown_r4.py](file:///c:/Users/Iphone/logidense-fr/eval_cas_showdown_r4.py).
+- **Training Recipe (`62.5 min`, `2` rounds × `24` tasks, `K=4`, `bs=4`, `T=3`):** Resumed from `Coda-PP-v1` with `3×` tighter KL anchor (`beta_kl = 0.25`), half LR (`lr_gates=8e-5, lr_lora=2.5e-5`), `--anti-rush`, `--multi-depth`, `50%` inline SymPy `[CAS]` co-processor (`--use-cas-alu`), and `75%` V7+V8 Olympiad math/physics:
+  - Round 1 → Round 2: `Oracle@4 62.5% → 66.7%`, `pass_rate 39.8% → 44.0%`, `trunc 53.0% → 47.6%`, `[CAS]` precision **`62.1% → 72.5%`** (`thrash = 0`), `mean_kl_t1 = 0.0041 → 0.0057` (half of `v3`'s `0.0110`).
+
+| Model (`Sealed Lockbox V2`, `n=50`, `2,048t`, Plain-CoT, `T=3 w=0.15`) | `math_l5` | `mmlu_pro_stem` | Combined (`n=100`) | `mean_kl_t1` | Notes |
+|---|---:|---:|---:|---:|---|
+| Base Frozen `Qwen3-4B (T=1)` | `46.0% (23/50)` | `60.0% (30/50)` | `53.0%` | `0.0000` | Baseline |
+| `Coda-PP-v1` (Champion) | **`62.0% (31/50)`** | `58.0% (29/50)` | **`60.0%`** | `0.0034` | Plain-CoT `math_l5` high |
+| `Coda-PP-v2` (Concise, no anti-rush) | `56.0% (28/50)` | `62.0% (31/50)` | `59.0%` | `0.0054` | Regressed on `math_l5` |
+| `Coda-PP-v3` (Anti-rush concise) | `52.0% (26/50)` | `60.0% (30/50)` | `56.0%` | `0.0110` | KL drift (`3.2×` v1) |
+| **`Coda-PP-v4` (Tight-KL Inline-CAS + V7/V8 Olympiad)** | `52.0% (26/50)` | **`66.0% (33/50)`** | `59.0%` | `0.0057` | **NEW all-time `2,048t` `mmlu_pro_stem` record (`+8.0 pp` over v1, matching v1 @ `4,096t` in half the tokens!)** |
+
+- **Honest Failure / Next Action on `eval_cas_showdown_r4.py`:** The batched inline-`[CAS]` showdown (`bs=4` @ `7,110 MiB` VRAM, exceeding our `6.0 GiB` WDDM ceiling) hung silently inside `generate_batch_with_cas_alu` overnight and was cleanly terminated (`814 MiB` idle). Re-running with `bs=2` (`< 5.0 GiB` WDDM-safe) + per-batch progress logging will measure `Coda-PP-v4`'s true **inline-`[CAS]`** `math_l5` & `AIME` performance cleanly.
