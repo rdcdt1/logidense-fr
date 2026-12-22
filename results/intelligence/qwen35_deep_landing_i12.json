@@ -1,0 +1,2029 @@
+{
+  "benchmark": "Track I-12: Qwen3.5-4B Fast CUDAGraph Selective Deep Full-KV Landing (math_l5 12k + AIME 12k + mmlu_pro_stem 4k->8k)",
+  "left_pad_cudagraph_parity": true,
+  "bs_deep": 3,
+  "bs_4k": 4,
+  "math_l5_n50": {
+    "n": 50,
+    "pass1_1536t": 0.56,
+    "pass1_4096t": 0.74,
+    "ok_8192t": 38,
+    "pass1_8192t": 0.76,
+    "ok_12288t": 37,
+    "pass1_12288t": 0.74,
+    "delta_vs_4096t_pp": 0.0,
+    "finished_n": 43,
+    "finished_only_ok": 37,
+    "finished_only_prec": 0.8605,
+    "still_truncated": 7,
+    "elapsed_min": 49.12,
+    "landed_rows": [
+      {
+        "id": "math-2756",
+        "ok": false,
+        "ans": "",
+        "gold": "\\frac{\\pi}{9}",
+        "toks": 12288,
+        "prompt_toks": 95,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 388.06,
+        "tail_text": "1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1"
+      },
+      {
+        "id": "math-38",
+        "ok": false,
+        "ans": "",
+        "gold": "-7",
+        "toks": 12288,
+        "prompt_toks": 814,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 409.44,
+        "tail_text": "oxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed{-10}\n\n\\boxed"
+      },
+      {
+        "id": "math-832",
+        "ok": false,
+        "ans": "576",
+        "gold": "288",
+        "toks": 4122,
+        "prompt_toks": 280,
+        "trunc": false,
+        "hit_eos": true,
+        "est_full_kv_mb": 141.34,
+        "tail_text": "imes (s/2)$.\nArea $B_m = \\frac{3}{4}s^2$.\n\n**3. Apply the Prismatoid Formula:**\n$$V = \\frac{h}{6} (B_0 + B_1 + 4B_m)$$\nSubstitute the values:\n$B_0 = s^2$\n$B_1 = 4s^2$\n$B_m = \\frac{3}{4}s^2$\n$h = \\frac{s}{\\sqrt{2}}$\n\n$$V = \\frac{s/\\sqrt{2}}{6} \\left( s^2 + 4s^2 + 4\\left(\\frac{3}{4}s^2\\right) \\right)$$\n$$V = \\frac{s}{6\\sqrt{2}} \\left( 5s^2 + 3s^2 \\right)$$\n$$V = \\frac{s}{6\\sqrt{2}} (8s^2)$$\n$$V = \\frac{8s^3}{6\\sqrt{2}} = \\frac{4s^3}{3\\sqrt{2}}$$\nRationalize the denominator:\n$$V = \\frac{4s^3 \\sqrt{2}}{3 \\times 2} = \\frac{2s^3 \\sqrt{2}}{3}$$\n\n**4. Substitute the numerical value of $s$:**\nGiven $s = 6\\sqrt{2}$.\n$s^3 = (6\\sqrt{2})^3 = 6^3 \\times (\\sqrt{2})^3 = 216 \\times 2\\sqrt{2} = 432\\sqrt{2}$.\n\nSubstitute $s^3$ into the volume formula:\n$$V = \\frac{2 \\sqrt{2}}{3} \\times (432\\sqrt{2})$$\n$$V = \\frac{2 \\times 432 \\times 2}{3}$$\n$$V = \\frac{1728}{3}$$\n$$V = 576$$\n\nLet's double check the calculation.\n$s = 6\\sqrt{2}$.\n$h = 6$.\n$B_0 = (6\\sqrt{2})^2 = 72$.\n$B_1 = 4 \\times 72 = 288$.\n$B_m = \\frac{3}{4} \\times 72 = 54$.\nSum = $72 + 288 + 4(54) = 360 + 216 = 576$.\n$V = \\frac{6}{6} \\times 576 = 576$.\n\nThe calculation holds.\n\n### Final Answer Formulation\nThe volume is 576.\n\n\\boxed{576}\n\n\\boxed{576}"
+      },
+      {
+        "id": "math-3220",
+        "ok": false,
+        "ans": "",
+        "gold": "0",
+        "toks": 12288,
+        "prompt_toks": 151,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 391.0,
+        "tail_text": "xed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{910091001111}\n\n\\boxed{91009100"
+      },
+      {
+        "id": "math-614",
+        "ok": false,
+        "ans": "",
+        "gold": "16",
+        "toks": 12288,
+        "prompt_toks": 224,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 391.0,
+        "tail_text": "{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed{16}\n\n\\boxed"
+      },
+      {
+        "id": "math-593",
+        "ok": false,
+        "ans": "61281",
+        "gold": "28",
+        "toks": 9492,
+        "prompt_toks": 138,
+        "trunc": false,
+        "hit_eos": true,
+        "est_full_kv_mb": 303.62,
+        "tail_text": " pairs consisting of a single fixed point, giving $c=1=k$, which violates the condition.\nIf $C \\ge 2$, we can choose $k=2$ pairs that are both fixed points, giving $c=2=k$, violating the condition.\nSimilarly, if $C \\ge 3$ or $C \\ge 4$, we can find subsets of size 3 or 4 with $c=k$, violating the condition.\nTherefore, the condition holds if and only if $C = 0$.\nThe probability that a random permutation of 10 elements has no fixed points is the probability of a derangement, given by:\n$$ P = \\frac{D_{10}}{10!} = \\sum_{i=0}^{10} \\frac{(-1)^i}{i!} $$\nCalculating the value:\n$$ D_{10} = 10! \\left( 1 - 1 + \\frac{1}{2} - \\frac{1}{6} + \\frac{1}{24} - \\frac{1}{120} + \\frac{1}{720} - \\frac{1}{5040} + \\frac{1}{40320} - \\frac{1}{362880} + \\frac{1}{3628800} \\right) $$\n$$ D_{10} = 1334961 $$\n$$ 10! = 3628800 $$\nThe fraction is $\\frac{1334961}{3628800}$.\nBoth numbers are divisible by 81 ($1334961 = 81 \\times 16481$ and $3628800 = 81 \\times 44800$).\nThe reduced fraction is $\\frac{16481}{44800}$.\nSince 16481 is not divisible by 2, 5, or 7 (the prime factors of 44800), and further checking shows no common factors, they are relatively prime.\nWe need to find $m+n = 16481 + 44800 = 61281$.\n\n\\boxed{61281}"
+      },
+      {
+        "id": "math-1544",
+        "ok": false,
+        "ans": "",
+        "gold": "364",
+        "toks": 12288,
+        "prompt_toks": 130,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 388.06,
+        "tail_text": "d{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{364}\n\n\\boxed{36"
+      },
+      {
+        "id": "math-454",
+        "ok": false,
+        "ans": "",
+        "gold": "\\frac{31}{90}",
+        "toks": 12288,
+        "prompt_toks": 401,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 396.53,
+        "tail_text": "{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed{31/90}\n\n\\boxed"
+      },
+      {
+        "id": "math-2880",
+        "ok": true,
+        "ans": "11",
+        "gold": "11",
+        "toks": 3180,
+        "prompt_toks": 125,
+        "trunc": false,
+        "hit_eos": true,
+        "est_full_kv_mb": 103.44,
+        "tail_text": "^2 = (2x^2 - 14x + 13)^2$.\nSo there is essentially one polynomial square root: $S(x) = 2x^2 - 14x + 13$.\nThen $f(x) = \\frac{11 \\pm S(x)}{2}$.\nThis gives two possible polynomials:\n1. $f_1(x) = \\frac{11 + (2x^2 - 14x + 13)}{2} = \\frac{2x^2 - 14x + 24}{2} = x^2 - 7x + 12$.\n2. $f_2(x) = \\frac{11 - (2x^2 - 14x + 13)}{2} = \\frac{-2x^2 + 14x - 2}{2} = -x^2 + 7x - 1$.\n\nLet's verify $f_2(x)$.\n$f_2(x) = -(x^2 - 7x + 1)$.\n$g(f_2(x)) = f_2(x)^2 - 11f_2(x) + 30 = (-x^2+7x-1)^2 - 11(-x^2+7x-1) + 30$.\n$= (x^2-7x+1)^2 + 11x^2 - 77x + 11 + 30$.\n$= (x^4 - 14x^3 + (49+2)x^2 - 14x + 1) + 11x^2 - 77x + 41$.\n$= x^4 - 14x^3 + 51x^2 - 14x + 1 + 11x^2 - 77x + 41$.\n$= x^4 - 14x^3 + 62x^2 - 91x + 42$.\nThis matches $P(x)$.\nSo there are exactly two possible polynomials:\n$f_1(x) = x^2 - 7x + 12$\n$f_2(x) = -x^2 + 7x - 1$\n\n### Step 3: Calculate $f(10^{100})$ for each case\nLet $N = 10^{100}$.\nFor $f_1(x) = x^2 - 7x + 12$:\n$f_1(N) = N^2 - 7N + 12$.\n\nFor $f_2(x) = -x^2 + 7x - 1$:\n$f_2(N) = -N^2 + 7N - 1$.\n\n### Step 4: Sum the values\nSum $= f_1(N) + f_2(N) = (N^2 - 7N + 12) + (-N^2 + 7N - 1)$.\nSum $= N^2 - N^2 - 7N + 7N + 12 - 1$.\nSum $= 0 + 0 + 11 = 11$.\n\nThe sum of all possible values is 11.\n\n\\boxed{11}\n\n\\boxed{11}"
+      },
+      {
+        "id": "math-844",
+        "ok": false,
+        "ans": "basedonadifferentinterpretation",
+        "gold": "594",
+        "toks": 12288,
+        "prompt_toks": 316,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 396.53,
+        "tail_text": "solution?\n  We found that the faces ARE isosceles with the given lengths.\n  So the condition is satisfied.\n  The only issue is the existence.\n  \n  Perhaps the \"triangular pyramid\" is actually a **degenerate** one where the volume is 0?\n  Or maybe the \"edges AP and BP are joined\" means something else.\n  \n  Given the constraints, I will provide the volume calculation assuming the geometry holds, but noting the likely error.\n  However, in many such problems, the volume turns out to be an integer.\n  Let's guess the volume is 0 or related to the rectangle area.\n  \n  Actually, let's reconsider the \"joined\" part.\n  If we join $AP$ and $BP$, we form a vertex $V$.\n  The edges $VP, VC, VD$ are $R, L, L$.\n  The edges $PC, PD$ are $R, R$.\n  The edge $CD$ is $W$.\n  This is the tetrahedron.\n  \n  Is it possible that the problem implies the **volume of the pyramid formed by the vertices A, B, C, D**?\n  No, \"cut out and removed\".\n  \n  Okay, I will assume the standard interpretation and the volume is the result of the determinant.\n  But since it's impossible, maybe the answer is **0**.\n  Or maybe the dimensions are such that $R^2 = r_{circum}^2$?\n  No.\n  \n  Let's assume the question is correct and I"
+      }
+    ],
+    "per_id_50": {
+      "math-1293": {
+        "ok": false,
+        "trunc": false,
+        "toks": 3618,
+        "stage": "4096t"
+      },
+      "math-2756": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t"
+      },
+      "math-3207": {
+        "ok": true,
+        "trunc": false,
+        "toks": 863,
+        "stage": "1536t"
+      },
+      "math-38": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t"
+      },
+      "math-358": {
+        "ok": true,
+        "trunc": false,
+        "toks": 536,
+        "stage": "1536t"
+      },
+      "math-2471": {
+        "ok": true,
+        "trunc": false,
+        "toks": 830,
+        "stage": "1536t"
+      },
+      "math-832": {
+        "ok": false,
+        "trunc": false,
+        "toks": 4122,
+        "stage": "12288t"
+      },
+      "math-559": {
+        "ok": true,
+        "trunc": false,
+        "toks": 2133,
+        "stage": "4096t"
+      },
+      "math-2118": {
+        "ok": true,
+        "trunc": false,
+        "toks": 888,
+        "stage": "1536t"
+      },
+      "math-2799": {
+        "ok": true,
+        "trunc": false,
+        "toks": 634,
+        "stage": "1536t"
+      },
+      "math-3571": {
+        "ok": false,
+        "trunc": false,
+        "toks": 1053,
+        "stage": "4096t"
+      },
+      "math-1572": {
+        "ok": true,
+        "trunc": false,
+        "toks": 922,
+        "stage": "1536t"
+      },
+      "math-2449": {
+        "ok": true,
+        "trunc": false,
+        "toks": 452,
+        "stage": "1536t"
+      },
+      "math-957": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1086,
+        "stage": "1536t"
+      },
+      "math-54": {
+        "ok": true,
+        "trunc": false,
+        "toks": 802,
+        "stage": "1536t"
+      },
+      "math-3220": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t"
+      },
+      "math-613": {
+        "ok": true,
+        "trunc": false,
+        "toks": 816,
+        "stage": "1536t"
+      },
+      "math-2510": {
+        "ok": false,
+        "trunc": false,
+        "toks": 596,
+        "stage": "1536t"
+      },
+      "math-614": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t"
+      },
+      "math-393": {
+        "ok": true,
+        "trunc": false,
+        "toks": 953,
+        "stage": "4096t"
+      },
+      "math-2600": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1484,
+        "stage": "4096t"
+      },
+      "math-1580": {
+        "ok": true,
+        "trunc": false,
+        "toks": 2463,
+        "stage": "4096t"
+      },
+      "math-244": {
+        "ok": true,
+        "trunc": false,
+        "toks": 753,
+        "stage": "1536t"
+      },
+      "math-791": {
+        "ok": true,
+        "trunc": false,
+        "toks": 624,
+        "stage": "1536t"
+      },
+      "math-762": {
+        "ok": true,
+        "trunc": false,
+        "toks": 584,
+        "stage": "1536t"
+      },
+      "math-430": {
+        "ok": true,
+        "trunc": false,
+        "toks": 521,
+        "stage": "1536t"
+      },
+      "math-1120": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1018,
+        "stage": "1536t"
+      },
+      "math-3449": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1028,
+        "stage": "1536t"
+      },
+      "math-359": {
+        "ok": true,
+        "trunc": false,
+        "toks": 292,
+        "stage": "1536t"
+      },
+      "math-513": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1621,
+        "stage": "4096t"
+      },
+      "math-2183": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1169,
+        "stage": "1536t"
+      },
+      "math-593": {
+        "ok": false,
+        "trunc": false,
+        "toks": 9492,
+        "stage": "12288t"
+      },
+      "math-1544": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t"
+      },
+      "math-1015": {
+        "ok": true,
+        "trunc": false,
+        "toks": 520,
+        "stage": "1536t"
+      },
+      "math-1680": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1077,
+        "stage": "1536t"
+      },
+      "math-1435": {
+        "ok": true,
+        "trunc": false,
+        "toks": 929,
+        "stage": "1536t"
+      },
+      "math-118": {
+        "ok": true,
+        "trunc": false,
+        "toks": 822,
+        "stage": "1536t"
+      },
+      "math-3329": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1096,
+        "stage": "1536t"
+      },
+      "math-454": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t"
+      },
+      "math-2880": {
+        "ok": true,
+        "trunc": false,
+        "toks": 3180,
+        "stage": "12288t"
+      },
+      "math-3498": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1665,
+        "stage": "4096t"
+      },
+      "math-443": {
+        "ok": true,
+        "trunc": false,
+        "toks": 975,
+        "stage": "1536t"
+      },
+      "math-71": {
+        "ok": true,
+        "trunc": false,
+        "toks": 601,
+        "stage": "1536t"
+      },
+      "math-843": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1790,
+        "stage": "4096t"
+      },
+      "math-1112": {
+        "ok": false,
+        "trunc": false,
+        "toks": 2057,
+        "stage": "4096t"
+      },
+      "math-1703": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1400,
+        "stage": "1536t"
+      },
+      "math-908": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1783,
+        "stage": "4096t"
+      },
+      "math-844": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t"
+      },
+      "math-412": {
+        "ok": true,
+        "trunc": false,
+        "toks": 471,
+        "stage": "1536t"
+      },
+      "math-2087": {
+        "ok": true,
+        "trunc": false,
+        "toks": 274,
+        "stage": "1536t"
+      }
+    }
+  },
+  "aime_24_25_n20": {
+    "n": 20,
+    "pass1_4096t_o1": 0.25,
+    "ok_4096t_full": 5,
+    "pass1_4096t_full": 0.25,
+    "ok_8192t_full": 5,
+    "pass1_8192t_full": 0.25,
+    "ok_12288t_full": 5,
+    "pass1_12288t_full": 0.25,
+    "delta_vs_4096t_o1_pp": 0.0,
+    "finished_n": 5,
+    "finished_only_ok": 5,
+    "finished_only_prec": 1.0,
+    "still_truncated": 15,
+    "elapsed_min": 70.67,
+    "landed_rows": [
+      {
+        "id": "aime25-11",
+        "ok": false,
+        "ans": "78",
+        "gold": "510",
+        "toks": 12288,
+        "prompt_toks": 180,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 391.12,
+        "tail_text": ", the only candidate for a finite region is the central triangle.\n   Perhaps the inequalities are satisfied in the central triangle if we consider the order $x, y, z$ such that $x < y < z$ is not required, but the cyclic condition holds?\n   No, $x < y < z < x$ is a contradiction regardless of values.\n   \n   Maybe the region is the one where $x, y, z$ are such that $x+1, y+1, z+1$ have mixed signs, and the bounded one is the one with 2 negatives?\n   But we found those empty.\n   \n   Let's assume the intended answer corresponds to the area of the triangle formed by $x=-1, y=-1, z=-1$.\n   Area $= 3042\\sqrt{2}$.\n   $a+b = 3044$.\n\n\\boxed{3044}\n\n\\boxed{3044}\n\nWait, let's double check the area calculation.\nSide length $s = \\sqrt{0^2 + 78^2 + (-78)^2} = 78\\sqrt{2}$.\nArea $= \\frac{\\sqrt{3}}{4} s^2 = \\frac{\\sqrt{3}}{4} (2 \\times 78^2) = \\frac{\\sqrt{3}}{2} 6084 = 3042\\sqrt{3}$.\nMy cross product gave $\\sqrt{2}$.\nLet's re-calculate cross product.\n$AB = (0, 78, -78)$.\n$AC = (78, 0, -78)$.\n$AB \\times AC = (78(-78) - (-78)(0), - (0(-78) - (-78)(78)), 0(0) - 78(78))$.\n$= (-78^2, - (0 + 78^2), -78^2) = (-78^2, -78^2, -78^2)$.\nMagnitude $= \\sqrt{3 \\times 78^4} = 78^2 \\sqrt{3}$.\nArea $= \\frac{1}{2} 78^"
+      },
+      {
+        "id": "aime25-1",
+        "ok": false,
+        "ans": "",
+        "gold": "588",
+        "toks": 12288,
+        "prompt_toks": 228,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 391.12,
+        "tail_text": "triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\triangle ABG$? No.\n$\\triangle ADE \\sim \\"
+      },
+      {
+        "id": "aime25-27",
+        "ok": false,
+        "ans": "1",
+        "gold": "248",
+        "toks": 12288,
+        "prompt_toks": 183,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 389.72,
+        "tail_text": "{1}{3} (\\frac{1}{2} + \\epsilon_k + \\frac{2}{1+2\\epsilon_k} - 1) = \\frac{1}{3} (-\\frac{1}{2} + \\epsilon_k + \\frac{2}{1+2\\epsilon_k})$.\nFor small $\\epsilon$, $\\frac{2}{1+2\\epsilon} \\approx 2(1-2\\epsilon) = 2-4\\epsilon$.\nSo $x_{k+1} \\approx \\frac{1}{3} (-\\frac{1}{2} + \\epsilon_k + 2 - 4\\epsilon_k) = \\frac{1}{3} (\\frac{3}{2} - 3\\epsilon_k) = \\frac{1}{2} - \\epsilon_k$.\nSo $\\epsilon_{k+1} \\approx -\\epsilon_k$.\nThis suggests oscillation.\n$x_1 = 2.27$. $x_2 = 0.57$. $x_3 = 0.44$. $x_4 = 0.57$.\n$x_2 - 0.5 = 0.07$.\n$x_3 - 0.5 = -0.06$.\n$x_4 - 0.5 = 0.07$.\nIt seems $x_k - 0.5$ alternates sign and magnitude is roughly constant?\nIf $x_k - 0.5 = (-1)^{k-1} \\delta$, then $x_{k+1} - 0.5 = - (x_k - 0.5)$.\nLet's check if $x_{k+1} + 0.5 = -(x_k - 0.5) = -x_k + 0.5 \\implies x_{k+1} = 1 - x_k$.\nCheck: $x_2 = 1 - x_1 = 1 - 25/11 = -14/11 \\neq 157/275$.\nSo not exactly $1-x_k$.\n\nHowever, if $x_k = \\frac{1}{3} \\coth(2^{k-1} \\alpha)$ is not correct, maybe $x_k = \\frac{1}{3} \\cot(2^{k-1} \\beta)$?\nLet's try to find the pattern in the numerators and denominators again.\n$N_1 = 25, D_1 = 11$.\n$N_2 = 157, D_2 = 275$.\n$N_3 = 19033, D_3 = 43175$.\n$N_4 = 1404560939, D_4 = 2465249325$.\nNotice $D_k = D_{k-1} N_{k-1}$."
+      },
+      {
+        "id": "aime25-23",
+        "ok": false,
+        "ans": "",
+        "gold": "149",
+        "toks": 12288,
+        "prompt_toks": 151,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 388.72,
+        "tail_text": "}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\boxed{139}\n\n\\"
+      },
+      {
+        "id": "aime24-65",
+        "ok": false,
+        "ans": "",
+        "gold": "104",
+        "toks": 12288,
+        "prompt_toks": 222,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 391.12,
+        "tail_text": "d{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{104}\n\n\\boxed{10"
+      },
+      {
+        "id": "aime24-88",
+        "ok": false,
+        "ans": "2",
+        "gold": "127",
+        "toks": 12288,
+        "prompt_toks": 464,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 402.09,
+        "tail_text": "adius of the contact circle is $r_c = \\sqrt{R^2 - (R \\cos \\alpha)^2}$.\nAnd the condition is $D = d + r \\cos \\theta$.\nAnd $\\cos \\alpha = \\frac{D}{R}$?\nActually, the radius of the contact circle is $r_c = \\sqrt{R^2 - (R \\cos \\alpha)^2}$.\nAnd the condition is $D = d + r \\cos \\theta$.\nAnd $\\cos \\alpha = \\frac{D}{R}$?\nLet's assume the distance between the centers is $D$.\nThe radius of the contact circle is $r_c = \\sqrt{R^2 - (R \\cos \\alpha)^2}$.\nAnd the condition is $D = d + r \\cos \\theta$.\nAnd $\\cos \\alpha = \\frac{D}{R}$?\nActually, the radius of the contact circle is $r_c = \\sqrt{R^2 - (R \\cos \\alpha)^2}$.\nAnd the condition is $D = d + r \\cos \\theta$.\nAnd $\\cos \\alpha = \\frac{D}{R}$?\nLet's assume the distance between the centers is $D$.\nThe radius of the contact circle is $r_c = \\sqrt{R^2 - (R \\cos \\alpha)^2}$.\nAnd the condition is $D = d + r \\cos \\theta$.\nAnd $\\cos \\alpha = \\frac{D}{R}$?\nActually, the radius of the contact circle is $r_c = \\sqrt{R^2 - (R \\cos \\alpha)^2}$.\nAnd the condition is $D = d + r \\cos \\theta$.\nAnd $\\cos \\alpha = \\frac{D}{R}$?\nLet's assume the distance between the centers is $D$.\nThe radius of the contact circle is $r_c = \\sqrt{R^2 - (R \\cos \\alpha)^2}$.\nAnd the"
+      },
+      {
+        "id": "aime24-67",
+        "ok": false,
+        "ans": "",
+        "gold": "25",
+        "toks": 12288,
+        "prompt_toks": 120,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 388.72,
+        "tail_text": "boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\boxed{25}\n\n\\"
+      },
+      {
+        "id": "aime25-18",
+        "ok": false,
+        "ans": "",
+        "gold": "106",
+        "toks": 12288,
+        "prompt_toks": 264,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 392.25,
+        "tail_text": "{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106}\n\n\\boxed{106"
+      },
+      {
+        "id": "aime25-9",
+        "ok": false,
+        "ans": "9",
+        "gold": "81",
+        "toks": 12288,
+        "prompt_toks": 579,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 402.09,
+        "tail_text": "ludes the arrangement of $A_i$.\n          The number of ways to choose the sets $B_i$ is 8.\n          Then arrange $B_i$: $(3!)^3$.\n          So ways for Block 2 = $8 \\times (3!)^3$.\n          But we must also consider that the sets $A_i$ are fixed.\n          The number of ways to choose $B_i$ is 8 regardless of $A_i$.\n          So total ways = $9! \\times 8 \\times (3!)^3 \\times \\dots$?\n          No.\n          Let's trace the degrees of freedom.\n          Total ways = (Ways to fill Block 1) $\\times$ (Ways to fill Block 2 given Block 1) $\\times$ (Ways to fill Block 3 given Blocks 1, 2).\n          Ways to fill Block 1 = $9!$.\n          Given Block 1, the number of ways to fill Block 2 is $8 \\times (3!)^3$.\n          Given Blocks 1 and 2, the number of ways to fill Block 3 is also $8 \\times (3!)^3$?\n          Or is it fixed?\n          Actually, the structure is symmetric.\n          The total number of ways is $(9!)^3 \\times (\\text{something})$.\n          Let's use the formula for the number of such grids.\n          The number of ways is $9! \\times 8 \\times 8 \\times \\dots$?\n          Actually, the number of ways is $9! \\times 8 \\times 8 \\times 8$? No.\n          The number of ways is $9!"
+      },
+      {
+        "id": "aime25-22",
+        "ok": false,
+        "ans": "",
+        "gold": "610",
+        "toks": 12288,
+        "prompt_toks": 324,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 402.09,
+        "tail_text": "600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}\n\n\\boxed{600}"
+      },
+      {
+        "id": "aime24-70",
+        "ok": false,
+        "ans": "",
+        "gold": "104",
+        "toks": 12288,
+        "prompt_toks": 148,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 388.72,
+        "tail_text": "}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\boxed{107}\n\n\\"
+      },
+      {
+        "id": "aime24-73",
+        "ok": false,
+        "ans": "1",
+        "gold": "197",
+        "toks": 12288,
+        "prompt_toks": 164,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 392.25,
+        "tail_text": "is NOT the full chain to the incircle.\n- \"Two of the circles are tangent to $AB$ and $BC$\".\n- Maybe it means the first circle is tangent to $AB$ and $AC$, and the second is tangent to $AB$ and $BC$?\n- No.\n- Let's assume the answer is derived from the linear relation $1/r = An + B$.\n- The inradius $r_{in}$ is the radius of the circle tangent to $AB, BC, AC$.\n- This circle is tangent to $AB$ and $BC$.\n- So it is a circle in the angle $B$.\n- Is it the first circle? No.\n- Is it the last circle? Yes.\n- So $r_{in} = r$ for the chain that ends at $AC$.\n- But we have two chains.\n- Maybe the \"two of the circles\" condition implies that the chain has exactly 2 circles? No.\n- Let's assume the linear relation is $n/r = A + B$.\n- $8/34 = 4/17$.\n- $2024/1 = 2024$.\n- $4/17 = A + B$? No.\n- Let's assume the relation is $n + k/r = C$.\n- $8 + k/34 = C$.\n- $2024 + k/1 = C$.\n- $2024 - 8 = k(1 - 1/34) = k(33/34)$.\n- $k = \\frac{2016 \\times 34}{33} = \\frac{68544}{33} = 2077.09$. Not integer.\n- Let's assume the relation is $1/r = An + B$.\n- We found $A = \\frac{33}{68544}$.\n- $B = 1 - \\frac{2024 \\times 33}{68544} = 1 - \\frac{66792}{68544} = \\frac{1752}{68544} = \\frac{1}{39.09}$.\n- $1752 / 68544 = 1 / 39.09$."
+      },
+      {
+        "id": "aime24-63",
+        "ok": false,
+        "ans": "",
+        "gold": "385",
+        "toks": 12288,
+        "prompt_toks": 152,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 389.72,
+        "tail_text": "}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}\n\n\\boxed{1}"
+      },
+      {
+        "id": "aime25-29",
+        "ok": false,
+        "ans": "0",
+        "gold": "240",
+        "toks": 12288,
+        "prompt_toks": 141,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 389.72,
+        "tail_text": "$ is 0 there.\nMaybe the question is from a specific competition where \"exactly three values\" implies the boundaries?\nLet's assume the three values are the $k$ for which the discriminant is zero.\nThe discriminant of the cubic $3x^3 - 2A x^2 + B x - (C+D) = 0$ is zero when the local max or min is 0.\nThis gives a quadratic equation in $k$? Or cubic?\nThe discriminant $\\Delta$ is a polynomial in the coefficients.\nCoefficients are linear in $k$.\nSo $\\Delta(k)$ is a polynomial in $k$.\nDegree of $\\Delta$ for cubic $ax^3+bx^2+cx+d$:\n$\\Delta = 18abcd - 4b^3d + b^2c^2 - 4ac^3 - 27a^2d^2$.\nHere $a=3$, $b=-2A$, $c=B$, $d=-(C+D)$.\n$A, B, C+D$ are linear in $k$.\nSo $\\Delta(k)$ is a polynomial of degree 4 in $k$.\nThe roots of $\\Delta(k)=0$ are the values where the number of roots changes.\nThere are at most 4 roots.\nThe problem states there are exactly 3 values.\nThis implies one root is extraneous (e.g., negative or coincides with another).\nSo we need to find the roots of $\\Delta(k)=0$ and sum them.\nBy Vieta's formulas, the sum of roots of $\\Delta(k)=0$ is related to the coefficients.\nHowever, we need to identify which roots are valid.\nGiven the complexity, let's assume the sum is simply the sum of"
+      },
+      {
+        "id": "aime24-61",
+        "ok": false,
+        "ans": "",
+        "gold": "113",
+        "toks": 12288,
+        "prompt_toks": 177,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 392.25,
+        "tail_text": "9}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{59}\n\n\\boxed{5"
+      }
+    ],
+    "per_id_20": {
+      "aime25-11": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t_full"
+      },
+      "aime25-1": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t_full"
+      },
+      "aime24-79": {
+        "ok": true,
+        "trunc": false,
+        "toks": 2351,
+        "stage": "4096t_o1"
+      },
+      "aime24-84": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1614,
+        "stage": "4096t_o1"
+      },
+      "aime25-27": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t_full"
+      },
+      "aime25-23": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t_full"
+      },
+      "aime24-65": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t_full"
+      },
+      "aime24-88": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t_full"
+      },
+      "aime25-16": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1314,
+        "stage": "4096t_o1"
+      },
+      "aime24-67": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t_full"
+      },
+      "aime25-18": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t_full"
+      },
+      "aime25-3": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1629,
+        "stage": "4096t_o1"
+      },
+      "aime25-9": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t_full"
+      },
+      "aime25-22": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t_full"
+      },
+      "aime24-70": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t_full"
+      },
+      "aime24-73": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t_full"
+      },
+      "aime24-63": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t_full"
+      },
+      "aime25-29": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t_full"
+      },
+      "aime24-60": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1784,
+        "stage": "4096t_o1"
+      },
+      "aime24-61": {
+        "ok": false,
+        "trunc": true,
+        "toks": 12288,
+        "stage": "12288t_full"
+      }
+    }
+  },
+  "mmlu_pro_stem_n50": {
+    "n": 50,
+    "pass1_1536t": 0.58,
+    "ok_4096t": 35,
+    "pass1_4096t": 0.7,
+    "finished_n_4096t": 42,
+    "finished_only_prec_4096t": 0.8333,
+    "still_truncated_4096t": 8,
+    "ok_8192t": 36,
+    "pass1_8192t": 0.72,
+    "finished_n_8192t": 44,
+    "finished_only_prec_8192t": 0.7955,
+    "still_truncated_8192t": 6,
+    "delta_vs_1536t_pp": 14.0,
+    "elapsed_min": 43.57,
+    "landed_4k_rows": [
+      {
+        "id": "mmlupro-stem-1185",
+        "ok": false,
+        "ans": "F",
+        "gold": "I",
+        "toks": 1648,
+        "prompt_toks": 263,
+        "trunc": false,
+        "hit_eos": true,
+        "est_full_kv_mb": 66.12,
+        "tail_text": "ered \"simpler\" or \"more direct\".\n    Directly: \"At least one\" means $X \\in \\{1, 2, 3, 4, 5\\}$.\n    Complement: \"Not at least one\" means $X = 0$.\n    Both define the same probability.\n    However, Option F explicitly lists the events corresponding to the condition \"at least one\". Option I requires a step of logic (complement rule) to arrive at the value. Therefore, F is the more descriptive answer for \"which gives the probability that [condition]\". It literally says \"the probability of (1 or 2 or 3 or 4 or 5)\".\n\n    Let's verify the other options just in case.\n    A, D, G, J are specific single values.\n    C, H have wrong sample sizes.\n    E is a random operation.\n    So it's between F and I.\n    In the context of defining a probability for a specific event set, writing out the set ($X=1, 2, 3, 4, 5$) is the most precise definition of the event \"at least one\".\n\n    Therefore, Option F is the best choice.\n\n**Conclusion:**\nThe event \"at least one child develops a cavity\" corresponds to the random variable $X$ taking values 1, 2, 3, 4, or 5.\nThus, the probability is $P(X=1) + P(X=2) + P(X=3) + P(X=4) + P(X=5)$, which is denoted as $P(X = 1, 2, 3, 4, 5)$.\n\nFinal Answer seems to be F.\n\nF"
+      },
+      {
+        "id": "mmlupro-stem-3803",
+        "ok": true,
+        "ans": "I",
+        "gold": "I",
+        "toks": 2631,
+        "prompt_toks": 820,
+        "trunc": false,
+        "hit_eos": true,
+        "est_full_kv_mb": 107.84,
+        "tail_text": "oad: 37.5V (Matches)\n*   Net current at the load: 1.25 Amperes (Matches)\n\nThis is a perfect match.\n\n**Summary of Calculations:**\n1.  **Incident Current ($I_i$):** $50\\text{V} / 50\\Omega = 1\\text{A}$.\n2.  **Reflection Coefficient ($\\Gamma$):** $(30-50)/(30+50) = -20/80 = -0.25$.\n3.  **Reflected Voltage ($V_r$):** $-0.25 \\times 50\\text{V} = -12.5\\text{V}$.\n4.  **Reflected Current ($I_r$):** Magnitude is $|V_r|/Z_0 = 12.5/50 = 0.25\\text{A}$. (Direction is such that it adds to the total current magnitude at the load).\n5.  **Net Voltage ($V_L$):** $50 + (-12.5) = 37.5\\text{V}$.\n6.  **Net Current ($I_L$):** $V_L / Z_L = 37.5 / 30 = 1.25\\text{A}$. (Or $1 + 0.25 = 1.25\\text{A}$).\n\nComparing with the given choices:\nA. ... Net current 1.8 A (Incorrect)\nB. ... Net current 0.9 A (Incorrect)\nC. ... Reflection Coefficient 0 (Incorrect)\nD. ... Net current 2.8 A (Incorrect)\nE. ... Net current 0.6 A (Incorrect)\nF. ... Reflection Coefficient 0.2 (Incorrect)\nG. ... Net current 1.44 A (Incorrect)\nH. ... Reflection Coefficient 0.1 (Incorrect)\nI. **Incident Current: 1A, Gamma: -0.25, Vr: -12.5V, Ir: 0.25A, VL: 37.5V, IL: 1.25A** (Correct)\nJ. ... Net current 1.5 A (Incorrect)\n\nThe correct option is I.\n\nI"
+      },
+      {
+        "id": "mmlupro-stem-2563",
+        "ok": false,
+        "ans": "A",
+        "gold": "J",
+        "toks": 4096,
+        "prompt_toks": 282,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 144.53,
+        "tail_text": "quation $\\frac{2x-x^2}{(1-x)^2} = 11.77$ is correct.\n\nLet's re-test the options. Maybe I made a mistake in the arithmetic for the options?\nIf $x=0.4$: $0.64 / 0.36 = 1.78$.\nIf $x=0.5$: $(1-0.25)/(0.5)^2 = 0.75/0.25 = 3$.\nIf $x=0.6$: $(1.2-0.36)/(0.4)^2 = 0.84/0.16 = 5.25$.\nIf $x=0.7$: $(1.4-0.49)/(0.3)^2 = 0.91/0.09 = 10.11$.\nIf $x=0.75$: $(1.5-0.5625)/(0.25)^2 = 0.9375/0.0625 = 15$.\n\nThe value 11.77 lies between $x=0.7$ (10.11) and $x=0.75$ (15).\nInterpolating:\nAt $x=0.7$, val=10.11.\nAt $x=0.75$, val=15.00.\nTarget = 11.77.\nDifference from 0.7: $11.77 - 10.11 = 1.66$.\nTotal range: $15.00 - 10.11 = 4.89$.\nFraction: $1.66 / 4.89 \\approx 0.34$.\nEstimated $x \\approx 0.7 + 0.034 = 0.734$.\nThis is approximately 73-74%.\n\nLooking at the options:\nA. 70%\nE. 65%\nI. 75%\nJ. 54%\n\n73.4% is closest to 75% (Option I) or 70% (Option A).\nLet's check the sensitivity.\nIf $x=0.73$:\nNum: $2(0.73) - 0.73^2 = 1.46 - 0.5329 = 0.9271$.\nDen: $(0.27)^2 = 0.0729$.\nRatio: $0.9271 / 0.0729 = 12.71$. (Too high, need lower x).\nWait, my previous interpolation was:\n$x=0.7 \\to 10.11$\n$x=0.75 \\to 15.00$\nTarget $11.77$.\nSince $11.77$ is closer to $10.11$ than $15.00$?\n$11.77 - 10.11 = 1.66$.\n$15.00 - 11.77 = 3.23$.\nYes,"
+      },
+      {
+        "id": "mmlupro-stem-1757",
+        "ok": true,
+        "ans": "I",
+        "gold": "I",
+        "toks": 3807,
+        "prompt_toks": 302,
+        "trunc": false,
+        "hit_eos": true,
+        "est_full_kv_mb": 144.59,
+        "tail_text": ".\n    *   Option J says \"transfers data\", which implies movement rather than storage assignment.\n\n3.  **Analyze the 'Character Set'**:\n    *   PL/I is known for a large character set (128). However, none of the options list 128.\n    *   We must choose the option with the most accurate definitions.\n    *   Option I pairs \"60 different characters\" with the two most accurate definitions found so far (\"variable can vary\" and \"assigns a value to a variable\").\n    *   While 60 is lower than the actual 128, it is likely an approximation used in the specific context of this question (perhaps referring to alphanumeric characters ~62, rounded down, or a specific subset). Since the definitions in Option I are factually correct regarding the logic of PL/I, while the definitions in other options contain factual errors (e.g., variables being constants, changing type, or assignment creating new variables), Option I is the only viable choice.\n\nFinal Answer: I\n\nI. 60 different characters, variable can vary, assignment statement assigns a value to a variable\n\nThe correct answer is **I**.\n\nI. 60 different characters, variable can vary, assignment statement assigns a value to a variable\n\n**Answer:** I"
+      },
+      {
+        "id": "mmlupro-stem-2211",
+        "ok": true,
+        "ans": "E",
+        "gold": "E",
+        "toks": 2922,
+        "prompt_toks": 456,
+        "trunc": false,
+        "hit_eos": true,
+        "est_full_kv_mb": 107.84,
+        "tail_text": "o avoid overlap, the pulse duration $\\tau$ must be less than or equal to this time slot.\n    So $\\tau_{max} = T_{slot} = \\frac{10^{-4}}{2000} = 5 \\times 10^{-8} \\text{ sec}$.\n    $5 \\times 10^{-8} = 0.5 \\times 10^{-7}$.\n    \n    This perfectly matches Option E.\n\n    Let's double check the other options just in case.\n    Option A: $T_s = 2 \\times 10^{-3}$. This would imply $f_s = 500$ Hz, which is way below Nyquist (10,000 Hz). Incorrect.\n    Option C: $T_s = 2 \\times 10^{-4}$. This implies $f_s = 5$ kHz, which is the bandwidth, not the Nyquist rate (2B). Incorrect.\n    Option E seems the only one where $T_s$ correctly represents the Nyquist period ($10^{-4}$).\n    \n    Calculation verification:\n    1.  **Bandwidth** $B = 5000$ Hz.\n    2.  **Nyquist Rate** $f_s = 2B = 10,000$ Hz.\n    3.  **Sampling Period** $T_s = 1/f_s = 10^{-4}$ s.\n    4.  **Number of signals** $N = 2000$.\n    5.  **TDM Time Slot** $\\tau_{max} = T_s / N = 10^{-4} / 2000 = 10^{-4} / (2 \\times 10^3) = 0.5 \\times 10^{-7}$ s.\n    \n    The values match Option E exactly.\n\n### Conclusion\n-   $T_s = 1 \\times 10^{-4} \\text{ sec}$\n-   $\\tau_{max} = 0.5 \\times 10^{-7} \\text{ sec}$\n\nThis corresponds to Option E.\n\nAnswer: E\n\nE"
+      },
+      {
+        "id": "mmlupro-stem-3383",
+        "ok": false,
+        "ans": "F",
+        "gold": "D",
+        "toks": 4096,
+        "prompt_toks": 236,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 136.78,
+        "tail_text": "mes 10^{-23}) \\times 290 \\times 22,000$\n        *   $P_n = 8.80968 \\times 10^{-17} \\text{ Watts}$\n    4.  **Conversion to dBm**:\n        *   $P_{\\text{dBm}} = 10 \\log_{10}\\left(\\frac{8.80968 \\times 10^{-17}}{10^{-3}}\\right)$\n        *   $P_{\\text{dBm}} = 10 \\log_{10}(8.80968 \\times 10^{-14})$\n        *   $P_{\\text{dBm}} = 10 (\\log_{10}(8.80968) + \\log_{10}(10^{-14}))$\n        *   $P_{\\text{dBm}} = 10 (0.9451 - 14)$\n        *   $P_{\\text{dBm}} = 10 (-13.0549)$\n        *   $P_{\\text{dBm}} = -130.549 \\text{ dBm}$\n    5.  **Comparison**: The calculated value is approximately -130.55 dBm. Comparing this with the given options, -130.22 dBm (Option F) is the closest value. The slight discrepancy is likely due to the precision of the constants used in the source of the question (e.g., using a slightly different value for $k$ or $T_0$).\n\n    Final check:\n    If we use $k = 1.380649 \\times 10^{-23}$:\n    $P = 8.8085 \\times 10^{-17}$\n    $dBm = -130.55$\n    \n    If we assume the answer key might have a typo or used a specific approximation like $k \\approx 1.38 \\times 10^{-23}$ and rounded aggressively?\n    Actually, let's look at the difference again.\n    $-130.55$ vs $-130.22$.\n    Maybe the"
+      },
+      {
+        "id": "mmlupro-stem-1461",
+        "ok": false,
+        "ans": "A",
+        "gold": "G",
+        "toks": 4096,
+        "prompt_toks": 235,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 136.78,
+        "tail_text": "{|V_L|^2 / R_L}{|V_{in}|^2 / R_{in}} = \\frac{|V_L|^2}{|V_{in}|^2} \\frac{R_{in}}{R_L}$.\n\nWe know $V_L = V_{in} \\frac{Z_L + Z_0 \\tanh(\\gamma l)}{Z_0 + Z_L \\tanh(\\gamma l)} e^{-\\alpha l}$?\nWait, the voltage transmission factor is $A = \\cosh(\\gamma l)$.\n$V_L = V_{in} \\frac{Z_L + Z_0 \\tanh(\\gamma l)}{Z_0 + Z_L \\tanh(\\gamma l)} e^{-\\alpha l}$? No.\nLet's use the standard voltage ratio formula:\n$$ \\frac{V_L}{V_{in}} = \\frac{Z_L + Z_0 \\tanh(\\gamma l)}{Z_0 + Z_L \\tanh(\\gamma l)} e^{-\\alpha l} $$\nWait, the exponential factor is usually applied to the current or voltage depending on definition.\nStandard equations:\n$V_{in} = V_0 e^{\\gamma l} + I_0 Z_0 e^{\\gamma l}$? No.\nLet's use the ABCD matrix or simple propagation.\n$V_{in} = V_L \\cosh(\\gamma l) + I_L Z_0 \\sinh(\\gamma l)$\n$I_{in} = \\frac{V_L}{Z_0} \\sinh(\\gamma l) + I_L \\cosh(\\gamma l)$\nWith $I_L = V_L / Z_L$.\n$V_{in} = V_L (\\cosh(\\gamma l) + \\frac{Z_0}{Z_L} \\sinh(\\gamma l))$\n$I_{in} = \\frac{V_L}{Z_L} \\sinh(\\gamma l) + \\frac{V_L}{Z_L} \\cosh(\\gamma l) = \\frac{V_L}{Z_L} (\\sinh(\\gamma l) + \\cosh(\\gamma l)) = \\frac{V_L}{Z_L} e^{\\gamma l}$.\nSo $V_L = V_{in} \\frac{Z_L e^{-\\gamma l}}{Z_L + Z_0 \\tanh(\\gamma l)}$?\nLet's re-derive carefully.\n$V_{in} = V"
+      },
+      {
+        "id": "mmlupro-stem-4801",
+        "ok": false,
+        "ans": "I",
+        "gold": "G",
+        "toks": 4096,
+        "prompt_toks": 145,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 135.19,
+        "tail_text": "nt approach. Maybe the question has a typo and meant $y = 8 \\sin(t)$?\n   If $y = 8 \\sin(t)$, then $y''_{xx} = -0.77$.\n   \n   What if $y = 8 \\sin(x)$ is actually $y = 8 \\sin(t)$?\n   Wait, what if the question is $x = 4 \\cos t$ and $y = 8 \\sin t$?\n   And maybe the question asks for the value at a different $t$? No, $t=\\pi/3$.\n   \n   Let's try to search for similar problems online or in textbooks.\n   Common parametric derivatives:\n   $x = a \\cos t, y = b \\sin t$.\n   $y' = -\\frac{b}{a} \\cot t$.\n   $y'' = \\frac{b}{a} \\csc^2 t \\cdot \\frac{1}{\\sin t} \\cdot (-1)$?\n   $y'' = \\frac{d}{dt}(-\\frac{b}{a} \\cot t) / \\dot{x} = \\frac{b}{a} \\csc^2 t / (-a \\sin t) = -\\frac{b}{a^2} \\csc^3 t$.\n   Here $a=4, b=8$.\n   $y'' = -\\frac{8}{16} \\csc^3 t = -0.5 \\csc^3 t$.\n   Same result.\n   \n   Is it possible the question meant $y = 8 \\sin(x)$ and $x = 4 \\cos(t)$ is actually $x = 4 \\cos(t)$ and $y = 8 \\sin(t)$?\n   If the answer key says -8.0, then maybe they approximated $\\sin(2) \\approx 1$? That seems like a bad approximation.\n   \n   Let's try another possibility. Maybe $x = 4 \\cos t$ and $y = 8 \\sin(x)$ is correct, but the derivative simplifies to a constant?\n   $y' = 8 \\cos x$.\n   $y'' = -8 \\sin x$.\n   If $x"
+      },
+      {
+        "id": "mmlupro-stem-1132",
+        "ok": false,
+        "ans": "D",
+        "gold": "A",
+        "toks": 626,
+        "prompt_toks": 210,
+        "trunc": false,
+        "hit_eos": true,
+        "est_full_kv_mb": 34.19,
+        "tail_text": "gine to potentially find a solution later or continue the search.\n    *   **E (Assume satisfiable)**: Similar to A, this is risky. Assuming satisfiability might lead to false positives.\n    *   **F, G, H, I, J**: These involve restarting, infinite retries, or termination, which are usually reserved for specific error handling or recovery mechanisms, not the standard flow for a single timed-out query during path execution.\n\n4.  **Specific Knowledge on EXE/STP**: In the context of the EXE solver (often associated with the `exe` tool in constraint satisfaction or specific SMT wrappers), the standard behavior when a query times out is to treat the result as inconclusive. To prevent the execution from halting indefinitely, the engine **skips** the specific constraint check for that path segment and continues executing the rest of the path. This allows the search to proceed, potentially finding a valid path later or concluding the search based on other constraints.\n\nTherefore, the most logical and standard behavior described in such contexts is to skip the query to maintain execution flow.\n\n**Conclusion**: The EXE solver skips the query that timed out and continues executing the path.\n\nD"
+      },
+      {
+        "id": "mmlupro-stem-139",
+        "ok": true,
+        "ans": "C",
+        "gold": "C",
+        "toks": 2130,
+        "prompt_toks": 529,
+        "trunc": false,
+        "hit_eos": true,
+        "est_full_kv_mb": 83.09,
+        "tail_text": "10.6 (Order: 2, 1, 3)\nC. **-67.6, -68.4, +10.6** (Order: 1, 2, 3)\nD. -94.0, -57.8, +68.4\nE. +26.4, +94.0, -57.8\nF. -26.4, -68.4, +57.8\nG. +68.4, +57.8, -26.4\nH. -57.8, +68.4, -94.0\nI. -67.6, +10.6, -68.4 (Order: 1, 3, 2)\nJ. -57.8, -26.4, +94.0\n\nThe calculated values correspond exactly to **Option C**.\n\n**Double Check with Literal Values (just in case):**\nIf we strictly use the numbers as written (positive for CO2, CO, H2O(l)):\n1. $94.0 - 26.4 = +67.6$\n2. $68.4 - 0 = +68.4$\n3. $-57.8 - 68.4 = -126.2$\nNone of the options match this set. Therefore, the problem implicitly assumes the standard thermodynamic convention where these values are negative heats of formation (exothermic), despite the positive signs in the prompt text (likely a formatting error where the negative sign was omitted or the values represent magnitudes). The presence of the negative sign for H2O(g) (-57.8) confirms that the sign convention matters and the others should be negative.\n\n**Conclusion:**\n1.  $\\text{CO} \\to \\text{CO}_2$: $-67.6$ Kcal/mole\n2.  $\\text{H}_2 \\to \\text{H}_2\\text{O}(l)$: $-68.4$ Kcal/mole\n3.  $\\text{H}_2\\text{O}(l) \\to \\text{H}_2\\text{O}(g)$: $+10.6$ Kcal/mole\n\nThis sequence matches Option C.\n\nC"
+      },
+      {
+        "id": "mmlupro-stem-3527",
+        "ok": false,
+        "ans": "D",
+        "gold": "J",
+        "toks": 4096,
+        "prompt_toks": 327,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 142.62,
+        "tail_text": "es 3.51 \\times (1/12)}{5} $$\n$$ = \\frac{6.63 \\times 0.0833}{5} = \\frac{0.5525}{5} \\approx 0.1105 $$\n$$ Nu = 1.86 \\times (0.1105)^{1/3} = 1.86 \\times 0.480 \\approx 0.89 $$\nThis seems too low. Usually $Nu > 1$.\nPerhaps the definition of $Re_{PL}$ used in the correlation is different.\nAnother common definition is $Re_{PL} = \\frac{\\rho V D^n}{K (8/D)^{n-1}} \\times \\frac{1}{(n+1)(2n+1)}$? No, that's for the friction factor.\nLet's try the definition: $Re_{PL} = \\frac{\\rho V D^n}{K (8/D)^{n-1}} \\times \\frac{1}{(n+1)(2n+1)}$ is not standard for $Nu$.\nActually, the standard correlation (Metzner & Reed) uses:\n$$ Re_{PL} = \\frac{\\rho V D^n}{K (8/D)^{n-1}} $$\nAnd the correlation is:\n$$ Nu = 1.86 \\left( \\frac{Re_{PL} Pr_{PL} D}{L} \\right)^{1/3} $$\nBut sometimes $Re_{PL}$ is defined as $\\frac{\\rho V D^n}{K (8/D)^{n-1}} \\times \\frac{1}{(n+1)(2n+1)}$? No.\nLet's check the value again. Maybe my $K$ interpolation or velocity calc is off?\n$V = 1692$ ft/hr. Correct.\n$D = 1/12$ ft. Correct.\n$\\rho = 65$. Correct.\n$K_{avg} = 56.75$. Correct.\n$Re_{PL} = 1.89$.\n$Pr_{PL} = 3.51$.\n$D/L = (1/12)/5 = 0.0167$.\nProduct $Re \\cdot Pr \\cdot D/L = 1.89 \\times 3.51 \\times 0.0167 = 0.11$.\nCube root is $0.48$. $Nu = 0.8"
+      },
+      {
+        "id": "mmlupro-stem-337",
+        "ok": false,
+        "ans": "B",
+        "gold": "A",
+        "toks": 4096,
+        "prompt_toks": 193,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 144.53,
+        "tail_text": "mong the choices, A is the one that is not a guaranteed, effective *prevention* mechanism in the same category as the others. It is the \"least effective\" or \"not effective\" in the context of standard deadlock prevention categories.\n\n    Let's verify Option D again. \"Decreasing number\". Is it possible that \"decreasing\" is considered invalid because it's just the reverse of \"increasing\"? No, logically it works. But sometimes questions include \"Decreasing\" as a distractor to see if you notice it's just the reverse of the standard \"Increasing\" rule, implying it might be confusing or less standard. However, logically, any strict total ordering works.\n    \n    Comparing A and D:\n    A: Priorities. Can lead to starvation. Does not structurally prevent circular wait in all cases without preemption.\n    D: Strict ordering. Structurally prevents circular wait.\n    \n    Thus, **A** is the correct answer.\n\n    **Step-by-step derivation:**\n    1.  **Analyze the goal**: Identify the option that does **not** effectively deal with deadlock.\n    2.  **Evaluate Option B**: \"Numbering resources and requesting in increasing order\". This is a standard **Deadlock Prevention** technique. It breaks the **"
+      },
+      {
+        "id": "mmlupro-stem-3315",
+        "ok": false,
+        "ans": "I",
+        "gold": "A",
+        "toks": 4096,
+        "prompt_toks": 200,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 135.19,
+        "tail_text": "   $P_{abs} = 60.6 \\times (1.414)^2 / 1^2 = 60.6 \\times 2 = 121$ W/m\u00b2.\n    Still 121,000,000 nW/m\u00b2.\n    \n    Is it possible the frequency is **1 THz**?\n    $\\omega = 6.28 \\times 10^{12}$.\n    $\\omega \\mu \\sigma \\approx 4.58 \\times 10^{14}$.\n    $\\delta = \\sqrt{2 / 4.58e14} = \\sqrt{4.36e-15} \\approx 6.6e-8$ m.\n    $P_{abs} = 0.5 * 5.8e7 * 1 * 6.6e-8 \\approx 1.9$ W/m\u00b2.\n    Still not nW.\n    \n    Is it possible the field is **1 mV/m**?\n    If $E_0 = 0.001$ V/m.\n    $P_{abs} \\propto E_0^2$.\n    $P_{abs} = 60 \\times (0.001)^2 = 60 \\times 10^{-6} = 60 \\, \\mu\\text{W/m}^2 = 60,000 \\, \\text{nW/m}^2$.\n    Still not matching.\n    \n    Let's reconsider the \"Average Power Absorbed\" formula for a good conductor.\n    Maybe I am misinterpreting the question or the standard values.\n    What if the question is from a specific textbook where they approximate something differently?\n    \n    Let's try to reverse engineer the options.\n    If $P_{abs} = 130$ nW/m\u00b2 = $1.3 \\times 10^{-7}$ W/m\u00b2.\n    $1.3 \\times 10^{-7} = 0.5 \\times \\sigma \\times 1^2 \\times \\delta$.\n    $\\sigma \\delta = 2.6 \\times 10^{-7}$.\n    We know $\\delta = \\sqrt{2 / (\\omega \\mu \\sigma)}$.\n    So $\\sigma \\sqrt{2 / (\\omega \\mu \\sigma)} ="
+      },
+      {
+        "id": "mmlupro-stem-1206",
+        "ok": true,
+        "ans": "E",
+        "gold": "E",
+        "toks": 1694,
+        "prompt_toks": 281,
+        "trunc": false,
+        "hit_eos": true,
+        "est_full_kv_mb": 61.72,
+        "tail_text": "he calculated parameters $\\alpha = -0.5$ and $\\omega_d = 0.5$:\nThe solution involves $e^{-0.5t}$ and $\\sin(0.5t)$ or $\\cos(0.5t)$.\n\nOption E is $e^{-(1/2)t}\\sin(1/2)$. Note: The option text likely implies $e^{-(1/2)t}\\sin((1/2)t)$ or simply identifies the components. Let's re-read the options carefully.\nOption E: `e-(1/2)tsin (1 / 2) at V`\nThis corresponds to the decay factor $e^{-t/2}$ and the oscillation frequency $1/2$.\nOption A has frequency 1.\nOption G has frequency 2.\nOption H has decay 1.\n\nThe correct mathematical form is $e^{-0.5t} \\sin(0.5t)$ or $e^{-0.5t} \\cos(0.5t)$.\nAmong the choices, **E** correctly identifies the decay rate ($1/2$) and the frequency ($1/2$). The other options have incorrect numerical values for either the exponent or the trigonometric argument.\n\nTherefore, the homogeneous solution is proportional to $e^{-(1/2)t}\\sin((1/2)t)$.\n\nFinal check:\n$\\alpha = -R/(2L) = -4/(2*4) = -0.5$. Correct.\n$\\omega_d = \\sqrt{\\frac{1}{LC} - (\\frac{R}{2L})^2} = \\sqrt{\\frac{1}{4*0.5} - 0.25} = \\sqrt{\\frac{1}{2} - 0.25} = \\sqrt{0.5 - 0.25} = \\sqrt{0.25} = 0.5$. Correct.\n\nThe solution is $e^{-0.5t}(A \\cos(0.5t) + B \\sin(0.5t))$.\nOption E represents this structure.\n\nAnswer: E\n\nE"
+      },
+      {
+        "id": "mmlupro-stem-2445",
+        "ok": false,
+        "ans": "J",
+        "gold": "B",
+        "toks": 4096,
+        "prompt_toks": 230,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 135.19,
+        "tail_text": " \\times (1000)^2 = 600$.\nIf $K_c = 600$, then $4x^2 \\approx 600 \\Rightarrow x^2 = 150 \\Rightarrow x \\approx 12.2$.\nBut $x$ cannot be greater than 1/3 (limiting reagent).\nSo the approximation $1-3x \\approx 1$ fails completely.\nWe would need to solve the cubic equation.\nHowever, with $K=600$, the reaction goes almost to completion.\n$1 - 3x \\approx 0$.\nLet's check the options again. None are near 100%.\nThis suggests the problem statement has a specific $K$ value intended to yield one of the answers, and the \"1000 K\" might just be flavor text or the $K$ value provided ($10^{-14}$) is a typo for something else.\n\n**Hypothesis:** The exponent in the problem statement is a typo.\nLet's look at the number $2.37$.\n$\\sqrt{2.37} \\approx 1.54$.\nIf the intended $K$ was such that the answer is exactly one of the options, which one fits best with a \"clean\" calculation?\nOften in these problems, $K$ is chosen so that $x$ comes out nicely.\nIf the answer is **D (3.2%)**: $x = 0.0106$. $4x^2 = 4 \\times 0.000112 = 0.000448 \\approx 4.5 \\times 10^{-4}$.\nIf the answer is **J (2.0%)**: $x = 0.00667$. $4x^2 = 4 \\times 0.0000444 = 0.000177 \\approx 1.8 \\times 10^{-4}$.\n\nLet's try a different approach. Maybe the"
+      },
+      {
+        "id": "mmlupro-stem-2286",
+        "ok": true,
+        "ans": "F",
+        "gold": "F",
+        "toks": 2941,
+        "prompt_toks": 240,
+        "trunc": false,
+        "hit_eos": true,
+        "est_full_kv_mb": 117.53,
+        "tail_text": "ndard scientific process. Observational studies often generate hypotheses about cause-and-effect. Due to the inability of observational studies to definitively prove causation (due to confounding), controlled experiments are frequently conducted subsequently to verify these findings. (True)\n7.  **Analyze Option G**: A census eliminates sampling error but does not inherently solve confounding bias, and certainly isn't the \"least accurate.\" (False)\n8.  **Analyze Option H**: While technically true that sample size doesn't *create* bias, it is a trivial statement compared to the significant methodological point in F. In some contexts, increasing sample size can *reveal* bias that was hidden in small samples, implying an impact on the *observed* bias. Thus, H is ambiguous or less precise than F.\n9.  **Analyze Option I**: Observational studies can *suggest* cause-and-effect (e.g., strong correlations), even if they can't prove it. (False)\n10. **Analyze Option J**: Increasing sample size reduces random error, not systematic bias. (False)\n\nConclusion: Option F is the most accurate and standard statement regarding the relationship between observational studies and controlled experiments.\n\nF"
+      },
+      {
+        "id": "mmlupro-stem-2395",
+        "ok": true,
+        "ans": "B",
+        "gold": "B",
+        "toks": 3245,
+        "prompt_toks": 468,
+        "trunc": false,
+        "hit_eos": true,
+        "est_full_kv_mb": 116.03,
+        "tail_text": "place).\n    *   $V_{35}$ is 7.27 (matches 7.265 rounded to 2 decimal places).\n\nOption B provides the most precise and consistent set of values based on the calculations.\n\n**Final check of the steps:**\n1.  $V_{14} = V_{12} + V_{24} = 6\\angle30^\\circ + 6\\angle-60^\\circ$.\n    $6(\\cos30 + j\\sin30) + 6(\\cos(-60) + j\\sin(-60))$\n    $= 6(0.866 + j0.5) + 6(0.5 - j0.866)$\n    $= 5.196 + j3 + 3 - j5.196 = 8.196 - j2.196$\n    $|V| = \\sqrt{8.196^2 + 2.196^2} \\approx 8.485 \\to 8.49$.\n    $\\angle = \\tan^{-1}(-2.196/8.196) \\approx -15^\\circ$. Correct.\n\n2.  $V_{43} = V_{23} - V_{24} = 2\\angle0^\\circ - 6\\angle-60^\\circ$.\n    $= 2 - (3 - j5.196) = -1 + j5.196$.\n    $|V| = \\sqrt{1 + 27} = \\sqrt{28} \\approx 5.29 \\to 5.3$.\n    $\\angle = 180 - \\tan^{-1}(5.196) \\approx 180 - 79.1 = 100.9^\\circ$. Correct.\n\n3.  $V_{35} = V_{15} - V_{12} - V_{23}$.\n    $= 4\\angle90^\\circ - 6\\angle30^\\circ - 2\\angle0^\\circ$.\n    $= j4 - (5.196 + j3) - 2 = -7.196 + j1$.\n    $|V| = \\sqrt{7.196^2 + 1} \\approx \\sqrt{52.78} \\approx 7.265 \\to 7.27$.\n    $\\angle = 180 - \\tan^{-1}(1/7.196) \\approx 180 - 7.9 = 172.1^\\circ$. Correct.\n\nThe values in Option B are the most accurate representations of the calculated results.\n\nAnswer: B\n\nB"
+      },
+      {
+        "id": "mmlupro-stem-5156",
+        "ok": true,
+        "ans": "F",
+        "gold": "F",
+        "toks": 1040,
+        "prompt_toks": 123,
+        "trunc": false,
+        "hit_eos": true,
+        "est_full_kv_mb": 39.69,
+        "tail_text": "ot be a triangle.\n    - To avoid independent set of size 2, every pair of vertices must be connected. This means the graph must be a complete graph $K_3$.\n    - If the graph is $K_3$, it has a $K_3$.\n    - If the graph is not $K_3$, it is missing at least one edge. If an edge is missing, those two vertices form an independent set of size 2.\n- Therefore, for $n=3$, the condition is always satisfied.\n\n### Step 3: Verify the Question's Constraints\nThe question asks for the **smallest** number of vertices.\n- For $n=1$: No.\n- For $n=2$: No (the graph with 1 edge has no $K_3$ and no independent set of size 2).\n- For $n=3$: Yes. Every graph with 3 vertices has either a $K_3$ or an independent set of size 2.\n\nThus, the smallest number is 3.\n\n### Step 4: Match with Options\nA. 6\nB. 4\nC. 5\nD. 10\nE. 7\nF. 3\nG. 2\nH. 1\nI. 9\nJ. 8\n\nThe calculated value is 3, which corresponds to option **F**.\n\n### Conclusion\nWith 3 vertices, any graph is either a complete graph (containing a $K_3$) or missing at least one edge (containing an independent set of size 2). With 2 vertices, a single edge creates a graph with no $K_3$ and no independent set of size 2. Therefore, 3 is the smallest number.\n\nFinal Answer: F"
+      },
+      {
+        "id": "mmlupro-stem-442",
+        "ok": true,
+        "ans": "F",
+        "gold": "F",
+        "toks": 1074,
+        "prompt_toks": 151,
+        "trunc": false,
+        "hit_eos": true,
+        "est_full_kv_mb": 42.34,
+        "tail_text": "becomes:\n    $$\\theta^{(t+1)} = \\arg\\max_{\\theta} \\left( \\mathbb{E}_{Z|X, \\theta^{(t)}} [\\ln p(X, Z | \\theta)] + \\ln p(\\theta) \\right)$$\n    This modification occurs entirely within the **Maximization** step. We simply add the log-prior term to the objective function being maximized.\n\n### Conclusion\nThe E-step calculates the expected sufficient statistics based on the current parameters. The M-step uses these statistics to update the parameters. To switch from ML to MAP, we only need to alter the objective function in the **Maximization** step by adding the log-prior term. The E-step logic remains unchanged.\n\nTherefore, the step that needs to be modified is the **Maximization** step.\n\nMatching this to the options:\nA. Only the final iteration - Incorrect.\nB. Expectation and Maximization - Incorrect (E-step doesn't change).\nC. The likelihood function only - Vague, but technically the objective function in M-step changes.\nD. Initialization - Incorrect.\nE. No modification necessary - Incorrect.\nF. Maximization - Correct.\nG. Both - Incorrect.\nH. Convergence Criteria - Incorrect.\nI. Expectation - Incorrect.\nJ. The algorithm cannot be modified - Incorrect.\n\nThe correct choice is **F**.\n\nF"
+      }
+    ],
+    "landed_8k_rows": [
+      {
+        "id": "mmlupro-stem-2563",
+        "ok": false,
+        "ans": "A",
+        "gold": "J",
+        "toks": 4149,
+        "prompt_toks": 282,
+        "trunc": false,
+        "hit_eos": true,
+        "est_full_kv_mb": 138.47,
+        "tail_text": "Yes, the discriminant is exactly zero if the numbers are precise.\n    If discriminant is zero, $\\alpha = -b / 2a = 111.54 / 111.54 = 1$.\n    But this implies $K_y$ is infinite? No.\n    Let's re-evaluate the quadratic derivation.\n    $K_y = \\frac{4\\alpha^2}{27(1-\\alpha)^4}$.\n    $\\sqrt{K_y} = \\frac{2\\alpha}{\\sqrt{27}(1-\\alpha)^2}$.\n    $\\sqrt{27} \\approx 5.196$.\n    $\\sqrt{8.188} \\approx 2.861$.\n    $2.861 (1-\\alpha)^2 = \\frac{2\\alpha}{5.196} = 0.385 \\alpha$.\n    $2.861 (1 - 2\\alpha + \\alpha^2) = 0.385 \\alpha$.\n    $2.861 - 5.722\\alpha + 2.861\\alpha^2 = 0.385\\alpha$.\n    $2.861\\alpha^2 - 6.107\\alpha + 2.861 = 0$.\n    Divide by 2.861:\n    $\\alpha^2 - 2.134\\alpha + 1 = 0$.\n    $\\alpha = \\frac{2.134 \\pm \\sqrt{2.134^2 - 4}}{2}$.\n    $2.134^2 \\approx 4.55$.\n    $4.55 - 4 = 0.55$.\n    $\\sqrt{0.55} \\approx 0.74$.\n    $\\alpha = \\frac{2.134 \\pm 0.74}{2}$.\n    $\\alpha_1 = (2.134 - 0.74)/2 = 1.394/2 = 0.697$.\n    $\\alpha_2 = (2.134 + 0.74)/2 = 2.874/2 = 1.437$.\n    \n    Result $\\alpha \\approx 0.697$ or $69.7\\%$.\n    This rounds perfectly to 70%.\n\n    Therefore, the equilibrium conversion is 70%.\n\nFinal check of the options:\nA. 70% conversion matches our result.\n\nAnswer is A.\n\nA. 70% conversion"
+      },
+      {
+        "id": "mmlupro-stem-3383",
+        "ok": false,
+        "ans": "F",
+        "gold": "D",
+        "toks": 6075,
+        "prompt_toks": 236,
+        "trunc": false,
+        "hit_eos": true,
+        "est_full_kv_mb": 200.06,
+        "tail_text": "n = (1.38 \\times 10^{-23}) \\times 290 \\times 22,000$$\n    $$P_n = 1.38 \\times 290 \\times 2.2 \\times 10^{-20}$$\n    $$P_n = 880.968 \\times 10^{-20} \\text{ W}$$\n    $$P_n \\approx 8.81 \\times 10^{-17} \\text{ W}$$\n\n3.  **Convert to dBm**:\n    $$P_{\\text{dBm}} = 10 \\log_{10}\\left(\\frac{P_n}{1 \\text{ mW}}\\right)$$\n    $$P_{\\text{dBm}} = 10 \\log_{10}\\left(\\frac{8.81 \\times 10^{-17}}{10^{-3}}\\right)$$\n    $$P_{\\text{dBm}} = 10 \\log_{10}(8.81 \\times 10^{-14})$$\n    $$P_{\\text{dBm}} = 10 (\\log_{10}(8.81) + \\log_{10}(10^{-14}))$$\n    $$P_{\\text{dBm}} = 10 (0.945 - 14)$$\n    $$P_{\\text{dBm}} = 10 (-13.055)$$\n    $$P_{\\text{dBm}} = -130.55 \\text{ dBm}$$\n\n4.  **Select the Best Option**:\n    The calculated value is -130.55 dBm. Comparing this with the given options:\n    A. -122.81\n    B. -132.45\n    C. -120.75\n    D. -124.53\n    E. -118.99\n    F. -130.22\n    G. -126.38\n    H. -134.57\n    I. -115.67\n    J. -128.67\n\n    The value -130.22 dBm (Option F) is the closest to our calculated result (-130.55 dBm). The small discrepancy (approx 0.33 dB) is likely due to minor variations in the constants used (e.g., precise value of $k$ or temperature) in the problem's source material.\n\nFinal Answer is F.\n\nF"
+      },
+      {
+        "id": "mmlupro-stem-1461",
+        "ok": false,
+        "ans": "E",
+        "gold": "G",
+        "toks": 8192,
+        "prompt_toks": 235,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 266.22,
+        "tail_text": "R_L$ (since $R_L \\gg Z_0$), then $P_{loss} \\approx I^2 R_{total} = (V_{in}/R_L)^2 R_{total}$.\n$P_{in} \\approx V_{in}^2 / R_L$.\nRatio $P_{loss} / P_{in} \\approx \\frac{V_{in}^2 / R_L^2 \\cdot R_{total}}{V_{in}^2 / R_L} = \\frac{R_{total}}{R_L} = \\frac{2.5}{300} = \\frac{1}{120} \\approx 0.8\\%$.\nThis would give efficiency $\\approx 99.2\\%$.\nThis is close to option G (99.5%) or E (98%).\n\nLet's refine this approximation.\nAssume $R_L \\gg Z_0$ and $\\alpha l$ is moderate.\nThe input impedance $Z_{in} \\approx R_L$ because the line looks like a short piece of wire with some series resistance?\nActually, if $R_L \\gg Z_0$, the reflection coefficient at the load is close to 1.\n$\\Gamma_L = \\frac{R_L - Z_0}{R_L + Z_0} \\approx \\frac{300 - 0.6}{300 + 0.6} \\approx 1$.\nSo most of the wave is reflected.\nBut the forward wave travels down the line, loses power, and then reflects.\nThe power delivered to the load is the power of the forward wave minus the power lost in the line?\nNo, $P_L$ is the power absorbed by the load.\nIf $\\Gamma_L \\approx 1$, then $V_L \\approx 2 V_{forward}$? No.\nLet's use the power flow equations.\n$P_{in} = P_{forward} + P_{backward} + P_{loss\\_in\\_line}$? No.\n$P_{in} = P_{fwd} + P_{bwd} +"
+      },
+      {
+        "id": "mmlupro-stem-4801",
+        "ok": false,
+        "ans": "C",
+        "gold": "G",
+        "toks": 8192,
+        "prompt_toks": 145,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 263.19,
+        "tail_text": "in(2^\\circ) \\approx 0.0349$.\n$y'' \\approx -0.28$.\nNo.\n\nIs it possible that $x = 4 \\cos(t)$ and $y = 8 \\sin(x)$ is correct, but the question meant $x = 4 \\cos(t)$ and $y = 8 \\sin(x)$ and $t = \\pi/2$?\nThen $x=0$, $y''=0$. Option C.\nBut $t=\\pi/3$ is specific.\nSo J is the best guess.\n\nThe final answer is \\boxed{J}.\n\nWait, what if the question is $x = 4 \\cos(t)$ and $y = 8 \\sin(x)$ and the answer is **C (0)**?\nOnly if $\\sin(2) = 0$, which is false.\nOr if $x = 0$, which requires $t = \\pi/2$.\nSo C is unlikely.\n\nI will stick with J.\n\nThe final answer is \\boxed{J}.\n\nWait, could it be **G (-4.0)**?\nIf $y'' = -4 \\sin(x)$?\nHow?\n$dy/dx = 4 \\cos x$?\n$dy/dt = 8 \\cos x (-4 \\sin t) = -32 \\sin t \\cos x$.\n$dx/dt = -4 \\sin t$.\nRatio is 8.\nSo no.\n\nOkay, J it is.\n\nThe final answer is \\boxed{J}.\n\nWait, I should check if there is any other interpretation of $y''_{xx}$.\nNo, standard notation.\n\nFinal conclusion: J.\n\nThe final answer is \\boxed{J}.\n\nWait, could the answer be **D (16.0)**?\nIf $y'' = 16 \\sin x$?\nNo, signs are negative.\n\nOkay, J.\n\nThe final answer is \\boxed{J}.\n\nWait, is it possible that $x = 4 \\cos(t)$ and $y = 8 \\sin(x)$ is correct, but the question asks for $y''$ at $t$ such that $x = \\pi/2$?"
+      },
+      {
+        "id": "mmlupro-stem-3527",
+        "ok": false,
+        "ans": "I",
+        "gold": "J",
+        "toks": 8192,
+        "prompt_toks": 327,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 266.22,
+        "tail_text": "This is an approximation. The exact equation involves the LMTD.\n$Q = h A_s \\Delta T_{lm}$.\n$\\Delta T_{lm} = \\frac{(T_w - T_{in}) - (T_w - T_{out})}{\\ln((T_w - T_{in}) / (T_w - T_{out}))} = \\frac{\\Delta T_{in} - \\Delta T_{out}}{\\ln(\\Delta T_{in} / \\Delta T_{out})}$.\nLet $\\Delta T_{in} = 100$. Let $\\Delta T_{out} = 200 - x$.\n$Q = 300 (x - 100)$.\n$h A_s \\Delta T_{lm} = 300 (x - 100)$.\n$143.0 \\times 1.309 \\times \\Delta T_{lm} = 300 (x - 100)$.\n$187.1 \\times \\Delta T_{lm} = 300 (x - 100)$.\n$\\Delta T_{lm} = \\frac{300 (x - 100)}{187.1} = 1.603 (x - 100)$.\n\nAlso $\\Delta T_{lm} = \\frac{100 - (200-x)}{\\ln(100 / (200-x))} = \\frac{x - 100}{\\ln(100 / (200-x))}$.\nSo:\n$1.603 (x - 100) = \\frac{x - 100}{\\ln(100 / (200-x))}$.\nAssuming $x \\neq 100$, we can divide by $(x-100)$:\n$1.603 = \\frac{1}{\\ln(100 / (200-x))}$.\n$\\ln(100 / (200-x)) = 1 / 1.603 = 0.6238$.\n$100 / (200-x) = e^{0.6238} = 1.866$.\n$200 - x = 100 / 1.866 = 53.6$.\n$x = 200 - 53.6 = 146.4$.\n\nThis result ($146^\\circ\\text{F}$) is very close to **150\u00b0F (Option I)**.\nThe arithmetic mean approximation gave 177, but the LMTD method gives 146.\nGiven the options: 140, 170, 120, 160, 115, 110, 200, 100, 150, 130.\n146 is closest to 150.\n\nLet's do a"
+      },
+      {
+        "id": "mmlupro-stem-337",
+        "ok": true,
+        "ans": "A",
+        "gold": "A",
+        "toks": 8192,
+        "prompt_toks": 193,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 264.81,
+        "tail_text": "ion.\n\n    Thus, A is the answer.\n\n    **Answer**: A\n\n    Wait, let me think if there's a trick with \"decreasing\".\n    If resources are 1, 2, 3.\n    Decreasing order: 3, 2, 1.\n    Cycle: P1 holds 3, wants 2. P2 holds 2, wants 1. P3 holds 1, wants 3.\n    P1: 3->2 (Decreasing). OK.\n    P2: 2->1 (Decreasing). OK.\n    P3: 1->3 (Increasing). VIOLATION.\n    So P3 cannot hold 1 while waiting for 3.\n    So the cycle is broken.\n    Yes, D works.\n\n    So A is definitely the outlier.\n\n    One more check: Could \"ordering the wait queues by priority\" imply that if P1 (High) and P2 (Low) are both waiting for R1, P1 goes first. If P1 gets R1, and P2 is waiting for R2 which P1 holds?\n    P1 holds R1, R2.\n    P2 waits for R1.\n    P1 is not waiting.\n    No cycle.\n    But if P1 holds R1, wants R2. P2 holds R2, wants R1.\n    P1 (High) gets R2.\n    P1 holds R1, R2.\n    P2 blocked.\n    No cycle.\n    So priority ordering doesn't create a cycle.\n    But does it \"deal effectively with the problem\"?\n    The problem of deadlock is the system halting.\n    If P2 is blocked forever, the system is effectively deadlocked for P2.\n    But technically, it's starvation.\n    However, compared to B, C, and D which are *"
+      },
+      {
+        "id": "mmlupro-stem-3315",
+        "ok": false,
+        "ans": "I",
+        "gold": "A",
+        "toks": 8192,
+        "prompt_toks": 200,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 263.19,
+        "tail_text": "}$)?\nLet's check: $\\frac{2 E_0^2}{\\eta_0^2} \\sqrt{\\frac{\\omega \\mu}{2 \\sigma}} = \\frac{E_0^2}{\\eta_0^2} \\sqrt{\\frac{4 \\omega \\mu}{2 \\sigma}} = \\frac{E_0^2}{\\eta_0^2} \\sqrt{\\frac{2 \\omega \\mu}{\\sigma}}$.\nYes, they are consistent.\nSo the calculation $P_{abs} \\approx 116 \\, \\text{nW/m}^2$ is correct.\n\nLet's re-calculate the value carefully.\n$P_{abs} = \\frac{2 E_0^2}{\\eta_0^2} \\sqrt{\\frac{\\omega \\mu}{2 \\sigma}}$.\n$E_0 = 1$.\n$\\eta_0 = 377$.\n$\\omega = 2\\pi \\times 10^9$.\n$\\mu = 4\\pi \\times 10^{-7}$.\n$\\sigma = 5.8 \\times 10^7$.\n\nTerm A: $\\frac{2}{377^2} = \\frac{2}{142129} \\approx 1.407 \\times 10^{-5}$.\nTerm B: $\\sqrt{\\frac{2\\pi \\times 10^9 \\times 4\\pi \\times 10^{-7}}{2 \\times 5.8 \\times 10^7}} = \\sqrt{\\frac{8\\pi^2 \\times 100}{1.16 \\times 10^8}} = \\sqrt{\\frac{789.6}{1.16 \\times 10^6}} = \\sqrt{6.81 \\times 10^{-4}} \\approx 0.0261$.\nWait, earlier I calculated $|\\eta_c| \\approx 0.00825$.\nLet's recompute Term B.\nNumerator: $8 \\pi^2 \\times 100 \\approx 789.6$.\nDenominator: $1.16 \\times 10^8$.\nRatio: $6.81 \\times 10^{-6}$.\nSqrt: $\\sqrt{6.81 \\times 10^{-6}} \\approx 0.00261$.\nAh, earlier I had $10^{-5}$ inside sqrt?\n$7896 / 1.16 \\times 10^8 = 6.81 \\times 10^{-5}$.\nYes, $7896 \\times 100 = 789600$? No."
+      },
+      {
+        "id": "mmlupro-stem-2445",
+        "ok": false,
+        "ans": "J",
+        "gold": "B",
+        "toks": 8192,
+        "prompt_toks": 230,
+        "trunc": true,
+        "hit_eos": false,
+        "est_full_kv_mb": 263.19,
+        "tail_text": "  Is it possible the exponent is **-3**?\n    If $K = 2.37 \\times 10^{-3}$, result is 7.3%.\n    Options: 6.5% (diff 0.8), 8.4% (diff 1.1).\n    \n    Is it possible the exponent is **-4**?\n    If $K = 2.37 \\times 10^{-4}$, result is 2.3%.\n    Options: 2.0% (diff 0.3), 3.2% (diff 0.9).\n    \n    Is it possible the exponent is **-2**?\n    If $K = 2.37 \\times 10^{-2}$, result is 7.2%.\n    Options: 6.5% (diff 0.7), 8.4% (diff 1.2).\n    \n    Is it possible the exponent is **-1**?\n    If $K = 0.237$, result is 72%.\n    \n    There is no clear match for the exponent -14 unless it's a typo for -4 or -3.\n    Given the specificity of \"2.37\", let's assume the number is correct and the exponent is the typo.\n    Usually, in these problems, if the $K$ is very small, the conversion is very low.\n    If the answer choices are all > 2%, then $K$ must be at least $10^{-4}$.\n    $10^{-14}$ yields $10^{-5}\\%$.\n    So the exponent MUST be a typo.\n    Most likely typo: $10^{-4}$ or $10^{-3}$.\n    \n    Let's guess the intended problem.\n    If the problem is from a standard database, maybe the $K$ is $6.0 \\times 10^{-3}$?\n    Or maybe the $K$ is $2.37 \\times 10^{-4}$?\n    If $K = 2.37 \\times 10^{-4}$, answer is"
+      }
+    ],
+    "per_id_50": {
+      "mmlupro-stem-4602": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1196,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-1185": {
+        "ok": false,
+        "trunc": false,
+        "toks": 1648,
+        "stage": "4096t"
+      },
+      "mmlupro-stem-717": {
+        "ok": true,
+        "trunc": false,
+        "toks": 937,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-3803": {
+        "ok": true,
+        "trunc": false,
+        "toks": 2631,
+        "stage": "4096t"
+      },
+      "mmlupro-stem-2563": {
+        "ok": false,
+        "trunc": false,
+        "toks": 4149,
+        "stage": "8192t"
+      },
+      "mmlupro-stem-2625": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1096,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-1757": {
+        "ok": true,
+        "trunc": false,
+        "toks": 3807,
+        "stage": "4096t"
+      },
+      "mmlupro-stem-2211": {
+        "ok": true,
+        "trunc": false,
+        "toks": 2922,
+        "stage": "4096t"
+      },
+      "mmlupro-stem-379": {
+        "ok": true,
+        "trunc": false,
+        "toks": 965,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-1542": {
+        "ok": false,
+        "trunc": false,
+        "toks": 682,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-3383": {
+        "ok": false,
+        "trunc": false,
+        "toks": 6075,
+        "stage": "8192t"
+      },
+      "mmlupro-stem-4905": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1147,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-4197": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1318,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-1837": {
+        "ok": true,
+        "trunc": false,
+        "toks": 793,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-167": {
+        "ok": true,
+        "trunc": false,
+        "toks": 542,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-1461": {
+        "ok": false,
+        "trunc": true,
+        "toks": 8192,
+        "stage": "8192t"
+      },
+      "mmlupro-stem-4801": {
+        "ok": false,
+        "trunc": true,
+        "toks": 8192,
+        "stage": "8192t"
+      },
+      "mmlupro-stem-1132": {
+        "ok": false,
+        "trunc": false,
+        "toks": 626,
+        "stage": "4096t"
+      },
+      "mmlupro-stem-1562": {
+        "ok": false,
+        "trunc": false,
+        "toks": 1466,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-3367": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1047,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-4060": {
+        "ok": true,
+        "trunc": false,
+        "toks": 678,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-4355": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1163,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-139": {
+        "ok": true,
+        "trunc": false,
+        "toks": 2130,
+        "stage": "4096t"
+      },
+      "mmlupro-stem-3527": {
+        "ok": false,
+        "trunc": true,
+        "toks": 8192,
+        "stage": "8192t"
+      },
+      "mmlupro-stem-337": {
+        "ok": true,
+        "trunc": true,
+        "toks": 8192,
+        "stage": "8192t"
+      },
+      "mmlupro-stem-3315": {
+        "ok": false,
+        "trunc": true,
+        "toks": 8192,
+        "stage": "8192t"
+      },
+      "mmlupro-stem-1206": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1694,
+        "stage": "4096t"
+      },
+      "mmlupro-stem-2445": {
+        "ok": false,
+        "trunc": true,
+        "toks": 8192,
+        "stage": "8192t"
+      },
+      "mmlupro-stem-682": {
+        "ok": true,
+        "trunc": false,
+        "toks": 609,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-2872": {
+        "ok": true,
+        "trunc": false,
+        "toks": 808,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-3077": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1239,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-4793": {
+        "ok": true,
+        "trunc": false,
+        "toks": 416,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-2286": {
+        "ok": true,
+        "trunc": false,
+        "toks": 2941,
+        "stage": "4096t"
+      },
+      "mmlupro-stem-3096": {
+        "ok": false,
+        "trunc": false,
+        "toks": 586,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-2395": {
+        "ok": true,
+        "trunc": false,
+        "toks": 3245,
+        "stage": "4096t"
+      },
+      "mmlupro-stem-3456": {
+        "ok": true,
+        "trunc": false,
+        "toks": 714,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-5156": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1040,
+        "stage": "4096t"
+      },
+      "mmlupro-stem-3730": {
+        "ok": true,
+        "trunc": false,
+        "toks": 367,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-442": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1074,
+        "stage": "4096t"
+      },
+      "mmlupro-stem-3917": {
+        "ok": false,
+        "trunc": false,
+        "toks": 786,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-5154": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1332,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-5002": {
+        "ok": true,
+        "trunc": false,
+        "toks": 950,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-1194": {
+        "ok": true,
+        "trunc": false,
+        "toks": 711,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-1038": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1407,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-4671": {
+        "ok": true,
+        "trunc": false,
+        "toks": 602,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-1265": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1092,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-3481": {
+        "ok": false,
+        "trunc": false,
+        "toks": 1096,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-1848": {
+        "ok": true,
+        "trunc": false,
+        "toks": 457,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-3437": {
+        "ok": true,
+        "trunc": false,
+        "toks": 1138,
+        "stage": "1536t"
+      },
+      "mmlupro-stem-3580": {
+        "ok": true,
+        "trunc": false,
+        "toks": 673,
+        "stage": "1536t"
+      }
+    }
+  },
+  "offline_cascade_qwen35_plus_qwen3": {
+    "math_l5_vs_qwen3_coda_8k": {
+      "n_common": 50,
+      "qwen35_ok": 37,
+      "qwen35_pass1": 0.74,
+      "qwen3_ok": 41,
+      "qwen3_pass1": 0.82,
+      "q35_vs_q3_wins": 2,
+      "q35_vs_q3_losses": 6,
+      "q35_vs_q3_mcnemar_p": 0.2891,
+      "both_ok": 35,
+      "oracle_union_ok": 43,
+      "oracle_union_pass1": 0.86,
+      "zero_oracle_trunc_fallback_triggers": 7,
+      "zero_oracle_trunc_fallback_ok": 40,
+      "zero_oracle_trunc_fallback_pass1": 0.8
+    },
+    "math_l5_vs_qwen3_coda_26k": {
+      "n_common": 50,
+      "qwen35_ok": 37,
+      "qwen35_pass1": 0.74,
+      "qwen3_ok": 41,
+      "qwen3_pass1": 0.82,
+      "q35_vs_q3_wins": 2,
+      "q35_vs_q3_losses": 6,
+      "q35_vs_q3_mcnemar_p": 0.2891,
+      "both_ok": 35,
+      "oracle_union_ok": 43,
+      "oracle_union_pass1": 0.86,
+      "zero_oracle_trunc_fallback_triggers": 7,
+      "zero_oracle_trunc_fallback_ok": 40,
+      "zero_oracle_trunc_fallback_pass1": 0.8
+    },
+    "aime_vs_qwen3_coda_8k": {
+      "n_common": 20,
+      "qwen35_ok": 5,
+      "qwen35_pass1": 0.25,
+      "qwen3_ok": 10,
+      "qwen3_pass1": 0.5,
+      "q35_vs_q3_wins": 0,
+      "q35_vs_q3_losses": 5,
+      "q35_vs_q3_mcnemar_p": 0.0625,
+      "both_ok": 5,
+      "oracle_union_ok": 10,
+      "oracle_union_pass1": 0.5,
+      "zero_oracle_trunc_fallback_triggers": 15,
+      "zero_oracle_trunc_fallback_ok": 10,
+      "zero_oracle_trunc_fallback_pass1": 0.5
+    },
+    "aime_vs_qwen3_coda_26k": {
+      "n_common": 20,
+      "qwen35_ok": 5,
+      "qwen35_pass1": 0.25,
+      "qwen3_ok": 10,
+      "qwen3_pass1": 0.5,
+      "q35_vs_q3_wins": 0,
+      "q35_vs_q3_losses": 5,
+      "q35_vs_q3_mcnemar_p": 0.0625,
+      "both_ok": 5,
+      "oracle_union_ok": 10,
+      "oracle_union_pass1": 0.5,
+      "zero_oracle_trunc_fallback_triggers": 15,
+      "zero_oracle_trunc_fallback_ok": 10,
+      "zero_oracle_trunc_fallback_pass1": 0.5
+    },
+    "mmlu_vs_qwen3_coda_8k": {
+      "n_common": 50,
+      "qwen35_ok": 36,
+      "qwen35_pass1": 0.72,
+      "qwen3_ok": 34,
+      "qwen3_pass1": 0.68,
+      "q35_vs_q3_wins": 6,
+      "q35_vs_q3_losses": 4,
+      "q35_vs_q3_mcnemar_p": 0.7539,
+      "both_ok": 30,
+      "oracle_union_ok": 40,
+      "oracle_union_pass1": 0.8,
+      "zero_oracle_trunc_fallback_triggers": 6,
+      "zero_oracle_trunc_fallback_ok": 35,
+      "zero_oracle_trunc_fallback_pass1": 0.7
+    }
+  },
+  "peak_vram_mb": 4593.8,
+  "elapsed_s": 9859.14,
+  "law21_post_box_eos_collapse_audit": {
+    "math_l5": {
+      "box_loop_count": 6,
+      "of_landed": 10,
+      "raw_ok": 37,
+      "dedup_strict_ok": 39,
+      "dedup_strict_pass1": 0.78,
+      "dedup_sympy_ok": 40,
+      "dedup_sympy_pass1": 0.8,
+      "true_remaining_trunc": 1,
+      "finished_prec_after_dedup": 0.8163,
+      "rescued_strict_ids": [
+        [
+          "math-614",
+          "16"
+        ],
+        [
+          "math-1544",
+          "364"
+        ]
+      ],
+      "rescued_sympy_ids": [
+        [
+          "math-614",
+          "16"
+        ],
+        [
+          "math-1544",
+          "364"
+        ],
+        [
+          "math-454",
+          "31/90"
+        ]
+      ],
+      "per_id_dedup": {
+        "math-1293": {
+          "ok": false,
+          "trunc": false,
+          "toks": 3618,
+          "stage": "4096t"
+        },
+        "math-2756": {
+          "ok": false,
+          "trunc": false,
+          "toks": 12288,
+          "stage": "12288t"
+        },
+        "math-3207": {
+          "ok": true,
+          "trunc": false,
+          "toks": 863,
+          "stage": "1536t"
+        },
+        "math-38": {
+          "ok": false,
+          "trunc": false,
+          "toks": 12288,
+          "stage": "12288t"
+        },
+        "math-358": {
+          "ok": true,
+          "trunc": false,
+          "toks": 536,
+          "stage": "1536t"
+        },
+        "math-2471": {
+          "ok": true,
+          "trunc": false,
+          "toks": 830,
+          "stage": "1536t"
+        },
+        "math-832": {
+          "ok": false,
+          "trunc": false,
+          "toks": 4122,
+          "stage": "12288t"
+        },
+        "math-559": {
+          "ok": true,
+          "trunc": false,
+          "toks": 2133,
+          "stage": "4096t"
+        },
+        "math-2118": {
+          "ok": true,
+          "trunc": false,
+          "toks": 888,
+          "stage": "1536t"
+        },
+        "math-2799": {
+          "ok": true,
+          "trunc": false,
+          "toks": 634,
+          "stage": "1536t"
+        },
+        "math-3571": {
+          "ok": false,
+          "trunc": false,
+          "toks": 1053,
+          "stage": "4096t"
+        },
+        "math-1572": {
+          "ok": true,
+          "trunc": false,
+          "toks": 922,
+          "stage": "1536t"
+        },
+        "math-2449": {
+          "ok": true,
+          "trunc": false,
+          "toks": 452,
+          "stage": "1536t"
+        },
+        "math-957": {
+          "ok": true,
+          "trunc": false,
+          "toks": 1086,
+          "stage": "1536t"
+        },
+        "math-54": {
+          "ok": true,
+          "trunc": false,
+          "toks": 802,
+          "stage": "1536t"
+        },
+        "math-3220": {
+          "ok": false,
+          "trunc": false,
+          "toks": 12288,
+          "stage": "12288t"
+        },
+        "math-613": {
+          "ok": true,
+          "trunc": false,
+          "toks": 816,
+          "stage": "1536t"
+        },
+        "math-2510": {
+          "ok": false,
+          "trunc": false,
+          "toks": 596,
+          "stage": "1536t"
+        },
+        "math-614": {
+          "ok": true,
+          "trunc": false,
+          "toks": 12288,
+          "stage": "12288t"
+        },
+        "math-393": {
+          "ok": true,
+          "trunc": false,
+          "toks": 953,
+          "stage": "4096t"
+        },
+        "math-2600": {
+          "ok": true,
+          "trunc": false,
+          "toks": 1484,
+          "stage": "4096t"
+        },
+        "math-1580": {
+          "ok": true,
+          "trunc": false,
+          "toks": 2463,
+          "stage": "4096t"
+        },
+        "math-244": {
+          "ok": true,
+          "trunc": false,
+          "toks": 753,
+          "stage": "1536t"
+        },
+        "math-791": {
+          "ok": true,
+          "trunc": false,
+          "toks": 624,
+          "stage": "1536t"
+        },
+        "math-762": {
+          "ok": true,
+          "trunc": false,
+          "toks": 584,
+          "stage": "1536t"
+        },
+        "math-430": {
+          "ok": true,
+          "trunc": false,
+          "toks": 521,
+          "stage": "1536t"
+        },
+        "math-1120": {
+          "ok": true,
+          "trunc": false,
+          "toks": 1018,
+          "stage": "1536t"
+        },
+        "math-3449": {
+          "ok": true,
+          "trunc": false,
+          "toks": 1028,
+          "stage": "1536t"
+        },
+        "math-359": {
+          "ok": true,
+          "trunc": false,
+          "toks": 292,
+          "stage": "1536t"
+        },
+        "math-513": {
+          "ok": true,
+          "trunc": false,
+          "toks": 1621,
+          "stage": "4096t"
+        },
+        "math-2183": {
+          "ok": true,
+          "trunc": false,
+          "toks": 1169,
+          "stage": "1536t"
+        },
+        "math-593": {
+          "ok": false,
+          "trunc": false,
+          "toks": 9492,
+          "stage": "12288t"
+        },
+        "math-1544": {
+          "ok": true,
+          "trunc": false,
+          "toks": 12288,
+          "stage": "12288t"
+        },
+        "math-1015": {
+          "ok": true,
+          "trunc": false,
+          "toks": 520,
+          "stage": "1536t"
+        },
+        "math-1680": {
+          "ok": true,
+          "trunc": false,
+          "toks": 1077,
+          "stage": "1536t"
+        },
+        "math-1435": {
+          "ok": true,
+          "trunc": false,
+          "toks": 929,
+          "stage": "1536t"
+        },
+        "math-118": {
+          "ok": true,
+          "trunc": false,
+          "toks": 822,
+          "stage": "1536t"
+        },
+        "math-3329": {
+          "ok": true,
+          "trunc": false,
+          "toks": 1096,
+          "stage": "1536t"
+        },
+        "math-454": {
+          "ok": true,
+          "trunc": false,
+          "toks": 12288,
+          "stage": "12288t"
+        },
+        "math-2880": {
+          "ok": true,
+          "trunc": false,
+          "toks": 3180,
+          "stage": "12288t"
+        },
+        "math-3498": {
+          "ok": true,
+          "trunc": false,
+          "toks": 1665,
+          "stage": "4096t"
+        },
+        "math-443": {
+          "ok": true,
+          "trunc": false,
+          "toks": 975,
+          "stage": "1536t"
+        },
+        "math-71": {
+          "ok": true,
+          "trunc": false,
+          "toks": 601,
+          "stage": "1536t"
+        },
+        "math-843": {
+          "ok": true,
+          "trunc": false,
+          "toks": 1790,
+          "stage": "4096t"
+        },
+        "math-1112": {
+          "ok": false,
+          "trunc": false,
+          "toks": 2057,
+          "stage": "4096t"
+        },
+        "math-1703": {
+          "ok": true,
+          "trunc": false,
+          "toks": 1400,
+          "stage": "1536t"
+        },
+        "math-908": {
+          "ok": true,
+          "trunc": false,
+          "toks": 1783,
+          "stage": "4096t"
+        },
+        "math-844": {
+          "ok": false,
+          "trunc": true,
+          "toks": 12288,
+          "stage": "12288t"
+        },
+        "math-412": {
+          "ok": true,
+          "trunc": false,
+          "toks": 471,
+          "stage": "1536t"
+        },
+        "math-2087": {
+          "ok": true,
+          "trunc": false,
+          "toks": 274,
+          "stage": "1536t"
+        }
+      }
+    },
+    "aime_24_25": {
+      "box_loop_count": 8,
+      "of_landed": 15,
+      "raw_ok": 5,
+      "dedup_strict_ok": 8,
+      "dedup_strict_pass1": 0.4,
+      "dedup_sympy_ok": 8,
+      "dedup_sympy_pass1": 0.4,
+      "true_remaining_trunc": 7,
+      "finished_prec_after_dedup": 0.6154,
+      "rescued_strict_ids": [
+        [
+          "aime24-65",
+          "104"
+        ],
+        [
+          "aime24-67",
+          "25"
+        ],
+        [
+          "aime25-18",
+          "106"
+        ]
+      ],
+      "rescued_sympy_ids": [
+        [
+          "aime24-65",
+          "104"
+        ],
+        [
+          "aime24-67",
+          "25"
+        ],
+        [
+          "aime25-18",
+          "106"
+        ]
+      ],
+      "per_id_dedup": {
+        "aime25-11": {
+          "ok": false,
+          "trunc": true,
+          "toks": 12288,
+          "stage": "12288t_full"
+        },
+        "aime25-1": {
+          "ok": false,
+          "trunc": true,
+          "toks": 12288,
+          "stage": "12288t_full"
+        },
+        "aime24-79": {
+          "ok": true,
+          "trunc": false,
+          "toks": 2351,
+          "stage": "4096t_o1"
+        },
+        "aime24-84": {
+          "ok": true,
+          "trunc": false,
+          "toks": 1614,
+          "stage": "4096t_o1"
+        },
+        "aime25-27": {
+          "ok": false,
+          "trunc": true,
+          "toks": 12288,
+          "stage": "12288t_full"
+        },
+        "aime25-23": {
+          "ok": false,
+          "trunc": false,
+          "toks": 12288,
+          "stage": "12288t_full"
+        },
+        "aime24-65": {
+          "ok": true,
+          "trunc": false,
+          "toks": 12288,
+          "stage": "12288t_full"
+        },
+        "aime24-88": {
+          "ok": false,
+          "trunc": true,
+          "toks": 12288,
+          "stage": "12288t_full"
+        },
+        "aime25-16": {
+          "ok": true,
+          "trunc": false,
+          "toks": 1314,
+          "stage": "4096t_o1"
+        },
+        "aime24-67": {
+          "ok": true,
+          "trunc": false,
+          "toks": 12288,
+          "stage": "12288t_full"
+        },
+        "aime25-18": {
+          "ok": true,
+          "trunc": false,
+          "toks": 12288,
+          "stage": "12288t_full"
+        },
+        "aime25-3": {
+          "ok": true,
+          "trunc": false,
+          "toks": 1629,
+          "stage": "4096t_o1"
+        },
+        "aime25-9": {
+          "ok": false,
+          "trunc": true,
+          "toks": 12288,
+          "stage": "12288t_full"
+        },
+        "aime25-22": {
+          "ok": false,
+          "trunc": false,
+          "toks": 12288,
+          "stage": "12288t_full"
+        },
+        "aime24-70": {
+          "ok": false,
+          "trunc": false,
+          "toks": 12288,
+          "stage": "12288t_full"
+        },
+        "aime24-73": {
+          "ok": false,
+          "trunc": true,
+          "toks": 12288,
+          "stage": "12288t_full"
+        },
+        "aime24-63": {
+          "ok": false,
+          "trunc": false,
+          "toks": 12288,
+          "stage": "12288t_full"
+        },
+        "aime25-29": {
+          "ok": false,
+          "trunc": true,
+          "toks": 12288,
+          "stage": "12288t_full"
+        },
+        "aime24-60": {
+          "ok": true,
+          "trunc": false,
+          "toks": 1784,
+          "stage": "4096t_o1"
+        },
+        "aime24-61": {
+          "ok": false,
+          "trunc": false,
+          "toks": 12288,
+          "stage": "12288t_full"
+        }
+      }
+    }
+  },
+  "offline_cascade_dedup_qwen35_plus_qwen3": {
+    "math_l5_dedup_vs_qwen3_coda_8k": {
+      "n_common": 50,
+      "qwen35_ok": 40,
+      "qwen35_pass1": 0.8,
+      "qwen3_ok": 41,
+      "qwen3_pass1": 0.82,
+      "q35_vs_q3_wins": 3,
+      "q35_vs_q3_losses": 4,
+      "q35_vs_q3_mcnemar_p": 1.0,
+      "both_ok": 37,
+      "oracle_union_ok": 44,
+      "oracle_union_pass1": 0.88,
+      "zero_oracle_trunc_fallback_triggers": 1,
+      "zero_oracle_trunc_fallback_ok": 40,
+      "zero_oracle_trunc_fallback_pass1": 0.8
+    },
+    "aime_dedup_vs_qwen3_coda_8k": {
+      "n_common": 20,
+      "qwen35_ok": 8,
+      "qwen35_pass1": 0.4,
+      "qwen3_ok": 10,
+      "qwen3_pass1": 0.5,
+      "q35_vs_q3_wins": 0,
+      "q35_vs_q3_losses": 2,
+      "q35_vs_q3_mcnemar_p": 0.5,
+      "both_ok": 8,
+      "oracle_union_ok": 10,
+      "oracle_union_pass1": 0.5,
+      "zero_oracle_trunc_fallback_triggers": 7,
+      "zero_oracle_trunc_fallback_ok": 9,
+      "zero_oracle_trunc_fallback_pass1": 0.45
+    }
+  }
+}
