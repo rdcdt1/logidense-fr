@@ -537,6 +537,84 @@ def create_qwen35_cudagraph_decode_step(
 
 
 @torch.no_grad()
+def _sample_next_token(
+    logits: torch.Tensor,
+    *,
+    temperature: float = 0.0,
+    top_p: float = 1.0,
+    top_k: int = 0,
+    presence_penalty: float = 0.0,
+    seen_gen: torch.Tensor | None = None,
+    generator: torch.Generator | None = None,
+) -> torch.LongTensor:
+    """Fast GPU token selector supporting exact greedy (`temperature<=0`) and official Qwen3.5 sampling."""
+    if presence_penalty > 0.0 and seen_gen is not None:
+        lg = logits.float() - float(presence_penalty) * seen_gen.float()
+    else:
+        lg = logits if temperature <= 0.0 else logits.float()
+
+    if temperature <= 0.0:
+        return lg.argmax(dim=-1)
+
+    lg = lg / float(temperature)
+    B, V = lg.shape
+    if top_k > 0 and top_k < V:
+        top_vals, top_idx = torch.topk(lg, int(top_k), dim=-1)
+        if top_p < 1.0:
+            probs = torch.softmax(top_vals, dim=-1)
+            cum = torch.cumsum(probs, dim=-1)
+            remove = cum > float(top_p)
+            remove[..., 1:] = remove[..., :-1].clone()
+            remove[..., 0] = False
+            top_vals = top_vals.masked_fill(remove, float("-inf"))
+        probs = torch.softmax(top_vals, dim=-1)
+        picked = torch.multinomial(probs, num_samples=1, generator=generator)
+        return top_idx.gather(-1, picked).squeeze(-1)
+
+    if top_p < 1.0:
+        sorted_lg, sorted_idx = torch.sort(lg, descending=True, dim=-1)
+        probs = torch.softmax(sorted_lg, dim=-1)
+        cum = torch.cumsum(probs, dim=-1)
+        remove = cum > float(top_p)
+        remove[..., 1:] = remove[..., :-1].clone()
+        remove[..., 0] = False
+        sorted_lg = sorted_lg.masked_fill(remove, float("-inf"))
+        probs = torch.softmax(sorted_lg, dim=-1)
+        picked = torch.multinomial(probs, num_samples=1, generator=generator)
+        return sorted_idx.gather(-1, picked).squeeze(-1)
+
+    probs = torch.softmax(lg, dim=-1)
+    return torch.multinomial(probs, num_samples=1, generator=generator).squeeze(-1)
+
+
+def _has_repeated_closed_boxed(text: str, min_repeats: int = 2) -> bool:
+    """Zero-oracle Law #21 detector: returns True once the SAME closed `\\boxed{...}` repeats `min_repeats` times."""
+    boxes: list[str] = []
+    i = 0
+    while True:
+        idx = text.find("\\boxed{", i)
+        if idx == -1:
+            break
+        depth = 0
+        j = idx + 7
+        start = j
+        while j < len(text):
+            if text[j] == "{":
+                depth += 1
+            elif text[j] == "}":
+                if depth == 0:
+                    boxes.append(text[start:j].strip())
+                    break
+                depth -= 1
+            j += 1
+        i = idx + 7
+    if len(boxes) < int(min_repeats):
+        return False
+    tail = boxes[-int(min_repeats) :]
+    return bool(tail[0]) and len(set(tail)) == 1
+
+
+@torch.no_grad()
 def generate_qwen35_cudagraph(
     model: nn.Module,
     input_ids: torch.LongTensor,
@@ -546,8 +624,17 @@ def generate_qwen35_cudagraph(
     eos_token_id: int | list[int] | None = None,
     pad_token_id: int = 0,
     max_cache_cap: int = 4096,
+    temperature: float = 0.0,
+    top_p: float = 1.0,
+    top_k: int = 0,
+    presence_penalty: float = 0.0,
+    seed: int | None = None,
+    stop_on_boxed_repeat: int = 0,
+    tokenizer: Any | None = None,
 ) -> dict[str, Any]:
-    """Ultra-fast `StaticCache` + full-model `CUDAGraph` greedy generator for `Qwen3.5-4B` (`B=1..12`)."""
+    """Ultra-fast `StaticCache` + full-model `CUDAGraph` generator for `Qwen3.5-4B` (`B=1..12`),
+    supporting exact greedy (`temperature=0.0`), official Qwen3.5 sampling (`temperature/top_p/top_k/presence_penalty`),
+    and zero-oracle Law #21 `\\boxed{}`-repeat early-stop."""
     from transformers.cache_utils import StaticCache
 
     dev = next(model.lm_head.buffers()).device if len(list(model.lm_head.buffers())) > 0 else next(model.lm_head.parameters()).device
@@ -586,6 +673,18 @@ def generate_qwen35_cudagraph(
     )
     torch.cuda.synchronize()
 
+    gen_rng: torch.Generator | None = None
+    if seed is not None and float(temperature) > 0.0:
+        gen_rng = torch.Generator(device=dev)
+        gen_rng.manual_seed(int(seed))
+
+    seen_gen: torch.Tensor | None = None
+    if float(presence_penalty) > 0.0:
+        seen_gen = torch.zeros((B, int(next_logits.shape[-1])), dtype=torch.bool, device=dev)
+        row_idx = torch.arange(B, device=dev)
+    else:
+        row_idx = None
+
     t_dec0 = time.perf_counter()
     finished = torch.zeros(B, dtype=torch.bool, device=dev)
     cur_pos = pos_pre[:, -1:]
@@ -593,14 +692,35 @@ def generate_qwen35_cudagraph(
     gen_cols: list[torch.LongTensor] = []
 
     for step in range(int(max_new_tokens)):
-        nxt = next_logits.argmax(dim=-1)
+        nxt = _sample_next_token(
+            next_logits,
+            temperature=float(temperature),
+            top_p=float(top_p),
+            top_k=int(top_k),
+            presence_penalty=float(presence_penalty),
+            seen_gen=seen_gen,
+            generator=gen_rng,
+        )
         nxt = torch.where(finished, torch.full_like(nxt, int(pad_token_id)), nxt)
         gen_cols.append(nxt)
+        if seen_gen is not None and row_idx is not None:
+            active_mask = ~finished
+            if bool(active_mask.any().item()):
+                seen_gen[row_idx[active_mask], nxt[active_mask]] = True
+            for e in eos_set:
+                seen_gen[:, e] = False
         if eos_set:
             for e in eos_set:
                 finished = finished | (nxt == e)
-            if bool(finished.all().item()):
-                break
+        if int(stop_on_boxed_repeat) > 0 and tokenizer is not None and (step + 1) % 32 == 0:
+            tail_cols = torch.stack(gen_cols[-128:], dim=1).cpu()
+            for bi in range(B):
+                if not bool(finished[bi].item()):
+                    tail_txt = tokenizer.decode(tail_cols[bi].tolist(), skip_special_tokens=True)
+                    if _has_repeated_closed_boxed(tail_txt, min_repeats=int(stop_on_boxed_repeat)):
+                        finished[bi] = True
+        if bool(finished.all().item()):
+            break
         if step == int(max_new_tokens) - 1:
             break
         cur_pos = cur_pos + 1
