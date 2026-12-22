@@ -1,0 +1,981 @@
+{
+  "benchmark": "Track S-1: Zero-Training DeltaNet Spectral Denoising on Sealed Lockbox V2 math_l5",
+  "peak_vram_mb": 2766.2,
+  "comparison_vs_baseline": {
+    "post_prefill_earlymid_r4": {
+      "base_pass1": 0.6,
+      "arm_pass1": 0.48,
+      "delta_pp": -12.0,
+      "wins": 0,
+      "losses": 3,
+      "mcnemar_p": 0.25
+    },
+    "post_prefill_all24_r4": {
+      "base_pass1": 0.6,
+      "arm_pass1": 0.56,
+      "delta_pp": -4.0,
+      "wins": 1,
+      "losses": 2,
+      "mcnemar_p": 1.0
+    },
+    "periodic_256_earlymid_r8": {
+      "base_pass1": 0.6,
+      "arm_pass1": 0.6,
+      "delta_pp": 0.0,
+      "wins": 2,
+      "losses": 2,
+      "mcnemar_p": 1.0
+    }
+  },
+  "arms": {
+    "baseline_fp32": {
+      "n": 25,
+      "ok": 15,
+      "pass1": 0.6,
+      "avg_toks": 1094.4,
+      "trunc_rate": 0.32,
+      "elapsed_min": 22.77,
+      "per_id": {
+        "math-1293": false,
+        "math-2756": false,
+        "math-3207": true,
+        "math-38": false,
+        "math-358": true,
+        "math-2471": true,
+        "math-832": false,
+        "math-559": false,
+        "math-2118": true,
+        "math-2799": true,
+        "math-3571": false,
+        "math-1572": true,
+        "math-2449": true,
+        "math-957": true,
+        "math-54": true,
+        "math-3220": false,
+        "math-613": true,
+        "math-2510": false,
+        "math-614": false,
+        "math-393": true,
+        "math-2600": true,
+        "math-1580": false,
+        "math-244": true,
+        "math-791": true,
+        "math-762": true
+      },
+      "rows": [
+        {
+          "id": "math-1293",
+          "ok": false,
+          "ans": "A",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-2756",
+          "ok": false,
+          "ans": "Wait,couldthe\"sidelength6\"beth",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-3207",
+          "ok": true,
+          "ans": "11",
+          "toks": 873,
+          "trunc": false,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-38",
+          "ok": false,
+          "ans": "Crossesat",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-358",
+          "ok": true,
+          "ans": "-3",
+          "toks": 677,
+          "trunc": false,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-2471",
+          "ok": true,
+          "ans": "0",
+          "toks": 847,
+          "trunc": false,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-832",
+          "ok": false,
+          "ans": "Itisa**prismatoid**wherethe",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-559",
+          "ok": false,
+          "ans": "*Forn=5:Range2\\lek<2.5\\implies",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-2118",
+          "ok": true,
+          "ans": "13",
+          "toks": 1016,
+          "trunc": false,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-2799",
+          "ok": true,
+          "ans": "256\\pi",
+          "toks": 607,
+          "trunc": false,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-3571",
+          "ok": false,
+          "ans": "78",
+          "toks": 1053,
+          "trunc": false,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-1572",
+          "ok": true,
+          "ans": "301",
+          "toks": 984,
+          "trunc": false,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-2449",
+          "ok": true,
+          "ans": "3",
+          "toks": 450,
+          "trunc": false,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-957",
+          "ok": true,
+          "ans": "143",
+          "toks": 1060,
+          "trunc": false,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-54",
+          "ok": true,
+          "ans": "205",
+          "toks": 814,
+          "trunc": false,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-3220",
+          "ok": false,
+          "ans": "Thebinarystringis1110101",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-613",
+          "ok": true,
+          "ans": "29",
+          "toks": 1264,
+          "trunc": false,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-2510",
+          "ok": false,
+          "ans": "0.2",
+          "toks": 596,
+          "trunc": false,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-614",
+          "ok": false,
+          "ans": "-CaseB:#4wonG1.ThenGame2",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-393",
+          "ok": true,
+          "ans": "9",
+          "toks": 953,
+          "trunc": false,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-2600",
+          "ok": true,
+          "ans": "2",
+          "toks": 1484,
+          "trunc": false,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-1580",
+          "ok": false,
+          "ans": "2-digit:33,7",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-244",
+          "ok": true,
+          "ans": "-i",
+          "toks": 1039,
+          "trunc": false,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-791",
+          "ok": true,
+          "ans": "150",
+          "toks": 768,
+          "trunc": false,
+          "denoise_calls": 0
+        },
+        {
+          "id": "math-762",
+          "ok": true,
+          "ans": "\\frac{4}{3}",
+          "toks": 586,
+          "trunc": false,
+          "denoise_calls": 0
+        }
+      ]
+    },
+    "post_prefill_earlymid_r4": {
+      "n": 25,
+      "ok": 12,
+      "pass1": 0.48,
+      "avg_toks": 1125.3,
+      "trunc_rate": 0.44,
+      "elapsed_min": 24.17,
+      "per_id": {
+        "math-1293": false,
+        "math-2756": false,
+        "math-3207": true,
+        "math-38": false,
+        "math-358": true,
+        "math-2471": true,
+        "math-832": false,
+        "math-559": false,
+        "math-2118": true,
+        "math-2799": false,
+        "math-3571": false,
+        "math-1572": true,
+        "math-2449": true,
+        "math-957": true,
+        "math-54": true,
+        "math-3220": false,
+        "math-613": false,
+        "math-2510": false,
+        "math-614": false,
+        "math-393": true,
+        "math-2600": false,
+        "math-1580": false,
+        "math-244": true,
+        "math-791": true,
+        "math-762": true
+      },
+      "rows": [
+        {
+          "id": "math-1293",
+          "ok": false,
+          "ans": "Hypothesis:P_n=\\frac{2^{2^{n+1",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-2756",
+          "ok": false,
+          "ans": "However,theproblemstates\"rolle",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-3207",
+          "ok": true,
+          "ans": "11",
+          "toks": 871,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-38",
+          "ok": false,
+          "ans": "5.(3,5):Testx=4.Signs:(-)(+)(+",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-358",
+          "ok": true,
+          "ans": "-3",
+          "toks": 573,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-2471",
+          "ok": true,
+          "ans": "0",
+          "toks": 928,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-832",
+          "ok": false,
+          "ans": "M_{DF}=\\frac{D+F}{2}=\\frac{(0,",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-559",
+          "ok": false,
+          "ans": "Sowearelookingforthenumberof",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-2118",
+          "ok": true,
+          "ans": "13",
+          "toks": 931,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-2799",
+          "ok": false,
+          "ans": "\\pi(112\\sqrt{13}+464)",
+          "toks": 620,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-3571",
+          "ok": false,
+          "ans": "Let\\theta_j=\\frac{2\\",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-1572",
+          "ok": true,
+          "ans": "301",
+          "toks": 1018,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-2449",
+          "ok": true,
+          "ans": "3",
+          "toks": 457,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-957",
+          "ok": true,
+          "ans": "143",
+          "toks": 1451,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-54",
+          "ok": true,
+          "ans": "205",
+          "toks": 815,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-3220",
+          "ok": false,
+          "ans": "Wait,let'sre-add",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-613",
+          "ok": false,
+          "ans": "The",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-2510",
+          "ok": false,
+          "ans": "0.2",
+          "toks": 598,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-614",
+          "ok": false,
+          "ans": "*The",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-393",
+          "ok": true,
+          "ans": "9",
+          "toks": 803,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-2600",
+          "ok": false,
+          "ans": "\\boxed",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-1580",
+          "ok": false,
+          "ans": "Totalcount=",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-244",
+          "ok": true,
+          "ans": "-i",
+          "toks": 858,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-791",
+          "ok": true,
+          "ans": "150",
+          "toks": 732,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-762",
+          "ok": true,
+          "ans": "\\frac{4}{3}",
+          "toks": 582,
+          "trunc": false,
+          "denoise_calls": 1
+        }
+      ]
+    },
+    "post_prefill_all24_r4": {
+      "n": 25,
+      "ok": 14,
+      "pass1": 0.56,
+      "avg_toks": 1149.8,
+      "trunc_rate": 0.44,
+      "elapsed_min": 25.0,
+      "per_id": {
+        "math-1293": false,
+        "math-2756": false,
+        "math-3207": true,
+        "math-38": false,
+        "math-358": true,
+        "math-2471": true,
+        "math-832": false,
+        "math-559": false,
+        "math-2118": true,
+        "math-2799": true,
+        "math-3571": false,
+        "math-1572": true,
+        "math-2449": true,
+        "math-957": true,
+        "math-54": true,
+        "math-3220": false,
+        "math-613": false,
+        "math-2510": false,
+        "math-614": true,
+        "math-393": false,
+        "math-2600": true,
+        "math-1580": false,
+        "math-244": true,
+        "math-791": true,
+        "math-762": true
+      },
+      "rows": [
+        {
+          "id": "math-1293",
+          "ok": false,
+          "ans": "\\[2^{n+1}=11\\quad\\text{(Wait,}",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-2756",
+          "ok": false,
+          "ans": "Ifwerollarhombusofsidesbyjoini",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-3207",
+          "ok": true,
+          "ans": "11",
+          "toks": 875,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-38",
+          "ok": false,
+          "ans": "h(u)=(u-1)(u-9)(u-25)",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-358",
+          "ok": true,
+          "ans": "-3",
+          "toks": 573,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-2471",
+          "ok": true,
+          "ans": "0",
+          "toks": 973,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-832",
+          "ok": false,
+          "ans": "Thismatches",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-559",
+          "ok": false,
+          "ans": "-Wait,whatifn=4?\\phi(4)=2(k=1,",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-2118",
+          "ok": true,
+          "ans": "13",
+          "toks": 1177,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-2799",
+          "ok": true,
+          "ans": "256\\pi",
+          "toks": 623,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-3571",
+          "ok": false,
+          "ans": "For",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-1572",
+          "ok": true,
+          "ans": "301",
+          "toks": 1018,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-2449",
+          "ok": true,
+          "ans": "3",
+          "toks": 460,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-957",
+          "ok": true,
+          "ans": "143",
+          "toks": 1244,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-54",
+          "ok": true,
+          "ans": "205",
+          "toks": 816,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-3220",
+          "ok": false,
+          "ans": "Sum",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-613",
+          "ok": false,
+          "ans": "Maybetheoptionsarewrong?Ormayb",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-2510",
+          "ok": false,
+          "ans": "0.2",
+          "toks": 603,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-614",
+          "ok": true,
+          "ans": "16",
+          "toks": 1345,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-393",
+          "ok": false,
+          "ans": "Letg(x)=-\\frac{3}{4}x^8",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-2600",
+          "ok": true,
+          "ans": "2",
+          "toks": 1534,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-1580",
+          "ok": false,
+          "ans": "Foreachpermutation,wecalculate",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-244",
+          "ok": true,
+          "ans": "-i",
+          "toks": 802,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-791",
+          "ok": true,
+          "ans": "150",
+          "toks": 759,
+          "trunc": false,
+          "denoise_calls": 1
+        },
+        {
+          "id": "math-762",
+          "ok": true,
+          "ans": "\\frac{4}{3}",
+          "toks": 582,
+          "trunc": false,
+          "denoise_calls": 1
+        }
+      ]
+    },
+    "periodic_256_earlymid_r8": {
+      "n": 25,
+      "ok": 15,
+      "pass1": 0.6,
+      "avg_toks": 1079.5,
+      "trunc_rate": 0.32,
+      "elapsed_min": 27.34,
+      "per_id": {
+        "math-1293": true,
+        "math-2756": false,
+        "math-3207": true,
+        "math-38": false,
+        "math-358": true,
+        "math-2471": true,
+        "math-832": false,
+        "math-559": false,
+        "math-2118": true,
+        "math-2799": false,
+        "math-3571": false,
+        "math-1572": true,
+        "math-2449": true,
+        "math-957": true,
+        "math-54": true,
+        "math-3220": false,
+        "math-613": true,
+        "math-2510": false,
+        "math-614": false,
+        "math-393": true,
+        "math-2600": false,
+        "math-1580": true,
+        "math-244": true,
+        "math-791": true,
+        "math-762": true
+      },
+      "rows": [
+        {
+          "id": "math-1293",
+          "ok": true,
+          "ans": "3",
+          "toks": 1308,
+          "trunc": false,
+          "denoise_calls": 6
+        },
+        {
+          "id": "math-2756",
+          "ok": false,
+          "ans": "Perhapsthe\"rhombus\"isnotthelat",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 7
+        },
+        {
+          "id": "math-3207",
+          "ok": true,
+          "ans": "11",
+          "toks": 809,
+          "trunc": false,
+          "denoise_calls": 4
+        },
+        {
+          "id": "math-38",
+          "ok": false,
+          "ans": "So,y_{min1}<",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 7
+        },
+        {
+          "id": "math-358",
+          "ok": true,
+          "ans": "-3",
+          "toks": 573,
+          "trunc": false,
+          "denoise_calls": 3
+        },
+        {
+          "id": "math-2471",
+          "ok": true,
+          "ans": "0",
+          "toks": 593,
+          "trunc": false,
+          "denoise_calls": 3
+        },
+        {
+          "id": "math-832",
+          "ok": false,
+          "ans": "AF^2=(3s/2)^2+(s/2)^2+36=9s^2/",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 7
+        },
+        {
+          "id": "math-559",
+          "ok": false,
+          "ans": "-n=4:Possiblek:1,2,3.k=1square",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 7
+        },
+        {
+          "id": "math-2118",
+          "ok": true,
+          "ans": "13",
+          "toks": 1132,
+          "trunc": false,
+          "denoise_calls": 5
+        },
+        {
+          "id": "math-2799",
+          "ok": false,
+          "ans": "\\pi(112\\sqrt{13}+464)",
+          "toks": 675,
+          "trunc": false,
+          "denoise_calls": 3
+        },
+        {
+          "id": "math-3571",
+          "ok": false,
+          "ans": "Unionis\\",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 7
+        },
+        {
+          "id": "math-1572",
+          "ok": true,
+          "ans": "301",
+          "toks": 988,
+          "trunc": false,
+          "denoise_calls": 4
+        },
+        {
+          "id": "math-2449",
+          "ok": true,
+          "ans": "3",
+          "toks": 456,
+          "trunc": false,
+          "denoise_calls": 2
+        },
+        {
+          "id": "math-957",
+          "ok": true,
+          "ans": "143",
+          "toks": 989,
+          "trunc": false,
+          "denoise_calls": 4
+        },
+        {
+          "id": "math-54",
+          "ok": true,
+          "ans": "205",
+          "toks": 854,
+          "trunc": false,
+          "denoise_calls": 4
+        },
+        {
+          "id": "math-3220",
+          "ok": false,
+          "ans": "S_2:0,0,1,1,0,1,0,0,0,1,1,0,0,",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 7
+        },
+        {
+          "id": "math-613",
+          "ok": true,
+          "ans": "29",
+          "toks": 968,
+          "trunc": false,
+          "denoise_calls": 4
+        },
+        {
+          "id": "math-2510",
+          "ok": false,
+          "ans": "0.2",
+          "toks": 593,
+          "trunc": false,
+          "denoise_calls": 3
+        },
+        {
+          "id": "math-614",
+          "ok": false,
+          "ans": "-Sofar,4,",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 7
+        },
+        {
+          "id": "math-393",
+          "ok": true,
+          "ans": "9",
+          "toks": 1086,
+          "trunc": false,
+          "denoise_calls": 5
+        },
+        {
+          "id": "math-2600",
+          "ok": false,
+          "ans": "-x<2:2x+4.Rangeis(-\\infty,2(2)",
+          "toks": 1536,
+          "trunc": true,
+          "denoise_calls": 7
+        },
+        {
+          "id": "math-1580",
+          "ok": true,
+          "ans": "28",
+          "toks": 1393,
+          "trunc": false,
+          "denoise_calls": 6
+        },
+        {
+          "id": "math-244",
+          "ok": true,
+          "ans": "-i",
+          "toks": 937,
+          "trunc": false,
+          "denoise_calls": 4
+        },
+        {
+          "id": "math-791",
+          "ok": true,
+          "ans": "150",
+          "toks": 760,
+          "trunc": false,
+          "denoise_calls": 3
+        },
+        {
+          "id": "math-762",
+          "ok": true,
+          "ans": "\\frac{4}{3}",
+          "toks": 585,
+          "trunc": false,
+          "denoise_calls": 3
+        }
+      ]
+    }
+  },
+  "elapsed_s": 6022.78
+}

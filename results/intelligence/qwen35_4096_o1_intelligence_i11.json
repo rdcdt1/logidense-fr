@@ -1,0 +1,716 @@
+{
+  "benchmark": "Track I-11: Qwen3.5-4B Concise-CoT 4,096t Ceiling under O(1) PromptSink+Win1024 KV (math_l5 n=50 + AIME n=20)",
+  "peak_vram_mb": 2766.2,
+  "math_l5_n50_4096t": {
+    "o1_sink_win1024": {
+      "math_l5_n50_ok": 32,
+      "math_l5_n50_pass1": 0.64,
+      "delta_vs_1536t_pp": 8.0,
+      "rescued_of_21_trunc": "4/21",
+      "still_truncated_of_50": 14,
+      "finished_n_of_50": 36,
+      "finished_prec": 0.8889,
+      "max_kv_mb": 57.44,
+      "elapsed_min": 59.12,
+      "per_id_50": {
+        "math-1293": false,
+        "math-2756": false,
+        "math-3207": true,
+        "math-38": false,
+        "math-358": true,
+        "math-2471": true,
+        "math-832": false,
+        "math-559": false,
+        "math-2118": true,
+        "math-2799": true,
+        "math-3571": false,
+        "math-1572": true,
+        "math-2449": true,
+        "math-957": true,
+        "math-54": true,
+        "math-3220": false,
+        "math-613": true,
+        "math-2510": false,
+        "math-614": false,
+        "math-393": true,
+        "math-2600": false,
+        "math-1580": false,
+        "math-244": true,
+        "math-791": true,
+        "math-762": true,
+        "math-430": true,
+        "math-1120": true,
+        "math-3449": true,
+        "math-359": true,
+        "math-513": false,
+        "math-2183": true,
+        "math-593": false,
+        "math-1544": false,
+        "math-1015": true,
+        "math-1680": true,
+        "math-1435": true,
+        "math-118": true,
+        "math-3329": true,
+        "math-454": false,
+        "math-2880": false,
+        "math-3498": true,
+        "math-443": true,
+        "math-71": true,
+        "math-843": true,
+        "math-1112": false,
+        "math-1703": true,
+        "math-908": true,
+        "math-844": false,
+        "math-412": true,
+        "math-2087": true
+      },
+      "truncated_rows": [
+        {
+          "id": "math-1293",
+          "ok": false,
+          "ans": "SubstituteS_n",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 3072,
+          "final_kv_mb": 35.47
+        },
+        {
+          "id": "math-2756",
+          "ok": false,
+          "ans": "Areaofrhombus=s^2\\sin",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 3072,
+          "final_kv_mb": 34.97
+        },
+        {
+          "id": "math-38",
+          "ok": false,
+          "ans": "P(x)=x^6-....Forlargex,P(x)>0",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 3072,
+          "final_kv_mb": 57.44
+        },
+        {
+          "id": "math-832",
+          "ok": false,
+          "ans": "Thefacesare",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 3072,
+          "final_kv_mb": 40.75
+        },
+        {
+          "id": "math-559",
+          "ok": false,
+          "ans": "3.Theresultingstarmusthaveintersecti",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 3072,
+          "final_kv_mb": 41.69
+        },
+        {
+          "id": "math-3571",
+          "ok": false,
+          "ans": "78",
+          "toks": 1053,
+          "trunc": false,
+          "evictions": 29,
+          "final_kv_mb": 36.28
+        },
+        {
+          "id": "math-3220",
+          "ok": false,
+          "ans": "",
+          "toks": 2469,
+          "trunc": false,
+          "evictions": 1445,
+          "final_kv_mb": 36.72
+        },
+        {
+          "id": "math-614",
+          "ok": false,
+          "ans": "-1loses(L_4=",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 3072,
+          "final_kv_mb": 39.0
+        },
+        {
+          "id": "math-393",
+          "ok": true,
+          "ans": "9",
+          "toks": 953,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 33.59
+        },
+        {
+          "id": "math-2600",
+          "ok": false,
+          "ans": "f(x)=\\begin{cases}3x^2&x\\",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 3072,
+          "final_kv_mb": 36.16
+        },
+        {
+          "id": "math-1580",
+          "ok": false,
+          "ans": "N_k(0)=N_{k-1}(0)\\",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 3072,
+          "final_kv_mb": 34.91
+        },
+        {
+          "id": "math-513",
+          "ok": false,
+          "ans": "Available=25-2-2",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 3072,
+          "final_kv_mb": 35.88
+        },
+        {
+          "id": "math-593",
+          "ok": false,
+          "ans": "1.Nocycleoflength1(nofixedpoints)",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 3072,
+          "final_kv_mb": 36.31
+        },
+        {
+          "id": "math-1544",
+          "ok": false,
+          "ans": "3x(2x)=xf(2x,3x)\\implies6x^2=xf(2x,3",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 3072,
+          "final_kv_mb": 36.06
+        },
+        {
+          "id": "math-454",
+          "ok": false,
+          "ans": "*-2\\equiv1,0",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 3072,
+          "final_kv_mb": 44.53
+        },
+        {
+          "id": "math-2880",
+          "ok": false,
+          "ans": "10^{200}-7\\cdot10^{100}+12",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 3072,
+          "final_kv_mb": 35.91
+        },
+        {
+          "id": "math-3498",
+          "ok": true,
+          "ans": "5",
+          "toks": 1677,
+          "trunc": false,
+          "evictions": 653,
+          "final_kv_mb": 38.81
+        },
+        {
+          "id": "math-843",
+          "ok": true,
+          "ans": "160",
+          "toks": 2152,
+          "trunc": false,
+          "evictions": 1128,
+          "final_kv_mb": 41.06
+        },
+        {
+          "id": "math-1112",
+          "ok": false,
+          "ans": "\\sqrt{2}+\\sqrt{5}",
+          "toks": 1584,
+          "trunc": false,
+          "evictions": 560,
+          "final_kv_mb": 35.03
+        },
+        {
+          "id": "math-908",
+          "ok": true,
+          "ans": "512",
+          "toks": 1854,
+          "trunc": false,
+          "evictions": 830,
+          "final_kv_mb": 37.75
+        },
+        {
+          "id": "math-844",
+          "ok": false,
+          "ans": "Letk=\\frac{",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 3072,
+          "final_kv_mb": 41.88
+        }
+      ]
+    },
+    "full_kv_OL": {
+      "math_l5_n50_ok": 37,
+      "math_l5_n50_pass1": 0.74,
+      "delta_vs_1536t_pp": 18.0,
+      "rescued_of_21_trunc": "9/21",
+      "still_truncated_of_50": 10,
+      "finished_n_of_50": 40,
+      "finished_prec": 0.925,
+      "max_kv_mb": 153.44,
+      "elapsed_min": 51.25,
+      "per_id_50": {
+        "math-1293": false,
+        "math-2756": false,
+        "math-3207": true,
+        "math-38": false,
+        "math-358": true,
+        "math-2471": true,
+        "math-832": false,
+        "math-559": true,
+        "math-2118": true,
+        "math-2799": true,
+        "math-3571": false,
+        "math-1572": true,
+        "math-2449": true,
+        "math-957": true,
+        "math-54": true,
+        "math-3220": false,
+        "math-613": true,
+        "math-2510": false,
+        "math-614": true,
+        "math-393": true,
+        "math-2600": true,
+        "math-1580": true,
+        "math-244": true,
+        "math-791": true,
+        "math-762": true,
+        "math-430": true,
+        "math-1120": true,
+        "math-3449": true,
+        "math-359": true,
+        "math-513": true,
+        "math-2183": true,
+        "math-593": false,
+        "math-1544": false,
+        "math-1015": true,
+        "math-1680": true,
+        "math-1435": true,
+        "math-118": true,
+        "math-3329": true,
+        "math-454": false,
+        "math-2880": false,
+        "math-3498": true,
+        "math-443": true,
+        "math-71": true,
+        "math-843": true,
+        "math-1112": false,
+        "math-1703": true,
+        "math-908": true,
+        "math-844": false,
+        "math-412": true,
+        "math-2087": true
+      },
+      "truncated_rows": [
+        {
+          "id": "math-1293",
+          "ok": false,
+          "ans": "10",
+          "toks": 3618,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 116.53
+        },
+        {
+          "id": "math-2756",
+          "ok": false,
+          "ans": "Isthereanyscenariowhere\\sin",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 0,
+          "final_kv_mb": 130.97
+        },
+        {
+          "id": "math-38",
+          "ok": false,
+          "ans": "",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 0,
+          "final_kv_mb": 153.44
+        },
+        {
+          "id": "math-832",
+          "ok": false,
+          "ans": "V=5\\times72=",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 0,
+          "final_kv_mb": 136.75
+        },
+        {
+          "id": "math-559",
+          "ok": true,
+          "ans": "199",
+          "toks": 2133,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 76.34
+        },
+        {
+          "id": "math-3571",
+          "ok": false,
+          "ans": "78",
+          "toks": 1053,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 37.19
+        },
+        {
+          "id": "math-3220",
+          "ok": false,
+          "ans": "1\\cdot2^{16}+1\\cdot2^{15}+1\\cdot2^{1",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 0,
+          "final_kv_mb": 132.72
+        },
+        {
+          "id": "math-614",
+          "ok": true,
+          "ans": "16",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 0,
+          "final_kv_mb": 135.0
+        },
+        {
+          "id": "math-393",
+          "ok": true,
+          "ans": "9",
+          "toks": 953,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 33.59
+        },
+        {
+          "id": "math-2600",
+          "ok": true,
+          "ans": "2",
+          "toks": 1484,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 50.53
+        },
+        {
+          "id": "math-1580",
+          "ok": true,
+          "ans": "28",
+          "toks": 2463,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 79.88
+        },
+        {
+          "id": "math-513",
+          "ok": true,
+          "ans": "57",
+          "toks": 1621,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 54.53
+        },
+        {
+          "id": "math-593",
+          "ok": false,
+          "ans": "1.Nocycleoflength1(nofixedpoints)",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 0,
+          "final_kv_mb": 132.31
+        },
+        {
+          "id": "math-1544",
+          "ok": false,
+          "ans": "LetF(g",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 0,
+          "final_kv_mb": 132.06
+        },
+        {
+          "id": "math-454",
+          "ok": false,
+          "ans": "WeneedS\\equiv-\\Delta\\pmod",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 0,
+          "final_kv_mb": 140.53
+        },
+        {
+          "id": "math-2880",
+          "ok": false,
+          "ans": "Wait,theoriginalpolynomialhas-9",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 0,
+          "final_kv_mb": 131.91
+        },
+        {
+          "id": "math-3498",
+          "ok": true,
+          "ans": "5",
+          "toks": 1665,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 58.84
+        },
+        {
+          "id": "math-843",
+          "ok": true,
+          "ans": "160",
+          "toks": 1790,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 65.0
+        },
+        {
+          "id": "math-1112",
+          "ok": false,
+          "ans": "\\sqrt{2}+\\sqrt{5}",
+          "toks": 2057,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 67.31
+        },
+        {
+          "id": "math-908",
+          "ok": true,
+          "ans": "512",
+          "toks": 1783,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 61.47
+        },
+        {
+          "id": "math-844",
+          "ok": false,
+          "ans": "Wealsohave",
+          "toks": 4096,
+          "trunc": true,
+          "evictions": 0,
+          "final_kv_mb": 137.88
+        }
+      ]
+    }
+  },
+  "math_l5_o1_vs_full_comparison": {
+    "o1_pass1": 0.64,
+    "full_pass1": 0.74,
+    "wins_o1": 0,
+    "losses_o1": 5,
+    "mcnemar_p": 0.0625,
+    "kv_reduction_x": 2.67
+  },
+  "aime_24_25_n20_4096t_o1": {
+    "n": 20,
+    "ok": 5,
+    "pass1": 0.25,
+    "finished_n": 5,
+    "finished_prec": 1.0,
+    "trunc_rate": 0.75,
+    "avg_toks": 3506.6,
+    "max_fixed_kv_mb": 50.09,
+    "elapsed_min": 58.09,
+    "rows": [
+      {
+        "id": "aime25-11",
+        "ok": false,
+        "ans": "0",
+        "toks": 4096,
+        "trunc": true,
+        "evictions": 3072,
+        "final_kv_mb": 37.62
+      },
+      {
+        "id": "aime25-1",
+        "ok": false,
+        "ans": "",
+        "toks": 4096,
+        "trunc": true,
+        "evictions": 3072,
+        "final_kv_mb": 39.12
+      },
+      {
+        "id": "aime24-79",
+        "ok": true,
+        "ans": "321",
+        "toks": 2351,
+        "trunc": false,
+        "evictions": 1327,
+        "final_kv_mb": 36.12
+      },
+      {
+        "id": "aime24-84",
+        "ok": true,
+        "ans": "33",
+        "toks": 1614,
+        "trunc": false,
+        "evictions": 590,
+        "final_kv_mb": 38.75
+      },
+      {
+        "id": "aime25-27",
+        "ok": false,
+        "ans": "2",
+        "toks": 4096,
+        "trunc": true,
+        "evictions": 3072,
+        "final_kv_mb": 37.72
+      },
+      {
+        "id": "aime25-23",
+        "ok": false,
+        "ans": "19",
+        "toks": 4096,
+        "trunc": true,
+        "evictions": 3072,
+        "final_kv_mb": 36.72
+      },
+      {
+        "id": "aime24-65",
+        "ok": false,
+        "ans": "",
+        "toks": 4096,
+        "trunc": true,
+        "evictions": 3072,
+        "final_kv_mb": 38.94
+      },
+      {
+        "id": "aime24-88",
+        "ok": false,
+        "ans": "0",
+        "toks": 4096,
+        "trunc": true,
+        "evictions": 3072,
+        "final_kv_mb": 46.5
+      },
+      {
+        "id": "aime25-16",
+        "ok": true,
+        "ans": "49",
+        "toks": 1314,
+        "trunc": false,
+        "evictions": 290,
+        "final_kv_mb": 35.34
+      },
+      {
+        "id": "aime24-67",
+        "ok": false,
+        "ans": "50",
+        "toks": 4096,
+        "trunc": true,
+        "evictions": 3072,
+        "final_kv_mb": 35.75
+      },
+      {
+        "id": "aime25-18",
+        "ok": false,
+        "ans": "3",
+        "toks": 4096,
+        "trunc": true,
+        "evictions": 3072,
+        "final_kv_mb": 40.25
+      },
+      {
+        "id": "aime25-3",
+        "ok": true,
+        "ans": "117",
+        "toks": 1629,
+        "trunc": false,
+        "evictions": 605,
+        "final_kv_mb": 35.94
+      },
+      {
+        "id": "aime25-9",
+        "ok": false,
+        "ans": "9",
+        "toks": 4096,
+        "trunc": true,
+        "evictions": 3072,
+        "final_kv_mb": 50.09
+      },
+      {
+        "id": "aime25-22",
+        "ok": false,
+        "ans": "",
+        "toks": 4096,
+        "trunc": true,
+        "evictions": 3072,
+        "final_kv_mb": 42.12
+      },
+      {
+        "id": "aime24-70",
+        "ok": false,
+        "ans": "",
+        "toks": 4096,
+        "trunc": true,
+        "evictions": 3072,
+        "final_kv_mb": 36.62
+      },
+      {
+        "id": "aime24-73",
+        "ok": false,
+        "ans": "8",
+        "toks": 4096,
+        "trunc": true,
+        "evictions": 3072,
+        "final_kv_mb": 37.12
+      },
+      {
+        "id": "aime24-63",
+        "ok": false,
+        "ans": "4",
+        "toks": 4096,
+        "trunc": true,
+        "evictions": 3072,
+        "final_kv_mb": 36.75
+      },
+      {
+        "id": "aime25-29",
+        "ok": false,
+        "ans": "3",
+        "toks": 4096,
+        "trunc": true,
+        "evictions": 3072,
+        "final_kv_mb": 36.41
+      },
+      {
+        "id": "aime24-60",
+        "ok": true,
+        "ans": "204",
+        "toks": 1784,
+        "trunc": false,
+        "evictions": 760,
+        "final_kv_mb": 38.38
+      },
+      {
+        "id": "aime24-61",
+        "ok": false,
+        "ans": "",
+        "toks": 4096,
+        "trunc": true,
+        "evictions": 3072,
+        "final_kv_mb": 37.53
+      }
+    ]
+  },
+  "elapsed_s": 10240.71
+}
