@@ -1,0 +1,93 @@
+{
+  "benchmark": "Track S-2: Mechanistic Ablation of Law #20 (Pure FP32 SVD vs INT8 + Layer-Band Localization + Spectrum)",
+  "peak_vram_mb": 2766.2,
+  "arms": {
+    "exact_fp32": {
+      "ok": "17/30",
+      "acc": 0.5667,
+      "avg_out_toks": 8.6,
+      "vs_exact_fp32": {
+        "wins": 0,
+        "losses": 0,
+        "mcnemar_p": 1.0
+      }
+    },
+    "svd_r2_fp32": {
+      "ok": "26/30",
+      "acc": 0.8667,
+      "avg_out_toks": 19.0,
+      "vs_exact_fp32": {
+        "wins": 11,
+        "losses": 2,
+        "mcnemar_p": 0.0225
+      }
+    },
+    "svd_r2_int8": {
+      "ok": "26/30",
+      "acc": 0.8667,
+      "avg_out_toks": 19.0,
+      "vs_exact_fp32": {
+        "wins": 11,
+        "losses": 2,
+        "mcnemar_p": 0.0225
+      }
+    },
+    "r2_early_0_7": {
+      "ok": "27/30",
+      "acc": 0.9,
+      "avg_out_toks": 17.2,
+      "vs_exact_fp32": {
+        "wins": 11,
+        "losses": 1,
+        "mcnemar_p": 0.0063
+      }
+    },
+    "r2_mid_8_15": {
+      "ok": "27/30",
+      "acc": 0.9,
+      "avg_out_toks": 19.1,
+      "vs_exact_fp32": {
+        "wins": 11,
+        "losses": 1,
+        "mcnemar_p": 0.0063
+      }
+    },
+    "r2_late_16_23": {
+      "ok": "15/30",
+      "acc": 0.5,
+      "avg_out_toks": 8.2,
+      "vs_exact_fp32": {
+        "wins": 0,
+        "losses": 2,
+        "mcnemar_p": 0.5
+      }
+    }
+  },
+  "cumulative_svd_energy_r_1_2_4_8_16_32": {
+    "early_0_7": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mid_8_15": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "late_16_23": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "elapsed_s": 639.42
+}
