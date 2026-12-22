@@ -1,0 +1,2089 @@
+{
+  "benchmark": "Track I-16: Zero-Oracle 3-Suite Triple Crown on Qwen3.5-4B (mmlu_pro_stem 4k Maj@3 + Hierarchical 4k->8k AIME Maj@3+PAL)",
+  "cfg": {
+    "mmlu_max_new": 4096,
+    "aime_max_new": 8192,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.0,
+    "stop_on_boxed_repeat": 2,
+    "bs_4k": 4,
+    "bs_8k": 3
+  },
+  "left_pad_cudagraph_parity": true,
+  "mmlu_pro_stem_n50": {
+    "n": 50,
+    "greedy_4k_ok": 35,
+    "greedy_4k_pass1": 0.7,
+    "sampled_4k_ok": [
+      37,
+      34
+    ],
+    "mean_sampled_pass1": 0.71,
+    "zero_oracle_maj3_ok": 38,
+    "zero_oracle_maj3_pass1": 0.76,
+    "vs_greedy_4k_wins": 4,
+    "vs_greedy_4k_losses": 1,
+    "vs_greedy_4k_mcnemar_p": 0.375,
+    "adaptive_2agree_ok": 38,
+    "adaptive_2agree_pass1": 0.76,
+    "adaptive_2agree_skipped_s2": 35,
+    "oracle_pass3_ok": 41,
+    "oracle_pass3_pass1": 0.82,
+    "vs_qwen3_coda_8k": {
+      "q3_pass1": 0.68,
+      "wins": 5,
+      "losses": 1,
+      "mcnemar_p": 0.2188,
+      "oracle_union_ok": 39,
+      "oracle_union_pass1": 0.78
+    },
+    "elapsed_min": 54.47,
+    "rows": [
+      {
+        "id": "mmlupro-stem-4602",
+        "gold": "E",
+        "sample_ans": [
+          "E",
+          "E",
+          "E"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1196,
+          1400,
+          1236
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "E",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-1185",
+        "gold": "I",
+        "sample_ans": [
+          "F",
+          "I",
+          "I"
+        ],
+        "sample_ok": [
+          false,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1648,
+          4096,
+          3685
+        ],
+        "sample_trunc": [
+          false,
+          true,
+          false
+        ],
+        "maj3_winner": "I",
+        "maj3_count": 2,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-717",
+        "gold": "E",
+        "sample_ans": [
+          "E",
+          "E",
+          "E"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          937,
+          1230,
+          802
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "E",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-3803",
+        "gold": "I",
+        "sample_ans": [
+          "I",
+          "I",
+          "I"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          2631,
+          2799,
+          2556
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "I",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-2563",
+        "gold": "J",
+        "sample_ans": [
+          "A",
+          "H",
+          "I"
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "A",
+        "maj3_count": 1,
+        "maj3_ok": false,
+        "adaptive_2agree_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "mmlupro-stem-2625",
+        "gold": "F",
+        "sample_ans": [
+          "F",
+          "F",
+          "F"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1096,
+          1316,
+          1237
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "F",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-1757",
+        "gold": "I",
+        "sample_ans": [
+          "I",
+          "D",
+          "E"
+        ],
+        "sample_ok": [
+          true,
+          false,
+          false
+        ],
+        "sample_toks": [
+          3807,
+          2554,
+          4096
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          true
+        ],
+        "maj3_winner": "D",
+        "maj3_count": 1,
+        "maj3_ok": false,
+        "adaptive_2agree_ok": false,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-2211",
+        "gold": "E",
+        "sample_ans": [
+          "E",
+          "E",
+          "C"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          false
+        ],
+        "sample_toks": [
+          2922,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          false,
+          true,
+          true
+        ],
+        "maj3_winner": "E",
+        "maj3_count": 2,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-379",
+        "gold": "E",
+        "sample_ans": [
+          "E",
+          "E",
+          "E"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          965,
+          1041,
+          1023
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "E",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-1542",
+        "gold": "J",
+        "sample_ans": [
+          "F",
+          "F",
+          "F"
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          682,
+          620,
+          832
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "F",
+        "maj3_count": 3,
+        "maj3_ok": false,
+        "adaptive_2agree_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "mmlupro-stem-3383",
+        "gold": "D",
+        "sample_ans": [
+          "F",
+          "B",
+          "C"
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "F",
+        "maj3_count": 1,
+        "maj3_ok": false,
+        "adaptive_2agree_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "mmlupro-stem-4905",
+        "gold": "G",
+        "sample_ans": [
+          "G",
+          "G",
+          "G"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1147,
+          1124,
+          1274
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "G",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-4197",
+        "gold": "I",
+        "sample_ans": [
+          "I",
+          "I",
+          "I"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1318,
+          1219,
+          1327
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "I",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-1837",
+        "gold": "A",
+        "sample_ans": [
+          "A",
+          "D",
+          "C"
+        ],
+        "sample_ok": [
+          true,
+          false,
+          false
+        ],
+        "sample_toks": [
+          793,
+          991,
+          4096
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          true
+        ],
+        "maj3_winner": "A",
+        "maj3_count": 1,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-167",
+        "gold": "E",
+        "sample_ans": [
+          "E",
+          "E",
+          "E"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          542,
+          540,
+          644
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "E",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-1461",
+        "gold": "G",
+        "sample_ans": [
+          "A",
+          "G",
+          "A"
+        ],
+        "sample_ok": [
+          false,
+          true,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "A",
+        "maj3_count": 2,
+        "maj3_ok": false,
+        "adaptive_2agree_ok": false,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-4801",
+        "gold": "G",
+        "sample_ans": [
+          "I",
+          "J",
+          "I"
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "I",
+        "maj3_count": 2,
+        "maj3_ok": false,
+        "adaptive_2agree_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "mmlupro-stem-1132",
+        "gold": "A",
+        "sample_ans": [
+          "D",
+          "A",
+          "G"
+        ],
+        "sample_ok": [
+          false,
+          true,
+          false
+        ],
+        "sample_toks": [
+          626,
+          582,
+          635
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "A",
+        "maj3_count": 1,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-1562",
+        "gold": "C",
+        "sample_ans": [
+          "F",
+          "F",
+          "F"
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          1466,
+          926,
+          953
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "F",
+        "maj3_count": 3,
+        "maj3_ok": false,
+        "adaptive_2agree_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "mmlupro-stem-3367",
+        "gold": "I",
+        "sample_ans": [
+          "I",
+          "I",
+          "I"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1047,
+          849,
+          1026
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "I",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-4060",
+        "gold": "E",
+        "sample_ans": [
+          "E",
+          "E",
+          "E"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          678,
+          654,
+          555
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "E",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-4355",
+        "gold": "D",
+        "sample_ans": [
+          "D",
+          "D",
+          "D"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1163,
+          711,
+          1312
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "D",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-139",
+        "gold": "C",
+        "sample_ans": [
+          "C",
+          "C",
+          "C"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          2130,
+          1997,
+          1572
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "C",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-3527",
+        "gold": "J",
+        "sample_ans": [
+          "D",
+          "A",
+          "D"
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "D",
+        "maj3_count": 2,
+        "maj3_ok": false,
+        "adaptive_2agree_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "mmlupro-stem-337",
+        "gold": "A",
+        "sample_ans": [
+          "B",
+          "A",
+          "A"
+        ],
+        "sample_ok": [
+          false,
+          true,
+          true
+        ],
+        "sample_toks": [
+          4096,
+          883,
+          991
+        ],
+        "sample_trunc": [
+          true,
+          false,
+          false
+        ],
+        "maj3_winner": "A",
+        "maj3_count": 2,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-3315",
+        "gold": "A",
+        "sample_ans": [
+          "I",
+          "I",
+          "H"
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "I",
+        "maj3_count": 2,
+        "maj3_ok": false,
+        "adaptive_2agree_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "mmlupro-stem-1206",
+        "gold": "E",
+        "sample_ans": [
+          "E",
+          "E",
+          "J"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          false
+        ],
+        "sample_toks": [
+          1694,
+          4096,
+          2494
+        ],
+        "sample_trunc": [
+          false,
+          true,
+          false
+        ],
+        "maj3_winner": "E",
+        "maj3_count": 2,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-2445",
+        "gold": "B",
+        "sample_ans": [
+          "J",
+          "G",
+          "G"
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "G",
+        "maj3_count": 2,
+        "maj3_ok": false,
+        "adaptive_2agree_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "mmlupro-stem-682",
+        "gold": "B",
+        "sample_ans": [
+          "B",
+          "B",
+          "B"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          609,
+          4096,
+          639
+        ],
+        "sample_trunc": [
+          false,
+          true,
+          false
+        ],
+        "maj3_winner": "B",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-2872",
+        "gold": "E",
+        "sample_ans": [
+          "E",
+          "E",
+          "E"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          808,
+          746,
+          667
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "E",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-3077",
+        "gold": "H",
+        "sample_ans": [
+          "H",
+          "H",
+          "H"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1239,
+          1631,
+          2217
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "H",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-4793",
+        "gold": "E",
+        "sample_ans": [
+          "E",
+          "E",
+          "E"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          416,
+          473,
+          424
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "E",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-2286",
+        "gold": "F",
+        "sample_ans": [
+          "F",
+          "H",
+          "F"
+        ],
+        "sample_ok": [
+          true,
+          false,
+          true
+        ],
+        "sample_toks": [
+          2941,
+          4096,
+          1675
+        ],
+        "sample_trunc": [
+          false,
+          true,
+          false
+        ],
+        "maj3_winner": "F",
+        "maj3_count": 2,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-3096",
+        "gold": "H",
+        "sample_ans": [
+          "B",
+          "H",
+          "B"
+        ],
+        "sample_ok": [
+          false,
+          true,
+          false
+        ],
+        "sample_toks": [
+          586,
+          1340,
+          828
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "B",
+        "maj3_count": 2,
+        "maj3_ok": false,
+        "adaptive_2agree_ok": false,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-2395",
+        "gold": "B",
+        "sample_ans": [
+          "B",
+          "B",
+          "B"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          3245,
+          2116,
+          2022
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "B",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-3456",
+        "gold": "G",
+        "sample_ans": [
+          "G",
+          "G",
+          "G"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          714,
+          764,
+          779
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "G",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-5156",
+        "gold": "F",
+        "sample_ans": [
+          "F",
+          "A",
+          "F"
+        ],
+        "sample_ok": [
+          true,
+          false,
+          true
+        ],
+        "sample_toks": [
+          1040,
+          4096,
+          2877
+        ],
+        "sample_trunc": [
+          false,
+          true,
+          false
+        ],
+        "maj3_winner": "F",
+        "maj3_count": 2,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-3730",
+        "gold": "E",
+        "sample_ans": [
+          "E",
+          "E",
+          "E"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          367,
+          849,
+          339
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "E",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-442",
+        "gold": "F",
+        "sample_ans": [
+          "F",
+          "F",
+          "F"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1074,
+          1360,
+          908
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "F",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-3917",
+        "gold": "A",
+        "sample_ans": [
+          "G",
+          "A",
+          "A"
+        ],
+        "sample_ok": [
+          false,
+          true,
+          true
+        ],
+        "sample_toks": [
+          786,
+          1310,
+          1263
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "A",
+        "maj3_count": 2,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-5154",
+        "gold": "D",
+        "sample_ans": [
+          "D",
+          "D",
+          "D"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1332,
+          1215,
+          1142
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "D",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-5002",
+        "gold": "J",
+        "sample_ans": [
+          "J",
+          "J",
+          "J"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          950,
+          880,
+          857
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "J",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-1194",
+        "gold": "B",
+        "sample_ans": [
+          "B",
+          "B",
+          "B"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          711,
+          744,
+          697
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "B",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-1038",
+        "gold": "B",
+        "sample_ans": [
+          "B",
+          "B",
+          "B"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1407,
+          976,
+          1095
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "B",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-4671",
+        "gold": "I",
+        "sample_ans": [
+          "I",
+          "I",
+          "I"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          602,
+          643,
+          724
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "I",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-1265",
+        "gold": "D",
+        "sample_ans": [
+          "D",
+          "D",
+          "D"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1092,
+          999,
+          1019
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "D",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-3481",
+        "gold": "H",
+        "sample_ans": [
+          "F",
+          "F",
+          "F"
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          1096,
+          1663,
+          1384
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "F",
+        "maj3_count": 3,
+        "maj3_ok": false,
+        "adaptive_2agree_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "mmlupro-stem-1848",
+        "gold": "B",
+        "sample_ans": [
+          "B",
+          "B",
+          "B"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          457,
+          506,
+          377
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "B",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-3437",
+        "gold": "I",
+        "sample_ans": [
+          "I",
+          "I",
+          "I"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1138,
+          1225,
+          1225
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "I",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "mmlupro-stem-3580",
+        "gold": "J",
+        "sample_ans": [
+          "J",
+          "J",
+          "J"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          673,
+          567,
+          653
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "J",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      }
+    ]
+  },
+  "aime_24_25_hierarchical_4k_8k": {
+    "n": 20,
+    "kept_4k_maj_n": 5,
+    "escalated_8k_n": 15,
+    "pal_tiebreaker_calls": 13,
+    "zero_oracle_maj3_ok": 8,
+    "zero_oracle_maj3_pass1": 0.4,
+    "zero_oracle_maj3_plus_pal_ok": 9,
+    "zero_oracle_maj3_plus_pal_pass1": 0.45,
+    "oracle_pass_any_ok": 10,
+    "oracle_pass_any_pass1": 0.5,
+    "vs_qwen3_coda_8k": {
+      "q3_pass1": 0.5,
+      "wins": 2,
+      "losses": 3,
+      "mcnemar_p": 1.0,
+      "oracle_union_ok": 12,
+      "oracle_union_pass1": 0.6
+    },
+    "elapsed_min": 75.59,
+    "rows": [
+      {
+        "id": "aime25-11",
+        "gold": "510",
+        "tier": "escalated_8k",
+        "sample_ans": [
+          "3044",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          12288,
+          8192,
+          8192
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "3044",
+        "maj3_count": 1,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "3044",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass_any_ok": false
+      },
+      {
+        "id": "aime25-1",
+        "gold": "588",
+        "tier": "escalated_8k",
+        "sample_ans": [
+          "",
+          "828",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          12288,
+          8128,
+          8192
+        ],
+        "sample_trunc": [
+          true,
+          false,
+          true
+        ],
+        "maj3_winner": "828",
+        "maj3_count": 1,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "828",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass_any_ok": false
+      },
+      {
+        "id": "aime24-79",
+        "gold": "321",
+        "tier": "kept_4k_maj",
+        "zero_oracle_ans": "321",
+        "zero_oracle_source": "4k_maj(2/3)",
+        "maj3_ok": true,
+        "zero_oracle_ok": true,
+        "pass_any_ok": true
+      },
+      {
+        "id": "aime24-84",
+        "gold": "33",
+        "tier": "kept_4k_maj",
+        "zero_oracle_ans": "33",
+        "zero_oracle_source": "4k_maj(3/3)",
+        "maj3_ok": true,
+        "zero_oracle_ok": true,
+        "pass_any_ok": true
+      },
+      {
+        "id": "aime25-27",
+        "gold": "248",
+        "tier": "escalated_8k",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          12288,
+          8192,
+          8192
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass_any_ok": false
+      },
+      {
+        "id": "aime25-23",
+        "gold": "149",
+        "tier": "escalated_8k",
+        "sample_ans": [
+          "139",
+          "149",
+          "150"
+        ],
+        "sample_ok": [
+          false,
+          true,
+          false
+        ],
+        "sample_toks": [
+          12288,
+          3564,
+          4416
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "149",
+        "maj3_count": 1,
+        "maj3_ok": true,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "149",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": true,
+        "pass_any_ok": true
+      },
+      {
+        "id": "aime24-65",
+        "gold": "104",
+        "tier": "escalated_8k",
+        "sample_ans": [
+          "104",
+          "484",
+          "94"
+        ],
+        "sample_ok": [
+          true,
+          false,
+          false
+        ],
+        "sample_toks": [
+          12288,
+          2560,
+          3008
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "484",
+        "maj3_count": 1,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "484",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass_any_ok": true
+      },
+      {
+        "id": "aime24-88",
+        "gold": "127",
+        "tier": "escalated_8k",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          12288,
+          8192,
+          8192
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass_any_ok": false
+      },
+      {
+        "id": "aime25-16",
+        "gold": "49",
+        "tier": "kept_4k_maj",
+        "zero_oracle_ans": "49",
+        "zero_oracle_source": "4k_maj(3/3)",
+        "maj3_ok": true,
+        "zero_oracle_ok": true,
+        "pass_any_ok": true
+      },
+      {
+        "id": "aime24-67",
+        "gold": "25",
+        "tier": "escalated_8k",
+        "sample_ans": [
+          "25",
+          "25",
+          "25"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          12288,
+          1457,
+          2167
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "25",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "25",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "pass_any_ok": true
+      },
+      {
+        "id": "aime25-18",
+        "gold": "106",
+        "tier": "escalated_8k",
+        "sample_ans": [
+          "106",
+          "",
+          "106"
+        ],
+        "sample_ok": [
+          true,
+          false,
+          true
+        ],
+        "sample_toks": [
+          12288,
+          8192,
+          2855
+        ],
+        "sample_trunc": [
+          false,
+          true,
+          false
+        ],
+        "maj3_winner": "106",
+        "maj3_count": 2,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "106",
+        "zero_oracle_source": "cot_maj(2/3)",
+        "zero_oracle_ok": true,
+        "pass_any_ok": true
+      },
+      {
+        "id": "aime25-3",
+        "gold": "117",
+        "tier": "kept_4k_maj",
+        "zero_oracle_ans": "117",
+        "zero_oracle_source": "4k_maj(3/3)",
+        "maj3_ok": true,
+        "zero_oracle_ok": true,
+        "pass_any_ok": true
+      },
+      {
+        "id": "aime25-9",
+        "gold": "81",
+        "tier": "escalated_8k",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          12288,
+          8192,
+          8192
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass_any_ok": false
+      },
+      {
+        "id": "aime25-22",
+        "gold": "610",
+        "tier": "escalated_8k",
+        "sample_ans": [
+          "600",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          12288,
+          8192,
+          8192
+        ],
+        "sample_trunc": [
+          false,
+          true,
+          true
+        ],
+        "maj3_winner": "600",
+        "maj3_count": 1,
+        "maj3_ok": false,
+        "pal_ans": "610",
+        "pal_ok": true,
+        "zero_oracle_ans": "610",
+        "zero_oracle_source": "pal_override_disputed",
+        "zero_oracle_ok": true,
+        "pass_any_ok": true
+      },
+      {
+        "id": "aime24-70",
+        "gold": "104",
+        "tier": "escalated_8k",
+        "sample_ans": [
+          "107",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          12288,
+          8192,
+          8192
+        ],
+        "sample_trunc": [
+          false,
+          true,
+          true
+        ],
+        "maj3_winner": "107",
+        "maj3_count": 1,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "107",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass_any_ok": false
+      },
+      {
+        "id": "aime24-73",
+        "gold": "197",
+        "tier": "escalated_8k",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          12288,
+          8192,
+          8192
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass_any_ok": false
+      },
+      {
+        "id": "aime24-63",
+        "gold": "385",
+        "tier": "escalated_8k",
+        "sample_ans": [
+          "1",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          12288,
+          8192,
+          8192
+        ],
+        "sample_trunc": [
+          false,
+          true,
+          true
+        ],
+        "maj3_winner": "1",
+        "maj3_count": 1,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "1",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass_any_ok": false
+      },
+      {
+        "id": "aime25-29",
+        "gold": "240",
+        "tier": "escalated_8k",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          12288,
+          8192,
+          8192
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass_any_ok": false
+      },
+      {
+        "id": "aime24-60",
+        "gold": "204",
+        "tier": "kept_4k_maj",
+        "zero_oracle_ans": "204",
+        "zero_oracle_source": "4k_maj(2/3)",
+        "maj3_ok": true,
+        "zero_oracle_ok": true,
+        "pass_any_ok": true
+      },
+      {
+        "id": "aime24-61",
+        "gold": "113",
+        "tier": "escalated_8k",
+        "sample_ans": [
+          "59",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          12288,
+          8192,
+          8192
+        ],
+        "sample_trunc": [
+          false,
+          true,
+          true
+        ],
+        "maj3_winner": "59",
+        "maj3_count": 1,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "59",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass_any_ok": false
+      }
+    ]
+  },
+  "combined_3suite_zero_oracle_n120": {
+    "math_l5_ok": "43/50 (86.0%)",
+    "mmlu_pro_stem_ok": "38/50 (76.0%)",
+    "aime_24_25_ok": "9/20 (45.0%)",
+    "total_n120_ok": 90,
+    "total_n120_pass1": 0.75,
+    "vs_qwen3_coda_8k_26k_n120": "85/120 (70.8%)"
+  },
+  "peak_vram_mb": 4017.3,
+  "elapsed_s": 7856.54
+}

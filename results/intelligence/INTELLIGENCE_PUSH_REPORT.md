@@ -619,3 +619,24 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
 - **Combined 3-Suite Sealed Lockbox V2 (`n = 120`: `math_l5` `43/50` + `mmlu_pro_stem` `36/50` + `AIME` `9/20`):**
   - **`Qwen3.5-4B` Zero-Oracle = `88/120 (73.3%)`** vs `Qwen3-4B Coda-PP-v1 @ 8k/26k = 85/120 (70.8%)` (`+2.5 pp`, `+12/-9`, **`4.5×` smaller KV cache**, **`< 4.6 GB` peak VRAM**), with **`Oracle Union(Q3.5, Q3) = 97/120 (80.8%)`**!
   - **Zero-Regression Python Verification Proof:** Across all `27` disputed items (`12` `math_l5` + `15` `AIME`), CoT-Guided Stage-2 Python Tie-Breaking scored **`+4/-0` (`0` regressions)** — rescuing `math-3220`, `math-1544`, `math-454`, and `aime25-22` (`610`) in `< 4.1 min` combined!
+
+---
+
+## 39. Track I-16 — Zero-Oracle 3-Suite Triple Crown (`90/120 = 75.0%` Sealed Lockbox V2, `76.0%` `mmlu_pro_stem` Record, `< 4.02 GB` VRAM!)
+
+- **Files:** [eval_qwen35_triple_crown_i16.py](file:///c:/Users/Iphone/logidense-fr/eval_qwen35_triple_crown_i16.py), [qwen35_triple_crown_i16.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_triple_crown_i16.json) (`Peak VRAM = 4,017.3 MB`, `130.9 min`, `48/48` bit-exact left-pad CUDAGraph parity!).
+- **Part 1 — `mmlu_pro_stem` (`n=50 @ 4,096t`, `3.76 GB` VRAM):**
+  - Greedy `4k` = `35/50 (70.0%)` | Sampled `4k` (`T=0.6, pp=1.0`) = `[37/50 (74.0%), 34/50 (68.0%)]`
+  - **Zero-Oracle `Maj@3 @ 4,096t` = `38/50 (76.0%!!)`** — **NEW ALL-TIME SINGLE-MODEL 4B RECORD** (`+6.0 pp` over Greedy `4k`, `+4/-1, p=0.375`; **`+8.0 pp` over `Qwen3-4B Coda-PP-v1 @ 8,192t` `68.0%`**, `+5/-1`; Oracle `Pass@3 = 41/50 = 82.0%`!).
+  - **Zero-Oracle `Adaptive-2Agree @ 4,096t` = `38/50 (76.0%!!)`** — matches full `Maj@3` identically while **skipping Sample 2 on `35/50 (70.0%)` of problems** (`1.3×` amortized extra compute for `+6.0 pp`!).
+- **Part 2 — `AIME 24/25` (`n=20`, Zero-Oracle Hierarchical `4k → 8k`, `4.02 GB` VRAM):**
+  - Kept the `5/20` items reaching `>= 2/3` CoT majority at `4k` (`5/5 = 100.0%` precision, `0` extra compute) and escalated ONLY the `15/20` disputed items to `8,192t` (`I-12` Greedy dedup + `2` Sampled `8k` + CoT-Guided PAL Tie-Breaker).
+  - **Zero-Oracle `Maj@3 + PAL` = `9/20 (45.0%)`** (`6`-stream pooled vote + PAL also = `9/20 = 45.0%`; `PassAny = 10/20 = 50.0%`; `aime25-23` newly solved at `8k` pushing **Oracle `Union(Q3.5, Q3)` to `12/20 = 60.0%`!**). Proves pure **`4,096t` `Maj@3 + PAL`** already captures the full `45.0%` zero-oracle `Qwen3.5-4B` AIME yield at `2×` shorter context!
+- **Grand 3-Suite Sealed Lockbox V2 Comparison (`n = 120` — 100% ZERO-ORACLE):**
+
+| Sealed Lockbox V2 Suite | `Qwen3-4B Coda-PP-v1` (`8k–26.6k` Unlimited-IO) | **`Qwen3.5-4B` Zero-Oracle `Maj@3 + PAL` (`4k` Full-KV, `<4.02 GB` VRAM!)** | Delta (`+W/-L`, McNemar `p`) | Oracle `Union(Q3.5, Q3)` |
+|---|---:|---:|---|---:|
+| **`math_l5` (`n=50`)** | `82.0%` (`41/50`) | **`86.0%` (`43/50`)** *(Adaptive-2Agree: `84.0%`, `66%` skip)* | **`+4.0 pp`** (`+5/-3, p = 0.7266`) | **`92.0%` (`46/50`)** |
+| **`mmlu_pro_stem` (`n=50`)** | `68.0%` (`34/50`) | **`76.0%` (`38/50`)** *(Adaptive-2Agree: `76.0%`, `70%` skip)* | **`+8.0 pp`** (`+5/-1, p = 0.2188`) | **`78.0%` (`39/50`)** *(8k: `80.0%`)* |
+| **`AIME 24/25` (`n=20`)** | `50.0%` (`10/20`) | **`45.0%` (`9/20`)** *(PassAny: `50.0%`)* | `-5.0 pp` (`+2/-3, p = 1.0000`) | **`60.0%` (`12/20`)** |
+| **COMBINED (`n=120`)** | `70.8%` (`85/120`) | **`75.0%` (`90/120` — NEW ALL-TIME 4B RECORD!)** | **`+4.2 pp`** (`+12/-7, p = 0.3593`, `4.5×` smaller KV!) | **`80.8%` (`97/120`)** |
