@@ -1,0 +1,1659 @@
+{
+  "benchmark": "Track I-17: Full 5-Suite Sealed Lockbox V2 Generalization (code_live n=50 + olympiad_physics n=50) on Qwen3.5-4B",
+  "left_pad_cudagraph_parity": true,
+  "bs": 4,
+  "code_live_n50": {
+    "n": 50,
+    "w0_greedy_ok": 2,
+    "w0_greedy_pass1": 0.04,
+    "zero_oracle_exec_ok": 8,
+    "zero_oracle_exec_pass1": 0.16,
+    "oracle_k6_ok": 8,
+    "oracle_k6_pass1": 0.16,
+    "public_all_passed": 16,
+    "true_given_public_all": "8/16",
+    "avg_calls": 5.72,
+    "vs_qwen3_coda_exec_k8": {
+      "q3_exec_k8_pass1": 0.24,
+      "wins": 1,
+      "losses": 5,
+      "mcnemar_p": 0.2188,
+      "oracle_union_ok": 13,
+      "oracle_union_pass1": 0.26
+    },
+    "elapsed_min": 45.37,
+    "rows": [
+      {
+        "id": "lcb-3801",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 4,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-arc194_c",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 5,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-abc397_c",
+        "w0_ok": true,
+        "exec_ok": true,
+        "oracle_ok": true,
+        "pub_all": true,
+        "win_wave": 0,
+        "repaired": false,
+        "n_calls": 1
+      },
+      {
+        "id": "lcb-abc398_g",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 5,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-abc397_d",
+        "w0_ok": false,
+        "exec_ok": true,
+        "oracle_ok": true,
+        "pub_all": true,
+        "win_wave": 1,
+        "repaired": false,
+        "n_calls": 2
+      },
+      {
+        "id": "lcb-3697",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 6,
+        "repaired": true,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-abc398_c",
+        "w0_ok": true,
+        "exec_ok": true,
+        "oracle_ok": true,
+        "pub_all": true,
+        "win_wave": 0,
+        "repaired": false,
+        "n_calls": 1
+      },
+      {
+        "id": "lcb-3720",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": true,
+        "win_wave": 3,
+        "repaired": false,
+        "n_calls": 4
+      },
+      {
+        "id": "lcb-abc399_e",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 6,
+        "repaired": true,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-3750",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": true,
+        "win_wave": 5,
+        "repaired": false,
+        "n_calls": 6
+      },
+      {
+        "id": "lcb-arc196_a",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 0,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-abc394_e",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 0,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-abc397_b",
+        "w0_ok": false,
+        "exec_ok": true,
+        "oracle_ok": true,
+        "pub_all": true,
+        "win_wave": 3,
+        "repaired": false,
+        "n_calls": 4
+      },
+      {
+        "id": "lcb-abc398_d",
+        "w0_ok": false,
+        "exec_ok": true,
+        "oracle_ok": true,
+        "pub_all": true,
+        "win_wave": 5,
+        "repaired": false,
+        "n_calls": 6
+      },
+      {
+        "id": "lcb-abc396_d",
+        "w0_ok": false,
+        "exec_ok": true,
+        "oracle_ok": true,
+        "pub_all": true,
+        "win_wave": 3,
+        "repaired": false,
+        "n_calls": 4
+      },
+      {
+        "id": "lcb-abc396_f",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 0,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-abc399_f",
+        "w0_ok": false,
+        "exec_ok": true,
+        "oracle_ok": true,
+        "pub_all": true,
+        "win_wave": 3,
+        "repaired": false,
+        "n_calls": 4
+      },
+      {
+        "id": "lcb-abc397_e",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 3,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-3722",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 0,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-3674",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 0,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-3733",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 4,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-3781",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": true,
+        "win_wave": 1,
+        "repaired": false,
+        "n_calls": 2
+      },
+      {
+        "id": "lcb-3760",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": true,
+        "win_wave": 0,
+        "repaired": false,
+        "n_calls": 1
+      },
+      {
+        "id": "lcb-3687",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 6,
+        "repaired": true,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-3743",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 1,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-abc398_f",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 5,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-abc396_e",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 0,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-abc398_b",
+        "w0_ok": false,
+        "exec_ok": true,
+        "oracle_ok": true,
+        "pub_all": true,
+        "win_wave": 1,
+        "repaired": false,
+        "n_calls": 2
+      },
+      {
+        "id": "lcb-abc395_f",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 0,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-abc399_d",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 0,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-3739",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 0,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-3764",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": true,
+        "win_wave": 0,
+        "repaired": false,
+        "n_calls": 1
+      },
+      {
+        "id": "lcb-3717",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 3,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-arc195_d",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 5,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-abc397_f",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 0,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-3692",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 3,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-arc196_d",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 0,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-3777",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 0,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-3771",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": true,
+        "win_wave": 2,
+        "repaired": false,
+        "n_calls": 3
+      },
+      {
+        "id": "lcb-arc193_b",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 0,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-3763",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 6,
+        "repaired": true,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-3793",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": true,
+        "win_wave": 4,
+        "repaired": false,
+        "n_calls": 5
+      },
+      {
+        "id": "lcb-3805",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 4,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-3795",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 6,
+        "repaired": true,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-3725",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 1,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-abc397_g",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 3,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-3785",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": true,
+        "win_wave": 1,
+        "repaired": false,
+        "n_calls": 2
+      },
+      {
+        "id": "lcb-abc400_c",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 6,
+        "repaired": true,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-3786",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 4,
+        "repaired": false,
+        "n_calls": 7
+      },
+      {
+        "id": "lcb-arc191_c",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false,
+        "win_wave": 5,
+        "repaired": false,
+        "n_calls": 7
+      }
+    ]
+  },
+  "olympiad_physics_n50": {
+    "n": 50,
+    "greedy_ok": 9,
+    "greedy_pass1": 0.18,
+    "sample1_ok": 9,
+    "sample1_pass1": 0.18,
+    "adaptive_2agree_skipped_s2": 4,
+    "pal_tiebreaker_calls": 42,
+    "zero_oracle_maj_ok": 9,
+    "zero_oracle_maj_pass1": 0.18,
+    "zero_oracle_maj_plus_pal_ok": 9,
+    "zero_oracle_maj_plus_pal_pass1": 0.18,
+    "oracle_ok": 13,
+    "oracle_pass1": 0.26,
+    "vs_qwen3_base_t1": {
+      "q3_base_pass1": 0.12,
+      "q3_coda_pass1": 0.1,
+      "wins": 4,
+      "losses": 1,
+      "mcnemar_p": 0.375,
+      "oracle_union_ok": 10,
+      "oracle_union_pass1": 0.2
+    },
+    "elapsed_min": 88.88,
+    "rows": [
+      {
+        "id": "olyphys-903",
+        "gold": "0.0",
+        "sample_ans": [
+          "0",
+          "1",
+          "0"
+        ],
+        "sample_ok": [
+          true,
+          false,
+          true
+        ],
+        "maj_winner": "0",
+        "maj_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "0",
+        "zero_oracle_source": "cot_maj(2/3)",
+        "zero_oracle_ok": true,
+        "oracle_ok": true
+      },
+      {
+        "id": "olyphys-918",
+        "gold": "2.39078e-15",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-919",
+        "gold": "26718.0",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-908",
+        "gold": "0.00168",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-1016",
+        "gold": "0.36",
+        "sample_ans": [
+          "",
+          "\\frac{4 R_{0} \\rho_{s} t g}{6 \\eta}+\\frac{\\frac{4}{3} R_{0}^{2} ",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "\\frac{4 R_{0} \\rho_{s} t g}{6 \\eta}+\\frac{\\frac{4}{3} R_{0}^{2} ",
+        "maj_ok": false,
+        "pal_ans": "Part 2.2 Ratio - 1: 9.871668311944859e-05",
+        "pal_ok": false,
+        "zero_oracle_ans": "Part 2.2 Ratio - 1: 9.871668311944859e-05",
+        "zero_oracle_source": "pal_tiebreak",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-1116",
+        "gold": "200000000000.0",
+        "sample_ans": [
+          "2.0 \\times 10^{11}",
+          "20 \\times 10^{10}"
+        ],
+        "sample_ok": [
+          true,
+          true
+        ],
+        "maj_winner": "2.0 \\times 10^{11}",
+        "maj_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "2.0 \\times 10^{11}",
+        "zero_oracle_source": "cot_maj(2/2)",
+        "zero_oracle_ok": true,
+        "oracle_ok": true
+      },
+      {
+        "id": "olyphys-816",
+        "gold": "11.1",
+        "sample_ans": [
+          "5.56\\%",
+          "5.56\\%"
+        ],
+        "sample_ok": [
+          false,
+          false
+        ],
+        "maj_winner": "5.56\\%",
+        "maj_ok": false,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "5.56\\%",
+        "zero_oracle_source": "cot_maj(2/2)",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-1435",
+        "gold": "100.0",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-929",
+        "gold": "4.4800000000000006e-10",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-872",
+        "gold": "19.75",
+        "sample_ans": [
+          "",
+          "19.75",
+          "19.75"
+        ],
+        "sample_ok": [
+          false,
+          true,
+          true
+        ],
+        "maj_winner": "19.75",
+        "maj_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "19.75",
+        "zero_oracle_source": "cot_maj(2/3)",
+        "zero_oracle_ok": true,
+        "oracle_ok": true
+      },
+      {
+        "id": "olyphys-1443",
+        "gold": "1.3999999999999998e+20",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-817",
+        "gold": "590.0",
+        "sample_ans": [
+          "1200",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "1200",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "1200",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-860",
+        "gold": "11.5",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-811",
+        "gold": "0.032",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-883",
+        "gold": "0.522",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-928",
+        "gold": "0.0475",
+        "sample_ans": [
+          "",
+          "0.0643",
+          "0.54"
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "0.0643",
+        "maj_ok": false,
+        "pal_ans": "Weight F_g: 0.0001372 N",
+        "pal_ok": false,
+        "zero_oracle_ans": "Weight F_g: 0.0001372 N",
+        "zero_oracle_source": "pal_tiebreak",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-1436",
+        "gold": "395.0",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-840",
+        "gold": "11.892",
+        "sample_ans": [
+          "",
+          "",
+          "14.1"
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "14.1",
+        "maj_ok": false,
+        "pal_ans": "Calculated Q_new: 11.89207115002721 C",
+        "pal_ok": true,
+        "zero_oracle_ans": "Calculated Q_new: 11.89207115002721 C",
+        "zero_oracle_source": "pal_tiebreak",
+        "zero_oracle_ok": true,
+        "oracle_ok": true
+      },
+      {
+        "id": "olyphys-884",
+        "gold": "0.00229",
+        "sample_ans": [
+          "2.29 \\times 10^{-3}",
+          "0.0023",
+          "0.0229"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          false
+        ],
+        "maj_winner": "0.0023",
+        "maj_ok": true,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "0.0023",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": true,
+        "oracle_ok": true
+      },
+      {
+        "id": "olyphys-813",
+        "gold": "0.354",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-844",
+        "gold": "5.0",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "Final Answer: 7",
+        "pal_ok": false,
+        "zero_oracle_ans": "Final Answer: 7",
+        "zero_oracle_source": "pal_tiebreak",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-853",
+        "gold": "13.1",
+        "sample_ans": [
+          "4.44",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "4.44",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "4.44",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-936",
+        "gold": "15.0",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-907",
+        "gold": "2.1095",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          true,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "N = N",
+        "pal_ok": false,
+        "zero_oracle_ans": "N = N",
+        "zero_oracle_source": "pal_tiebreak",
+        "zero_oracle_ok": false,
+        "oracle_ok": true
+      },
+      {
+        "id": "olyphys-876",
+        "gold": "-2.0",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-1014",
+        "gold": "307.1",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-856",
+        "gold": "2.055",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-835",
+        "gold": "136000.0",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-863",
+        "gold": "1306.0",
+        "sample_ans": [
+          "1313",
+          "1310",
+          ""
+        ],
+        "sample_ok": [
+          true,
+          true,
+          false
+        ],
+        "maj_winner": "1310",
+        "maj_ok": true,
+        "pal_ans": "Answer: 328.24 keV",
+        "pal_ok": false,
+        "zero_oracle_ans": "Answer: 328.24 keV",
+        "zero_oracle_source": "pal_tiebreak",
+        "zero_oracle_ok": false,
+        "oracle_ok": true
+      },
+      {
+        "id": "olyphys-866",
+        "gold": "0.00024100000000000003",
+        "sample_ans": [
+          "2.4 \\times 10^{-5}",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "2.4 \\times 10^{-5}",
+        "maj_ok": false,
+        "pal_ans": "Flat Plate Drag Force (rho * A * v^2): 4.7999999999999994e-05",
+        "pal_ok": false,
+        "zero_oracle_ans": "Flat Plate Drag Force (rho * A * v^2): 4.7999999",
+        "zero_oracle_source": "pal_tiebreak",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-900",
+        "gold": "2216.0",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-865",
+        "gold": "7564.0",
+        "sample_ans": [
+          "",
+          "",
+          "7910"
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "7910",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "7910",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-814",
+        "gold": "120.0",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-877",
+        "gold": "1.43",
+        "sample_ans": [
+          "1.43",
+          "1.43"
+        ],
+        "sample_ok": [
+          true,
+          true
+        ],
+        "maj_winner": "1.43",
+        "maj_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "1.43",
+        "zero_oracle_source": "cot_maj(2/2)",
+        "zero_oracle_ok": true,
+        "oracle_ok": true
+      },
+      {
+        "id": "olyphys-885",
+        "gold": "18.44",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "Final Answer: 5517.08",
+        "pal_ok": false,
+        "zero_oracle_ans": "Final Answer: 5517.08",
+        "zero_oracle_source": "pal_tiebreak",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-807",
+        "gold": "9.26",
+        "sample_ans": [
+          "9.3",
+          "9.3"
+        ],
+        "sample_ok": [
+          true,
+          true
+        ],
+        "maj_winner": "9.3",
+        "maj_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "9.3",
+        "zero_oracle_source": "cot_maj(2/2)",
+        "zero_oracle_ok": true,
+        "oracle_ok": true
+      },
+      {
+        "id": "olyphys-1098",
+        "gold": "33.2",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "Answer: 8.314462618 J/(mol*K)",
+        "pal_ok": false,
+        "zero_oracle_ans": "Answer: 8.314462618 J/(mol*K)",
+        "zero_oracle_source": "pal_tiebreak",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-897",
+        "gold": "0.019",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "\\boxed{462098120.373297}",
+        "pal_ok": false,
+        "zero_oracle_ans": "\\boxed{462098120.373297}",
+        "zero_oracle_source": "pal_tiebreak",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-899",
+        "gold": "378.0",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "Total momentum: 600225.1875001194",
+        "pal_ok": false,
+        "zero_oracle_ans": "Total momentum: 600225.1875001194",
+        "zero_oracle_source": "pal_tiebreak",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-823",
+        "gold": "2.0",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": true
+      },
+      {
+        "id": "olyphys-890",
+        "gold": "895.0",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-803",
+        "gold": "100000000000000.0",
+        "sample_ans": [
+          "",
+          "20",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "20",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "20",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-821",
+        "gold": "91.1",
+        "sample_ans": [
+          "91.1",
+          "",
+          "91.1^{\\circ}"
+        ],
+        "sample_ok": [
+          true,
+          false,
+          true
+        ],
+        "maj_winner": "91.1",
+        "maj_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "91.1",
+        "zero_oracle_source": "cot_maj(2/3)",
+        "zero_oracle_ok": true,
+        "oracle_ok": true
+      },
+      {
+        "id": "olyphys-828",
+        "gold": "7.41",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-851",
+        "gold": "3.25",
+        "sample_ans": [
+          "3.25",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          true,
+          false,
+          false
+        ],
+        "maj_winner": "3.25",
+        "maj_ok": true,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "3.25",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": true,
+        "oracle_ok": true
+      },
+      {
+        "id": "olyphys-1325",
+        "gold": "35.0",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          true,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "Part A Factor: -1",
+        "pal_ok": false,
+        "zero_oracle_ans": "Part A Factor: -1",
+        "zero_oracle_source": "pal_tiebreak",
+        "zero_oracle_ok": false,
+        "oracle_ok": true
+      },
+      {
+        "id": "olyphys-898",
+        "gold": "0.0254",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-1099",
+        "gold": "108.0",
+        "sample_ans": [
+          "$33.2 $",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "$33.2 $",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "$33.2 $",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-812",
+        "gold": "25.0",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "",
+        "maj_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      },
+      {
+        "id": "olyphys-1442",
+        "gold": "0.00112",
+        "sample_ans": [
+          "\\frac{m_{\\Delta}^{2}-m_{p}^{2}}{4 E_{b}}",
+          "1.17 \\times 10^{-3} \\mathrm{~eV}",
+          "1.17 \\times 10^{-3} \\mathrm{~eV}"
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "maj_winner": "1.17 \\times 10^{-3} \\mathrm{~eV}",
+        "maj_ok": false,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "1.17 \\times 10^{-3} \\mathrm{~eV}",
+        "zero_oracle_source": "cot_maj(2/3)",
+        "zero_oracle_ok": false,
+        "oracle_ok": false
+      }
+    ]
+  },
+  "grand_5suite_lockbox_v2_n220": {
+    "math_l5_n50": "43/50 (86.0%) vs Q3 41/50 (82.0%)",
+    "mmlu_pro_stem_n50": "38/50 (76.0%) vs Q3 34/50 (68.0%)",
+    "aime_24_25_n20": "9/20 (45.0%) vs Q3 10/20 (50.0%)",
+    "code_live_n50": "8/50 (16.0%) vs Q3 12/50 (24.0%)",
+    "olympiad_physics_n50": "9/50 (18.0%) vs Q3 6/50 (12.0%)",
+    "qwen35_zero_oracle_n220": "107/220 (48.6%)",
+    "qwen3_best_n220": "103/220 (46.8%)",
+    "delta_pp": 1.82
+  },
+  "peak_vram_mb": 4033.2,
+  "elapsed_s": 8103.37
+}
