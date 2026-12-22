@@ -1,0 +1,2420 @@
+{
+  "benchmark": "Track I-15: Zero-Oracle Qwen3.5-4B @ 4,096t Maj@3 Sampled Concise CoT + CoT-Guided Stage-2 Python Tie-Breaker",
+  "cfg": {
+    "max_new": 4096,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.0,
+    "stop_on_boxed_repeat": 2,
+    "bs": 4
+  },
+  "left_pad_cudagraph_parity": true,
+  "aime_24_25_n20": {
+    "n": 20,
+    "per_sample_ok": [
+      6,
+      5,
+      5
+    ],
+    "mean_pass1": 0.2667,
+    "zero_oracle_maj3_ok": 8,
+    "zero_oracle_maj3_pass1": 0.4,
+    "pal_tiebreaker_calls": 15,
+    "zero_oracle_maj3_plus_pal_ok": 9,
+    "zero_oracle_maj3_plus_pal_pass1": 0.45,
+    "oracle_pass3_ok": 8,
+    "oracle_pass3_pass1": 0.4,
+    "elapsed_min": 46.49,
+    "rows": [
+      {
+        "id": "aime25-11",
+        "gold": "510",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "aime25-1",
+        "gold": "588",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "aime24-79",
+        "gold": "321",
+        "sample_ans": [
+          "321",
+          "321",
+          ""
+        ],
+        "sample_ok": [
+          true,
+          true,
+          false
+        ],
+        "sample_toks": [
+          2609,
+          3200,
+          4096
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          true
+        ],
+        "maj3_winner": "321",
+        "maj3_count": 2,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "321",
+        "zero_oracle_source": "cot_maj(2/3)",
+        "zero_oracle_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "aime24-84",
+        "gold": "33",
+        "sample_ans": [
+          "33",
+          "33",
+          "33"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          2616,
+          1684,
+          1545
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "33",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "33",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "aime25-27",
+        "gold": "248",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "aime25-23",
+        "gold": "149",
+        "sample_ans": [
+          "150",
+          "90",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          3329,
+          2312,
+          4096
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          true
+        ],
+        "maj3_winner": "90",
+        "maj3_count": 1,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "90",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "aime24-65",
+        "gold": "104",
+        "sample_ans": [
+          "104",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          true,
+          false,
+          false
+        ],
+        "sample_toks": [
+          3344,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          false,
+          true,
+          true
+        ],
+        "maj3_winner": "104",
+        "maj3_count": 1,
+        "maj3_ok": true,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "104",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "aime24-88",
+        "gold": "127",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "aime25-16",
+        "gold": "49",
+        "sample_ans": [
+          "49",
+          "49",
+          "49"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          567,
+          740,
+          2712
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "49",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "49",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "aime24-67",
+        "gold": "25",
+        "sample_ans": [
+          "",
+          "25",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          true,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          1303,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          false,
+          true
+        ],
+        "maj3_winner": "25",
+        "maj3_count": 1,
+        "maj3_ok": true,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "25",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "aime25-18",
+        "gold": "106",
+        "sample_ans": [
+          "",
+          "",
+          "106"
+        ],
+        "sample_ok": [
+          false,
+          false,
+          true
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          1713
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          false
+        ],
+        "maj3_winner": "106",
+        "maj3_count": 1,
+        "maj3_ok": true,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "106",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "aime25-3",
+        "gold": "117",
+        "sample_ans": [
+          "117",
+          "117",
+          "117"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          2237,
+          1754,
+          1608
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "117",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "117",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "aime25-9",
+        "gold": "81",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "aime25-22",
+        "gold": "610",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "610",
+        "pal_ok": true,
+        "zero_oracle_ans": "610",
+        "zero_oracle_source": "pal_override_disputed",
+        "zero_oracle_ok": true,
+        "pass3_ok": false
+      },
+      {
+        "id": "aime24-70",
+        "gold": "104",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "aime24-73",
+        "gold": "197",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "aime24-63",
+        "gold": "385",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "aime25-29",
+        "gold": "240",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "aime24-60",
+        "gold": "204",
+        "sample_ans": [
+          "204",
+          "",
+          "204"
+        ],
+        "sample_ok": [
+          true,
+          false,
+          true
+        ],
+        "sample_toks": [
+          1598,
+          4096,
+          1983
+        ],
+        "sample_trunc": [
+          false,
+          true,
+          false
+        ],
+        "maj3_winner": "204",
+        "maj3_count": 2,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "204",
+        "zero_oracle_source": "cot_maj(2/3)",
+        "zero_oracle_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "aime24-61",
+        "gold": "113",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "pass3_ok": false
+      }
+    ]
+  },
+  "math_l5_n50": {
+    "n": 50,
+    "greedy_4k_ok": 37,
+    "greedy_4k_pass1": 0.74,
+    "sampled_4k_ok": [
+      34,
+      36
+    ],
+    "mean_sampled_pass1": 0.7,
+    "zero_oracle_maj3_ok": 40,
+    "zero_oracle_maj3_pass1": 0.8,
+    "pal_tiebreaker_calls": 12,
+    "zero_oracle_maj3_plus_pal_ok": 43,
+    "zero_oracle_maj3_plus_pal_pass1": 0.86,
+    "vs_greedy_4k_wins": 7,
+    "vs_greedy_4k_losses": 1,
+    "vs_greedy_4k_mcnemar_p": 0.0703,
+    "adaptive_2agree_ok": 42,
+    "adaptive_2agree_pass1": 0.84,
+    "adaptive_2agree_skipped_s2": 33,
+    "oracle_pass3_ok": 43,
+    "oracle_pass3_pass1": 0.86,
+    "elapsed_min": 56.19,
+    "rows": [
+      {
+        "id": "math-1293",
+        "gold": "3",
+        "sample_ans": [
+          "10",
+          "3",
+          "3"
+        ],
+        "sample_ok": [
+          false,
+          true,
+          true
+        ],
+        "sample_toks": [
+          3618,
+          2313,
+          2035
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "3",
+        "maj3_count": 2,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "3",
+        "zero_oracle_source": "cot_maj(2/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-2756",
+        "gold": "\\frac{\\pi}{9}",
+        "sample_ans": [
+          "",
+          "",
+          "\\frac{\\pi}{9}"
+        ],
+        "sample_ok": [
+          false,
+          false,
+          true
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          1397
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          false
+        ],
+        "maj3_winner": "\\frac{\\pi}{9}",
+        "maj3_count": 1,
+        "maj3_ok": true,
+        "pal_ans": "pi/9",
+        "pal_ok": true,
+        "zero_oracle_ans": "pi/9",
+        "zero_oracle_source": "pal_cot_verified_tiebreak",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-3207",
+        "gold": "11",
+        "sample_ans": [
+          "11",
+          "11",
+          "11"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          863,
+          831,
+          864
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "11",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "11",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-38",
+        "gold": "-7",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "x = 4.32689305347061, f(x) = -6.83383249826114",
+        "pal_ok": false,
+        "zero_oracle_ans": "x = 4.32689305347061, f(x) = -6.83383249826114",
+        "zero_oracle_source": "pal_override_disputed",
+        "zero_oracle_ok": false,
+        "adaptive_2agree_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "math-358",
+        "gold": "-3",
+        "sample_ans": [
+          "-3",
+          "-3",
+          "-3"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          536,
+          666,
+          662
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "-3",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "-3",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-2471",
+        "gold": "0",
+        "sample_ans": [
+          "0",
+          "0",
+          "0"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          830,
+          561,
+          340
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "0",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "0",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-832",
+        "gold": "288",
+        "sample_ans": [
+          "",
+          "324\\sqrt{6}",
+          "288"
+        ],
+        "sample_ok": [
+          false,
+          false,
+          true
+        ],
+        "sample_toks": [
+          4096,
+          1809,
+          3067
+        ],
+        "sample_trunc": [
+          true,
+          false,
+          false
+        ],
+        "maj3_winner": "324\\sqrt{6}",
+        "maj3_count": 1,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "324\\sqrt{6}",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "adaptive_2agree_ok": false,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-559",
+        "gold": "199",
+        "sample_ans": [
+          "199",
+          "199",
+          "199"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          2133,
+          1564,
+          2907
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "199",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "199",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-2118",
+        "gold": "13",
+        "sample_ans": [
+          "13",
+          "13",
+          "13"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          888,
+          908,
+          1287
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "13",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "13",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-2799",
+        "gold": "256 \\pi",
+        "sample_ans": [
+          "256\\pi",
+          "256\\pi",
+          "256\\pi"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          634,
+          628,
+          815
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "256\\pi",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "256\\pi",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-3571",
+        "gold": "43",
+        "sample_ans": [
+          "78",
+          "",
+          "43"
+        ],
+        "sample_ok": [
+          false,
+          false,
+          true
+        ],
+        "sample_toks": [
+          1053,
+          4096,
+          3552
+        ],
+        "sample_trunc": [
+          false,
+          true,
+          false
+        ],
+        "maj3_winner": "78",
+        "maj3_count": 1,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "78",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "adaptive_2agree_ok": false,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-1572",
+        "gold": "301",
+        "sample_ans": [
+          "301",
+          "301",
+          "301"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          922,
+          971,
+          1071
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "301",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "301",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-2449",
+        "gold": "3",
+        "sample_ans": [
+          "3",
+          "3",
+          "3"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          452,
+          462,
+          453
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "3",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "3",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-957",
+        "gold": "143",
+        "sample_ans": [
+          "143",
+          "143",
+          "143"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1086,
+          1085,
+          1110
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "143",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "143",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-54",
+        "gold": "205",
+        "sample_ans": [
+          "205",
+          "205",
+          "205"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          802,
+          842,
+          986
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "205",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "205",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-3220",
+        "gold": "0",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "0",
+        "pal_ok": true,
+        "zero_oracle_ans": "0",
+        "zero_oracle_source": "pal_override_disputed",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": false
+      },
+      {
+        "id": "math-613",
+        "gold": "29",
+        "sample_ans": [
+          "29",
+          "29",
+          "29"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          816,
+          1214,
+          1633
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "29",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "29",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-2510",
+        "gold": "\\dfrac{1}{5}",
+        "sample_ans": [
+          "0.2",
+          "0.2",
+          "0.2"
+        ],
+        "sample_ok": [
+          false,
+          true,
+          true
+        ],
+        "sample_toks": [
+          596,
+          614,
+          658
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "0.2",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "0.2",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": false,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-614",
+        "gold": "16",
+        "sample_ans": [
+          "16",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          true,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "16",
+        "maj3_count": 1,
+        "maj3_ok": true,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "16",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-393",
+        "gold": "9",
+        "sample_ans": [
+          "9",
+          "9",
+          "9"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          953,
+          724,
+          993
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "9",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "9",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-2600",
+        "gold": "2",
+        "sample_ans": [
+          "2",
+          "",
+          "\\sqrt{3}"
+        ],
+        "sample_ok": [
+          true,
+          false,
+          false
+        ],
+        "sample_toks": [
+          1484,
+          4096,
+          1860
+        ],
+        "sample_trunc": [
+          false,
+          true,
+          false
+        ],
+        "maj3_winner": "2",
+        "maj3_count": 1,
+        "maj3_ok": true,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "2",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-1580",
+        "gold": "28",
+        "sample_ans": [
+          "28",
+          "28",
+          "28"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          2463,
+          2810,
+          1753
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "28",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "28",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-244",
+        "gold": "-i",
+        "sample_ans": [
+          "-i",
+          "-i",
+          "-i"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          753,
+          797,
+          837
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "-i",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "-i",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-791",
+        "gold": "150",
+        "sample_ans": [
+          "150",
+          "150",
+          "150"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          624,
+          661,
+          618
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "150",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "150",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-762",
+        "gold": "\\frac{4}{3}",
+        "sample_ans": [
+          "\\frac{4}{3}",
+          "\\frac{4}{3}",
+          "4"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          false
+        ],
+        "sample_toks": [
+          584,
+          843,
+          934
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "\\frac{4}{3}",
+        "maj3_count": 2,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "\\frac{4}{3}",
+        "zero_oracle_source": "cot_maj(2/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-430",
+        "gold": "261",
+        "sample_ans": [
+          "261",
+          "261",
+          "261"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          521,
+          523,
+          545
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "261",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "261",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-1120",
+        "gold": "12.1",
+        "sample_ans": [
+          "12.1",
+          "12.1",
+          "12.1"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1018,
+          1153,
+          1258
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "12.1",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "12.1",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-3449",
+        "gold": "957",
+        "sample_ans": [
+          "957",
+          "1002",
+          "1002"
+        ],
+        "sample_ok": [
+          true,
+          false,
+          false
+        ],
+        "sample_toks": [
+          1028,
+          994,
+          946
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "1002",
+        "maj3_count": 2,
+        "maj3_ok": false,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "1002",
+        "zero_oracle_source": "cot_maj(2/3)",
+        "zero_oracle_ok": false,
+        "adaptive_2agree_ok": false,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-359",
+        "gold": "32",
+        "sample_ans": [
+          "32",
+          "32",
+          "32"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          292,
+          338,
+          270
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "32",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "32",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-513",
+        "gold": "57",
+        "sample_ans": [
+          "57",
+          "57",
+          "57"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1621,
+          2610,
+          2343
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "57",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "57",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-2183",
+        "gold": "\\sin^2 t",
+        "sample_ans": [
+          "\\sin^2t",
+          "",
+          "\\sin^2 t"
+        ],
+        "sample_ok": [
+          true,
+          false,
+          true
+        ],
+        "sample_toks": [
+          1169,
+          4096,
+          873
+        ],
+        "sample_trunc": [
+          false,
+          true,
+          false
+        ],
+        "maj3_winner": "\\sin^2t",
+        "maj3_count": 2,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "\\sin^2t",
+        "zero_oracle_source": "cot_maj(2/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-593",
+        "gold": "28",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "adaptive_2agree_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "math-1544",
+        "gold": "364",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "364",
+        "pal_ok": true,
+        "zero_oracle_ans": "364",
+        "zero_oracle_source": "pal_override_disputed",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": false
+      },
+      {
+        "id": "math-1015",
+        "gold": "12",
+        "sample_ans": [
+          "12",
+          "12",
+          "12"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          520,
+          612,
+          813
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "12",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "12",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-1680",
+        "gold": "50",
+        "sample_ans": [
+          "50",
+          "50",
+          "50"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1077,
+          929,
+          852
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "50",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "50",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-1435",
+        "gold": "-16",
+        "sample_ans": [
+          "-16",
+          "-16",
+          "-16"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          929,
+          907,
+          839
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "-16",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "-16",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-118",
+        "gold": "14",
+        "sample_ans": [
+          "14",
+          "14",
+          "14"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          822,
+          1168,
+          892
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "14",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "14",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-3329",
+        "gold": "298",
+        "sample_ans": [
+          "298",
+          "298",
+          "298"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1096,
+          1119,
+          928
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "298",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "298",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-454",
+        "gold": "\\frac{31}{90}",
+        "sample_ans": [
+          "",
+          "",
+          "\\frac{13}{90}"
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          1514
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          false
+        ],
+        "maj3_winner": "\\frac{13}{90}",
+        "maj3_count": 1,
+        "maj3_ok": false,
+        "pal_ans": "31/90",
+        "pal_ok": true,
+        "zero_oracle_ans": "31/90",
+        "zero_oracle_source": "pal_override_disputed",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": false
+      },
+      {
+        "id": "math-2880",
+        "gold": "11",
+        "sample_ans": [
+          "",
+          "11",
+          "11"
+        ],
+        "sample_ok": [
+          false,
+          true,
+          true
+        ],
+        "sample_toks": [
+          4096,
+          3536,
+          1962
+        ],
+        "sample_trunc": [
+          true,
+          false,
+          false
+        ],
+        "maj3_winner": "11",
+        "maj3_count": 2,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "11",
+        "zero_oracle_source": "cot_maj(2/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-3498",
+        "gold": "5",
+        "sample_ans": [
+          "5",
+          "5",
+          "5"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1665,
+          2688,
+          1659
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "5",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "5",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-443",
+        "gold": "372",
+        "sample_ans": [
+          "372",
+          "132",
+          ""
+        ],
+        "sample_ok": [
+          true,
+          false,
+          false
+        ],
+        "sample_toks": [
+          975,
+          1762,
+          4096
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          true
+        ],
+        "maj3_winner": "372",
+        "maj3_count": 1,
+        "maj3_ok": true,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "372",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-71",
+        "gold": "(-\\infty,-2)\\cup(-2, 2)\\cup(2,\\i",
+        "sample_ans": [
+          "(-\\infty,-2)\\cup(-2,2)\\cup(2,\\infty)",
+          "(-\\infty, -2) \\cup (-2, 2) \\cup (2, \\infty)",
+          "\\{x \\in \\mathbb{R} \\mid x \\neq -2, x \\neq 2\\}"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          false
+        ],
+        "sample_toks": [
+          601,
+          466,
+          522
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "(-\\infty,-2)\\cup(-2,2)\\cup(2,\\infty)",
+        "maj3_count": 2,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "(-\\infty,-2)\\cup(-2,2)\\cup(2,\\infty)",
+        "zero_oracle_source": "cot_maj(2/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-843",
+        "gold": "160",
+        "sample_ans": [
+          "160",
+          "160",
+          "160"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1790,
+          2272,
+          1541
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "160",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "160",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-1112",
+        "gold": "\\sqrt 2+\\sqrt 5",
+        "sample_ans": [
+          "\\sqrt{2}+\\sqrt{5}",
+          "\\sqrt{2} + \\sqrt{5}",
+          "\\sqrt{2} + \\sqrt{5}"
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          2057,
+          2176,
+          1538
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "\\sqrt{2}+\\sqrt{5}",
+        "maj3_count": 3,
+        "maj3_ok": false,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "\\sqrt{2}+\\sqrt{5}",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": false,
+        "adaptive_2agree_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "math-1703",
+        "gold": "401",
+        "sample_ans": [
+          "401",
+          "401",
+          "401"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          1400,
+          1233,
+          1615
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "401",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "401",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-908",
+        "gold": "512",
+        "sample_ans": [
+          "512",
+          "",
+          "512"
+        ],
+        "sample_ok": [
+          true,
+          false,
+          true
+        ],
+        "sample_toks": [
+          1783,
+          4096,
+          1714
+        ],
+        "sample_trunc": [
+          false,
+          true,
+          false
+        ],
+        "maj3_winner": "512",
+        "maj3_count": 2,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "512",
+        "zero_oracle_source": "cot_maj(2/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-844",
+        "gold": "594",
+        "sample_ans": [
+          "",
+          "",
+          ""
+        ],
+        "sample_ok": [
+          false,
+          false,
+          false
+        ],
+        "sample_toks": [
+          4096,
+          4096,
+          4096
+        ],
+        "sample_trunc": [
+          true,
+          true,
+          true
+        ],
+        "maj3_winner": "",
+        "maj3_count": 0,
+        "maj3_ok": false,
+        "pal_ans": "",
+        "pal_ok": false,
+        "zero_oracle_ans": "",
+        "zero_oracle_source": "cot_fallback_no_pal",
+        "zero_oracle_ok": false,
+        "adaptive_2agree_ok": false,
+        "pass3_ok": false
+      },
+      {
+        "id": "math-412",
+        "gold": "5,\\,-11",
+        "sample_ans": [
+          "5,-11",
+          "5, -11",
+          "-11, 5"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          false
+        ],
+        "sample_toks": [
+          471,
+          444,
+          651
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "5,-11",
+        "maj3_count": 2,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "5,-11",
+        "zero_oracle_source": "cot_maj(2/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      },
+      {
+        "id": "math-2087",
+        "gold": "32 \\%",
+        "sample_ans": [
+          "32\\%",
+          "32\\%",
+          "32\\%"
+        ],
+        "sample_ok": [
+          true,
+          true,
+          true
+        ],
+        "sample_toks": [
+          274,
+          286,
+          336
+        ],
+        "sample_trunc": [
+          false,
+          false,
+          false
+        ],
+        "maj3_winner": "32\\%",
+        "maj3_count": 3,
+        "maj3_ok": true,
+        "pal_ans": null,
+        "pal_ok": null,
+        "zero_oracle_ans": "32\\%",
+        "zero_oracle_source": "cot_maj(3/3)",
+        "zero_oracle_ok": true,
+        "adaptive_2agree_ok": true,
+        "pass3_ok": true
+      }
+    ]
+  },
+  "peak_vram_mb": 3757.6,
+  "elapsed_s": 6243.82
+}
