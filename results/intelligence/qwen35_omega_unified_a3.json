@@ -1,0 +1,658 @@
+{
+  "benchmark": "Track A-3 + Unified Qwen3.5-4B-Omega (A-1 Learned O(1) KV + A-2 Adaptive Latent Reflector + A-3 Reflection/Code LoRA)",
+  "lora_ckpt": "adapters/qwen35_reflection_lora_a3.pt",
+  "lora_params_mb_bf16": 20.88,
+  "training": {
+    "epochs": [
+      {
+        "epoch": 1,
+        "mean_ce": 0.8492,
+        "mean_kl": 0.0649,
+        "opt_steps": 30,
+        "elapsed_s": 132.8
+      }
+    ],
+    "opt_steps": 30,
+    "train_elapsed_s": 135.01
+  },
+  "eval1_code_live_n50_a3": {
+    "n": 50,
+    "w0_ok": 3,
+    "w0_pass1": 0.06,
+    "exec_ok": 4,
+    "exec_pass1": 0.08,
+    "oracle_ok": 4,
+    "oracle_pass1": 0.08,
+    "pub_all": 9,
+    "true_given_pub": "4/9",
+    "elapsed_min": 39.6,
+    "rows": [
+      {
+        "id": "lcb-3801",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-arc194_c",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-abc397_c",
+        "w0_ok": true,
+        "exec_ok": true,
+        "oracle_ok": true,
+        "pub_all": true
+      },
+      {
+        "id": "lcb-abc398_g",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-abc397_d",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3697",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": true
+      },
+      {
+        "id": "lcb-abc398_c",
+        "w0_ok": false,
+        "exec_ok": true,
+        "oracle_ok": true,
+        "pub_all": true
+      },
+      {
+        "id": "lcb-3720",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-abc399_e",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3750",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-arc196_a",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-abc394_e",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-abc397_b",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-abc398_d",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-abc396_d",
+        "w0_ok": true,
+        "exec_ok": true,
+        "oracle_ok": true,
+        "pub_all": true
+      },
+      {
+        "id": "lcb-abc396_f",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-abc399_f",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-abc397_e",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3722",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3674",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3733",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3781",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3760",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": true
+      },
+      {
+        "id": "lcb-3687",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3743",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": true
+      },
+      {
+        "id": "lcb-abc398_f",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-abc396_e",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-abc398_b",
+        "w0_ok": true,
+        "exec_ok": true,
+        "oracle_ok": true,
+        "pub_all": true
+      },
+      {
+        "id": "lcb-abc395_f",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-abc399_d",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3739",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3764",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3717",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-arc195_d",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-abc397_f",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3692",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-arc196_d",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3777",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3771",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": true
+      },
+      {
+        "id": "lcb-arc193_b",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3763",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3793",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3805",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3795",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3725",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-abc397_g",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3785",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": true
+      },
+      {
+        "id": "lcb-abc400_c",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-3786",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      },
+      {
+        "id": "lcb-arc191_c",
+        "w0_ok": false,
+        "exec_ok": false,
+        "oracle_ok": false,
+        "pub_all": false
+      }
+    ]
+  },
+  "eval2_math_l5_unified_omega": {
+    "n": 25,
+    "base_ok": 17,
+    "base_pass1": 0.68,
+    "a3_ok": 12,
+    "a3_pass1": 0.48,
+    "a3_vs_base": {
+      "wins": 1,
+      "losses": 6,
+      "p": 0.125
+    },
+    "omega_ok": 7,
+    "omega_pass1": 0.28,
+    "omega_vs_base": {
+      "wins": 2,
+      "losses": 12,
+      "p": 0.0129
+    },
+    "has_a1_kv_bank": true,
+    "has_a2_reflector": true,
+    "elapsed_min": 94.25,
+    "rows": [
+      {
+        "id": "math-1293",
+        "base_ok": false,
+        "a3_ok": true,
+        "omega_ok": false,
+        "base_toks": 2048,
+        "a3_toks": 1179,
+        "omega_toks": 1255,
+        "omega_flips": 26
+      },
+      {
+        "id": "math-2756",
+        "base_ok": false,
+        "a3_ok": false,
+        "omega_ok": true,
+        "base_toks": 2048,
+        "a3_toks": 2048,
+        "omega_toks": 406,
+        "omega_flips": 5
+      },
+      {
+        "id": "math-3207",
+        "base_ok": true,
+        "a3_ok": true,
+        "omega_ok": true,
+        "base_toks": 809,
+        "a3_toks": 732,
+        "omega_toks": 228,
+        "omega_flips": 7
+      },
+      {
+        "id": "math-38",
+        "base_ok": false,
+        "a3_ok": false,
+        "omega_ok": false,
+        "base_toks": 2048,
+        "a3_toks": 2048,
+        "omega_toks": 2048,
+        "omega_flips": 2
+      },
+      {
+        "id": "math-358",
+        "base_ok": true,
+        "a3_ok": true,
+        "omega_ok": false,
+        "base_toks": 677,
+        "a3_toks": 556,
+        "omega_toks": 2048,
+        "omega_flips": 2
+      },
+      {
+        "id": "math-2471",
+        "base_ok": true,
+        "a3_ok": true,
+        "omega_ok": false,
+        "base_toks": 847,
+        "a3_toks": 297,
+        "omega_toks": 272,
+        "omega_flips": 16
+      },
+      {
+        "id": "math-832",
+        "base_ok": false,
+        "a3_ok": false,
+        "omega_ok": false,
+        "base_toks": 2048,
+        "a3_toks": 1109,
+        "omega_toks": 2048,
+        "omega_flips": 2
+      },
+      {
+        "id": "math-559",
+        "base_ok": true,
+        "a3_ok": false,
+        "omega_ok": false,
+        "base_toks": 2029,
+        "a3_toks": 2048,
+        "omega_toks": 459,
+        "omega_flips": 25
+      },
+      {
+        "id": "math-2118",
+        "base_ok": true,
+        "a3_ok": false,
+        "omega_ok": false,
+        "base_toks": 1184,
+        "a3_toks": 2048,
+        "omega_toks": 434,
+        "omega_flips": 18
+      },
+      {
+        "id": "math-2799",
+        "base_ok": true,
+        "a3_ok": true,
+        "omega_ok": false,
+        "base_toks": 742,
+        "a3_toks": 526,
+        "omega_toks": 445,
+        "omega_flips": 9
+      },
+      {
+        "id": "math-3571",
+        "base_ok": false,
+        "a3_ok": false,
+        "omega_ok": false,
+        "base_toks": 1138,
+        "a3_toks": 1295,
+        "omega_toks": 2048,
+        "omega_flips": 14
+      },
+      {
+        "id": "math-1572",
+        "base_ok": true,
+        "a3_ok": false,
+        "omega_ok": false,
+        "base_toks": 984,
+        "a3_toks": 2048,
+        "omega_toks": 325,
+        "omega_flips": 18
+      },
+      {
+        "id": "math-2449",
+        "base_ok": true,
+        "a3_ok": true,
+        "omega_ok": true,
+        "base_toks": 450,
+        "a3_toks": 451,
+        "omega_toks": 403,
+        "omega_flips": 13
+      },
+      {
+        "id": "math-957",
+        "base_ok": true,
+        "a3_ok": true,
+        "omega_ok": true,
+        "base_toks": 1076,
+        "a3_toks": 960,
+        "omega_toks": 783,
+        "omega_flips": 15
+      },
+      {
+        "id": "math-54",
+        "base_ok": true,
+        "a3_ok": true,
+        "omega_ok": false,
+        "base_toks": 802,
+        "a3_toks": 595,
+        "omega_toks": 2048,
+        "omega_flips": 7
+      },
+      {
+        "id": "math-3220",
+        "base_ok": false,
+        "a3_ok": false,
+        "omega_ok": false,
+        "base_toks": 2048,
+        "a3_toks": 2048,
+        "omega_toks": 253,
+        "omega_flips": 4
+      },
+      {
+        "id": "math-613",
+        "base_ok": true,
+        "a3_ok": false,
+        "omega_ok": false,
+        "base_toks": 846,
+        "a3_toks": 2048,
+        "omega_toks": 2048,
+        "omega_flips": 29
+      },
+      {
+        "id": "math-2510",
+        "base_ok": true,
+        "a3_ok": false,
+        "omega_ok": false,
+        "base_toks": 596,
+        "a3_toks": 2048,
+        "omega_toks": 2048,
+        "omega_flips": 1
+      },
+      {
+        "id": "math-614",
+        "base_ok": false,
+        "a3_ok": false,
+        "omega_ok": true,
+        "base_toks": 2048,
+        "a3_toks": 2048,
+        "omega_toks": 96,
+        "omega_flips": 3
+      },
+      {
+        "id": "math-393",
+        "base_ok": true,
+        "a3_ok": true,
+        "omega_ok": false,
+        "base_toks": 978,
+        "a3_toks": 497,
+        "omega_toks": 2048,
+        "omega_flips": 2
+      },
+      {
+        "id": "math-2600",
+        "base_ok": true,
+        "a3_ok": false,
+        "omega_ok": false,
+        "base_toks": 1467,
+        "a3_toks": 909,
+        "omega_toks": 2048,
+        "omega_flips": 3
+      },
+      {
+        "id": "math-1580",
+        "base_ok": false,
+        "a3_ok": false,
+        "omega_ok": false,
+        "base_toks": 2048,
+        "a3_toks": 2048,
+        "omega_toks": 343,
+        "omega_flips": 18
+      },
+      {
+        "id": "math-244",
+        "base_ok": true,
+        "a3_ok": true,
+        "omega_ok": true,
+        "base_toks": 1039,
+        "a3_toks": 721,
+        "omega_toks": 255,
+        "omega_flips": 9
+      },
+      {
+        "id": "math-791",
+        "base_ok": true,
+        "a3_ok": true,
+        "omega_ok": true,
+        "base_toks": 768,
+        "a3_toks": 523,
+        "omega_toks": 418,
+        "omega_flips": 7
+      },
+      {
+        "id": "math-762",
+        "base_ok": true,
+        "a3_ok": true,
+        "omega_ok": false,
+        "base_toks": 586,
+        "a3_toks": 517,
+        "omega_toks": 456,
+        "omega_flips": 1
+      }
+    ]
+  },
+  "peak_vram_mb": 4290.6,
+  "elapsed_s": 8226.09
+}
