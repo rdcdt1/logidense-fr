@@ -136,5 +136,40 @@
     ]
   },
   "peak_vram_mb": 2766.2,
-  "elapsed_s": 361.85
+  "elapsed_s": 361.85,
+  "multi_needle_4x_16k_32k_msal128_zero_retrain": {
+    "recalled": 8,
+    "total": 8,
+    "acc": 1.0,
+    "rows": [
+      {
+        "target_len": 16384,
+        "actual_toks": 16773,
+        "found_n": 4,
+        "found": [
+          "ALPHA",
+          "BETA",
+          "GAMMA",
+          "DELTA"
+        ],
+        "folds": 32,
+        "final_kv_mb": 25.03,
+        "pred": "Based on the document provided, here are the exact secret codes for each sector:\n\n*   **Sector ALPHA:** AX-1619\n*   **Sector BETA:** BX-1647\n*   **Sector GAMMA:** GX-1683\n*   **Sector DELTA:** DX-1662"
+      },
+      {
+        "target_len": 32768,
+        "actual_toks": 33737,
+        "found_n": 4,
+        "found": [
+          "ALPHA",
+          "BETA",
+          "GAMMA",
+          "DELTA"
+        ],
+        "folds": 65,
+        "final_kv_mb": 25.03,
+        "pred": "Based on the document provided, here are the exact secret codes for each sector:\n\n*   **Sector ALPHA:** AX-3219\n*   **Sector BETA:** BX-3247\n*   **Sector GAMMA:** GX-3283\n*   **Sector DELTA:** DX-3262"
+      }
+    ]
+  }
 }
