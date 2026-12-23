@@ -1,0 +1,140 @@
+{
+  "benchmark": "Track A-1b: Extreme Zero-Shot 65k-131k Zero-Spill O(1) NIAH & 4-Needle Simultaneous Stress Test",
+  "ckpt": "adapters/qwen35_learned_kv_bank_a1.pt",
+  "extreme_niah_65k_131k": {
+    "n": 8,
+    "hits": 8,
+    "acc": 1.0,
+    "max_fixed_kv_mb": 20.03,
+    "qwen3_4b_equiv_kv_mb_at_131k": 18432.0,
+    "kv_compression_vs_qwen3_at_131k_x": 920.2,
+    "elapsed_min": 4.36,
+    "rows": [
+      {
+        "target_len": 65536,
+        "actual_toks": 67771,
+        "depth": 0.15,
+        "code": "TITAN-7100-KX",
+        "ok": true,
+        "pred": "TITAN-7100-KX",
+        "folds": 132,
+        "fold_ms_total": 4494.86,
+        "final_kv_mb": 20.03,
+        "elapsed_s": 24.65
+      },
+      {
+        "target_len": 65536,
+        "actual_toks": 67772,
+        "depth": 0.4,
+        "code": "TITAN-7119-ZP",
+        "ok": true,
+        "pred": "TITAN-7119-ZP",
+        "folds": 132,
+        "fold_ms_total": 3022.97,
+        "final_kv_mb": 20.03,
+        "elapsed_s": 21.36
+      },
+      {
+        "target_len": 65536,
+        "actual_toks": 67772,
+        "depth": 0.65,
+        "code": "TITAN-7138-KX",
+        "ok": true,
+        "pred": "TITAN-7138-KX",
+        "folds": 132,
+        "fold_ms_total": 2836.84,
+        "final_kv_mb": 20.03,
+        "elapsed_s": 21.27
+      },
+      {
+        "target_len": 65536,
+        "actual_toks": 67771,
+        "depth": 0.9,
+        "code": "TITAN-7157-QM",
+        "ok": true,
+        "pred": "TITAN-7157-QM",
+        "folds": 132,
+        "fold_ms_total": 2834.67,
+        "final_kv_mb": 20.03,
+        "elapsed_s": 21.25
+      },
+      {
+        "target_len": 131072,
+        "actual_toks": 135635,
+        "depth": 0.15,
+        "code": "TITAN-7200-VR",
+        "ok": true,
+        "pred": "TITAN-7200-VR",
+        "folds": 264,
+        "fold_ms_total": 6381.58,
+        "final_kv_mb": 20.03,
+        "elapsed_s": 42.19
+      },
+      {
+        "target_len": 131072,
+        "actual_toks": 135633,
+        "depth": 0.4,
+        "code": "TITAN-7219-KX",
+        "ok": true,
+        "pred": "TITAN-7219-KX",
+        "folds": 264,
+        "fold_ms_total": 5667.56,
+        "final_kv_mb": 20.03,
+        "elapsed_s": 41.95
+      },
+      {
+        "target_len": 131072,
+        "actual_toks": 135631,
+        "depth": 0.65,
+        "code": "TITAN-7238-QM",
+        "ok": true,
+        "pred": "TITAN-7238-QM",
+        "folds": 264,
+        "fold_ms_total": 5988.48,
+        "final_kv_mb": 20.03,
+        "elapsed_s": 41.89
+      },
+      {
+        "target_len": 131072,
+        "actual_toks": 135630,
+        "depth": 0.9,
+        "code": "TITAN-7257-QM",
+        "ok": true,
+        "pred": "TITAN-7257-QM",
+        "folds": 264,
+        "fold_ms_total": 6146.34,
+        "final_kv_mb": 20.03,
+        "elapsed_s": 42.0
+      }
+    ]
+  },
+  "multi_needle_4x_16k_32k": {
+    "recalled": 1,
+    "total": 8,
+    "acc": 0.125,
+    "rows": [
+      {
+        "target_len": 16384,
+        "actual_toks": 16773,
+        "found_n": 0,
+        "found": [],
+        "folds": 32,
+        "final_kv_mb": 22.03,
+        "pred": "Based on the document provided, here are the exact secret codes for each sector:\n\n*   **Sector ALPHA:** AX-161\n*   **Sector BETA:** BX-166\n*   **Sector GAMMA:** GX-167\n*   **Sector DELTA:** DX-168"
+      },
+      {
+        "target_len": 32768,
+        "actual_toks": 33737,
+        "found_n": 1,
+        "found": [
+          "ALPHA"
+        ],
+        "folds": 65,
+        "final_kv_mb": 22.03,
+        "pred": "Based on the document provided, here are the exact secret codes for each sector:\n\n*   **Sector ALPHA:** AX-3219\n*   **Sector BETA:** BX-3219\n*   **Sector GAMMA:** GX-3219\n*   **Sector DELTA:** DX-3219"
+      }
+    ]
+  },
+  "peak_vram_mb": 2766.2,
+  "elapsed_s": 361.85
+}
