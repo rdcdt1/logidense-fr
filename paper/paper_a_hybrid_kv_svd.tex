@@ -1,0 +1,454 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.75in,columnsep=0.22in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{times}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks,colorlinks=true,citecolor=blue!60!black,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\definecolor{cblue}{HTML}{1D4ED8}
+\definecolor{cteal}{HTML}{0F766E}
+\definecolor{camber}{HTML}{B45309}
+\definecolor{cred}{HTML}{B91C1C}
+
+\newtheorem{finding}{Empirical Finding}
+
+\title{\textbf{Bounded-VRAM Hybrid Gated-DeltaNet Inference:\\Auditing Eviction, Raw-Text Spill, and Rank-2 State Compression}}
+
+\author{
+  Wandrille du Chalard de Taveau\\
+  \textit{Independent Researcher --- LogiDense Research, France}\\
+  \texttt{wanduchalard@gmail.com} \quad|\quad \texttt{https://github.com/logidense-fr}
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The linear $O(L)$ growth of the Transformer key--value (KV) cache---rather than quantized model weights---is the binding memory bottleneck for long-context LLM inference on $8$\,GiB edge GPUs. Hybrid linear-attention architectures such as \texttt{Qwen3.5-4B} (24 Gated-DeltaNet layers + 8 full-attention layers) cut per-token KV cache by $4.50\times$ relative to 36-layer full-attention \texttt{Qwen3-4B}, yet still incur $O(L)$ KV growth on their remaining attention layers and introduce a fixed $49.50$\,MiB FP32 recurrent state per offloaded prefix slot. Across strictly offline, reproducible experiments on a single consumer laptop RTX 4070 ($8{,}188$\,MiB VRAM), we answer a concrete systems question: \emph{what breaks, what survives, and where does low-rank DeltaNet compression actually beat simpler baselines when eliminating unbounded GPU KV caches?}
+
+We establish four empirical findings:
+(1) \textbf{Hybrid Eviction Asymmetry:} Capping \texttt{Qwen3.5-4B}'s 8 full-attention layers to $O(1)$ \texttt{Sink64+Win512} ($18.00$\,MiB fixed GPU KV; $67.50$\,MiB total fixed GPU state) destroys verbatim Needle-in-a-Haystack (NIAH) retrieval once needles are evicted ($16/16 \to 4/16$, $0/12$ evicted), whereas prompt-pinned \texttt{MATH Level-5} degrades gracefully at $1{,}536$\,tok ($n=20$: $10/20$ vs.\ $11/20$, $p=1.0$, $1.77\times$ less KV) and incurs a bounded $-10.0$\,pp penalty at $4{,}096$\,tok ($n=50$, \texttt{PromptSink+Win1024}: $32/50 = 64.0\%$ vs.\ $37/50 = 74.0\%$, $+0/-5$, $p=0.0625$, $2.67\times$ less KV).
+(2) \textbf{$126\times$ Gated-DeltaNet SVD-INT8 Compression Is Essential on Long Reused Prefixes ($p = 3.7\times 10^{-9}$):} Per-singular-vector \texttt{SVD $r=2$ INT8} compresses the 24-layer DeltaNet recurrent state from $48.00$\,MiB to \textbf{$0.38$\,MiB ($126.0\times$)} ($0.19$\,MiB $=252.1\times$ at $r=1$). On a high-power $n=30$ long-document prefix suite ($L\in\{512, 1{,}024, 2{,}048\}$), \texttt{SVD $r=2$ INT8} and \texttt{SVD $r=4$ INT8} both match uncompressed FP32 identically (\textbf{$29/30 = 96.7\%$}) while zeroing DeltaNet (\texttt{0-GDN}, 8L KV only) collapses to \textbf{$1/30$ ($3.3\%$)} ($+28/-0$, exact McNemar $p = 3.73\times 10^{-9}$), and \texttt{SVD $r=2$ INT8} cuts \emph{end-to-end} query TTFT (decompress + question) by \textbf{$2.25\times$--$7.43\times$} ($1{,}705.0 \to 229.6$\,ms at $2{,}048$\,tok). Conversely, on short $L=46$ slots, an untruncated $512$-token control proves that an apparent $+30$\,pp gain under \emph{``Answer concisely.''} was a prompt-steering/truncation interaction: removing the conciseness cap brings all three arms (\texttt{full\_prefill}, \texttt{svd\_r2}, \texttt{0-GDN}) to $30/30$ ($100\%$).
+(3) \textbf{Raw-Text Spill Beats SVD on Short Evicted Lines Through $32\text{k}$ Tokens:} In a controlled 4-arm $1\text{k}$--$32\text{k}$ streaming NIAH audit ($n=24$, $20$ evicted), \texttt{kv\_only} spill fails completely ($4/24$, $0/20$ evicted), while \texttt{raw\_text} spill ($\sim 200$\,B UTF-8, $0$\,ms write) matches \texttt{svd\_r2} spill (\textbf{$23/24 = 95.8\%$}, $19/20$ evicted) at \textbf{$1.38\times$ lower end-to-end TTFT} ($84.5$ vs.\ $116.9$\,ms) and flat \textbf{$2{,}653.3$\,MiB GPU VRAM} (vs.\ un-evicted Full-KV climbing to $3{,}318.7$\,MiB at $16\text{k}$ and hitting a CUDA error at $32\text{k}$ on our $8$\,GiB GPU).
+(4) \textbf{Affine-Decay Superposition Limit:} Right-multiplicative Delta-Rule decay ($S_{AB} - (S_A + S_B - S_0) = (S_A - S_0)(H_B - I)$ under $F_B(S)=S H_B + D_B$) prevents additive multi-slot fusion ($2/10$ vs.\ $9/10$ sequential replay). Together, these results yield a clear architectural rule for post-KV hybrid inference: \emph{use $O(1)$ windowing + raw-text spill for short evicted facts, and reserve $126\times$ \texttt{SVD $r=2$ INT8} state compression for reused long prefixes ($L\ge 512$).}
+\end{abstract}
+
+% ============================================================================
+\section{Introduction: Eliminating the Unbounded KV Cache}
+\label{sec:intro}
+
+4-bit weight quantization (e.g., Marlin~\cite{frantar2025marlin}) has largely solved the static weight footprint of 4B--8B language models. Today, the binding memory wall for long-context inference on consumer edge GPUs ($8$\,GiB VRAM) and high-concurrency servers is the linear $O(L)$ growth of the Transformer key--value (KV) cache~\cite{vaswani2017attention}. On full-attention \texttt{Qwen3-4B-Instruct-2507}~\cite{qwen2025qwen3} (36 layers, 8 KV heads, $d_h=128$, BF16), the KV cache consumes $144$\,KiB/token: $576.0$\,MiB at $L=4{,}096$ and \textbf{$4{,}608.0$\,MiB at $L=32{,}768$}.
+
+Existing mitigations leave critical gaps. \emph{Post-hoc KV quantization}~\cite{liu2024kivi} remains $O(L)$ and, as we verify in \cref{app:kv_quant}, even bit-exact \texttt{INT8}/\texttt{FP4} KV quantization degrades iterative $T=3$ looped math reasoning from $62.0\%$ to $46$--$48\%$ ($p\le 0.0215$). \emph{Sliding-window eviction}~\cite{xiao2024streamingllm,zhang2023h2o} enforces $O(1)$ GPU memory but permanently discards evicted verbatim facts. \emph{Hybrid linear-attention backbones}~\cite{gu2024mamba,lieber2024jamba,yang2025gateddeltanet} such as \texttt{Qwen3.5-4B}~\cite{qwen2026qwen35} replace 24 of 32 layers with $O(1)$ Gated-DeltaNet recurrences, cutting per-token KV by $4.50\times$ ($32$\,KiB/token), yet their remaining 8 full-attention layers still scale linearly ($1{,}024$\,MiB KV at $32\text{k}$) and their fixed $49.50$\,MiB FP32 recurrent state makes CPU prefix offloading~\cite{gim2024promptcache,yao2025cacheblend,lu2024turborag,pan2025marconi} \textbf{$7.6\times$ larger} than an equal-length $48$-token \texttt{Qwen3-4B} KV slot ($51.00$ vs.\ $6.75$\,MiB).
+
+Contemporaneous 2026 studies~\cite{jiang2026sinkstate,chang2026autocache,krivorotov2026sharedvaluebasis,ma2026seed} have independently highlighted the low-rank structure of linear-attention recurrent states. In this paper, we perform an end-to-end, single-GPU empirical audit on an offline RTX 4070 ($8{,}188$\,MiB VRAM) to determine \emph{what actually works, what fails, and where low-rank DeltaNet compression beats simpler alternatives}:
+\begin{enumerate}
+  \item \emph{Under $O(1)$ 8-layer KV eviction on \texttt{Qwen3.5-4B}, what breaks and what survives?} (\cref{sec:asymmetry}) Middle-evicted NIAH collapses ($0/12$), whereas prompt-pinned \texttt{MATH Level-5} degrades gracefully at $1{,}536$\,tok ($10/20$ vs.\ $11/20$, $p=1.0$) and incurs a bounded $-10.0$\,pp penalty at $4{,}096$\,tok ($n=50$: $32/50$ vs.\ $37/50$, $p=0.0625$, $2.67\times$ less KV).
+  \item \emph{When is $126\times$ \texttt{SVD $r=2$ INT8} DeltaNet compression actually necessary vs.\ a prompt artifact?} (\cref{sec:svd}) On short $L=46$ slots, an untruncated $512$-token control reveals that an apparent $+30$\,pp gain under \emph{``Answer concisely.''} was a prompt-steering interaction ($30/30$ across all arms without the conciseness cap). On $n=30$ reused long prefixes ($L=512$--$2{,}048$\,tok), however, DeltaNet state is strictly necessary (\texttt{0-GDN} collapses to $1/30$ vs.\ $29/30$ for \texttt{SVD $r=2$ INT8}, $p=3.73\times 10^{-9}$) while cutting end-to-end query TTFT by $2.25\times$--$7.43\times$.
+  \item \emph{For $O(1)$ streaming NIAH up to $32\text{k}$ tokens, does SVD spill beat KV-only or raw-text spill---and can DeltaNet slots be superposed?} (\cref{sec:e2e,sec:superpos}) A controlled 4-arm audit proves that \texttt{kv\_only} spill fails ($0/20$ evicted), while \textbf{raw-text spill matches \texttt{svd\_r2} ($23/24 = 95.8\%$) at $1.38\times$ lower end-to-end TTFT ($84.5$ vs.\ $116.9$\,ms) and $0$\,ms write cost}, and right-multiplicative affine decay ($F_B(S) = S H_B + D_B$) bars additive multi-slot fusion ($2/10$ vs.\ $9/10$ sequential replay).
+\end{enumerate}
+
+% ============================================================================
+\section{Experimental Testbed and Models}
+\label{sec:setup}
+
+\paragraph{Hardware and Offline Isolation.}
+All experiments run strictly offline (\texttt{HF\_HUB\_OFFLINE=1}) on a single consumer laptop NVIDIA RTX 4070 GPU ($8{,}188$\,MiB VRAM, SM 8.9) with local host RAM. Models use 4-bit Marlin~\cite{frantar2025marlin} weight quantization (\texttt{group\_size=64}) with BF16/W8 \texttt{lm\_head} and CPU-offloaded \texttt{embed\_tokens}. Memory sizes use binary MiB ($1024^2$ bytes), and paired accuracy tests report exact two-sided McNemar $p$-values~\cite{mcnemar1947note}.
+
+\paragraph{Primary Hybrid Backbone and Full-Attention Reference.}
+\begin{itemize}
+  \item \textbf{\texttt{Qwen3.5-4B}}~\cite{qwen2026qwen35}: 32-layer hybrid backbone interleaving 24 Gated-DeltaNet~\cite{yang2025gateddeltanet} layers ($H=32$ heads of $128\times 128$ FP32 recurrent state $=48.00$\,MiB plus $1.50$\,MiB BF16 depthwise convolution state $=49.50$\,MiB fixed $O(1)$ state) with 8 full-attention layers ($H_{kv}=4, d_h=256$, partial RoPE $d_{\text{rot}}=64$, $d_{\text{NoPE}}=192$; $32$\,KiB/tok BF16 KV $=4.50\times$ smaller KV/tok).
+  \item \textbf{\texttt{Qwen3-4B-Instruct-2507}}~\cite{qwen2025qwen3}: 36 full-attention layers ($d_{\text{model}}=2560, H_q=32, H_{kv}=8, d_h=128$, full RoPE; $144$\,KiB/tok BF16 KV), used as our KV-scaling, RoPE-composition (\cref{sec:superpos}), and post-hoc KV quantization (\cref{app:kv_quant}) reference.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Representative Probes from the Short-Slot $n=100$ Suite} (avg.\ slot length $L=46$ tokens; zero source text in user query).}
+\label{tab:probes}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lp{6.8cm}}
+\toprule
+\textbf{Category} & \textbf{Cached Fact $\to$ User Query (Gold)} \\
+\midrule
+Direct ($n{=}40$) & \emph{``Zelphir-7 lattice modulus is 17; $F(x)=17x+5$.''} $\to$ \emph{``Exact Zelphir-7 lattice modulus?''} (\texttt{17}) \\
+App ($n{=}30$) & Same cached slot $\to$ \emph{``Compute exact integer $F(4)$.''} (\texttt{73}) \\
+Overwrite ($n{=}30$) & \emph{``Update: Mary left the kitchen and went to the garden.''} $\to$ \emph{``Where is Mary now?''} (\texttt{garden}, not \texttt{kitchen}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ============================================================================
+\section{What Breaks and What Survives Under $O(1)$ KV Eviction}
+\label{sec:asymmetry}
+
+\begin{finding}[Hybrid Reasoning-vs-Verbatim Asymmetry]
+Capping \texttt{Qwen3.5-4B}'s 8 full-attention KV layers to $O(1)$ \texttt{Sink+Window} destroys verbatim NIAH retrieval on evicted tokens ($0/12$), yet prompt-pinned \texttt{MATH Level-5} reasoning degrades gracefully at $1{,}536$\,tok ($n=20$: $10/20$ vs.\ $11/20$, $p=1.0$) and incurs a bounded $-10.0$\,pp penalty at $4{,}096$\,tok ($n=50$: $32/50$ vs.\ $37/50$, $p=0.0625$, $2.67\times$ less KV).
+\end{finding}
+
+During chunked prefill and greedy decode on \texttt{Qwen3.5-4B}, all 24 Gated-DeltaNet layers maintain fixed $O(1)$ recurrent state:
+\begin{equation}
+  S_\ell^{(t)} = \alpha_t S_\ell^{(t-1)}\!\left(I - \beta_t k_t k_t^\top\right) + \beta_t v_t k_t^\top,
+  \label{eq:deltanet}
+\end{equation}
+while middle tokens are evicted from \emph{only} the 8 full-attention layers beyond a fixed sink $S$ plus sliding window $W$, preserving monotonic true \texttt{position\_ids} $(0,1,2,\dots)$ and cache-aligned causal masks so RoPE relative distances stay exact.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=\columnwidth,
+    height=4.6cm,
+    bar width=9pt,
+    ylabel={Accuracy (\%)},
+    ymin=0, ymax=115,
+    symbolic x coords={NIAH (1k--8k), MATH L5 (1.5k), MATH L5 (4k)},
+    xtick=data,
+    xticklabel style={font=\scriptsize},
+    ylabel style={font=\footnotesize},
+    yticklabel style={font=\footnotesize},
+    legend style={at={(0.5,1.03)},anchor=south,legend columns=3,font=\scriptsize,draw=none},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize, anchor=south},
+    enlarge x limits=0.25,
+    grid=major,
+    grid style={dashed,gray!30}
+]
+\addplot[fill=cblue!80] coordinates {(NIAH (1k--8k),100) (MATH L5 (1.5k),55) (MATH L5 (4k),74)};
+\addplot[fill=cteal!80] coordinates {(NIAH (1k--8k),25) (MATH L5 (1.5k),50) (MATH L5 (4k),64)};
+\addplot[fill=cred!75] coordinates {(NIAH (1k--8k),0) (MATH L5 (1.5k),40)};
+\legend{Full $O(L)$ KV, $O(1)$ W512/W1024, $O(1)$ Tight (W64/256)}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Finding 1 (Hybrid Eviction Asymmetry on \texttt{Qwen3.5-4B}).} On NIAH ($1\text{k}$--$8\text{k}\times 4$ depths $=16$), \texttt{Sink64+Win512} ($18.0$\,MiB fixed KV) hits $4/4$ non-evicted needles but $0/12$ evicted needles ($25\%$ total); \texttt{Sink16+Win64} ($2.5$\,MiB) hits $0/16$. On \texttt{MATH Level-5}, \texttt{PromptSink+Win512} degrades gracefully at $1{,}536$\,tok ($n=20$: $10/20$ vs.\ $11/20$, $p=1.0$, $1.77\times$ less KV), while \texttt{PromptSink+Win1024} at $4{,}096$\,tok ($n=50$) cuts peak KV $2.67\times$ ($153.4\to 57.4$\,MiB) at a bounded $-10.0$\,pp cost ($32/50$ vs.\ $37/50$, $p=0.0625$).}
+\label{fig:asymmetry}
+\end{figure}
+
+As shown in \cref{fig:asymmetry}, NIAH ($L\in\{1\text{k},2\text{k},4\text{k},8\text{k}\}\times 4$ depths) drops from $16/16$ ($100\%$, $235.59$\,MiB max KV) under Full KV to $4/16$ ($25\%$, $0/12$ strictly evicted) under \texttt{Sink64+Win512} ($18.00$\,MiB fixed KV) and $0/16$ under \texttt{Sink16+Win64} ($2.50$\,MiB fixed KV). Conversely, on \texttt{MATH Level-5} ($n=20$ at $1{,}536$\,tok), keeping the problem prompt in the sink plus a $512$-token generation window (\texttt{PromptSink+Win512}) scores $10/20$ ($50.0\%$) vs.\ $11/20$ ($55.0\%$) Full-KV ($+0/-1$, McNemar $p=1.0$) while cutting max KV from $73.44$\,MiB to $41.44$\,MiB ($1.77\times$; avg $39.70\to 21.31$\,MiB) across $100$--$829$ evictions on solved problems. Tightening to \texttt{Win256} drops to $8/20$ ($40.0\%$, $+0/-3$, $p=0.25$, $2.20\times$ less KV).
+
+Scaling the paired audit to \textbf{$n=50$ at $4{,}096$\,tok} ($2{,}766.2$\,MiB peak VRAM) sharpens this boundary: \texttt{PromptSink+Win1024} cuts peak KV $2.67\times$ ($153.44 \to 57.44$\,MiB) and lifts accuracy $+8.0$\,pp over the same $n=50$ split at $1{,}536$\,tok ($28/50 = 56.0\%$) to $32/50$ ($64.0\%$, $88.9\%$ finished precision; plus $5/20$ on AIME 24/25 with $5/5 = 100\%$ finished precision at $50.09$\,MiB peak KV), yet trails Full $O(L)$ KV ($37/50 = 74.0\%$, $92.5\%$ finished precision) by $-10.0$\,pp ($+0/-5$, McNemar $p=0.0625$). \textbf{Core insight:} \emph{eviction never improves accuracy ($+0/-1, +0/-3, +0/-5$), and the asymmetry reflects prompt-pinned reasoning (problem statement kept in the sink) versus middle-evicted verbatim lookup (needle removed from the window).}
+
+% ============================================================================
+\section{$126\times$ Gated-DeltaNet SVD-INT8 Compression: Short Slots vs.\ Long Reused Prefixes}
+\label{sec:svd}
+
+Offloading hybrid prefix caches to CPU RAM~\cite{gim2024promptcache,pan2025marconi} incurs a severe fixed state tax on \texttt{Qwen3.5-4B}: the 24 Gated-DeltaNet layers allocate $48.00$\,MiB FP32 recurrent state ($24\times 32\times 128\times 128\times 4$\,B) plus $1.50$\,MiB BF16 convolution state ($49.50$\,MiB total), inflating a $48$-token slot to $51.00$\,MiB---$7.6\times$ larger than an equal-length $48$-token \texttt{Qwen3-4B} KV slot ($6.75$\,MiB).
+
+\subsection{Per-Singular-Vector SVD-INT8 and Exact Byte Formula}
+\label{sec:svd_method}
+
+Empirically, trained Gated-DeltaNet recurrent matrices $S_{\ell,h}$ exhibit rapid singular-value decay across heads and layers---a property not guaranteed by rank-1 updates in the worst case (since $d$ orthonormal updates with $k_i=e_i, \alpha=a, \beta=1/2, v_i=2a^{i-1}e_i$ yield full-rank $a^{d-1}I$), but consistently observed in trained checkpoints~\cite{jiang2026sinkstate,ma2026seed}. For each layer $\ell\in\{1,\dots,24\}$ and head $h\in\{1,\dots,32\}$, we compute the batched SVD $S_{\ell,h} = U\Sigma V^\top$, balance singular values into $U_r = U_{:,:r}\Sigma_{:r}^{1/2} \in \mathbb{R}^{128\times r}$ and $V_r = \Sigma_{:r}^{1/2} V_{:,:r}^\top \in \mathbb{R}^{r\times 128}$, and apply per-singular-vector symmetric \texttt{INT8} quantization (\cref{alg:svd}):
+\begin{equation}
+  s_u = \frac{\max_i |U_r[i,j]|}{127}, \quad Q_u = \operatorname{clip}\!\left(\operatorname{round}(U_r / s_u), -127, 127\right),
+  \label{eq:svd_int8}
+\end{equation}
+with FP16 scales, symmetric \texttt{INT8} convolution states, and BF16 KV retained on the 8 full-attention layers.
+
+\begin{algorithm}[t]
+\caption{Per-Singular-Vector SVD + \texttt{INT8} DeltaNet Compression}
+\label{alg:svd}
+\begin{algorithmic}[1]
+\Require Hybrid cache $\mathcal{C}$ (24 GDN + 8 Full-Attn), rank $r$
+\For{each layer $\ell \in \mathcal{C}$}
+  \If{$\ell$ is Full-Attention}
+    \State Offload $(K_\ell, V_\ell)$ in BF16 to CPU RAM ($32$\,KiB/tok)
+  \Else \Comment{Gated-DeltaNet $S_\ell \in \mathbb{R}^{1\times 32\times 128\times 128}$}
+    \State $U, \Sigma, V^\top \gets \operatorname{BatchedSVD}(\operatorname{fp32}(S_\ell))$
+    \State $U_r \gets U_{\dots,:r}\sqrt{\Sigma_{\dots,:r}}$;\quad $V_r \gets \sqrt{\Sigma_{\dots,:r}}V^\top_{\dots,:r,:}$
+    \State $(Q_u, s_u) \gets \operatorname{QuantINT8}(U_r, \text{dim}{=}-2)$
+    \State $(Q_v, s_v) \gets \operatorname{QuantINT8}(V_r, \text{dim}{=}-1)$
+    \State $(Q_c, s_c) \gets \operatorname{QuantINT8}(\text{conv}_\ell)$;\quad offload to CPU
+  \EndIf
+\EndFor
+\State \textbf{Decompress:} $\hat{S}_\ell = (Q_u s_u)(Q_v s_v)$ on GPU ($26.4$\,ms at $r{=}2$).
+\end{algorithmic}
+\end{algorithm}
+
+For rank $r$ in \texttt{INT8} and slot length $L$ tokens, the exact compressed slot size in MiB is:
+\begin{equation}
+  \underbrace{0.1875\,r}_{U_r, V_r\text{ (INT8)}} + \underbrace{0.00293\,r}_{\text{FP16 scales}} + \underbrace{1.125}_{\text{conv (INT8)}} + \underbrace{0.03125\,L}_{\text{8L BF16 KV}}.
+  \label{eq:bytes}
+\end{equation}
+The \texttt{INT8} conv state occupies $1.125$\,MiB (rather than $0.75$\,MiB) because symmetric quantization is applied along \texttt{kernel\_size=4} (one FP16 scale per 4 \texttt{INT8} elements; per-channel scaling would save $0.375$\,MiB/slot). At $r=2$, the 24-layer Gated-DeltaNet state shrinks from $48.000$\,MiB to \textbf{$0.381$\,MiB ($126.03\times$)} ($0.190$\,MiB $=252.06\times$ at $r=1$). At $L=46$ (rounded suite mean), total slot size drops from $50.94$\,MiB to \textbf{$2.94$\,MiB ($17.31\times$)}---$2.20\times$ smaller than an equal-length $46$-token \texttt{Qwen3-4B} KV slot ($6.47$\,MiB).
+
+\subsection{Long Reused Prefixes ($n=30$, $p = 3.7\times 10^{-9}$) vs.\ Short-Slot Prompt Artifacts}
+\label{sec:svd_results}
+
+\begin{finding}[DeltaNet State Is Strictly Necessary on Long Reused Prefixes, Not Short Single-Line Prompts]
+On $n=30$ long-document prefixes ($L\in\{512, 1{,}024, 2{,}048\}$), zeroing DeltaNet (\texttt{0-GDN}, 8L KV only) collapses recall to \textbf{$1/30$ ($3.3\%$)}, whereas \texttt{SVD $r=2$ INT8} ($0.38$\,MiB GDN $=126.0\times$) and \texttt{SVD $r=4$ INT8} both match uncompressed FP32 identically (\textbf{$29/30 = 96.7\%$}, $+28/-0$, exact McNemar $p = 3.73\times 10^{-9}$) while cutting end-to-end query TTFT by $2.25\times$--$7.43\times$. On short $L=46$ slots, however, removing the \emph{``Answer concisely.''} prompt cap brings \texttt{full\_prefill}, \texttt{svd\_r2}, and \texttt{0-GDN} all to $30/30$ ($100\%$).
+\end{finding}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{High-Power $n=30$ Long-Document Reused-Prefix SVD Sweep on \texttt{Qwen3.5-4B}} ($10$ varied-depth documents per length). \texttt{SVD $r=2$ INT8} ($0.38$\,MiB GDN $=126.0\times$) matches uncompressed FP32 identically ($29/30$) while beating \texttt{0-GDN} ($1/30$) at $p = 3.73\times 10^{-9}$ and cutting \emph{end-to-end} TTFT (decompress + question) by $2.25\times$--$7.43\times$.}
+\label{tab:longdoc_n30}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{rccccccrr}
+\toprule
+\textbf{$L$} & \textbf{Exact} & \textbf{$r{=}4$} & \textbf{$r{=}2$} & \textbf{0-GDN} & \textbf{Slot $r{=}2$} & \textbf{Raw TTFT} & \textbf{$r{=}2$ TTFT} & \textbf{Speedup} \\
+\midrule
+512 & 9/10 & 9/10 & \textbf{9/10} & 0/10 & 17.51\,MiB & 501.6\,ms & \textbf{223.2\,ms} & \textbf{2.25$\times$} \\
+1{,}024 & 10/10 & 10/10 & \textbf{10/10} & 1/10 & 33.51\,MiB & 844.8\,ms & \textbf{222.7\,ms} & \textbf{3.79$\times$} \\
+2{,}048 & 10/10 & 10/10 & \textbf{10/10} & 0/10 & 65.51\,MiB & 1{,}705.0\,ms & \textbf{229.6\,ms} & \textbf{7.43$\times$} \\
+\midrule
+\textbf{Total} & \textbf{29/30} & \textbf{29/30} & \textbf{29/30} & \textbf{1/30} & $0.38$\,MiB GDN & \multicolumn{3}{c}{$r{=}2$ vs.\ \texttt{0-GDN}: $+28/-0$, \textbf{$p = 3.73\times 10^{-9}$}} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Where SVD $r=2$ INT8 Decisively Wins: Long Reused Prefixes.}
+\Cref{tab:longdoc_n30} evaluates $n=30$ long documents ($10$ varied-depth \texttt{CRITICAL ARCHIVE RECORD} vault-passcode documents each at $L=512, 1{,}024, 2{,}048$, queried with \emph{``Reply with ONLY the passcode.''} at \texttt{max\_new=24}). In stark contrast to short slots, zeroing the 24 Gated-DeltaNet layers (\texttt{0-GDN}, keeping full 8L BF16 KV) collapses accuracy to \textbf{$1/30$ ($3.3\%$)}, proving at $p = 3.73\times 10^{-9}$ that DeltaNet state is indispensable on long prefixes. Compressing DeltaNet $126.0\times$ to $0.38$\,MiB via \texttt{SVD $r=2$ INT8} preserves \textbf{$29/30$ ($96.7\%$)}---matching exact $48.00$\,MiB FP32 and $r=4$ identically ($9/10$ at $512$, $10/10$ at $1{,}024$, $10/10$ at $2{,}048$)---and cuts \emph{true end-to-end TTFT} (GPU decompression + question forward to first generated token) from $501.6 \to 223.2$\,ms ($2.25\times$) at $512$\,tok, $844.8 \to 222.7$\,ms ($3.79\times$) at $1{,}024$\,tok, and \textbf{$1{,}705.0 \to 229.6$\,ms ($7.43\times$)} at $2{,}048$\,tok. Note that total slot size at $L=2{,}048$ is dominated by the 8L BF16 KV ($64.0$\,MiB out of $65.51$\,MiB, giving $1.73\times$ total slot reduction vs.\ $113.5$\,MiB exact), whereas at $L=512$ total slot compression is $3.74\times$ ($65.5 \to 17.51$\,MiB).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Short-Slot $n=100$ SVD Pareto \& Prompt-Truncation Audit on \texttt{Qwen3.5-4B}} ($L=46$ avg.; $40$ direct + $30$ app + $30$ overwrite; $2{,}766.2$\,MiB peak VRAM; 95\% Wilson CIs). Under \emph{``Answer concisely.''} at $96$\,tok max, \texttt{r=2} lifts \texttt{app30} to $26/30$; removing the conciseness cap at $512$\,tok brings all three arms to \textbf{$30/30$ ($100\%$)} (\cref{app:denoising}).}
+\label{tab:svd_short}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Regime} & \textbf{GDN MiB} & \textbf{Tot.\ MiB} & \textbf{GDN $\times$} & \textbf{Frob} & \textbf{App/30} & \textbf{Total/100} & \textbf{95\% CI} \\
+\midrule
+\texttt{full\_prefill} (no offload) & 48.00 & 50.93 & $1.0\times$ & 0.000 & 17/30 & 87\% & [79.0, 92.2] \\
+\texttt{exact\_fp32} (reload) & 48.00 & 50.93 & $1.0\times$ & 0.000 & 17/30 & 87\% & [79.0, 92.2] \\
+\texttt{svd\_r16\_int8} & 3.05 & 5.60 & $15.8\times$ & 0.053 & 16/30 & 86\% & [77.9, 91.5] \\
+\texttt{svd\_r8\_int8} & 1.52 & 4.08 & $31.5\times$ & 0.106 & 21/30 & 91\% & [83.8, 95.2] \\
+\texttt{svd\_r4\_int8} & 0.76 & 3.32 & $63.0\times$ & 0.177 & 25/30 & 95\% & [88.8, 97.9] \\
+\textbf{\texttt{svd\_r2\_int8}} & \textbf{0.38} & \textbf{2.94} & \textbf{126.0$\times$} & 0.265 & \textbf{26/30} & \textbf{96\%} & \textbf{[90.2, 98.4]} \\
+\textbf{\texttt{svd\_r1\_int8}} & \textbf{0.19} & \textbf{2.75} & \textbf{252.1$\times$} & 0.374 & \textbf{25/30} & \textbf{95\%} & \textbf{[88.8, 97.9]} \\
+\midrule
+\texttt{gdn\_zeroed (8L KV)} & 0.00 & 1.43 & --- & 1.000 & 16/30 & 85\% & [76.7, 90.7] \\
+\texttt{kv\_zeroed (24L GDN)} & 48.00 & 49.50 & $1.0\times$ & 0.000 & 0/30 & 0\% & [0.0, 3.7] \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Short-Slot Audit ($n=100$) and Prompt-Artifact Resolution.}
+\Cref{tab:svd_short} shows the short-slot sweep ($L=46$). All non-zeroed KV arms achieve $40/40$ direct recall and $30/30$ overwrites ($29/30$ for \texttt{gdn\_zeroed}), while zeroing 8L KV collapses to $0/100$. Under the system prompt \emph{``Answer concisely.''} with a $96$-token cap, \texttt{exact\_fp32} ($17/30$) barely differs from \texttt{gdn\_zeroed} ($16/30$), while \texttt{svd\_r2\_int8} lifts \texttt{app30} to $26/30$ ($96/100$, unadjusted $p=0.0225$, $\approx 0.11$ Bonferroni across 5 ranks). Crucially, removing \emph{``Answer concisely.''} and raising the generation cap to $512$ tokens (\cref{app:denoising}) brings \textbf{all three arms---\texttt{full\_prefill} ($110.6$\,tok), \texttt{svd\_r2\_int8} ($116.5$\,tok), and \texttt{gdn\_zeroed} ($139.1$\,tok)---to $30/30$ ($100\%$)}. Thus the short-slot $+30$\,pp jump is \emph{not} intrinsic accuracy denoising, but a prompt-steering interaction under tight conciseness budgets; the genuine systems value of \texttt{SVD $r=2$ INT8} is lossless $126\times$ state compression on long reused prefixes (\cref{tab:longdoc_n30}).
+
+% ============================================================================
+\section{4-Arm Constant-VRAM Streaming Through $32\text{k}$: Raw-Text Spill Beats SVD on Short Excerpts}
+\label{sec:e2e}
+
+\begin{finding}[Raw-Text Spill Dominates Short Evicted Lines; KV-Only Spill Fails Completely]
+Across 24 streaming NIAH tests from $1\text{k}$ to $32{,}768$ tokens ($20$ evicted needles) under fixed $O(1)$ \texttt{Sink64+Win512} ($18.00$\,MiB GPU KV, $2{,}653.3$\,MiB flat VRAM), \texttt{kv\_only} spill fails completely ($4/24$, $0/20$ evicted), while \texttt{raw\_text} spill ($\sim 200$\,B, $0$\,ms write) ties \texttt{svd\_r2} spill (\textbf{$23/24 = 95.8\%$}, $19/20$ evicted) at \textbf{$1.38\times$ lower end-to-end TTFT} ($84.5$ vs.\ $116.9$\,ms). Meanwhile, un-evicted Full-KV climbs to $3{,}318.7$\,MiB at $16\text{k}$ ($24.0$\,s prefill) and triggers a CUDA error at $32\text{k}$ on our $8$\,GiB GPU.
+\end{finding}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    box/.style={rectangle, rounded corners=3pt, draw=#1!80!black, fill=#1!8, thick, align=center, font=\scriptsize, inner sep=4pt},
+    arr/.style={-{Stealth[length=2mm]}, thick, draw=black!75}
+]
+  \node[box=cblue, text width=3.1cm] (stream) {\textbf{256t Chunk Stream}\\($1\text{k}\to 32\text{k}$ tok)};
+  \node[box=cteal, right=0.5cm of stream, text width=4.0cm] (gpu) {\textbf{$O(1)$ GPU Window}\\24L GDN ($49.5$\,MiB) +\\8L \texttt{Sink64+W512} ($18.0$\,MiB)};
+  \node[box=camber, below=0.5cm of gpu, text width=4.0cm] (spill) {\textbf{Eviction-Time Spill ($<0.2$\,ms)}\\Short line $\to$ Raw UTF-8 ($\sim 200$\,B)\\Long prefix $\to$ \texttt{SVD r=2 INT8}};
+  \draw[arr] (stream) -- (gpu);
+  \draw[arr] (gpu.south) -- node[right, font=\tiny]{Evicted salient chunk} (spill.north);
+  \draw[arr, dashed] (spill.west) -| node[pos=0.25, below, font=\tiny]{Query hit ($84.5$\,ms e2e)} (stream.south);
+\end{tikzpicture}
+\caption{\textbf{Constant-VRAM Streaming Architecture.} GPU state stays locked at $67.5$\,MiB ($18.0$\,MiB KV + $49.5$\,MiB GDN) from $1\text{k}$ to $32\text{k}$ tokens ($2{,}653.3$\,MiB flat VRAM). Short salient lines spill as raw UTF-8 ($\sim 200$\,B, $84.5$\,ms e2e TTFT), while reused long prefixes ($L\ge 512$) use \texttt{SVD $r=2$ INT8}.}
+\label{fig:e2e_arch}
+\end{figure}
+
+To test whether \texttt{SVD $r=2$ INT8} is actually justified for eviction-time spilling of short extracted lines ($L\le 44$ tokens), we ran a head-to-head 4-arm audit across all 24 NIAH tests ($L\in\{1\text{k}, 2\text{k}, 4\text{k}, 8\text{k}, 16\text{k}, 32\text{k}\}\times 4$ depths; \cref{fig:e2e_arch,tab:e2e}), measuring \textbf{true end-to-end query TTFT} (including slot load/decompression \emph{plus} question forward to the first generated token):
+\begin{enumerate}
+  \item \textbf{\texttt{svd\_r2\_spill}} ($\le 2.89$\,MiB/slot at $L\le 44$, $\sim 365$\,ms write): \textbf{$23/24$ ($95.8\%$)}, $19/20$ evicted rescue, \textbf{$116.90$\,ms} median e2e TTFT.
+  \item \textbf{\texttt{kv\_only\_spill}} ($1.43$\,MiB 8L KV, zeroed GDN): \textbf{$4/24$ ($16.7\%$)}, \textbf{$0/20$ evicted rescue}, $115.32$\,ms e2e TTFT. Why does \texttt{0-GDN} succeed on Table 3's short direct probes ($40/40$) yet fail here ($0/20$) and on Table 2 ($1/30$) at similar $1.43$\,MiB KV size? Both tests zero identical recurrent+conv states, but Table 3's single-word factual queries (\emph{``Exact modulus?''}) surface the integer directly from 8L KV, whereas Table 2 and Table 4's \emph{``Recalled archive excerpt / Archive Document''} + \emph{``Reply with ONLY the passcode.''} framing relies on GDN state to preserve system-role conditioning; without GDN, the model either refuses or rambles past the $24$-token budget before emitting the alphanumeric code.
+  \item \textbf{\texttt{raw\_text\_spill}} ($\sim 200$\,B UTF-8 line prepended to the query, $0$\,ms write): \textbf{$23/24$ ($95.8\%$)}, $19/20$ evicted rescue, \textbf{$84.48$\,ms} median e2e TTFT---$1.38\times$ faster than \texttt{svd\_r2\_spill} and $\sim 15{,}000\times$ smaller in host RAM!
+  \item \textbf{\texttt{full\_kv} baseline} (un-evicted \texttt{Qwen3.5-4B}): succeeds at $1\text{k}$--$16\text{k}$ while peak VRAM climbs from $2{,}729.7$\,MiB ($1\text{k}$) $\to$ $2{,}964.2$\,MiB ($8\text{k}$, $9.1$\,s prefill) $\to$ $3{,}318.7$\,MiB ($16\text{k}$, $24.0$\,s prefill), and hits a \texttt{CUDA\_ERROR\_UNKNOWN} failure at $32\text{k}$ on our $8$\,GiB WSL2 RTX 4070---whereas all $O(1)$ spill arms stay completely flat at \textbf{$2{,}653.3$\,MiB} through $32{,}768$ tokens ($5.40$\,GiB free VRAM headroom) with $0/41$ \texttt{MATH Level-5} false triggers (95\% upper bound $8.6\%$).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{4-Arm End-to-End Streaming NIAH ($1\text{k}$--$32\text{k}$, $n=24$, $20$ evicted)} on \texttt{Qwen3.5-4B}. True end-to-end TTFT includes slot load/decompress + question forward to 1st token. On short evicted lines ($L\le 44$), \texttt{raw\_text} matches \texttt{svd\_r2} at $1.38\times$ lower TTFT and $0$\,ms write cost, while \texttt{kv\_only} fails ($0/20$).}
+\label{tab:e2e}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Streaming Arm ($1\text{k}$--$32\text{k}$)} & \textbf{GPU VRAM} & \textbf{Host RAM} & \textbf{Write ms} & \textbf{E2E TTFT} & \textbf{NIAH (Evicted)} \\
+\midrule
+Full $O(L)$ KV (\texttt{Qwen3.5-4B}) & $3{,}319$\,MiB@16k$^*$ & $0$ & $0$ & $74.2$\,ms$^\dagger$ & 14/14@1k--16k$^*$ \\
+\midrule
+$O(1)$ + \texttt{kv\_only\_spill} & \textbf{2{,}653.3\,MiB} & $1.43$\,MiB & $\sim 80$ & $115.3$\,ms & 4/24 (\textbf{0/20}) \\
+$O(1)$ + \texttt{svd\_r2\_spill} & \textbf{2{,}653.3\,MiB} & $\le 2.89$\,MiB & $\sim 365$ & $116.9$\,ms & \textbf{23/24 (19/20)} \\
+\textbf{$O(1)$ + \texttt{raw\_text\_spill}} & \textbf{2{,}653.3\,MiB} & \textbf{$\sim 200$\,B} & \textbf{$0$} & \textbf{84.5\,ms} & \textbf{23/24 (19/20)} \\
+\bottomrule
+\multicolumn{6}{l}{\scriptsize $^*$Full-KV tested 4/4 at $1\text{k},2\text{k},4\text{k}$ + 1/1 probe at $8\text{k},16\text{k}$; fails with CUDA error at $32\text{k}$. $^\dagger$Query-only after $24$\,s prefill.}
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\columnwidth,
+    height=4.3cm,
+    xmode=log, ymode=log,
+    log basis x=2, log basis y=10,
+    xlabel={Context Length $L$ (tokens)},
+    ylabel={GPU State Memory (MiB)},
+    xmin=200, xmax=42000,
+    ymin=15, ymax=8000,
+    xtick={256,1024,4096,16384,32768},
+    xticklabels={256,1k,4k,16k,32k},
+    xlabel style={font=\footnotesize},
+    ylabel style={font=\footnotesize},
+    tick label style={font=\footnotesize},
+    legend style={at={(0.02,0.98)},anchor=north west,font=\scriptsize,fill=white,fill opacity=0.92,draw=gray!40},
+    grid=major,
+    grid style={dashed,gray!30}
+]
+\addplot[color=cred, thick, mark=square*] coordinates {(256,36) (1024,144) (4096,576) (16384,2304) (32768,4608)};
+\addplot[color=cblue, thick, mark=triangle*] coordinates {(256,57.5) (1024,81.5) (4096,177.5) (16384,561.5) (32768,1073.5)};
+\addplot[color=cteal, very thick, mark=*] coordinates {(256,67.5) (1024,67.5) (4096,67.5) (16384,67.5) (32768,67.5)};
+\legend{\texttt{Q3-4B} Total KV, \texttt{Q3.5-4B} KV+GDN, Ours Fixed ($18{+}49.5$\,MiB)}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Total GPU State Scaling ($L=256$ to $32\text{k}$, including $49.5$\,MiB GDN).} Locking \texttt{Qwen3.5-4B} to $67.5$\,MiB total GPU state cuts state memory $15.9\times$ vs.\ un-evicted \texttt{Qwen3.5-4B} ($1{,}073.5$\,MiB) and $68.3\times$ vs.\ \texttt{Qwen3-4B} ($4{,}608$\,MiB) at $32\text{k}$ ($56.9\times$ / $256.0\times$ KV-only).}
+\label{fig:kv_scaling}
+\end{figure}
+
+\paragraph{The Crossover Rule (Short Spill vs.\ Long Prefix Caching).}
+Combining \cref{tab:longdoc_n30,tab:e2e} resolves the systems design cleanly: for short extracted lines ($L\le 44$), raw-text spill is strictly superior ($84.5$\,ms e2e TTFT, $\sim 200$\,B, $0$\,ms write). Once a reused prefix reaches $L\ge 512$ tokens, raw-text re-prefill climbs to $501.6$--$1{,}705.0$\,ms and \texttt{0-GDN} fails ($1/30$), making \texttt{SVD $r=2$ INT8} ($223$--$230$\,ms e2e TTFT, $29/30$, $0.38$\,MiB GDN) decisively faster and strictly necessary.
+
+% ============================================================================
+\section{Physical Boundary: Affine-Decay Multi-Slot Superposition}
+\label{sec:superpos}
+
+\begin{finding}[Affine Decay ($H_B \ne I$) and Non-Commutativity Prevent Additive DeltaNet Superposition]
+On 10 three-hop compositional tasks ($30$ independently encoded atomic slots), full-attention RoPE-shifted KV composition on \texttt{Qwen3-4B} achieves $8/10$ ($80\%$, $6.56\times 10^{-7}$ error) and \texttt{Qwen3.5-4B} sequential replay achieves $9/10$ ($90\%$). However, both naive ($0/10$) and delta-centered ($2/10$) additive superposition of independent DeltaNet states fail due to right-multiplicative affine decay.
+\end{finding}
+
+In full-attention layers, independently cached keys concatenate via the Abelian RoPE shift $R(p+\Delta) = R(\Delta)R(p)$~\cite{su2024roformer} (on \texttt{Qwen3.5-4B}'s 8 partial-RoPE layers, rotating $d_{\text{rot}}=64$ leaves the $192$ NoPE dimensions bit-for-bit invariant at $5.48\times 10^{-6}$ rotary error). On the 24 Gated-DeltaNet layers, naive summation $S_A+S_B+S_C$ triples $S_{\text{sys}}$ ($0/10$ with KV, $1/10$ without KV), and subtracting the shared prefix via delta-centered superposition,
+\begin{equation}
+  S_{\text{merged}} = S_{\text{sys}} + \sum_{k=1}^{K} \left(S_k - S_{\text{sys}}\right),
+  \label{eq:delta_superpos}
+\end{equation}
+eliminates $K\times S_{\text{sys}}$ blowup yet lifts 3-hop accuracy only to $2/10$ ($r=16$; \cref{tab:superpos}). By right-multiplicative \cref{eq:deltanet} at fixed layer inputs, sequentially encoding segment $B$ after segment $A$ from shared prefix $S_0$ applies the affine transition $F_B(S) = S H_B + D_B$ with $H_B = \prod_{t\in B}\alpha_t(I-\beta_t k_t k_t^\top)$, yielding the exact centered-addition discrepancy:
+\begin{equation}
+  S_{AB} - (S_A + S_B - S_0) = (S_A - S_0)(H_B - I).
+  \label{eq:affine_decay}
+\end{equation}
+Centered addition is exact only when $(S_A - S_0)(H_B - I) = 0$; in general, final states alone do not determine composition, and affine maps fail to commute even with scalar transitions (e.g., $A(x)=x/2+1$, $B(x)=x/2+2$ give $B(A(0))=2.5 \ne A(B(0))=2$). Exact multi-slot fusion in Gated-DeltaNet therefore requires storing and composing the affine operator $(H_B, D_B)$ per slot (plus handling cross-layer prefix shifts), single-slot routing, or sequential chunk replay.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Finding 4:} Multi-slot 3-hop compositional reasoning (10 tasks, 30 atomic slots) comparing full-attention RoPE shift (\texttt{Qwen3-4B}) vs.\ sequential replay and additive DeltaNet superposition (\texttt{Qwen3.5-4B}).}
+\label{tab:superpos}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrr}
+\toprule
+\textbf{Composition Method} & \textbf{Backbone} & \textbf{Slot MiB} & \textbf{Merge ms} & \textbf{3-Hop Acc} \\
+\midrule
+\textbf{RoPE-Shifted Full KV} & \texttt{Qwen3-4B} & 12.85 & 103.5 & \textbf{8/10 (80\%)} \\
+\textbf{Sequential Replay (1 prompt)} & \texttt{Qwen3.5-4B} & --- & --- & \textbf{9/10 (90\%)} \\
+\midrule
+Naive $S_A+S_B+S_C$ (0 KV) & \texttt{Qwen3.5-4B} & 4.17 & 38.1 & 1/10 (10\%) \\
+Naive $S_A+S_B+S_C$ + pRoPE KV & \texttt{Qwen3.5-4B} & 5.68 & 54.4 & 0/10 (0\%) \\
+Delta-Centered ($r{=}4$, 0 KV) & \texttt{Qwen3.5-4B} & 0.76$^*$ & 69.6 & 1/10 (10\%) \\
+Delta-Centered ($r{=}4$, +pRoPE) & \texttt{Qwen3.5-4B} & 1.39$^*$ & 75.6 & 0/10 (0\%) \\
+Delta-Centered ($r{=}16$, +pRoPE) & \texttt{Qwen3.5-4B} & 3.68$^*$ & 73.7 & 2/10 (20\%) \\
+\bottomrule
+\multicolumn{5}{l}{\scriptsize $^*$Naive slots keep the $1.125$\,MiB conv state at $r{=}16$ ($4.17$\,MiB GDN+conv); delta slots omit conv (\texttt{keep\_conv=False}): $0.76$\,MiB GDN + $0.63$\,MiB ($\sim 20$t) KV $=1.39$\,MiB.}
+\end{tabular}%
+}
+\end{table}
+
+% ============================================================================
+\section{Architectural Implications and Related Work}
+\label{sec:implications}
+
+\paragraph{Design Rules for Edge GPUs and Post-KV Hybrid Serving.}
+Our four findings define a concrete blueprint for serving hybrid models without unbounded GPU KV caches (\cref{fig:kv_scaling}):
+\begin{enumerate}
+  \item \textbf{Edge VRAM Stability (Up to $32\text{k}$):} Locking \texttt{Qwen3.5-4B} to $67.5$\,MiB total GPU state ($18.0$\,MiB KV + $49.5$\,MiB GDN) holds measured VRAM flat at $2{,}653.3$\,MiB through $32{,}768$ tokens ($5.40$\,GiB free headroom on an $8$\,GiB laptop, $15.9\times$ less GPU state than un-evicted \texttt{Qwen3.5-4B} and $68.3\times$ less than \texttt{Qwen3-4B}), avoiding the $32\text{k}$ Full-KV CUDA failure observed on our testbed.
+  \item \textbf{Match Storage Tier to Prefix Length:} Do \emph{not} pay $365$\,ms SVD writes or $2.88$\,MiB slots for short evicted lines ($L\le 44$)---raw-text spill ($\sim 200$\,B, $0$\,ms write, $84.5$\,ms e2e TTFT) is strictly better. Reserve \texttt{SVD $r=2$ INT8} ($0.38$\,MiB GDN $=126\times$) for \emph{reused long prefixes} ($L\ge 512$), where \texttt{0-GDN} fails ($1/30$) and SVD decompression cuts end-to-end TTFT by $2.25\times$--$7.43\times$.
+  \item \textbf{Two Open Frontiers for Post-KV Architectures:} Achieving universally lossless $O(1)$ inference still requires (i) adaptive eviction to close the $-10.0$\,pp penalty on multi-page $4{,}096$-token derivations (\cref{sec:asymmetry}), and (ii) affine-operator $(H_B, D_B)$ or replay-free multi-slot composition (\cref{sec:superpos}).
+\end{enumerate}
+
+\paragraph{Broader Systems Impact.}
+Practically, these rules separate where hybrid state compression actually pays off across both consumer and serving tiers. On $8$\,GiB consumer laptops, $O(1)$ windowing plus raw-text spill eliminates $32\text{k}$ VRAM blowup ($2{,}653.3$\,MiB flat, $5.40$\,GiB free) with zero write latency, making strictly offline long-context assistants viable on commodity hardware. On multi-turn agent and RAG servers, reserving $126\times$ \texttt{SVD $r=2$ INT8} exclusively for reused long prefixes ($L\ge 512$) avoids wasted SVD compute on short extracts while stripping $47.6$\,MiB of dead FP32 state from every cached hybrid prefix---dramatically increasing host-RAM prefix cache density alongside $2.25\times$--$7.43\times$ lower end-to-end query TTFT.
+
+\paragraph{Related Work.}
+KIVI~\cite{liu2024kivi} quantizes KV caches on $T=1$ generation; \cref{app:kv_quant} shows post-hoc \texttt{INT8}/\texttt{FP4} breaks iterative $T=3$ reasoners. StreamingLLM~\cite{xiao2024streamingllm}, H2O~\cite{zhang2023h2o}, and InfLLM~\cite{xiao2024infllm} bound full-attention KV caches via sinks, heavy hitters, and offloaded KV blocks; we extend sink+window eviction to hybrid Gated-DeltaNet~\cite{yang2025gateddeltanet} models and directly compare SVD, KV-only, and raw-text spill. Prompt Cache~\cite{gim2024promptcache}, CacheBlend~\cite{yao2025cacheblend}, TurboRAG~\cite{lu2024turborag}, and Marconi~\cite{pan2025marconi} cache prefix states for reuse. Most closely, four contemporaneous late-2026 works exploit low-rank structure in linear-attention states: \textbf{SinkState}~\cite{jiang2026sinkstate} maintains adaptive low-rank recurrent states via on-the-fly SVD during decoding; \textbf{AutoCache}~\cite{chang2026autocache} uses agentic search to discover ultra-low-rank hybrid prefix-cache compression down to rank 2; \textbf{Shared Value Basis}~\cite{krivorotov2026sharedvaluebasis} factorizes \texttt{Qwen3.5-4B} DeltaNet states into a calibrated shared basis plus adaptive residual on RULER/LongBench; and \textbf{SEED}~\cite{ma2026seed} studies dominant state-sink directions and shallow-encoding prefill. Complementary to these, our work provides an offline single-GPU audit contrasting $O(1)$ eviction on math vs.\ NIAH, proving via controlled 4-arm TTFT that raw-text spill beats SVD on short evicted excerpts while \texttt{SVD $r=2$ INT8} is essential on reused long prefixes ($p = 3.7\times 10^{-9}$), and isolating the affine-decay multi-slot superposition barrier.
+
+% ============================================================================
+\section{Limitations and Conclusion}
+\label{sec:conclusion}
+
+\paragraph{Limitations.}
+(1) \emph{Synthetic NIAH Circularity \& Dense-Text Worst Case:} Our $32\text{k}$ NIAH benchmark embeds high-IDF codes (\texttt{ORBIT-...}) in generic filler, yielding $1$ spilled excerpt per document. On dense real-world $32\text{k}$ text where all $128$ chunks are salient, naive SVD spilling would consume $\sim 369$\,MiB and $\sim 47$\,s (another argument for raw-text spill on short lines and learned salience scoring on real benchmarks such as RULER/LongBench).
+(2) \emph{Single-Backbone Scope:} All hybrid experiments evaluate \texttt{Qwen3.5-4B} on a single RTX 4070; validating across a second hybrid SSM--Transformer and multi-session serving benchmarks remains future work.
+(3) \emph{Multi-Slot Composition:} Exact multi-fact merging across independent DeltaNet states requires affine-operator composition $(H_B, D_B)$ or sequential chunk replay.
+
+\paragraph{Conclusion.}
+Eliminating unbounded $O(L)$ GPU KV caches on hybrid DeltaNet models requires matching each memory mechanism to its true empirical regime. On \texttt{Qwen3.5-4B}, capping the 8 full-attention layers to $O(1)$ degrades gracefully on $1{,}536$-token math ($10/20$ vs.\ $11/20$, $p=1.0$) and incurs a bounded $-10.0$\,pp cost at $4{,}096$ tokens ($32/50$ vs.\ $37/50$, $p=0.0625$, $2.67\times$ less KV) while collapsing middle-evicted verbatim recall ($0/12$). On short evicted lines through $32{,}768$ tokens, raw-text spill ($\sim 200$\,B, $0$\,ms write) matches \texttt{SVD $r=2$ INT8} ($23/24 = 95.8\%$) at $1.38\times$ lower end-to-end TTFT ($84.5$ vs.\ $116.9$\,ms) and flat $2{,}653.3$\,MiB VRAM while \texttt{kv\_only} spill fails ($0/20$). Conversely, on reused long prefixes ($n=30$, $L=512$--$2{,}048$\,tok), per-singular-vector \texttt{SVD $r=2$ INT8} ($0.38$\,MiB GDN $=126.0\times$) is both strictly necessary ($29/30$ vs.\ $1/30$ for \texttt{0-GDN}, $p = 3.73\times 10^{-9}$) and $2.25\times$--$7.43\times$ faster end-to-end than raw-text re-prefill.
+
+\bibliographystyle{plain}
+\bibliography{paper_a_references}
+
+% ============================================================================
+\appendix
+
+\section{Why Post-Hoc KV Quantization Fails on Iterative Reasoners}
+\label{app:kv_quant}
+
+To test whether post-hoc KV quantization alone can replace $O(1)$ eviction, we implemented custom Triton non-contiguous dequantization kernels for \texttt{INT8}, \texttt{INT4}, and \texttt{FP4-E2M1} KV caches alongside cross-pass KV reuse (\texttt{none} vs.\ \texttt{all}) inside bucketed \texttt{CUDAGraph} decoding on \texttt{Qwen3-4B-Instruct-2507}. Every kernel passed $0.0$ max diff against PyTorch CUDA; \texttt{bf16+none} matched stock \texttt{model.generate()} $4/4$ ($100\%$) at $B=4$; and \texttt{CUDAGraph} vs.\ Eager across the 512-token bucket boundary produced $0/128$ diffs. We compare single-pass \texttt{Base T=1} against our RLVR-trained $T=3$ \emph{Ping-Pong looped adapter} (\texttt{Coda-PP-v1}: Forward $F_1$, learned Reverse mixer $R_1$, Forward refinement $F_2$, with hidden contrastive decoding $\text{logits} = \ell_{T=3} + \omega(\ell_{T=3} - \ell_{T=1})$, $\omega=0.15$, $\text{KL}(T{=}1\|T{=}3)=0.0034$).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Appendix A:} Paired \texttt{MATH Level-5} ($n=50$ at $2{,}048$\,tok) on \texttt{Qwen3-4B} comparing $T=3$ looped (\texttt{Coda-PP-v1}, $\omega=0.15$; $+16.0$\,pp over \texttt{Base T=1 bf16}, $+8/-0$, $p=0.00781$) vs.\ single-pass \texttt{Base T=1}. McNemar $p$ is vs.\ each regime's exact \texttt{bf16+none} baseline. On $T=3$ \texttt{bf16+none}, $29/31$ ($93.5\%$) finished outputs and $2$ truncated outputs contained the correct answer.}
+\label{tab:kv_quant}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{KV Config} & \textbf{Acc} & \textbf{Trunc} & \textbf{Fin.\ Prec} & \textbf{KL (top-1)} & \textbf{W/L} & \textbf{$p$-val} \\
+\midrule
+\textbf{$T{=}3$ \texttt{bf16 + none}} & \textbf{62.0\% (31/50)} & \textbf{19} & \textbf{93.5\%} & $0.00000$ ($100\%$) & --- & --- \\
+$T{=}3$ \texttt{int8 + none} ($B{=}4$) & 48.0\% (24/50) & 24 & 84.6\% & $0.00084$ ($99.3\%$) & $+0/-7$ & \textbf{0.01562} \\
+$T{=}3$ \texttt{fp4\_e2m1 + all} ($B{=}8$) & 46.0\% (23/50) & 27 & 87.0\% & $0.05672$ ($95.2\%$) & $+1/-9$ & \textbf{0.02148} \\
+$T{=}3$ \texttt{int8 + all} ($B{=}8$) & 42.0\% (21/50) & 27 & 87.0\% & $0.00225$ ($99.3\%$) & $+0/-10$ & \textbf{0.00195} \\
+\midrule
+\texttt{Base T=1 (bf16)} & 46.0\% (23/50) & 25 & 84.0\% & --- & --- & --- \\
+\texttt{Base T=1 (int8+none)} & 44.0\% (22/50) & 25 & 84.0\% & --- & $+0/-1$ & 1.0000 \\
+\texttt{Base T=1 (fp4+none)} & 42.0\% (21/50) & 29 & 90.5\% & --- & $+2/-4$ & 0.6875 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\Cref{tab:kv_quant} shows a sharp empirical contrast: while single-pass \texttt{Base T=1} is statistically resilient to \texttt{INT8} ($-2.0$\,pp, $p=1.0$) and \texttt{FP4} ($-4.0$\,pp, $p=0.6875$), iterative $T=3$ decoding drops by $-14.0$\,pp under \texttt{int8+none} ($62.0\% \to 48.0\%$, $p=0.01562$) and $-16.0$\,pp under \texttt{fp4\_e2m1+all} ($46.0\%$, $p=0.02148$), erasing the $+16.0$\,pp multi-pass gain despite $99.32\%$ single-step top-1 agreement. We note two caveats: the KL dose-response is non-monotonic (\texttt{fp4\_e2m1+all} at $\text{KL}=0.0567$ scores $46\%$ vs.\ \texttt{int8+all} at $\text{KL}=0.00225$ at $42\%$) and batch sizes differ across arms ($B=4$ vs.\ $B=8$).
+
+\section{Prompt-Steering and Truncation Analysis of Short-Slot SVD}
+\label{app:denoising}
+
+To diagnose why \texttt{svd\_r2\_int8} lifted \texttt{app30} from $17/30$ ($56.7\%$) to $26/30$ ($86.7\%$, unadjusted $p=0.0225$, $\approx 0.11$ Bonferroni across 5 ranks) under \emph{``Answer concisely.''} at a $96$-token cap (\cref{tab:svd_short}), we ran four controlled ablations on \texttt{Qwen3.5-4B}:
+\begin{enumerate}
+  \item \textbf{Untruncated Prompt-Removal Control ($512$\,tok cap):} Removing \emph{``Answer concisely.''} and lifting the generation cap from $96$ to $512$ tokens brings \textbf{all three arms to $30/30$ ($100\%$)}: \texttt{full\_prefill} (avg.\ $110.6$\,tok), \texttt{svd\_r2\_int8} (avg.\ $116.5$\,tok), and \texttt{gdn\_zeroed} (avg.\ $139.1$\,tok). This proves the short-slot jump is a prompt-steering/truncation interaction rather than intrinsic accuracy denoising.
+  \item \textbf{Pure FP32 SVD vs.\ INT8 Quantization ($96$\,tok concise):} \texttt{svd\_r2\_fp32} matches \texttt{svd\_r2\_int8} identically ($26/30$, avg.\ $19.0$\,tok vs.\ $8.6$\,tok for full-rank FP32), confirming low-rank projection softens conciseness over-enforcement.
+  \item \textbf{Layer-Band Localization ($96$\,tok concise):} Projecting \emph{only} Early (\texttt{0..7}) or Mid (\texttt{8..15}) GDN layers yields $27/30$ ($90.0\%$, avg.\ $17.2$--$19.1$\,tok, unadjusted $p=0.0063$), while Late layers (\texttt{16..23}) have no effect ($15/30$, avg.\ $8.2$\,tok, $p=0.5$).
+  \item \textbf{No-Transfer Check on \texttt{MATH Level-5}:} On budget-constrained \texttt{MATH Level-5} ($n=25$ at $1{,}536$\,tok), Early/Mid $r=4$ slightly increases truncation ($15/25 \to 12/25$, $p=0.25$; all-24 $r=4$: $14/25$, $p=1.0$), while periodic $r=8$ every 256 tokens matches FP32 ($15/25$, $p=1.0$).
+\end{enumerate}
+
+\end{document}

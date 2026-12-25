@@ -64,6 +64,8 @@ class CompressedHybridSlot:
     # layer_idx -> (keys_bf16, values_bf16) for ONLY the 8 Full-Attn layers
     full_kv: dict[int, tuple[torch.Tensor, torch.Tensor]] = field(default_factory=dict)
     gdn_bytes: int = 0
+    gdn_uv_bytes: int = 0
+    gdn_scale_bytes: int = 0
     conv_bytes: int = 0
     kv_bytes: int = 0
     rel_frob_err: float = 0.0
@@ -164,6 +166,18 @@ def compress_qwen35_cache_svd(
                 else:
                     conv_states[idx] = {"mode": "bf16", "c": cs.detach().to(device="cpu", dtype=torch.bfloat16).contiguous()}
 
+    gdn_uv_b = sum(
+        _tensor_nbytes(v)
+        for d in gdn_states.values()
+        for k, v in d.items()
+        if k in ("u", "v", "uq", "vq", "s", "q")
+    )
+    gdn_sc_b = sum(
+        _tensor_nbytes(v)
+        for d in gdn_states.values()
+        for k, v in d.items()
+        if k in ("usc", "vsc", "sc")
+    )
     slot = CompressedHybridSlot(
         slot_id=slot_id,
         rank=int(rank),
@@ -173,6 +187,8 @@ def compress_qwen35_cache_svd(
         conv_states=conv_states,
         full_kv=full_kv,
         gdn_bytes=_tensor_nbytes(gdn_states),
+        gdn_uv_bytes=gdn_uv_b,
+        gdn_scale_bytes=gdn_sc_b,
         conv_bytes=_tensor_nbytes(conv_states),
         kv_bytes=_tensor_nbytes(full_kv),
         rel_frob_err=round(sum(frob_errs) / max(1, len(frob_errs)), 5),
@@ -366,6 +382,102 @@ def superpose_qwen35_slots(
     return out, {
         "mode": mode,
         "n_slots": len(slots),
+        "merged_kv_len": merged_kv_len,
+        "merge_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+    }
+
+
+@torch.no_grad()
+def superpose_qwen35_slots_delta_centered(
+    slots: Sequence[CompressedHybridSlot],
+    sys_slot: CompressedHybridSlot,
+    template_cache: Any,
+    rotary_emb: Any,
+    *,
+    sys_prefix_len: int = 0,
+    mode: str = "gdn_plus_dedup_rope_kv",  # "gdn_only_zero_kv" or "gdn_plus_dedup_rope_kv"
+    delta_scale: float = 1.0,
+    device: str | torch.device = "cuda",
+    dtype: torch.dtype = torch.bfloat16,
+) -> tuple[Any, dict[str, Any]]:
+    """Solving Law #19: Delta-Centered O(1) Analytic DeltaNet Superposition!
+
+    On all `24` Gated-DeltaNet layers:
+        S_merged = S_sys + delta_scale * sum_k (S_k - S_sys)
+    eliminating the `K x S_sys` shared-prefix norm blowup!
+
+    On the `8` Full-Attention layers (when `mode == "gdn_plus_dedup_rope_kv"`):
+      - Slot 0 retains its full `[0 : L_0]` keys & values (including the shared system prompt once).
+      - Slots k >= 1 strip the duplicated `sys_prefix_len` prefix tokens and apply exact
+        partial-RoPE shift `delta = offset - sys_prefix_len` so keys sit at contiguous positions!
+    """
+    t0 = time.perf_counter()
+    assert len(slots) >= 1
+    dev = torch.device(device)
+    out = copy.deepcopy(template_cache)
+    merged_kv_len = 0
+
+    for idx, lyr in enumerate(getattr(out, "layers", [])):
+        if idx in slots[0].gdn_states:
+            s_sys = _reconstruct_gdn_matrix(sys_slot.gdn_states[idx], dev)
+            delta_acc = torch.zeros_like(s_sys)
+            for sl in slots:
+                s_k = _reconstruct_gdn_matrix(sl.gdn_states[idx], dev)
+                delta_acc = delta_acc + (s_k - s_sys)
+            s_merged = s_sys + float(delta_scale) * delta_acc
+            if isinstance(lyr.recurrent_states, list):
+                lyr.recurrent_states[0] = s_merged
+            elif isinstance(lyr.recurrent_states, dict):
+                lyr.recurrent_states[0] = s_merged
+            lyr.is_recurrent_states_initialized[0] = True
+            c0 = lyr.conv_states[0]
+            c_zero = torch.zeros_like(c0, device=dev, dtype=dtype)
+            if isinstance(lyr.conv_states, list):
+                lyr.conv_states[0] = c_zero
+            elif isinstance(lyr.conv_states, dict):
+                lyr.conv_states[0] = c_zero
+            lyr.is_conv_states_initialized[0] = True
+            lyr.has_previous_state[0] = True
+            lyr.device = dev
+            continue
+
+        if idx in slots[0].full_kv:
+            if mode == "gdn_only_zero_kv":
+                lyr.keys = torch.empty((0,), dtype=dtype, device=dev)
+                lyr.values = torch.empty((0,), dtype=dtype, device=dev)
+                lyr.is_initialized = False
+                lyr.device = dev
+            else:
+                k_parts: list[torch.Tensor] = []
+                v_parts: list[torch.Tensor] = []
+                offset = 0
+                for si, sl in enumerate(slots):
+                    k_cpu, v_cpu = sl.full_kv[idx]
+                    k_g = k_cpu.to(device=dev, dtype=dtype)
+                    v_g = v_cpu.to(device=dev, dtype=dtype)
+                    if si > 0 and sys_prefix_len > 0 and k_g.shape[-2] > sys_prefix_len:
+                        k_g = k_g[:, :, sys_prefix_len:, :]
+                        v_g = v_g[:, :, sys_prefix_len:, :]
+                        shift = offset - sys_prefix_len
+                        if shift != 0:
+                            k_g = rope_shift_partial_key(k_g, shift, rotary_emb)
+                    elif offset > 0:
+                        k_g = rope_shift_partial_key(k_g, offset, rotary_emb)
+                    k_parts.append(k_g)
+                    v_parts.append(v_g)
+                    offset += int(k_g.shape[-2])
+                lyr.keys = torch.cat(k_parts, dim=-2).contiguous()
+                lyr.values = torch.cat(v_parts, dim=-2).contiguous()
+                lyr.is_initialized = True
+                lyr.device = dev
+                lyr.dtype = dtype
+                merged_kv_len = offset
+
+    return out, {
+        "mode": mode,
+        "n_slots": len(slots),
+        "delta_scale": float(delta_scale),
+        "sys_prefix_len": int(sys_prefix_len),
         "merged_kv_len": merged_kv_len,
         "merge_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }

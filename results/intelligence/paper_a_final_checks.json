@@ -1,0 +1,371 @@
+{
+  "benchmark": "Paper A Final Pre-Submission Checks (app30 no-concise prompt + 10-run warmed latency crossover)",
+  "peak_vram_mb": 2936.3,
+  "check_a_app30_no_concise": {
+    "n": 30,
+    "full_prefill_ok": 2,
+    "full_prefill_acc": 0.0667,
+    "full_prefill_avg_toks": 95.7,
+    "svd_r2_int8_ok": 0,
+    "svd_r2_int8_acc": 0.0,
+    "svd_r2_int8_avg_toks": 95.6,
+    "wins_r2_over_full": 0,
+    "losses_r2_vs_full": 2,
+    "mcnemar_p": 0.5,
+    "rows": [
+      {
+        "id": "app_00",
+        "gold": "17",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "Using the Arkon-20 scaling rule defined as $F(x) = 3x + 5$:\n\n1.  Substitute $x =",
+        "r2_ok": false,
+        "r2_toks": 94,
+        "r2_pred": "To compute the exact integer value of $F(4)$ using the Arkon-20 scaling rule $F("
+      },
+      {
+        "id": "app_01",
+        "gold": "28",
+        "full_ok": true,
+        "full_toks": 96,
+        "full_pred": "Using the Belvor-21 scaling rule defined as $F(x) = 4x + 8$:\n\n1.  Substitute $x ",
+        "r2_ok": false,
+        "r2_toks": 94,
+        "r2_pred": "To compute the exact integer value of $F(5)$ using the Belvor-21 scaling rule $F"
+      },
+      {
+        "id": "app_02",
+        "gold": "41",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "Using the Cyren-22 scaling rule defined as $F(x) = 5x + 11$:\n\n1.  Substitute $x ",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "To compute the exact integer value of $F(6)$ using the Cyren-22 scaling rule $F("
+      },
+      {
+        "id": "app_03",
+        "gold": "56",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "To compute the exact integer value of $F(7)$ using the Delvax-23 scaling rule $F",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "To compute the exact integer value of $F(7)$ using the Delvax-23 scaling rule $F"
+      },
+      {
+        "id": "app_04",
+        "gold": "73",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "To compute the exact integer value of $F(8)$ using the Elmor-24 scaling rule $F(",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "To compute the exact integer value of $F(8)$ using the Elmor-24 scaling rule $F("
+      },
+      {
+        "id": "app_05",
+        "gold": "92",
+        "full_ok": false,
+        "full_toks": 95,
+        "full_pred": "Using the Fyrak-25 scaling rule defined as $F(x) = 8x + 20$:\n\n1.  Substitute $x ",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "To compute the exact integer value of $F(9)$ using the Fyrak-25 scaling rule $F("
+      },
+      {
+        "id": "app_06",
+        "gold": "42",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "Using the Gavron-26 scaling rule defined as $F(x) = 9x + 6$:\n\n1.  Substitute $x ",
+        "r2_ok": false,
+        "r2_toks": 94,
+        "r2_pred": "To compute the exact integer value of $F(4)$ using the Gavron-26 scaling rule $F"
+      },
+      {
+        "id": "app_07",
+        "gold": "24",
+        "full_ok": true,
+        "full_toks": 92,
+        "full_pred": "Using the Hylvex-27 scaling rule defined as $F(x) = 3x + 9$:\n\n1.  Substitute $x ",
+        "r2_ok": false,
+        "r2_toks": 95,
+        "r2_pred": "To compute the exact integer value of $F(5)$ using the Hylvex-27 scaling rule $F"
+      },
+      {
+        "id": "app_08",
+        "gold": "36",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "Using the Ismar-28 scaling rule defined as $F(x) = 4x + 12$:\n\n1.  Substitute $x ",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "To compute the exact integer value of $F(6)$ using the Ismar-28 scaling rule $F("
+      },
+      {
+        "id": "app_09",
+        "gold": "50",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "Using the Jelvok-29 scaling rule defined as $F(x) = 5x + 15$:\n\n1.  Substitute $x",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "To compute the exact integer value of $F(7)$ using the Jelvok-29 scaling rule $F"
+      },
+      {
+        "id": "app_10",
+        "gold": "66",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "To compute the exact integer value of $F(8)$ using the Karmex-30 scaling rule de",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "To compute the exact integer value of $F(8)$ using the Karmex-30 scaling rule $F"
+      },
+      {
+        "id": "app_11",
+        "gold": "84",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "To compute the exact integer value of $F(9)$ using the Lorvan-31 scaling rule $F",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "To compute the exact integer value of $F(9)$ using the Lorvan-31 scaling rule $F"
+      },
+      {
+        "id": "app_12",
+        "gold": "39",
+        "full_ok": false,
+        "full_toks": 95,
+        "full_pred": "Using the Mervix-32 scaling rule defined as $F(x) = 8x + 7$:\n\n1.  Substitute $x ",
+        "r2_ok": false,
+        "r2_toks": 95,
+        "r2_pred": "To compute the exact integer value of $F(4)$ using the Mervix-32 scaling rule $F"
+      },
+      {
+        "id": "app_13",
+        "gold": "55",
+        "full_ok": false,
+        "full_toks": 95,
+        "full_pred": "Using the Noltar-33 scaling rule defined as $F(x) = 9x + 10$:\n\n1.  Substitute $x",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "Using the Noltar-33 scaling rule defined as $F(x) = 9x + 10$:\n\n1.  Substitute $x"
+      },
+      {
+        "id": "app_14",
+        "gold": "31",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "Using the Olmek-34 scaling rule defined as $F(x) = 3x + 13$:\n\n1.  Substitute $x ",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "To compute the exact integer value of $F(6)$ using the Olmek-34 scaling rule $F("
+      },
+      {
+        "id": "app_15",
+        "gold": "44",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "To compute the exact integer value of $F(7)$ using the Parvox-35 scaling rule $F",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "To compute the exact integer value of $F(7)$ using the Parvox-35 scaling rule $F"
+      },
+      {
+        "id": "app_16",
+        "gold": "59",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "Using the Qelmar-36 scaling rule defined as $F(x) = 5x + 19$:\n\n1.  Substitute $x",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "To compute the exact integer value of $F(8)$ using the Qelmar-36 scaling rule de"
+      },
+      {
+        "id": "app_17",
+        "gold": "59",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "Using the Rovak-37 scaling rule defined as $F(x) = 6x + 5$:\n\n1.  Substitute $x =",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "To compute the exact integer value of $F(9)$ using the Rovak-37 scaling rule $F("
+      },
+      {
+        "id": "app_18",
+        "gold": "36",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "Using the Selvor-38 scaling rule defined as $F(x) = 7x + 8$:\n\n1.  Substitute $x ",
+        "r2_ok": false,
+        "r2_toks": 94,
+        "r2_pred": "To compute the exact integer value of $F(4)$ using the Selvor-38 scaling rule $F"
+      },
+      {
+        "id": "app_19",
+        "gold": "51",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "Using the Telmik-39 scaling rule defined as $F(x) = 8x + 11$:\n\n1.  Substitute $x",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "Using the Telmik-39 scaling rule defined as $F(x) = 8x + 11$:\n\n1.  Substitute $x"
+      },
+      {
+        "id": "app_20",
+        "gold": "68",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "To compute the exact integer value of $F(6)$ using the Urvan-40 scaling rule def",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "To compute the exact integer value of $F(6)$ using the Urvan-40 scaling rule def"
+      },
+      {
+        "id": "app_21",
+        "gold": "38",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "To compute the exact integer value of $F(7)$ using the Velmok-41 scaling rule $F",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "To compute the exact integer value of $F(7)$ using the Velmok-41 scaling rule $F"
+      },
+      {
+        "id": "app_22",
+        "gold": "52",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "Using the Wolvex-42 scaling rule defined as $F(x) = 4x + 20$:\n\n1.  Substitute $x",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "Using the Wolvex-42 scaling rule defined as $F(x) = 4x + 20$:\n\n1.  Substitute $x"
+      },
+      {
+        "id": "app_23",
+        "gold": "51",
+        "full_ok": false,
+        "full_toks": 95,
+        "full_pred": "To compute the exact integer value of $F(9)$ using the Xarmik-43 scaling rule $F",
+        "r2_ok": false,
+        "r2_toks": 95,
+        "r2_pred": "To compute the exact integer value of $F(9)$ using the Xarmik-43 scaling rule $F"
+      },
+      {
+        "id": "app_24",
+        "gold": "33",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "Using the Yelvan-44 scaling rule defined as $F(x) = 6x + 9$:\n\n1.  Substitute $x ",
+        "r2_ok": false,
+        "r2_toks": 95,
+        "r2_pred": "To compute the exact integer value of $F(4)$ using the Yelvan-44 scaling rule $F"
+      },
+      {
+        "id": "app_25",
+        "gold": "47",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "Using the Zolvik-45 scaling rule defined as $F(x) = 7x + 12$:\n\n1.  Substitute $x",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "To compute the exact integer value of $F(5)$ using the Zolvik-45 scaling rule $F"
+      },
+      {
+        "id": "app_26",
+        "gold": "63",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "To compute the exact integer value of $F(6)$ using the Axlor-46 scaling rule $F(",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "To compute the exact integer value of $F(6)$ using the Axlor-46 scaling rule $F("
+      },
+      {
+        "id": "app_27",
+        "gold": "81",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "Using the Bormik-47 scaling rule defined as $F(x) = 9x + 18$:\n\n1.  Substitute $x",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "To compute the exact integer value of $F(7)$ using the Bormik-47 scaling rule $F"
+      },
+      {
+        "id": "app_28",
+        "gold": "45",
+        "full_ok": false,
+        "full_toks": 96,
+        "full_pred": "To compute the exact integer value of $F(8)$ using the Calvex-48 scaling rule $F",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "To compute the exact integer value of $F(8)$ using the Calvex-48 scaling rule $F"
+      },
+      {
+        "id": "app_29",
+        "gold": "43",
+        "full_ok": false,
+        "full_toks": 95,
+        "full_pred": "To compute the exact integer value of $F(9)$ using the Dremok-49 scaling rule $F",
+        "r2_ok": false,
+        "r2_toks": 96,
+        "r2_pred": "To compute the exact integer value of $F(9)$ using the Dremok-49 scaling rule de"
+      }
+    ]
+  },
+  "check_b_warmed_latency_10run": [
+    {
+      "seq_len": 50,
+      "raw_prefill_p50_ms": 76.3,
+      "svd_r2_decompress_p50_ms": 26.35,
+      "svd_r4_decompress_p50_ms": 28.42,
+      "speedup_r2_vs_prefill_x": 2.9,
+      "speedup_r4_vs_prefill_x": 2.68,
+      "r2_slot_mb": 3.068,
+      "r4_slot_mb": 3.449
+    },
+    {
+      "seq_len": 256,
+      "raw_prefill_p50_ms": 85.47,
+      "svd_r2_decompress_p50_ms": 25.31,
+      "svd_r4_decompress_p50_ms": 25.37,
+      "speedup_r2_vs_prefill_x": 3.38,
+      "speedup_r4_vs_prefill_x": 3.37,
+      "r2_slot_mb": 9.506,
+      "r4_slot_mb": 9.887
+    },
+    {
+      "seq_len": 512,
+      "raw_prefill_p50_ms": 136.69,
+      "svd_r2_decompress_p50_ms": 32.19,
+      "svd_r4_decompress_p50_ms": 31.65,
+      "speedup_r2_vs_prefill_x": 4.25,
+      "speedup_r4_vs_prefill_x": 4.32,
+      "r2_slot_mb": 17.506,
+      "r4_slot_mb": 17.887
+    },
+    {
+      "seq_len": 1024,
+      "raw_prefill_p50_ms": 275.01,
+      "svd_r2_decompress_p50_ms": 31.52,
+      "svd_r4_decompress_p50_ms": 31.19,
+      "speedup_r2_vs_prefill_x": 8.72,
+      "speedup_r4_vs_prefill_x": 8.82,
+      "r2_slot_mb": 33.506,
+      "r4_slot_mb": 33.887
+    },
+    {
+      "seq_len": 2048,
+      "raw_prefill_p50_ms": 615.14,
+      "svd_r2_decompress_p50_ms": 40.79,
+      "svd_r4_decompress_p50_ms": 41.54,
+      "speedup_r2_vs_prefill_x": 15.08,
+      "speedup_r4_vs_prefill_x": 14.81,
+      "r2_slot_mb": 65.506,
+      "r4_slot_mb": 65.887
+    }
+  ],
+  "elapsed_s": 569.93
+}

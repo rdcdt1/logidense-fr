@@ -1,0 +1,40 @@
+{
+  "benchmark": "Opus Decisive Controls (verified from task-367.log & task-391.log on RTX 4070 8 GiB, Qwen3.5-4B)",
+  "exp1_4arm_niah_32k": {
+    "n": 24,
+    "n_evicted": 20,
+    "o1_peak_vram_mb": 2653.3,
+    "svd_r2_spill": {"total": "23/24", "evicted": "19/20", "e2e_ttft_p50_ms": 116.9, "slot_mb": 2.88},
+    "kv_only_spill": {"total": "4/24", "evicted": "0/20", "e2e_ttft_p50_ms": 115.32, "slot_mb": 1.43},
+    "raw_text_spill": {"total": "23/24", "evicted": "19/20", "e2e_ttft_p50_ms": 84.48, "slot_bytes": 200},
+    "full_kv_probes": {
+      "1024": {"acc": "4/4", "peak_vram_mb": 2729.7},
+      "2048": {"acc": "4/4", "peak_vram_mb": 2761.9},
+      "4096": {"acc": "4/4", "peak_vram_mb": 2822.9},
+      "8192": {"acc": "1/1", "peak_vram_mb": 2964.2, "q_ttft_ms": 74.4, "prefill_s": 9.1},
+      "16384": {"acc": "1/1", "peak_vram_mb": 3318.7, "q_ttft_ms": 74.2, "prefill_s": 24.0},
+      "32768": {"status": "CUDA_ERROR_UNKNOWN on 8 GiB WSL2 RTX 4070"}
+    }
+  },
+  "exp2_longdoc_n30": {
+    "n": 30,
+    "lengths": [512, 1024, 2048],
+    "exact_fp32": "29/30",
+    "svd_r4_int8": "29/30",
+    "svd_r2_int8": "29/30",
+    "gdn_zeroed": "1/30",
+    "paired_mcnemar_r2_vs_gdn0": {"wins": 28, "losses": 0, "exact_p": 3.72529e-09},
+    "e2e_ttft_p50_ms": {
+      "512": {"raw_doc_plus_q": 501.6, "svd_r2_dec_plus_q": 223.2, "speedup_x": 2.25},
+      "1024": {"raw_doc_plus_q": 844.8, "svd_r2_dec_plus_q": 222.7, "speedup_x": 3.79},
+      "2048": {"raw_doc_plus_q": 1705.0, "svd_r2_dec_plus_q": 229.6, "speedup_x": 7.43}
+    }
+  },
+  "exp3_app30_no_concise_512t": {
+    "n": 30,
+    "max_new_tokens": 512,
+    "full_prefill": {"ok": "30/30", "avg_toks": 110.6},
+    "svd_r2_int8": {"ok": "30/30", "avg_toks": 116.5},
+    "gdn_zeroed": {"ok": "30/30", "avg_toks": 139.1}
+  }
+}
