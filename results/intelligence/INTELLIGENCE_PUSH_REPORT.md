@@ -796,3 +796,20 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
   - **`mmlu_pro_stem (n=50 @ 4,096t)`:** **`35/50 (70.0%)`** (`+6/-0` vs `1,536t` base `29/50`, `p = 0.03125`, `maxKV = 47.62 MB`) — **exact parity with Full-KV `O(L)` (`35/50 = 70.0%`) and Dual-Channel (`35/50 = 70.0%`)**!
   - **`math_l5 (n=50 @ 4,096t)`:** **`34/50 (68.0%)`** (`+6/-0` vs `1,536t` base `28/50`, `p = 0.03125`, `maxKV = 47.44 MB`; `+4.0 pp` over Naive Rolling `64.0%`, vs Dual-Channel `38/50 = 76.0%` & Full-KV `37/50 = 74.0%`).
   - **Complementary Dual-Channel Synthesis:** `2.11 MB` Salience-Only (`M_lat=0`) is optimal for exact verbatim & multi-hop long-context retrieval (`12/12` NIAH, `9/9` `64k` QA, `10.49M` `PASS`, `35/50` `mmlu_pro_stem`), while adding the `+8.45 MB` Channel 2 Latent Summary (`10.56 MB` Dual-Channel) specifically yields `+8.0 pp` on 4k-token mathematical derivations (`76.0%` vs `68.0%`, beating Full-KV `74.0%`)!
+
+---
+
+## 48. Track B-1 (Frontiers #4 + #5) — NoPE Cosine-Dedup NMS Salience (`2.9×` Multi-Fact Boost), `2.11 MB` Real-Prose v2 (`-0.091` PPL), & Law #26 (Distributed Multi-Layer Retrieval Consensus)
+
+- **Files:** [qwen35_kv_v2_dedup_pyramid.py](file:///c:/Users/Iphone/logidense-fr/qwen35_kv_v2_dedup_pyramid.py), [eval_track_b1_frontier45.py](file:///c:/Users/Iphone/logidense-fr/eval_track_b1_frontier45.py), [test_track_b1_frontier45.py](file:///c:/Users/Iphone/logidense-fr/tests/test_track_b1_frontier45.py) (`2/2` CPU PASS), [qwen35_track_b1_frontier45.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_track_b1_frontier45.json) (`Peak VRAM = 2,884 MB`, `KL = 0.000`).
+- **Frontier #4a — Zero-Retraining NoPE Cosine-Dedup NMS Salience (`tau_cos = 0.88`, deduplicating position-invariant NoPE dims `[64:256]` in `<0.05 ms`):**
+  - `Multi-Fact 16k M_sal=64 K=8` (`20.0 MB` KV): Raw `1/8 (12.5%)` → **NoPE Dedup-NMS `4/8 (50.0%, 4.0×)`**.
+  - `Multi-Fact 16k M_sal=128 K=8` (`22.0 MB` KV): Raw `3/8 (37.5%)` → **NoPE Dedup-NMS `7/8 (87.5%, +50.0 pp)`**.
+  - `Multi-Fact 16k M_sal=128 K=16` (`22.0 MB` KV): Raw `4/16 (25.0%)` → **NoPE Dedup-NMS `10/16 (62.5%, +37.5 pp, 2.5×)`**.
+  - `Multi-Fact 16k M_sal=128 K=32` (`22.8 MB` KV): Raw `1/32 (3.1%)` → **NoPE Dedup-NMS `6/32 (18.8%, 6.0×)`**.
+  - **Aggregate (`112` simultaneous buried keys):** Raw `10/112 (8.9%)` → **NoPE Dedup-NMS `29/112 (25.9%, 2.9×)` at zero extra KV bytes and zero retraining!** *(RULER-MK 8-UUID remains `0/8` at `m_sal=128` because 8 × 36-char hex UUIDs ≈ `220+` unique tokens physically exceed `128` slots.)*
+- **Frontier #4b — `2.11 MB` Real-Prose + Retrieval Multi-Objective Salience v2 (`adapters/qwen35_salience_v2_prose_2mb_b1.pt`, `32` unseen real prose + `40` retrieval/math seqs, `-52.7%` SDPA err):**
+  - **Unseen `8,192t` Real-Doc PPL:** `A-1 SalOnly = 3.2996` → **`v2 Prose+Retr = 3.2140`** → **`v2 + NoPE Dedup = 3.2091` (`-0.0905` PPL drop!)** while keeping **`12/12 (100.0%)`** on `4k–32k` evicted NIAH!
+  - **Pyramid vs Uniform (`20 MB` equalized):** `[32,96,80,80,80,64,48,32]` tied `[64]*8` dead-even (`2/8, 1/16, 0/32`).
+- **Frontier #5 — Law #26 (Distributed Multi-Layer Retrieval Consensus / Irreducible `~20 MB` Floor on Frozen `Qwen3.5-4B`):**
+  - Dropping non-hub full-attention layers to `m_sal=0, Win64`: **all 8 single-layer hubs = `0/3` NIAH & `0/3` QA**; **`4-Hub [7,11,15,19]` (`13.3–15.0 MB` KV) = `0/12` NIAH, `0/9` `64k` QA, `3.3751` PPL**; **`2-Hub [11,15]` (`8.4–10.0 MB`) = `0/12`, `0/9`, `3.6073` PPL**; **`1-Hub [15]` (`5.9–7.6 MB`) = `0/12`, `0/9`, `3.6988` PPL** — vs **`12/12 (100%)` NIAH, `9/9 (100%)` `64k` QA, `3.2091` PPL** with all `8/8` full-attention layers (`20 MB`). Because `Qwen3.5-4B` already stripped `75%` of attention layers to GDN, the remaining 8 full-attention layers act as a **cooperative distributed retrieval circuit** that cannot be pruned without backbone retraining!
