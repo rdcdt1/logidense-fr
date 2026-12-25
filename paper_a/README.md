@@ -1,7 +1,10 @@
 # Paper A: Bounded-VRAM Hybrid Gated-DeltaNet Inference
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25626620.svg)](https://doi.org/10.5281/zenodo.25626620)
+
 **Title:** *Bounded-VRAM Hybrid Gated-DeltaNet Inference: Auditing Eviction, Raw-Text Spill, and Rank-2 State Compression*  
-**Author:** Wandrille du Chalard de Taveau (*Independent Researcher — LogiDense Research, France*) · `wanduchalard@gmail.com`
+**Author:** Wandrille du Chalard de Taveau (*Independent Researcher — LogiDense Research, France*) · `wanduchalard@gmail.com`  
+**Preprint (Zenodo DOI):** https://doi.org/10.5281/zenodo.25626620
 
 ## Directory Contents
 - `paper/` — Compiled 8-page PDF ([`paper_a_hybrid_kv_svd.pdf`](paper/paper_a_hybrid_kv_svd.pdf)), LaTeX source ([`paper_a_hybrid_kv_svd.tex`](paper/paper_a_hybrid_kv_svd.tex)), BibTeX ([`paper_a_references.bib`](paper/paper_a_references.bib)), and Markdown twin ([`paper_a_hybrid_kv_svd.md`](paper/paper_a_hybrid_kv_svd.md)).

@@ -1,8 +1,11 @@
 # LogiDense Research — Bounded-VRAM Hybrid Gated-DeltaNet Inference
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25626620.svg)](https://doi.org/10.5281/zenodo.25626620)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 > **Author:** Wandrille du Chalard de Taveau (*Independent Researcher — LogiDense Research, France*) · `wanduchalard@gmail.com`  
-> **Hardware Testbed:** Single consumer laptop NVIDIA RTX 4070 (`8,188 MiB` VRAM, SM 8.9, strictly offline)  
-> **License:** [MIT](LICENSE)
+> **Preprint (Zenodo DOI):** https://doi.org/10.5281/zenodo.25626620  
+> **Hardware Testbed:** Single consumer laptop NVIDIA RTX 4070 (`8,188 MiB` VRAM, SM 8.9, strictly offline)
 
 ---
 
