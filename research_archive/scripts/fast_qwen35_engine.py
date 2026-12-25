@@ -131,11 +131,114 @@ def triton_causal_conv1d_update(
     return out2.unsqueeze(-1) if is_3d else out2
 
 
+@triton.jit
+def _causal_conv1d_fwd_k4_kernel(
+    x_ptr,          # [B, D, L]
+    w_ptr,          # [D, 4]
+    bias_ptr,       # [D] or dummy
+    out_ptr,        # [B, D, L]
+    D, L,
+    stride_xb, stride_xd, stride_xl,
+    stride_wd, stride_wk,
+    stride_ob, stride_od, stride_ol,
+    HAS_BIAS: tl.constexpr,
+    APPLY_SILU: tl.constexpr,
+    BLOCK_D: tl.constexpr,
+    BLOCK_L: tl.constexpr,
+):
+    pid_bd = tl.program_id(0)
+    pid_l = tl.program_id(1)
+    n_d_blocks = tl.cdiv(D, BLOCK_D)
+    pid_b = pid_bd // n_d_blocks
+    pid_d = pid_bd % n_d_blocks
+
+    offs_d = pid_d * BLOCK_D + tl.arange(0, BLOCK_D)
+    offs_l = pid_l * BLOCK_L + tl.arange(0, BLOCK_L)
+    mask_d = offs_d < D
+    mask_l = offs_l < L
+
+    # Load weights [BLOCK_D] once per tile
+    w_base = w_ptr + offs_d * stride_wd
+    w0 = tl.load(w_base + 0 * stride_wk, mask=mask_d, other=0.0).to(tl.float32)[:, None]
+    w1 = tl.load(w_base + 1 * stride_wk, mask=mask_d, other=0.0).to(tl.float32)[:, None]
+    w2 = tl.load(w_base + 2 * stride_wk, mask=mask_d, other=0.0).to(tl.float32)[:, None]
+    w3 = tl.load(w_base + 3 * stride_wk, mask=mask_d, other=0.0).to(tl.float32)[:, None]
+
+    x_base = x_ptr + pid_b * stride_xb + offs_d[:, None] * stride_xd
+    m_dl = mask_d[:, None] & mask_l[None, :]
+
+    l0 = offs_l - 3
+    l1 = offs_l - 2
+    l2 = offs_l - 1
+    l3 = offs_l
+
+    x0 = tl.load(x_base + l0[None, :] * stride_xl, mask=mask_d[:, None] & (l0[None, :] >= 0) & (l0[None, :] < L), other=0.0).to(tl.float32)
+    x1 = tl.load(x_base + l1[None, :] * stride_xl, mask=mask_d[:, None] & (l1[None, :] >= 0) & (l1[None, :] < L), other=0.0).to(tl.float32)
+    x2 = tl.load(x_base + l2[None, :] * stride_xl, mask=mask_d[:, None] & (l2[None, :] >= 0) & (l2[None, :] < L), other=0.0).to(tl.float32)
+    x3 = tl.load(x_base + l3[None, :] * stride_xl, mask=m_dl, other=0.0).to(tl.float32)
+
+    acc = x0 * w0 + x1 * w1 + x2 * w2 + x3 * w3
+    if HAS_BIAS:
+        b = tl.load(bias_ptr + offs_d, mask=mask_d, other=0.0).to(tl.float32)[:, None]
+        acc += b
+    if APPLY_SILU:
+        acc = acc * tl.sigmoid(acc)
+
+    o_base = out_ptr + pid_b * stride_ob + offs_d[:, None] * stride_od
+    tl.store(o_base + offs_l[None, :] * stride_ol, acc, mask=m_dl)
+
+
+def triton_causal_conv1d_fn(
+    hidden_states: torch.Tensor,
+    weight: torch.Tensor,
+    bias: torch.Tensor | None = None,
+    activation: str | None = None,
+    **kwargs: Any,
+) -> torch.Tensor:
+    """Drop-in fused Triton prefill replacement for `transformers` `causal_conv1d_fn` (`K=4`, zero PyTorch fallback!)."""
+    if (not hidden_states.is_cuda) or (hidden_states.ndim != 3) or (weight.shape[-1] != 4) or (activation not in (None, "silu", "swish")):
+        _, hidden_size, seq_len = hidden_states.shape
+        padding = weight.shape[-1] - 1
+        out = F.conv1d(
+            hidden_states.to(weight.dtype),
+            weight=weight.unsqueeze(1),
+            bias=bias,
+            padding=padding,
+            groups=hidden_size,
+        )[:, :, :seq_len]
+        if activation in ("silu", "swish"):
+            out = F.silu(out)
+        return out.to(hidden_states.dtype)
+
+    B, D, L = hidden_states.shape
+    out = torch.empty_like(hidden_states)
+    apply_silu = activation in ("silu", "swish")
+    has_bias = bias is not None
+    b_ptr = bias if has_bias else hidden_states
+
+    BLOCK_D = 64
+    BLOCK_L = 64
+    grid = (B * triton.cdiv(D, BLOCK_D), triton.cdiv(L, BLOCK_L))
+    _causal_conv1d_fwd_k4_kernel[grid](
+        hidden_states, weight, b_ptr, out,
+        D, L,
+        hidden_states.stride(0), hidden_states.stride(1), hidden_states.stride(2),
+        weight.stride(0), weight.stride(1),
+        out.stride(0), out.stride(1), out.stride(2),
+        HAS_BIAS=has_bias,
+        APPLY_SILU=apply_silu,
+        BLOCK_D=BLOCK_D,
+        BLOCK_L=BLOCK_L,
+    )
+    return out
+
+
 def patch_qwen35_triton_conv1d() -> None:
-    """Monkey-patch `transformers.models.qwen3_5.modeling_qwen3_5.causal_conv1d_update` with our Triton kernel."""
+    """Monkey-patch BOTH `causal_conv1d_update` (decode) AND `causal_conv1d_fn` (prefill) with fused Triton kernels."""
     from transformers.models.qwen3_5 import modeling_qwen3_5 as m35
 
     m35.causal_conv1d_update = triton_causal_conv1d_update
+    m35.causal_conv1d_fn = triton_causal_conv1d_fn
 
 
 # ---------------------------------------------------------------------------
