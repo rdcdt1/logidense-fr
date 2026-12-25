@@ -1,0 +1,851 @@
+{
+  "benchmark": "Track A1 (Paper A Table 1 Control): Qwen3-4B Base T=1 INT8 & FP4-E2M1 KV Parity on Lockbox V2 math_l5 (n=50 @ 2,048t)",
+  "peak_vram_mb": 4022.7,
+  "arms": {
+    "base_t1_int8_none_b4": {
+      "n": 50,
+      "ok": 22,
+      "acc": 0.44,
+      "avg_tokens": 1490.9,
+      "n_truncated": 25,
+      "n_finished": 25,
+      "finished_precision": 0.84,
+      "vs_base_t1_bf16": {
+        "bf16_acc": 0.46,
+        "quant_acc": 0.44,
+        "delta_pp": -2.0,
+        "wins": 0,
+        "losses": 1,
+        "mcnemar_p": 1.0
+      },
+      "elapsed_min": 25.72,
+      "per_id": {
+        "math-1293": false,
+        "math-2756": true,
+        "math-3207": true,
+        "math-38": false,
+        "math-358": true,
+        "math-2471": false,
+        "math-832": false,
+        "math-559": false,
+        "math-2118": true,
+        "math-2799": false,
+        "math-3571": false,
+        "math-1572": true,
+        "math-2449": true,
+        "math-957": false,
+        "math-54": true,
+        "math-3220": false,
+        "math-613": false,
+        "math-2510": false,
+        "math-614": false,
+        "math-393": true,
+        "math-2600": false,
+        "math-1580": false,
+        "math-244": true,
+        "math-791": true,
+        "math-762": false,
+        "math-430": true,
+        "math-1120": false,
+        "math-3449": true,
+        "math-359": true,
+        "math-513": false,
+        "math-2183": true,
+        "math-593": false,
+        "math-1544": false,
+        "math-1015": true,
+        "math-1680": true,
+        "math-1435": true,
+        "math-118": true,
+        "math-3329": true,
+        "math-454": false,
+        "math-2880": false,
+        "math-3498": false,
+        "math-443": false,
+        "math-71": true,
+        "math-843": true,
+        "math-1112": false,
+        "math-1703": false,
+        "math-908": false,
+        "math-844": false,
+        "math-412": false,
+        "math-2087": true
+      },
+      "rows": [
+        {
+          "id": "math-1293",
+          "ok": false,
+          "ans": "####k=3:2^3=8,2^8=256,\\frac{1}{256}\\",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-2756",
+          "ok": true,
+          "ans": "\\frac{\\pi}{9}",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-3207",
+          "ok": true,
+          "ans": "11",
+          "toks": 885,
+          "trunc": false
+        },
+        {
+          "id": "math-38",
+          "ok": false,
+          "ans": "2.1<u<9:(u-1)>0,(u-9)<0,(u-2",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-358",
+          "ok": true,
+          "ans": "-3",
+          "toks": 883,
+          "trunc": false
+        },
+        {
+          "id": "math-2471",
+          "ok": false,
+          "ans": "**0**",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-832",
+          "ok": false,
+          "ans": "BF^2=(s-a-s)^2+(s/2-0)^2+h^2=(-a)^2+",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-559",
+          "ok": false,
+          "ans": "-1<",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-2118",
+          "ok": true,
+          "ans": "13",
+          "toks": 1018,
+          "trunc": false
+        },
+        {
+          "id": "math-2799",
+          "ok": false,
+          "ans": "\\pi(28\\sqrt{109}+116)",
+          "toks": 1109,
+          "trunc": false
+        },
+        {
+          "id": "math-3571",
+          "ok": false,
+          "ans": "Tryz=1:thenf(1)=1+",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-1572",
+          "ok": true,
+          "ans": "301",
+          "toks": 1152,
+          "trunc": false
+        },
+        {
+          "id": "math-2449",
+          "ok": true,
+          "ans": "3",
+          "toks": 423,
+          "trunc": false
+        },
+        {
+          "id": "math-957",
+          "ok": false,
+          "ans": "Evenif",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-54",
+          "ok": true,
+          "ans": "205",
+          "toks": 1238,
+          "trunc": false
+        },
+        {
+          "id": "math-3220",
+          "ok": false,
+          "ans": "-10^5=100,",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-613",
+          "ok": false,
+          "ans": "39",
+          "toks": 1195,
+          "trunc": false
+        },
+        {
+          "id": "math-2510",
+          "ok": false,
+          "ans": "0.2",
+          "toks": 620,
+          "trunc": false
+        },
+        {
+          "id": "math-614",
+          "ok": false,
+          "ans": "Similarly,#2",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-393",
+          "ok": true,
+          "ans": "9",
+          "toks": 854,
+          "trunc": false
+        },
+        {
+          "id": "math-2600",
+          "ok": false,
+          "ans": "for**everyrealnumberc**,thereexistsa",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-1580",
+          "ok": false,
+          "ans": "Wecancountthenumberofdigitcombinatio",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-244",
+          "ok": true,
+          "ans": "-i",
+          "toks": 1110,
+          "trunc": false
+        },
+        {
+          "id": "math-791",
+          "ok": true,
+          "ans": "150",
+          "toks": 888,
+          "trunc": false
+        },
+        {
+          "id": "math-762",
+          "ok": false,
+          "ans": "Soforthe**samecircle**,the**inscribe",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-430",
+          "ok": true,
+          "ans": "261",
+          "toks": 502,
+          "trunc": false
+        },
+        {
+          "id": "math-1120",
+          "ok": false,
+          "ans": "Wait\u2014no,thesquarerootshouldbe\\sqrt{4",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-3449",
+          "ok": true,
+          "ans": "957",
+          "toks": 1462,
+          "trunc": false
+        },
+        {
+          "id": "math-359",
+          "ok": true,
+          "ans": "32",
+          "toks": 352,
+          "trunc": false
+        },
+        {
+          "id": "math-513",
+          "ok": false,
+          "ans": "",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-2183",
+          "ok": true,
+          "ans": "\\sin^2t",
+          "toks": 1011,
+          "trunc": false
+        },
+        {
+          "id": "math-593",
+          "ok": false,
+          "ans": "theleftandrightshoesofkadultsareinvo",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-1544",
+          "ok": false,
+          "ans": "f(x,y)=\\frac{y}{x+y}f(x,x+y)",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-1015",
+          "ok": true,
+          "ans": "12",
+          "toks": 961,
+          "trunc": false
+        },
+        {
+          "id": "math-1680",
+          "ok": true,
+          "ans": "50",
+          "toks": 1402,
+          "trunc": false
+        },
+        {
+          "id": "math-1435",
+          "ok": true,
+          "ans": "-16",
+          "toks": 916,
+          "trunc": false
+        },
+        {
+          "id": "math-118",
+          "ok": true,
+          "ans": "14",
+          "toks": 1304,
+          "trunc": false
+        },
+        {
+          "id": "math-3329",
+          "ok": true,
+          "ans": "298",
+          "toks": 902,
+          "trunc": false
+        },
+        {
+          "id": "math-454",
+          "ok": false,
+          "ans": "-Forx\\equiv",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-2880",
+          "ok": false,
+          "ans": "-10^{",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-3498",
+          "ok": false,
+          "ans": "\\mathbf{v}_1=\\begin{pmatrix}-9+\\sqrt",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-443",
+          "ok": false,
+          "ans": "-If",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-71",
+          "ok": true,
+          "ans": "(-\\infty,-2)\\cup(-2,2)\\cup(2,\\infty)",
+          "toks": 569,
+          "trunc": false
+        },
+        {
+          "id": "math-843",
+          "ok": true,
+          "ans": "160",
+          "toks": 1727,
+          "trunc": false
+        },
+        {
+          "id": "math-1112",
+          "ok": false,
+          "ans": "-Theotherlegis\\sqrt{9-s^",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-1703",
+          "ok": false,
+          "ans": "Therefore,d_n=\\gcd(10",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-908",
+          "ok": false,
+          "ans": "Wecancancelh^",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-844",
+          "ok": false,
+          "ans": "-Triangle",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-412",
+          "ok": false,
+          "ans": "-11,5",
+          "toks": 540,
+          "trunc": false
+        },
+        {
+          "id": "math-2087",
+          "ok": true,
+          "ans": "32\\%",
+          "toks": 323,
+          "trunc": false
+        }
+      ]
+    },
+    "base_t1_fp4_e2m1_none_b4": {
+      "n": 50,
+      "ok": 21,
+      "acc": 0.42,
+      "avg_tokens": 1601.6,
+      "n_truncated": 29,
+      "n_finished": 21,
+      "finished_precision": 0.9048,
+      "vs_base_t1_bf16": {
+        "bf16_acc": 0.46,
+        "quant_acc": 0.42,
+        "delta_pp": -4.0,
+        "wins": 2,
+        "losses": 4,
+        "mcnemar_p": 0.6875
+      },
+      "elapsed_min": 26.32,
+      "per_id": {
+        "math-1293": false,
+        "math-2756": false,
+        "math-3207": true,
+        "math-38": false,
+        "math-358": true,
+        "math-2471": false,
+        "math-832": false,
+        "math-559": false,
+        "math-2118": true,
+        "math-2799": false,
+        "math-3571": false,
+        "math-1572": true,
+        "math-2449": true,
+        "math-957": true,
+        "math-54": true,
+        "math-3220": false,
+        "math-613": false,
+        "math-2510": false,
+        "math-614": false,
+        "math-393": true,
+        "math-2600": false,
+        "math-1580": false,
+        "math-244": true,
+        "math-791": true,
+        "math-762": false,
+        "math-430": true,
+        "math-1120": false,
+        "math-3449": true,
+        "math-359": true,
+        "math-513": false,
+        "math-2183": true,
+        "math-593": false,
+        "math-1544": false,
+        "math-1015": true,
+        "math-1680": true,
+        "math-1435": true,
+        "math-118": true,
+        "math-3329": false,
+        "math-454": false,
+        "math-2880": true,
+        "math-3498": false,
+        "math-443": false,
+        "math-71": true,
+        "math-843": false,
+        "math-1112": false,
+        "math-1703": false,
+        "math-908": false,
+        "math-844": false,
+        "math-412": false,
+        "math-2087": true
+      },
+      "rows": [
+        {
+          "id": "math-1293",
+          "ok": false,
+          "ans": "Subtract",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-2756",
+          "ok": false,
+          "ans": "So,\\sin(\\angleABC)=\\frac",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-3207",
+          "ok": true,
+          "ans": "11",
+          "toks": 1658,
+          "trunc": false
+        },
+        {
+          "id": "math-38",
+          "ok": false,
+          "ans": "**6distinctx-values**,symmetricabout",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-358",
+          "ok": true,
+          "ans": "-3",
+          "toks": 854,
+          "trunc": false
+        },
+        {
+          "id": "math-2471",
+          "ok": false,
+          "ans": "Theonlyintegerinthatintervalisn=8?8>",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-832",
+          "ok": false,
+          "ans": "Butthesolid",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-559",
+          "ok": false,
+          "ans": "\\text{Numberof}k\\text{suchthat}",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-2118",
+          "ok": true,
+          "ans": "13",
+          "toks": 1111,
+          "trunc": false
+        },
+        {
+          "id": "math-2799",
+          "ok": false,
+          "ans": "Bottomradiusr_",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-3571",
+          "ok": false,
+          "ans": "Sof(\\omega^2)=\\omega^2+\\omega^6+",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-1572",
+          "ok": true,
+          "ans": "301",
+          "toks": 1187,
+          "trunc": false
+        },
+        {
+          "id": "math-2449",
+          "ok": true,
+          "ans": "3",
+          "toks": 364,
+          "trunc": false
+        },
+        {
+          "id": "math-957",
+          "ok": true,
+          "ans": "143",
+          "toks": 1465,
+          "trunc": false
+        },
+        {
+          "id": "math-54",
+          "ok": true,
+          "ans": "205",
+          "toks": 1119,
+          "trunc": false
+        },
+        {
+          "id": "math-3220",
+          "ok": false,
+          "ans": "+10\u00b9\u00b2=1000000000\u219211000000000000000+1",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-613",
+          "ok": false,
+          "ans": "\u2192sothisblockdiffersinmaterial",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-2510",
+          "ok": false,
+          "ans": "0.2",
+          "toks": 632,
+          "trunc": false
+        },
+        {
+          "id": "math-614",
+          "ok": false,
+          "ans": "So,#1cannotget3rd",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-393",
+          "ok": true,
+          "ans": "9",
+          "toks": 704,
+          "trunc": false
+        },
+        {
+          "id": "math-2600",
+          "ok": false,
+          "ans": "Becauseotherwise,thereisagapbetweena",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-1580",
+          "ok": false,
+          "ans": "(7",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-244",
+          "ok": true,
+          "ans": "-i",
+          "toks": 696,
+          "trunc": false
+        },
+        {
+          "id": "math-791",
+          "ok": true,
+          "ans": "150",
+          "toks": 955,
+          "trunc": false
+        },
+        {
+          "id": "math-762",
+          "ok": false,
+          "ans": "\\frac{A_{\\text{large}}}{A_{\\text{sma",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-430",
+          "ok": true,
+          "ans": "261",
+          "toks": 644,
+          "trunc": false
+        },
+        {
+          "id": "math-1120",
+          "ok": false,
+          "ans": "Butthisformulais**notstandard",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-3449",
+          "ok": true,
+          "ans": "957",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-359",
+          "ok": true,
+          "ans": "32",
+          "toks": 408,
+          "trunc": false
+        },
+        {
+          "id": "math-513",
+          "ok": false,
+          "ans": "",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-2183",
+          "ok": true,
+          "ans": "\\sin^2t",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-593",
+          "ok": false,
+          "ans": "**Thereisnosubsetof1,2,3,or4pairs**s",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-1544",
+          "ok": false,
+          "ans": "Trytocomputef(1,2)",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-1015",
+          "ok": true,
+          "ans": "12",
+          "toks": 784,
+          "trunc": false
+        },
+        {
+          "id": "math-1680",
+          "ok": true,
+          "ans": "50",
+          "toks": 1546,
+          "trunc": false
+        },
+        {
+          "id": "math-1435",
+          "ok": true,
+          "ans": "-16",
+          "toks": 1752,
+          "trunc": false
+        },
+        {
+          "id": "math-118",
+          "ok": true,
+          "ans": "14",
+          "toks": 1076,
+          "trunc": false
+        },
+        {
+          "id": "math-3329",
+          "ok": false,
+          "ans": "n=9:81+1=",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-454",
+          "ok": false,
+          "ans": "Let\u2019sgroupthevaluesofkfrom1to10bymod",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-2880",
+          "ok": true,
+          "ans": "11",
+          "toks": 1962,
+          "trunc": false
+        },
+        {
+          "id": "math-3498",
+          "ok": false,
+          "ans": "=\\begin{",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-443",
+          "ok": false,
+          "ans": "Wait:isthat",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-71",
+          "ok": true,
+          "ans": "(-\\infty,-2)\\cup(-2,2)\\cup(2,\\infty)",
+          "toks": 903,
+          "trunc": false
+        },
+        {
+          "id": "math-843",
+          "ok": false,
+          "ans": "Allie'sspeedis8m/s,andsheskates",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-1112",
+          "ok": false,
+          "ans": "x=2:4+y^2=9\u2192y^2=5\u2192y",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-1703",
+          "ok": false,
+          "ans": "Since2\\times201=402\\equiv1\\pmod{401}",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-908",
+          "ok": false,
+          "ans": "Forthe**",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-844",
+          "ok": false,
+          "ans": "DC:fromD=(0,0)toC=(0,12\\sqrt{3",
+          "toks": 2048,
+          "trunc": true
+        },
+        {
+          "id": "math-412",
+          "ok": false,
+          "ans": "-11,5",
+          "toks": 579,
+          "trunc": false
+        },
+        {
+          "id": "math-2087",
+          "ok": true,
+          "ans": "32\\%",
+          "toks": 287,
+          "trunc": false
+        }
+      ]
+    }
+  },
+  "elapsed_s": 3172.28
+}

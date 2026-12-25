@@ -1,0 +1,184 @@
+{
+  "benchmark": "Track Q35-SVD-N100: High-Power n=100 SVD-INT8 Pareto & Breaking-Point Ablation on Qwen3.5-4B",
+  "n_probes": 100,
+  "peak_vram_mb": 2766.2,
+  "pareto_table": [
+    {
+      "regime": "exact_fp32",
+      "rank": 0,
+      "quant": "fp32",
+      "zero_gdn": false,
+      "keep_kv": true,
+      "avg_gdn_mb": 48.0,
+      "avg_kv_mb": 1.432,
+      "avg_total_mb": 50.932,
+      "gdn_compression_x": 1.0,
+      "total_compression_x": 1.0,
+      "avg_frob_err": 0.0,
+      "direct_40": "40/40",
+      "app_30": "17/30",
+      "overwrite_30": "30/30",
+      "total_100": "87/100",
+      "acc": 0.87,
+      "wilson_95ci": [
+        0.7902,
+        0.9224
+      ]
+    },
+    {
+      "regime": "svd_r16_int8",
+      "rank": 16,
+      "quant": "int8",
+      "zero_gdn": false,
+      "keep_kv": true,
+      "avg_gdn_mb": 3.047,
+      "avg_kv_mb": 1.432,
+      "avg_total_mb": 5.604,
+      "gdn_compression_x": 15.75,
+      "total_compression_x": 9.09,
+      "avg_frob_err": 0.0527,
+      "direct_40": "40/40",
+      "app_30": "16/30",
+      "overwrite_30": "30/30",
+      "total_100": "86/100",
+      "acc": 0.86,
+      "wilson_95ci": [
+        0.7786,
+        0.9147
+      ]
+    },
+    {
+      "regime": "svd_r8_int8",
+      "rank": 8,
+      "quant": "int8",
+      "zero_gdn": false,
+      "keep_kv": true,
+      "avg_gdn_mb": 1.523,
+      "avg_kv_mb": 1.432,
+      "avg_total_mb": 4.081,
+      "gdn_compression_x": 31.52,
+      "total_compression_x": 12.48,
+      "avg_frob_err": 0.1055,
+      "direct_40": "40/40",
+      "app_30": "21/30",
+      "overwrite_30": "30/30",
+      "total_100": "91/100",
+      "acc": 0.91,
+      "wilson_95ci": [
+        0.8377,
+        0.9519
+      ]
+    },
+    {
+      "regime": "svd_r4_int8",
+      "rank": 4,
+      "quant": "int8",
+      "zero_gdn": false,
+      "keep_kv": true,
+      "avg_gdn_mb": 0.762,
+      "avg_kv_mb": 1.432,
+      "avg_total_mb": 3.319,
+      "gdn_compression_x": 62.99,
+      "total_compression_x": 15.35,
+      "avg_frob_err": 0.1767,
+      "direct_40": "40/40",
+      "app_30": "25/30",
+      "overwrite_30": "30/30",
+      "total_100": "95/100",
+      "acc": 0.95,
+      "wilson_95ci": [
+        0.8882,
+        0.9785
+      ]
+    },
+    {
+      "regime": "svd_r2_int8",
+      "rank": 2,
+      "quant": "int8",
+      "zero_gdn": false,
+      "keep_kv": true,
+      "avg_gdn_mb": 0.381,
+      "avg_kv_mb": 1.432,
+      "avg_total_mb": 2.938,
+      "gdn_compression_x": 125.98,
+      "total_compression_x": 17.34,
+      "avg_frob_err": 0.2648,
+      "direct_40": "40/40",
+      "app_30": "26/30",
+      "overwrite_30": "30/30",
+      "total_100": "96/100",
+      "acc": 0.96,
+      "wilson_95ci": [
+        0.9016,
+        0.9843
+      ]
+    },
+    {
+      "regime": "svd_r1_int8",
+      "rank": 1,
+      "quant": "int8",
+      "zero_gdn": false,
+      "keep_kv": true,
+      "avg_gdn_mb": 0.19,
+      "avg_kv_mb": 1.432,
+      "avg_total_mb": 2.748,
+      "gdn_compression_x": 252.63,
+      "total_compression_x": 18.53,
+      "avg_frob_err": 0.3736,
+      "direct_40": "40/40",
+      "app_30": "25/30",
+      "overwrite_30": "30/30",
+      "total_100": "95/100",
+      "acc": 0.95,
+      "wilson_95ci": [
+        0.8882,
+        0.9785
+      ]
+    },
+    {
+      "regime": "gdn_zeroed_8L_kv_only",
+      "rank": 0,
+      "quant": "fp32",
+      "zero_gdn": true,
+      "keep_kv": true,
+      "avg_gdn_mb": 0.0,
+      "avg_kv_mb": 1.432,
+      "avg_total_mb": 1.432,
+      "gdn_compression_x": "inf (0 MB GDN)",
+      "total_compression_x": 35.57,
+      "avg_frob_err": 1.0,
+      "direct_40": "40/40",
+      "app_30": "16/30",
+      "overwrite_30": "29/30",
+      "total_100": "85/100",
+      "acc": 0.85,
+      "wilson_95ci": [
+        0.7672,
+        0.9069
+      ]
+    },
+    {
+      "regime": "kv_zeroed_24L_gdn_only",
+      "rank": 0,
+      "quant": "fp32",
+      "zero_gdn": false,
+      "keep_kv": false,
+      "avg_gdn_mb": 48.0,
+      "avg_kv_mb": 0.0,
+      "avg_total_mb": 49.5,
+      "gdn_compression_x": 1.0,
+      "total_compression_x": 1.03,
+      "avg_frob_err": 0.0,
+      "direct_40": "0/40",
+      "app_30": "0/30",
+      "overwrite_30": "0/30",
+      "total_100": "0/100",
+      "acc": 0.0,
+      "wilson_95ci": [
+        0.0,
+        0.037
+      ]
+    }
+  ],
+  "elapsed_s": 2798.58
+}

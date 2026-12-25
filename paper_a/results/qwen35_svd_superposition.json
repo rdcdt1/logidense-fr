@@ -1,0 +1,263 @@
+{
+  "benchmark": "Track Q35-SVD: DeltaNet Low-Rank SVD Compression (Law #17) & True O(1) Analytic Superposition on Qwen3.5-4B",
+  "peak_vram_mb": 2766.2,
+  "test1_law17_svd_sweep": [
+    {
+      "config": "exact_fp32",
+      "rank": 0,
+      "quant": "fp32",
+      "keep_kv": true,
+      "avg_slot_mb": 51.0,
+      "compression_x": 1.0,
+      "avg_frob_err": 0.0,
+      "decompress_ms": 36.09,
+      "direct": "5/5",
+      "app": "5/5",
+      "overwrite": "5/5",
+      "total": "15/15"
+    },
+    {
+      "config": "svd_r32_bf16",
+      "rank": 32,
+      "quant": "bf16",
+      "keep_kv": true,
+      "avg_slot_mb": 15.0,
+      "compression_x": 3.4,
+      "avg_frob_err": 0.0116,
+      "decompress_ms": 28.51,
+      "direct": "5/5",
+      "app": "4/5",
+      "overwrite": "5/5",
+      "total": "14/15"
+    },
+    {
+      "config": "svd_r16_bf16",
+      "rank": 16,
+      "quant": "bf16",
+      "keep_kv": true,
+      "avg_slot_mb": 9.0,
+      "compression_x": 5.67,
+      "avg_frob_err": 0.0482,
+      "decompress_ms": 23.74,
+      "direct": "5/5",
+      "app": "5/5",
+      "overwrite": "5/5",
+      "total": "15/15"
+    },
+    {
+      "config": "svd_r16_int8",
+      "rank": 16,
+      "quant": "int8",
+      "keep_kv": true,
+      "avg_slot_mb": 5.68,
+      "compression_x": 8.98,
+      "avg_frob_err": 0.0547,
+      "decompress_ms": 28.86,
+      "direct": "5/5",
+      "app": "5/5",
+      "overwrite": "5/5",
+      "total": "15/15"
+    },
+    {
+      "config": "svd_r8_int8",
+      "rank": 8,
+      "quant": "int8",
+      "keep_kv": true,
+      "avg_slot_mb": 4.15,
+      "compression_x": 12.29,
+      "avg_frob_err": 0.1092,
+      "decompress_ms": 31.93,
+      "direct": "5/5",
+      "app": "5/5",
+      "overwrite": "5/5",
+      "total": "15/15"
+    },
+    {
+      "config": "svd_r4_int8",
+      "rank": 4,
+      "quant": "int8",
+      "keep_kv": true,
+      "avg_slot_mb": 3.39,
+      "compression_x": 15.04,
+      "avg_frob_err": 0.1814,
+      "decompress_ms": 26.63,
+      "direct": "5/5",
+      "app": "5/5",
+      "overwrite": "5/5",
+      "total": "15/15"
+    },
+    {
+      "config": "gdn_only_r16_int8_ZERO_KV",
+      "rank": 16,
+      "quant": "int8",
+      "keep_kv": false,
+      "avg_slot_mb": 4.17,
+      "compression_x": 12.23,
+      "avg_frob_err": 0.0547,
+      "decompress_ms": 26.35,
+      "direct": "0/5",
+      "app": "0/5",
+      "overwrite": "0/5",
+      "total": "0/15"
+    }
+  ],
+  "test2_3hop_analytic_superposition": {
+    "gdn_only_zero_kv": {
+      "exact_ok": "1/10",
+      "acc": 0.1,
+      "merge_p50_ms": 38.11,
+      "merged_kv_len": 0,
+      "rows": [
+        {
+          "id": "comp01",
+          "gold": "33",
+          "ok": true,
+          "merged_kv_len": 0,
+          "pred": "Using the parameters $K = \\text{Kestrel-11}$, $O = \\text{Orchid-22}$, and $P = \\text{Prism-33}$, we interpret "
+        },
+        {
+          "id": "comp02",
+          "gold": "51",
+          "ok": false,
+          "merged_kv_len": 0,
+          "pred": "0"
+        },
+        {
+          "id": "comp03",
+          "gold": "63",
+          "ok": false,
+          "merged_kv_len": 0,
+          "pred": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "id": "comp04",
+          "gold": "56",
+          "ok": false,
+          "merged_kv_len": 0,
+          "pred": "0"
+        },
+        {
+          "id": "comp05",
+          "gold": "33",
+          "ok": false,
+          "merged_kv_len": 0,
+          "pred": "Using the parameters **Zephyr-21**, **Marble-34**, and **Matrix-45**, the computation for $F(3)$ is as follows"
+        },
+        {
+          "id": "comp06",
+          "gold": "73",
+          "ok": false,
+          "merged_kv_len": 0,
+          "pred": "Using the Helix-23, Topaz-37, and Tensor-48, the exact integer value of $F(8)$ is **128**."
+        },
+        {
+          "id": "comp07",
+          "gold": "43",
+          "ok": false,
+          "merged_kv_len": 0,
+          "pred": "Using the parameters **Canyon-26**, **Garnet-41**, and **Cipher-52**, we interpret these as the integer values"
+        },
+        {
+          "id": "comp08",
+          "gold": "82",
+          "ok": false,
+          "merged_kv_len": 0,
+          "pred": "0"
+        },
+        {
+          "id": "comp09",
+          "gold": "64",
+          "ok": false,
+          "merged_kv_len": 0,
+          "pred": "Using the provided parameters:\n*   **Mirage-32** corresponds to the base $b = 32$.\n*   **Jasper-47** correspon"
+        },
+        {
+          "id": "comp10",
+          "gold": "75",
+          "ok": false,
+          "merged_kv_len": 0,
+          "pred": "Using the parameters **Aurora-35**, **Beryl-51**, and **Lattice-61**, the computation for $F(6)$ is determined"
+        }
+      ]
+    },
+    "gdn_plus_rope_kv": {
+      "exact_ok": "0/10",
+      "acc": 0.0,
+      "merge_p50_ms": 54.35,
+      "merged_kv_len": 140,
+      "rows": [
+        {
+          "id": "comp01",
+          "gold": "33",
+          "ok": false,
+          "merged_kv_len": 140,
+          "pred": "F(4) = (7 * 4) + 22 = 50."
+        },
+        {
+          "id": "comp02",
+          "gold": "51",
+          "ok": false,
+          "merged_kv_len": 138,
+          "pred": "-162"
+        },
+        {
+          "id": "comp03",
+          "gold": "63",
+          "ok": false,
+          "merged_kv_len": 137,
+          "pred": "11 * 5 + 28 = 55 + 28 = 83."
+        },
+        {
+          "id": "comp04",
+          "gold": "56",
+          "ok": false,
+          "merged_kv_len": 136,
+          "pred": "F(7) = (14 - 19) * 7 + (31 - 31) = (-5) * 7 + 0 = -35."
+        },
+        {
+          "id": "comp05",
+          "gold": "33",
+          "ok": false,
+          "merged_kv_len": 138,
+          "pred": "-10"
+        },
+        {
+          "id": "comp06",
+          "gold": "73",
+          "ok": false,
+          "merged_kv_len": 135,
+          "pred": "F(8) = (Helix-23 * 8) + Topaz-37 = (8 * 8) + 37 = 64 + 37 = 101."
+        },
+        {
+          "id": "comp07",
+          "gold": "43",
+          "ok": false,
+          "merged_kv_len": 138,
+          "pred": "-44"
+        },
+        {
+          "id": "comp08",
+          "gold": "82",
+          "ok": false,
+          "merged_kv_len": 136,
+          "pred": "F(5) = (15) * 5 + 44 = 75 + 44 = 119."
+        },
+        {
+          "id": "comp09",
+          "gold": "64",
+          "ok": false,
+          "merged_kv_len": 136,
+          "pred": "F(9) = (Mirage-32) * 9 + Jasper-47 = 5 * 9 + 47 = 45 + 47 = 92."
+        },
+        {
+          "id": "comp10",
+          "gold": "75",
+          "ok": false,
+          "merged_kv_len": 139,
+          "pred": "-54"
+        }
+      ]
+    }
+  },
+  "elapsed_s": 660.54
+}

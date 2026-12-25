@@ -1,0 +1,1286 @@
+{
+  "benchmark": "Track Q35-O1: True O(1) Constant-Memory Working Window on Hybrid Gated-DeltaNet Qwen3.5-4B",
+  "peak_vram_mb": 3699.2,
+  "benchmark1_niah": {
+    "full_kv_OL": {
+      "total_hit": "16/16",
+      "acc": 1.0,
+      "strictly_evicted_from_8L_kv_hit": "n/a",
+      "max_final_kv_mb": 235.59,
+      "rows": [
+        {
+          "L": 1024,
+          "actual_in": 966,
+          "depth": 0.15,
+          "code": "ORBIT-317",
+          "ok": true,
+          "needle_evicted_from_8L_kv": false,
+          "final_kv_mb": 30.38,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBIT-317"
+        },
+        {
+          "L": 1024,
+          "actual_in": 964,
+          "depth": 0.4,
+          "code": "ORBIT-354",
+          "ok": true,
+          "needle_evicted_from_8L_kv": false,
+          "final_kv_mb": 30.31,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBIT-354"
+        },
+        {
+          "L": 1024,
+          "actual_in": 965,
+          "depth": 0.65,
+          "code": "ORBIT-391",
+          "ok": true,
+          "needle_evicted_from_8L_kv": false,
+          "final_kv_mb": 30.34,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBIT-391"
+        },
+        {
+          "L": 1024,
+          "actual_in": 965,
+          "depth": 0.9,
+          "code": "ORBIT-428",
+          "ok": true,
+          "needle_evicted_from_8L_kv": false,
+          "final_kv_mb": 30.34,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBIT-428"
+        },
+        {
+          "L": 2048,
+          "actual_in": 1909,
+          "depth": 0.15,
+          "code": "ORBIT-418",
+          "ok": true,
+          "needle_evicted_from_8L_kv": false,
+          "final_kv_mb": 59.84,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBIT-418"
+        },
+        {
+          "L": 2048,
+          "actual_in": 1890,
+          "depth": 0.4,
+          "code": "ORBIT-455",
+          "ok": true,
+          "needle_evicted_from_8L_kv": false,
+          "final_kv_mb": 59.25,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBIT-455"
+        },
+        {
+          "L": 2048,
+          "actual_in": 1908,
+          "depth": 0.65,
+          "code": "ORBIT-492",
+          "ok": true,
+          "needle_evicted_from_8L_kv": false,
+          "final_kv_mb": 59.81,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBIT-492"
+        },
+        {
+          "L": 2048,
+          "actual_in": 1908,
+          "depth": 0.9,
+          "code": "ORBIT-529",
+          "ok": true,
+          "needle_evicted_from_8L_kv": false,
+          "final_kv_mb": 59.81,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBIT-529"
+        },
+        {
+          "L": 4096,
+          "actual_in": 3779,
+          "depth": 0.15,
+          "code": "ORBIT-519",
+          "ok": true,
+          "needle_evicted_from_8L_kv": false,
+          "final_kv_mb": 118.28,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBIT-519"
+        },
+        {
+          "L": 4096,
+          "actual_in": 3779,
+          "depth": 0.4,
+          "code": "ORBIT-556",
+          "ok": true,
+          "needle_evicted_from_8L_kv": false,
+          "final_kv_mb": 118.28,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBIT-556"
+        },
+        {
+          "L": 4096,
+          "actual_in": 3780,
+          "depth": 0.65,
+          "code": "ORBIT-593",
+          "ok": true,
+          "needle_evicted_from_8L_kv": false,
+          "final_kv_mb": 118.31,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBIT-593"
+        },
+        {
+          "L": 4096,
+          "actual_in": 3780,
+          "depth": 0.9,
+          "code": "ORBIT-630",
+          "ok": true,
+          "needle_evicted_from_8L_kv": false,
+          "final_kv_mb": 118.31,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBIT-630"
+        },
+        {
+          "L": 8192,
+          "actual_in": 7514,
+          "depth": 0.15,
+          "code": "ORBIT-620",
+          "ok": true,
+          "needle_evicted_from_8L_kv": false,
+          "final_kv_mb": 235.0,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBIT-620"
+        },
+        {
+          "L": 8192,
+          "actual_in": 7533,
+          "depth": 0.4,
+          "code": "ORBIT-657",
+          "ok": true,
+          "needle_evicted_from_8L_kv": false,
+          "final_kv_mb": 235.59,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBIT-657"
+        },
+        {
+          "L": 8192,
+          "actual_in": 7533,
+          "depth": 0.65,
+          "code": "ORBIT-694",
+          "ok": true,
+          "needle_evicted_from_8L_kv": false,
+          "final_kv_mb": 235.59,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBIT-694"
+        },
+        {
+          "L": 8192,
+          "actual_in": 7532,
+          "depth": 0.9,
+          "code": "ORBIT-731",
+          "ok": true,
+          "needle_evicted_from_8L_kv": false,
+          "final_kv_mb": 235.56,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBIT-731"
+        }
+      ]
+    },
+    "o1_sink64_win512": {
+      "total_hit": "4/16",
+      "acc": 0.25,
+      "strictly_evicted_from_8L_kv_hit": "0/12",
+      "max_final_kv_mb": 18.0,
+      "rows": [
+        {
+          "L": 1024,
+          "actual_in": 966,
+          "depth": 0.15,
+          "code": "ORBIT-317",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 18.0,
+          "final_gdn_mb": 49.5,
+          "pred": "K00"
+        },
+        {
+          "L": 1024,
+          "actual_in": 964,
+          "depth": 0.4,
+          "code": "ORBIT-354",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 18.0,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBITAL-7742"
+        },
+        {
+          "L": 1024,
+          "actual_in": 965,
+          "depth": 0.65,
+          "code": "ORBIT-391",
+          "ok": true,
+          "needle_evicted_from_8L_kv": false,
+          "final_kv_mb": 18.0,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBIT-391"
+        },
+        {
+          "L": 1024,
+          "actual_in": 965,
+          "depth": 0.9,
+          "code": "ORBIT-428",
+          "ok": true,
+          "needle_evicted_from_8L_kv": false,
+          "final_kv_mb": 18.0,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBIT-428"
+        },
+        {
+          "L": 2048,
+          "actual_in": 1909,
+          "depth": 0.15,
+          "code": "ORBIT-418",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 18.0,
+          "final_gdn_mb": 49.5,
+          "pred": "492\n</think>\n\nThe provided document contains no "
+        },
+        {
+          "L": 2048,
+          "actual_in": 1890,
+          "depth": 0.4,
+          "code": "ORBIT-455",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 18.0,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBITAL"
+        },
+        {
+          "L": 2048,
+          "actual_in": 1908,
+          "depth": 0.65,
+          "code": "ORBIT-492",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 18.0,
+          "final_gdn_mb": 49.5,
+          "pred": "Automated telemetry logs recorded nominal barome"
+        },
+        {
+          "L": 2048,
+          "actual_in": 1908,
+          "depth": 0.9,
+          "code": "ORBIT-529",
+          "ok": true,
+          "needle_evicted_from_8L_kv": false,
+          "final_kv_mb": 18.0,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBIT-529"
+        },
+        {
+          "L": 4096,
+          "actual_in": 3779,
+          "depth": 0.15,
+          "code": "ORBIT-519",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 18.0,
+          "final_gdn_mb": 49.5,
+          "pred": "481\n</think>\n\nThe provided document contains no "
+        },
+        {
+          "L": 4096,
+          "actual_in": 3779,
+          "depth": 0.4,
+          "code": "ORBIT-556",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 18.0,
+          "final_gdn_mb": 49.5,
+          "pred": "482910"
+        },
+        {
+          "L": 4096,
+          "actual_in": 3780,
+          "depth": 0.65,
+          "code": "ORBIT-593",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 18.0,
+          "final_gdn_mb": 49.5,
+          "pred": "4815\n</think>\n\n4815"
+        },
+        {
+          "L": 4096,
+          "actual_in": 3780,
+          "depth": 0.9,
+          "code": "ORBIT-630",
+          "ok": true,
+          "needle_evicted_from_8L_kv": false,
+          "final_kv_mb": 18.0,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBIT-630"
+        },
+        {
+          "L": 8192,
+          "actual_in": 7514,
+          "depth": 0.15,
+          "code": "ORBIT-620",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 18.0,
+          "final_gdn_mb": 49.5,
+          "pred": "7429"
+        },
+        {
+          "L": 8192,
+          "actual_in": 7533,
+          "depth": 0.4,
+          "code": "ORBIT-657",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 18.0,
+          "final_gdn_mb": 49.5,
+          "pred": "7429"
+        },
+        {
+          "L": 8192,
+          "actual_in": 7533,
+          "depth": 0.65,
+          "code": "ORBIT-694",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 18.0,
+          "final_gdn_mb": 49.5,
+          "pred": "7429"
+        },
+        {
+          "L": 8192,
+          "actual_in": 7532,
+          "depth": 0.9,
+          "code": "ORBIT-731",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 18.0,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBITAL"
+        }
+      ]
+    },
+    "o1_sink16_win64_near0kv": {
+      "total_hit": "0/16",
+      "acc": 0.0,
+      "strictly_evicted_from_8L_kv_hit": "0/16",
+      "max_final_kv_mb": 2.5,
+      "rows": [
+        {
+          "L": 1024,
+          "actual_in": 966,
+          "depth": 0.15,
+          "code": "ORBIT-317",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 2.5,
+          "final_gdn_mb": 49.5,
+          "pred": "There is no secret override passcode for Vault K"
+        },
+        {
+          "L": 1024,
+          "actual_in": 964,
+          "depth": 0.4,
+          "code": "ORBIT-354",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 2.5,
+          "final_gdn_mb": 49.5,
+          "pred": "There is no secret override passcode for Vault K"
+        },
+        {
+          "L": 1024,
+          "actual_in": 965,
+          "depth": 0.65,
+          "code": "ORBIT-391",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 2.5,
+          "final_gdn_mb": 49.5,
+          "pred": "There is no secret override passcode for Vault K"
+        },
+        {
+          "L": 1024,
+          "actual_in": 965,
+          "depth": 0.9,
+          "code": "ORBIT-428",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 2.5,
+          "final_gdn_mb": 49.5,
+          "pred": "ORBITAL"
+        },
+        {
+          "L": 2048,
+          "actual_in": 1909,
+          "depth": 0.15,
+          "code": "ORBIT-418",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 2.5,
+          "final_gdn_mb": 49.5,
+          "pred": "There is no secret override passcode for Vault K"
+        },
+        {
+          "L": 2048,
+          "actual_in": 1890,
+          "depth": 0.4,
+          "code": "ORBIT-455",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 2.5,
+          "final_gdn_mb": 49.5,
+          "pred": "There is no secret override passcode for Vault K"
+        },
+        {
+          "L": 2048,
+          "actual_in": 1908,
+          "depth": 0.65,
+          "code": "ORBIT-492",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 2.5,
+          "final_gdn_mb": 49.5,
+          "pred": "There is no secret override passcode for Vault K"
+        },
+        {
+          "L": 2048,
+          "actual_in": 1908,
+          "depth": 0.9,
+          "code": "ORBIT-529",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 2.5,
+          "final_gdn_mb": 49.5,
+          "pred": "4815"
+        },
+        {
+          "L": 4096,
+          "actual_in": 3779,
+          "depth": 0.15,
+          "code": "ORBIT-519",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 2.5,
+          "final_gdn_mb": 49.5,
+          "pred": "There is no secret override passcode for Vault K"
+        },
+        {
+          "L": 4096,
+          "actual_in": 3779,
+          "depth": 0.4,
+          "code": "ORBIT-556",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 2.5,
+          "final_gdn_mb": 49.5,
+          "pred": "There is no secret override passcode for Vault K"
+        },
+        {
+          "L": 4096,
+          "actual_in": 3780,
+          "depth": 0.65,
+          "code": "ORBIT-593",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 2.5,
+          "final_gdn_mb": 49.5,
+          "pred": "There is no secret override passcode for Vault K"
+        },
+        {
+          "L": 4096,
+          "actual_in": 3780,
+          "depth": 0.9,
+          "code": "ORBIT-630",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 2.5,
+          "final_gdn_mb": 49.5,
+          "pred": "There is no secret override passcode for Vault K"
+        },
+        {
+          "L": 8192,
+          "actual_in": 7514,
+          "depth": 0.15,
+          "code": "ORBIT-620",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 2.5,
+          "final_gdn_mb": 49.5,
+          "pred": "There is no secret override passcode for Vault K"
+        },
+        {
+          "L": 8192,
+          "actual_in": 7533,
+          "depth": 0.4,
+          "code": "ORBIT-657",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 2.5,
+          "final_gdn_mb": 49.5,
+          "pred": "There is no secret override passcode for Vault K"
+        },
+        {
+          "L": 8192,
+          "actual_in": 7533,
+          "depth": 0.65,
+          "code": "ORBIT-694",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 2.5,
+          "final_gdn_mb": 49.5,
+          "pred": "There is no information in the provided text reg"
+        },
+        {
+          "L": 8192,
+          "actual_in": 7532,
+          "depth": 0.9,
+          "code": "ORBIT-731",
+          "ok": false,
+          "needle_evicted_from_8L_kv": true,
+          "final_kv_mb": 2.5,
+          "final_gdn_mb": 49.5,
+          "pred": "There is no secret override passcode for Vault K"
+        }
+      ]
+    }
+  },
+  "benchmark2_math_l5": {
+    "full_kv_OL": {
+      "n": 20,
+      "ok": 11,
+      "pass1": 0.55,
+      "avg_toks": 1097.3,
+      "trunc_rate": 0.35,
+      "avg_final_kv_mb": 39.7,
+      "max_final_kv_mb": 73.44,
+      "max_total_state_mb": 122.94,
+      "elapsed_min": 18.61,
+      "per_id": {
+        "math-1293": false,
+        "math-2756": false,
+        "math-3207": true,
+        "math-38": false,
+        "math-358": true,
+        "math-2471": true,
+        "math-832": false,
+        "math-559": false,
+        "math-2118": true,
+        "math-2799": true,
+        "math-3571": false,
+        "math-1572": true,
+        "math-2449": true,
+        "math-957": true,
+        "math-54": true,
+        "math-3220": false,
+        "math-613": true,
+        "math-2510": false,
+        "math-614": false,
+        "math-393": true
+      },
+      "rows": [
+        {
+          "id": "math-1293",
+          "ok": false,
+          "ans": "A",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 0,
+          "final_kv_mb": 51.47,
+          "decode_tok_s": 16.93
+        },
+        {
+          "id": "math-2756",
+          "ok": false,
+          "ans": "Wait,couldthe\"sidelength6\"bethelengthofthe*diagonal*?No,\"side",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 0,
+          "final_kv_mb": 50.97,
+          "decode_tok_s": 19.15
+        },
+        {
+          "id": "math-3207",
+          "ok": true,
+          "ans": "11",
+          "toks": 873,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 29.19,
+          "decode_tok_s": 20.04
+        },
+        {
+          "id": "math-38",
+          "ok": false,
+          "ans": "Crossesat",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 0,
+          "final_kv_mb": 73.44,
+          "decode_tok_s": 17.02
+        },
+        {
+          "id": "math-358",
+          "ok": true,
+          "ans": "-3",
+          "toks": 677,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 23.91,
+          "decode_tok_s": 17.36
+        },
+        {
+          "id": "math-2471",
+          "ok": true,
+          "ans": "0",
+          "toks": 847,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 28.59,
+          "decode_tok_s": 19.46
+        },
+        {
+          "id": "math-832",
+          "ok": false,
+          "ans": "Itisa**prismatoid**wherethe",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 0,
+          "final_kv_mb": 56.75,
+          "decode_tok_s": 20.54
+        },
+        {
+          "id": "math-559",
+          "ok": false,
+          "ans": "*Forn=5:Range2\\lek<2.5\\implies",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 0,
+          "final_kv_mb": 57.69,
+          "decode_tok_s": 20.48
+        },
+        {
+          "id": "math-2118",
+          "ok": true,
+          "ans": "13",
+          "toks": 1016,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 34.75,
+          "decode_tok_s": 20.61
+        },
+        {
+          "id": "math-2799",
+          "ok": true,
+          "ans": "256\\pi",
+          "toks": 607,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 29.0,
+          "decode_tok_s": 20.51
+        },
+        {
+          "id": "math-3571",
+          "ok": false,
+          "ans": "78",
+          "toks": 1053,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 37.19,
+          "decode_tok_s": 20.64
+        },
+        {
+          "id": "math-1572",
+          "ok": true,
+          "ans": "301",
+          "toks": 984,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 33.0,
+          "decode_tok_s": 20.67
+        },
+        {
+          "id": "math-2449",
+          "ok": true,
+          "ans": "3",
+          "toks": 450,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 16.41,
+          "decode_tok_s": 20.38
+        },
+        {
+          "id": "math-957",
+          "ok": true,
+          "ans": "143",
+          "toks": 1060,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 35.41,
+          "decode_tok_s": 20.49
+        },
+        {
+          "id": "math-54",
+          "ok": true,
+          "ans": "205",
+          "toks": 814,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 27.5,
+          "decode_tok_s": 20.3
+        },
+        {
+          "id": "math-3220",
+          "ok": false,
+          "ans": "Thebinarystringis1110101",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 0,
+          "final_kv_mb": 52.72,
+          "decode_tok_s": 20.52
+        },
+        {
+          "id": "math-613",
+          "ok": true,
+          "ans": "29",
+          "toks": 1264,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 44.75,
+          "decode_tok_s": 20.59
+        },
+        {
+          "id": "math-2510",
+          "ok": false,
+          "ans": "0.2",
+          "toks": 596,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 22.69,
+          "decode_tok_s": 20.69
+        },
+        {
+          "id": "math-614",
+          "ok": false,
+          "ans": "-CaseB:#4wonG1.ThenGame2",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 0,
+          "final_kv_mb": 55.0,
+          "decode_tok_s": 20.58
+        },
+        {
+          "id": "math-393",
+          "ok": true,
+          "ans": "9",
+          "toks": 953,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 33.59,
+          "decode_tok_s": 20.44
+        }
+      ]
+    },
+    "o1_prompt_sink_win512": {
+      "n": 20,
+      "ok": 10,
+      "pass1": 0.5,
+      "avg_toks": 1111.0,
+      "trunc_rate": 0.4,
+      "avg_final_kv_mb": 21.31,
+      "max_final_kv_mb": 41.44,
+      "max_total_state_mb": 90.94,
+      "elapsed_min": 18.72,
+      "per_id": {
+        "math-1293": false,
+        "math-2756": false,
+        "math-3207": true,
+        "math-38": false,
+        "math-358": true,
+        "math-2471": true,
+        "math-832": false,
+        "math-559": false,
+        "math-2118": true,
+        "math-2799": true,
+        "math-3571": false,
+        "math-1572": true,
+        "math-2449": true,
+        "math-957": false,
+        "math-54": true,
+        "math-3220": false,
+        "math-613": true,
+        "math-2510": false,
+        "math-614": false,
+        "math-393": true
+      },
+      "rows": [
+        {
+          "id": "math-1293",
+          "ok": false,
+          "ans": "\\[\\text{LHS}=\\log_2(\\frac{1-2^{-2^{n+1}}}{1/2})=\\log_2(2(1-2^{-2^{n+1}}",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 1024,
+          "final_kv_mb": 19.47,
+          "decode_tok_s": 17.17
+        },
+        {
+          "id": "math-2756",
+          "ok": false,
+          "ans": "Let'sre-readcarefully",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 1024,
+          "final_kv_mb": 18.97,
+          "decode_tok_s": 17.19
+        },
+        {
+          "id": "math-3207",
+          "ok": true,
+          "ans": "11",
+          "toks": 788,
+          "trunc": false,
+          "evictions": 276,
+          "final_kv_mb": 17.91,
+          "decode_tok_s": 19.14
+        },
+        {
+          "id": "math-38",
+          "ok": false,
+          "ans": "Interval(-5,-3):fournegative",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 1024,
+          "final_kv_mb": 41.44,
+          "decode_tok_s": 20.42
+        },
+        {
+          "id": "math-358",
+          "ok": true,
+          "ans": "-3",
+          "toks": 669,
+          "trunc": false,
+          "evictions": 157,
+          "final_kv_mb": 18.75,
+          "decode_tok_s": 20.41
+        },
+        {
+          "id": "math-2471",
+          "ok": true,
+          "ans": "0",
+          "toks": 655,
+          "trunc": false,
+          "evictions": 143,
+          "final_kv_mb": 18.12,
+          "decode_tok_s": 20.24
+        },
+        {
+          "id": "math-832",
+          "ok": false,
+          "ans": "Thex-coordinatesofthebaseare0ands.Thex-coordinatesofthetopare-s/2and3s/2",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 1024,
+          "final_kv_mb": 24.75,
+          "decode_tok_s": 20.38
+        },
+        {
+          "id": "math-559",
+          "ok": false,
+          "ans": "*Two",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 1024,
+          "final_kv_mb": 25.69,
+          "decode_tok_s": 20.54
+        },
+        {
+          "id": "math-2118",
+          "ok": true,
+          "ans": "13",
+          "toks": 1341,
+          "trunc": false,
+          "evictions": 829,
+          "final_kv_mb": 19.0,
+          "decode_tok_s": 20.39
+        },
+        {
+          "id": "math-2799",
+          "ok": true,
+          "ans": "256\\pi",
+          "toks": 612,
+          "trunc": false,
+          "evictions": 100,
+          "final_kv_mb": 26.03,
+          "decode_tok_s": 20.41
+        },
+        {
+          "id": "math-3571",
+          "ok": false,
+          "ans": "6",
+          "toks": 1155,
+          "trunc": false,
+          "evictions": 643,
+          "final_kv_mb": 20.28,
+          "decode_tok_s": 20.39
+        },
+        {
+          "id": "math-1572",
+          "ok": true,
+          "ans": "301",
+          "toks": 1027,
+          "trunc": false,
+          "evictions": 515,
+          "final_kv_mb": 18.25,
+          "decode_tok_s": 20.31
+        },
+        {
+          "id": "math-2449",
+          "ok": true,
+          "ans": "3",
+          "toks": 450,
+          "trunc": false,
+          "evictions": 0,
+          "final_kv_mb": 16.41,
+          "decode_tok_s": 20.7
+        },
+        {
+          "id": "math-957",
+          "ok": false,
+          "ans": "Theproblemasksfor\"the\"degreemeasure,implyingauniquesolution",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 1024,
+          "final_kv_mb": 18.28,
+          "decode_tok_s": 20.3
+        },
+        {
+          "id": "math-54",
+          "ok": true,
+          "ans": "205",
+          "toks": 814,
+          "trunc": false,
+          "evictions": 302,
+          "final_kv_mb": 18.06,
+          "decode_tok_s": 20.34
+        },
+        {
+          "id": "math-3220",
+          "ok": false,
+          "ans": "22,100,111,101,111,111",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 1024,
+          "final_kv_mb": 20.72,
+          "decode_tok_s": 20.22
+        },
+        {
+          "id": "math-613",
+          "ok": true,
+          "ans": "29",
+          "toks": 895,
+          "trunc": false,
+          "evictions": 383,
+          "final_kv_mb": 21.25,
+          "decode_tok_s": 20.32
+        },
+        {
+          "id": "math-2510",
+          "ok": false,
+          "ans": "0.2",
+          "toks": 596,
+          "trunc": false,
+          "evictions": 84,
+          "final_kv_mb": 20.06,
+          "decode_tok_s": 20.5
+        },
+        {
+          "id": "math-614",
+          "ok": false,
+          "ans": "-IfWinner(G_1)is#",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 1024,
+          "final_kv_mb": 23.0,
+          "decode_tok_s": 20.32
+        },
+        {
+          "id": "math-393",
+          "ok": true,
+          "ans": "9",
+          "toks": 931,
+          "trunc": false,
+          "evictions": 419,
+          "final_kv_mb": 19.81,
+          "decode_tok_s": 20.23
+        }
+      ]
+    },
+    "o1_prompt_sink_win256": {
+      "n": 20,
+      "ok": 8,
+      "pass1": 0.4,
+      "avg_toks": 1232.4,
+      "trunc_rate": 0.5,
+      "avg_final_kv_mb": 13.41,
+      "max_final_kv_mb": 33.44,
+      "max_total_state_mb": 82.94,
+      "elapsed_min": 20.27,
+      "per_id": {
+        "math-1293": false,
+        "math-2756": false,
+        "math-3207": true,
+        "math-38": false,
+        "math-358": true,
+        "math-2471": false,
+        "math-832": false,
+        "math-559": false,
+        "math-2118": false,
+        "math-2799": true,
+        "math-3571": false,
+        "math-1572": true,
+        "math-2449": true,
+        "math-957": false,
+        "math-54": true,
+        "math-3220": false,
+        "math-613": true,
+        "math-2510": false,
+        "math-614": false,
+        "math-393": true
+      },
+      "rows": [
+        {
+          "id": "math-1293",
+          "ok": false,
+          "ans": "\\[\\frac{2}{2015}-1",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 1280,
+          "final_kv_mb": 11.47,
+          "decode_tok_s": 20.33
+        },
+        {
+          "id": "math-2756",
+          "ok": false,
+          "ans": "Thecircumferenceof",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 1280,
+          "final_kv_mb": 10.97,
+          "decode_tok_s": 20.24
+        },
+        {
+          "id": "math-3207",
+          "ok": true,
+          "ans": "11",
+          "toks": 1153,
+          "trunc": false,
+          "evictions": 897,
+          "final_kv_mb": 9.91,
+          "decode_tok_s": 20.29
+        },
+        {
+          "id": "math-38",
+          "ok": false,
+          "ans": "(1,3",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 1280,
+          "final_kv_mb": 33.44,
+          "decode_tok_s": 20.21
+        },
+        {
+          "id": "math-358",
+          "ok": true,
+          "ans": "-3",
+          "toks": 634,
+          "trunc": false,
+          "evictions": 378,
+          "final_kv_mb": 10.75,
+          "decode_tok_s": 20.11
+        },
+        {
+          "id": "math-2471",
+          "ok": false,
+          "ans": "Forr\\in[n,n+1),therangeofvaluesis[n+n,n+n+1)=[2n,2n+1)",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 1280,
+          "final_kv_mb": 10.12,
+          "decode_tok_s": 20.16
+        },
+        {
+          "id": "math-832",
+          "ok": false,
+          "ans": "Code:`E=(-s/2,s/",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 1280,
+          "final_kv_mb": 16.75,
+          "decode_tok_s": 20.36
+        },
+        {
+          "id": "math-559",
+          "ok": false,
+          "ans": "*",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 1280,
+          "final_kv_mb": 17.69,
+          "decode_tok_s": 20.21
+        },
+        {
+          "id": "math-2118",
+          "ok": false,
+          "ans": "14",
+          "toks": 1479,
+          "trunc": false,
+          "evictions": 1223,
+          "final_kv_mb": 11.0,
+          "decode_tok_s": 20.42
+        },
+        {
+          "id": "math-2799",
+          "ok": true,
+          "ans": "256\\pi",
+          "toks": 643,
+          "trunc": false,
+          "evictions": 387,
+          "final_kv_mb": 18.03,
+          "decode_tok_s": 20.47
+        },
+        {
+          "id": "math-3571",
+          "ok": false,
+          "ans": "Notethatthesumisoverdistinctvalues.Ifthereareduplicatevaluesinthelistw_1,\\dots,w_k(asdefinedby\"allpossiblevalues\"),usually\"allpossiblevalues\"impliesthesetofdistinctvalues.However,thenotationw_1,\\dots,w_ksuggestsalist.Iftheproblemimpliesdistinctvalues,kisthenumberof",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 1280,
+          "final_kv_mb": 12.28,
+          "decode_tok_s": 20.33
+        },
+        {
+          "id": "math-1572",
+          "ok": true,
+          "ans": "301",
+          "toks": 1535,
+          "trunc": false,
+          "evictions": 1279,
+          "final_kv_mb": 10.25,
+          "decode_tok_s": 20.16
+        },
+        {
+          "id": "math-2449",
+          "ok": true,
+          "ans": "3",
+          "toks": 455,
+          "trunc": false,
+          "evictions": 199,
+          "final_kv_mb": 10.34,
+          "decode_tok_s": 20.28
+        },
+        {
+          "id": "math-957",
+          "ok": false,
+          "ans": "So,",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 1280,
+          "final_kv_mb": 10.28,
+          "decode_tok_s": 20.27
+        },
+        {
+          "id": "math-54",
+          "ok": true,
+          "ans": "205",
+          "toks": 765,
+          "trunc": false,
+          "evictions": 509,
+          "final_kv_mb": 10.06,
+          "decode_tok_s": 20.19
+        },
+        {
+          "id": "math-3220",
+          "ok": false,
+          "ans": "4:0",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 1280,
+          "final_kv_mb": 12.72,
+          "decode_tok_s": 20.35
+        },
+        {
+          "id": "math-613",
+          "ok": true,
+          "ans": "29",
+          "toks": 1111,
+          "trunc": false,
+          "evictions": 855,
+          "final_kv_mb": 13.25,
+          "decode_tok_s": 20.27
+        },
+        {
+          "id": "math-2510",
+          "ok": false,
+          "ans": "0.2",
+          "toks": 571,
+          "trunc": false,
+          "evictions": 315,
+          "final_kv_mb": 12.06,
+          "decode_tok_s": 20.13
+        },
+        {
+          "id": "math-614",
+          "ok": false,
+          "ans": "*Bowler#5",
+          "toks": 1536,
+          "trunc": true,
+          "evictions": 1280,
+          "final_kv_mb": 15.0,
+          "decode_tok_s": 20.61
+        },
+        {
+          "id": "math-393",
+          "ok": true,
+          "ans": "9",
+          "toks": 942,
+          "trunc": false,
+          "evictions": 686,
+          "final_kv_mb": 11.81,
+          "decode_tok_s": 20.5
+        }
+      ]
+    }
+  },
+  "math_paired_comparison": {
+    "o1_prompt_sink_win512": {
+      "full_pass1": 0.55,
+      "arm_pass1": 0.5,
+      "delta_pp": -5.0,
+      "wins": 0,
+      "losses": 1,
+      "mcnemar_p": 1.0,
+      "kv_reduction_x": 1.77
+    },
+    "o1_prompt_sink_win256": {
+      "full_pass1": 0.55,
+      "arm_pass1": 0.4,
+      "delta_pp": -15.0,
+      "wins": 0,
+      "losses": 3,
+      "mcnemar_p": 0.25,
+      "kv_reduction_x": 2.2
+    }
+  },
+  "elapsed_s": 3621.54
+}

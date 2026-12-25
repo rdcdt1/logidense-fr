@@ -1,16 +1,19 @@
 # LogiDense Research — Bounded-VRAM Hybrid Gated-DeltaNet Inference
 
 > **Author:** Wandrille du Chalard de Taveau (*Independent Researcher — LogiDense Research, France*) · `wanduchalard@gmail.com`  
-> **Hardware Testbed:** Single consumer laptop NVIDIA RTX 4070 (`8,188 MiB` VRAM, SM 8.9, strictly offline)
+> **Hardware Testbed:** Single consumer laptop NVIDIA RTX 4070 (`8,188 MiB` VRAM, SM 8.9, strictly offline)  
+> **License:** [MIT](LICENSE)
 
 ---
 
-## Paper A (Frozen Release): Bounded-VRAM Hybrid Gated-DeltaNet Inference
+## Paper A: Bounded-VRAM Hybrid Gated-DeltaNet Inference
 
-**Title:** *Bounded-VRAM Hybrid Gated-DeltaNet Inference: Auditing Eviction, Raw-Text Spill, and Rank-2 State Compression*  
-- **PDF (8 pages):** [`paper/paper_a_hybrid_kv_svd.pdf`](paper/paper_a_hybrid_kv_svd.pdf)
-- **LaTeX Source & BibTeX:** [`paper/paper_a_hybrid_kv_svd.tex`](paper/paper_a_hybrid_kv_svd.tex) · [`paper/paper_a_references.bib`](paper/paper_a_references.bib)
-- **Markdown Summary:** [`paper/paper_a_hybrid_kv_svd.md`](paper/paper_a_hybrid_kv_svd.md)
+Everything for Paper A—manuscript, LaTeX source, core implementation, evaluation scripts, CPU unit tests, and all 10 verified raw JSON logs—lives in the self-contained [`paper_a/`](paper_a/) directory:
+
+- **PDF (8 pages):** [`paper_a/paper/paper_a_hybrid_kv_svd.pdf`](paper_a/paper/paper_a_hybrid_kv_svd.pdf)
+- **LaTeX Source & BibTeX:** [`paper_a/paper/paper_a_hybrid_kv_svd.tex`](paper_a/paper/paper_a_hybrid_kv_svd.tex) · [`paper_a/paper/paper_a_references.bib`](paper_a/paper/paper_a_references.bib)
+- **Markdown Summary:** [`paper_a/paper/paper_a_hybrid_kv_svd.md`](paper_a/paper/paper_a_hybrid_kv_svd.md)
+- **Code, Tests & Raw JSONs:** [`paper_a/code/`](paper_a/code/) · [`paper_a/tests/`](paper_a/tests/) · [`paper_a/results/`](paper_a/results/)
 
 ### Core Empirical Findings (`Qwen3.5-4B`: 24 Gated-DeltaNet + 8 Full-Attention Layers)
 
@@ -41,34 +44,27 @@
 
 ---
 
-## Reproducibility & Primary Result Logs
+## Quick Verification
 
-### Core Implementation & Evaluation Scripts
-- [`qwen35_deltanet_svd.py`](qwen35_deltanet_svd.py) — Per-singular-vector `SVD + INT8` Gated-DeltaNet compression, partial-RoPE shift, and delta-centered superposition.
-- [`eval_qwen35_o1_window.py`](eval_qwen35_o1_window.py) — `O(1)` Sink+Window eviction on `Qwen3.5-4B`'s 8 full-attention layers.
-- [`eval_qwen35_svd_pareto_n100.py`](eval_qwen35_svd_pareto_n100.py) — High-power `n=100` short-slot Pareto & necessity sweep.
-- [`eval_qwen35_o1_32k_selective_m1.py`](eval_qwen35_o1_32k_selective_m1.py) — Selective high-IDF eviction-time spill through `32k` tokens.
-- [`eval_paper_a_final_checks.py`](eval_paper_a_final_checks.py) — Warmed 10-run median latency crossover & prompt-removal check.
-- [`eval_paper_a_opus_decisive.py`](eval_paper_a_opus_decisive.py) & [`eval_paper_a_exp1_fast.py`](eval_paper_a_exp1_fast.py) — `n=30` long-prefix SVD sweep, untruncated `512`-token prompt control, and 4-arm `1k–32k` NIAH with end-to-end TTFT.
-
-### Verified Raw JSON Artifacts
-- `results/intelligence/qwen35_o1_window.json` & `results/intelligence/qwen35_4096_o1_intelligence_i11.json` (Finding 1: NIAH & `MATH Level-5` `n=20/50`)
-- `results/intelligence/qwen35_svd_pareto_n100.json`, `results/intelligence/paper_a_reviewer_controls.json`, `results/intelligence/paper_a_final_checks.json` (Short-slot `n=100` & warmed latency)
-- `results/intelligence/paper_a_opus_decisive_summary.json` (`n=30` long-prefix `p=3.73e-9`, 4-arm `1k–32k` e2e TTFT, `512`-token prompt control)
-- `results/intelligence/qwen35_svd_v2_law19_longdoc.json` & `results/intelligence/qwen35_svd_superposition.json` (Finding 4: 3-hop superposition)
-- `results/intelligence/kv_v41_parity_audit.json` & `results/intelligence/base_t1_kv_quant_a1.json` (Appendix A: `T=3` vs `Base T=1` Triton KV quantization)
-
-### Quick Verification
 ```bash
-# Offline unit tests (no GPU / network needed)
-python -m pytest tests/test_qwen35_svd.py -v
+# 1. Offline CPU unit tests (no GPU or model weights required)
+python paper_a/tests/test_qwen35_svd.py
 
-# Re-run decisive n=30 long-prefix & 4-arm 1k-32k NIAH audit (offline RTX 4070)
-HF_HUB_OFFLINE=1 python -u eval_paper_a_exp1_fast.py --out results/intelligence/paper_a_exp1_4arm_niah.json
+# 2. Re-run decisive 4-arm 1k-32k NIAH & e2e TTFT audit (pass local path or HF repo ID)
+python paper_a/code/eval_paper_a_exp1_fast.py \
+  --model-dir Qwen/Qwen3.5-4B \
+  --out paper_a/results/paper_a_exp1_4arm_niah_repro.json
 ```
 
 ---
 
-## Ongoing Work
-- **Paper B (Draft):** [`paper_b/`](paper_b/) — *Learned Future-Attention Salience for $O(1)$ KV Consolidation in Hybrid Linear-Attention LLMs* (zero-spill `2.02 MiB` learned salience module scaling through `10.49M` tokens).
-- **Gate 0 Evaluation Harness:** Legacy baseline harness under `eval/` (`python -m pytest tests -q`).
+## Repository Layout
+
+| Path | Contents |
+|---|---|
+| [`paper_a/`](paper_a/) | **Frozen Paper A release** (PDF, LaTeX, BibTeX, self-contained `code/`, offline `tests/`, verified `results/`) |
+| [`docs/`](docs/) | Technical notes & architecture documentation |
+| [`eval/`](eval/) | Baseline evaluation harness |
+| [`tests/`](tests/) | Core unit tests |
+| [`results/`](results/) | Full experimental result archive |
+| [`research_archive/`](research_archive/) | Archived exploratory scripts & historical lab notes |
