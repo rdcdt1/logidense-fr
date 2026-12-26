@@ -1077,6 +1077,22 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
   - **`o1_salience_v2_dedup_m128_temp_suffix` (`22.7 MB` fixed KV, `5.6×` less KV):** **`91,947 B (10.88×, 0.736 bpb, 3.87× < gzip, 3.16× < lzma, 1,672 tok/s)`** — beats both `naive_rolling` (`94,480 B / 0.756 bpb`) and raw `o1_salience_v2_dedup_m128` (`95,532 B / 0.764 bpb`).
 - **Honest Scientific Regime Boundary (Key Law for Paper D):** On concatenated independent multi-topic Wikipedia articles (`enwik8`), `chunk_reset_4k`'s contiguous `4,096`-token local window (`128 MB` KV) beats `O(1)`'s `512`-token window + `128` global salience (`0.663` vs `0.736 bpb`) because mid-article context `512..4096t` matters more than cross-article history; conversely, on long-range / structured corpora (`structured_json_logs` `21.70×` vs `11.03×`, `long_range_crossref` `16.81×` vs `13.86×`, `tabular_csv` `12.38×` vs `10.54×`, `unseen_prose` `14.17×` vs `13.46×`), `O(1)` + SuffixMixer decisively beats `chunk_reset_4k` at `5.6×` less KV!
 
+---
+
+## 66. Stage D-7 (Track C-2h) — `Neural-PPM + LZ77 Run-Pointer + Online Sparse Logit-Bias SGD + Sliding-2k`: New All-Time Lossless Records (`0.652 bpb` `enwik8` 1 MB, `21.88×` JSON, `17.75×` Python, `96.6%` of `768 MB` Full-KV @ `22 MB` KV!)
+
+- **Files:** [qwen35_neural_ppm_compressor.py](file:///c:/Users/Iphone/logidense-fr/qwen35_neural_ppm_compressor.py), [eval_track_c2h_better_compression.py](file:///c:/Users/Iphone/logidense-fr/eval_track_c2h_better_compression.py), [test_track_c2h_neural_ppm.py](file:///c:/Users/Iphone/logidense-fr/tests/test_track_c2h_neural_ppm.py) (`6/6` CPU PASS), [qwen35_track_c2h_neural_ppm.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_track_c2h_neural_ppm.json) (`25.3 min`, `Peak VRAM = 4,192 MB`, `3/3` live `SHA256_EXACT = True` on `enwik8_4kb`, `json_3kb`, `python_3kb` with `0.16–0.24%` coding overhead).
+- **Official Hutter Prize `enwik8` `1 MB` Wikipedia (`1,000,000 B`, `269,845` tokens):**
+  - **`chunk_reset_4k_neural_ppm` (`128 MB` KV):** **`81,514 B` (`12.27×`, `0.652 bpb`, `4.36× < gzip`, `3.57× < lzma`)** — beats Stage D-6's `0.663 bpb` (`-1,373 B`)!
+  - **`sliding_2k_sal256_neural_ppm` (`74.7 MB` fixed KV, zero hard resets):** **`88,332 B` (`11.32×`, `0.707 bpb`, `3.29× < lzma`)** — `-0.029 bpb` over Stage D-6 `O(1)`.
+  - **`o1_m128_win512_neural_ppm` (`22.7 MB` fixed KV):** **`91,237 B` (`10.96×`, `0.730 bpb`, `3.19× < lzma`)** — `-0.006 bpb` over Stage D-6 `O(1)`.
+- **4-Domain Record Push at `22.0 MB` Fixed `O(1)` KV:**
+  - `structured_json_logs_24k`: **`21.88×`** (`2,657 B`, `0.366 bpb`, `2.36× < lzma`) — new `O(1)` 4B record (`+0.18×`).
+  - `python_codebase_32k`: **`17.75×`** (`6,148 B`, `0.451 bpb`, **`4.48× < gzip`, `3.88× < lzma`**) — new record (`+0.41×`, `-146 B`).
+  - `long_range_crossref_24k`: **`16.93×`** (`3,977 B`, `0.472 bpb`, **`96.6%` of `768 MB` Full-KV `17.53×` at `22 MB` KV**) — new `O(1)` record (`+0.12×`).
+  - `unseen_prose_4x8k`: `14.11×` (`0.567 bpb`, `97.4%` of `256 MB` Full-KV).
+
+
 
 
 
