@@ -41,12 +41,12 @@ import torch
 import torch.nn.functional as F
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-for _p in (
+for _p in reversed((
     ROOT,
     os.path.join(ROOT, "research_archive", "scripts"),
     os.path.join(ROOT, "research_archive", "misc"),
     os.path.join(ROOT, "paper_a", "code"),
-):
+)):
     if os.path.isdir(_p) and _p not in sys.path:
         sys.path.insert(0, _p)
 
@@ -155,6 +155,117 @@ def _binary_auroc(scores: list[float], labels: list[float]) -> float:
 
 
 @torch.no_grad()
+def _replay_harvest_transitions(
+    model: Any,
+    raw_traces: list[tuple[list[int], int, float, int]],
+    cfg: GDNJEPAConfig,
+    *,
+    chunk_stride: int = 16,
+    dev: torch.device | None = None,
+) -> dict[str, torch.Tensor]:
+    """Replay collected traces in `chunk_stride`-token chunks to harvest exact
+    `(h_t, gdn_feats_t, e_{a_t}, h_{t+Delta}, gdn_feats_{t+Delta}, outcome, task_idx)` transitions.
+    """
+    dev = _qwen35_device(model) if dev is None else dev
+    delta = int(cfg.horizon_delta)
+    stride = max(1, int(chunk_stride))
+    assert delta % stride == 0, f"horizon_delta ({delta}) must be divisible by chunk_stride ({stride})"
+    step_off = delta // stride
+
+    temp_copilot = GDNStateJEPACoPilot(cfg).to(dev)
+    summarizer = temp_copilot.encoder.summarizer
+
+    h_t_list: list[torch.Tensor] = []
+    gdn_t_list: list[torch.Tensor] = []
+    act_id_list: list[int] = []
+    h_n_list: list[torch.Tensor] = []
+    gdn_n_list: list[torch.Tensor] = []
+    y_list: list[float] = []
+    tid_list: list[int] = []
+
+    t_rep = time.perf_counter()
+    for tr_i, (full, p_len, outcome, task_idx) in enumerate(raw_traces, start=1):
+        ids_t = torch.tensor([full], dtype=torch.long, device=dev)
+        L = int(ids_t.shape[1])
+
+        # Prefill prompt once
+        out_p = model.model(input_ids=ids_t[:, :p_len], use_cache=True)
+        pkv = out_p.past_key_values
+        snaps: list[tuple[torch.Tensor, torch.Tensor, int | None]] = []
+
+        def _snap(h_vec: torch.Tensor, cache_obj: Any, next_pos: int) -> None:
+            gdn_map = extract_gdn_states_from_cache(cache_obj, cfg.gdn_layers)
+            feats = torch.stack([summarizer(gdn_map[l_i]) for l_i in cfg.gdn_layers], dim=1)  # [1, 3, 512]
+            act_id = int(full[next_pos]) if next_pos < L else None
+            snaps.append((
+                h_vec.detach().to(device="cpu", dtype=torch.bfloat16).squeeze(0),
+                feats.detach().to(device="cpu", dtype=torch.bfloat16).squeeze(0),
+                act_id,
+            ))
+
+        _snap(out_p.last_hidden_state[:, -1, :], pkv, p_len)
+        del out_p
+
+        pos = p_len
+        while pos < L:
+            chunk = ids_t[:, pos : min(L, pos + stride)]
+            clen = int(chunk.shape[1])
+            out_c = model.model(input_ids=chunk, past_key_values=pkv, use_cache=True)
+            pkv = out_c.past_key_values
+            pos += clen
+            if clen == stride:
+                _snap(out_c.last_hidden_state[:, -1, :], pkv, pos)
+            del out_c
+
+        del pkv, ids_t
+
+        for k_i in range(len(snaps) - step_off):
+            h0, g0, a_id = snaps[k_i]
+            h1, g1, _ = snaps[k_i + step_off]
+            if a_id is None:
+                continue
+            h_t_list.append(h0)
+            gdn_t_list.append(g0)
+            act_id_list.append(a_id)
+            h_n_list.append(h1)
+            gdn_n_list.append(g1)
+            y_list.append(float(outcome))
+            tid_list.append(int(task_idx))
+
+        if tr_i % 20 == 0 or tr_i == len(raw_traces):
+            print(
+                f"  [Replay {tr_i:3d}/{len(raw_traces)}] transitions={len(y_list):,} | "
+                f"elapsed={time.perf_counter()-t_rep:.1f}s | vram={_peak_vram_mb():.0f}MB",
+                flush=True,
+            )
+            _cleanup_cuda()
+
+    del temp_copilot
+    _cleanup_cuda()
+
+    if not h_t_list:
+        raise RuntimeError(f"_replay_harvest_transitions harvested 0 transitions from {len(raw_traces)} traces")
+
+    # Lookup exact candidate action embeddings `e_a` via `model.model.embed_tokens` in chunks
+    act_ids_t = torch.tensor(act_id_list, dtype=torch.long)
+    e_a_parts: list[torch.Tensor] = []
+    for s0 in range(0, len(act_id_list), 512):
+        sl = act_ids_t[s0 : s0 + 512].unsqueeze(0).to(dev)
+        e_chunk = model.model.embed_tokens(sl).detach().to(device="cpu", dtype=torch.bfloat16).squeeze(0)
+        e_a_parts.append(e_chunk)
+
+    return {
+        "h_t": torch.stack(h_t_list, dim=0),            # [N, 2560] BF16
+        "gdn_t": torch.stack(gdn_t_list, dim=0),        # [N, 3, 512] BF16
+        "e_a": torch.cat(e_a_parts, dim=0),             # [N, 2560] BF16
+        "h_next": torch.stack(h_n_list, dim=0),         # [N, 2560] BF16
+        "gdn_next": torch.stack(gdn_n_list, dim=0),     # [N, 3, 512] BF16
+        "outcome": torch.tensor(y_list, dtype=torch.float32),
+        "task_idx": torch.tensor(tid_list, dtype=torch.long),
+    }
+
+
+@torch.no_grad()
 def _collect_onpolicy_jepa_transitions(
     model: Any,
     tok: Any,
@@ -244,100 +355,9 @@ def _collect_onpolicy_jepa_transitions(
 
     _cleanup_cuda()
 
-    # Replay every trace in `chunk_stride`-token chunks to harvest exact GDN recurrent states at `t` & `t + Delta`!
     delta = int(cfg.horizon_delta)
     stride = max(1, int(chunk_stride))
-    assert delta % stride == 0, f"horizon_delta ({delta}) must be divisible by chunk_stride ({stride})"
-    step_off = delta // stride
-
-    temp_copilot = GDNStateJEPACoPilot(cfg).to(dev)
-    summarizer = temp_copilot.encoder.summarizer
-
-    h_t_list: list[torch.Tensor] = []
-    gdn_t_list: list[torch.Tensor] = []
-    act_id_list: list[int] = []
-    h_n_list: list[torch.Tensor] = []
-    gdn_n_list: list[torch.Tensor] = []
-    y_list: list[float] = []
-    tid_list: list[int] = []
-
-    t_rep = time.perf_counter()
-    for tr_i, (full, p_len, outcome, task_idx) in enumerate(raw_traces, start=1):
-        ids_t = torch.tensor([full], dtype=torch.long, device=dev)
-        L = int(ids_t.shape[1])
-
-        # Prefill prompt once
-        out_p = model.model(input_ids=ids_t[:, :p_len], use_cache=True)
-        pkv = out_p.past_key_values
-        snaps: list[tuple[torch.Tensor, torch.Tensor, int | None]] = []
-
-        def _snap(h_vec: torch.Tensor, cache_obj: Any, next_pos: int) -> None:
-            gdn_map = extract_gdn_states_from_cache(cache_obj, cfg.gdn_layers)
-            feats = torch.stack([summarizer(gdn_map[l_i]) for l_i in cfg.gdn_layers], dim=1)  # [1, 3, 512]
-            act_id = int(full[next_pos]) if next_pos < L else None
-            snaps.append((
-                h_vec.detach().to(device="cpu", dtype=torch.bfloat16).squeeze(0),
-                feats.detach().to(device="cpu", dtype=torch.bfloat16).squeeze(0),
-                act_id,
-            ))
-
-        _snap(out_p.last_hidden_state[:, -1, :], pkv, p_len)
-        del out_p
-
-        pos = p_len
-        while pos < L:
-            chunk = ids_t[:, pos : min(L, pos + stride)]
-            clen = int(chunk.shape[1])
-            out_c = model.model(input_ids=chunk, past_key_values=pkv, use_cache=True)
-            pkv = out_c.past_key_values
-            pos += clen
-            if clen == stride:
-                _snap(out_c.last_hidden_state[:, -1, :], pkv, pos)
-            del out_c
-
-        del pkv, ids_t
-
-        for k_i in range(len(snaps) - step_off):
-            h0, g0, a_id = snaps[k_i]
-            h1, g1, _ = snaps[k_i + step_off]
-            if a_id is None:
-                continue
-            h_t_list.append(h0)
-            gdn_t_list.append(g0)
-            act_id_list.append(a_id)
-            h_n_list.append(h1)
-            gdn_n_list.append(g1)
-            y_list.append(float(outcome))
-            tid_list.append(int(task_idx))
-
-        if tr_i % 20 == 0 or tr_i == len(raw_traces):
-            print(
-                f"  [Replay {tr_i:3d}/{len(raw_traces)}] transitions={len(y_list):,} | "
-                f"elapsed={time.perf_counter()-t_rep:.1f}s | vram={_peak_vram_mb():.0f}MB",
-                flush=True,
-            )
-            _cleanup_cuda()
-
-    del temp_copilot
-    _cleanup_cuda()
-
-    # Lookup exact candidate action embeddings `e_a` via `model.model.embed_tokens` in chunks
-    act_ids_t = torch.tensor(act_id_list, dtype=torch.long)
-    e_a_parts: list[torch.Tensor] = []
-    for s0 in range(0, len(act_id_list), 512):
-        sl = act_ids_t[s0 : s0 + 512].unsqueeze(0).to(dev)
-        e_chunk = model.model.embed_tokens(sl).detach().to(device="cpu", dtype=torch.bfloat16).squeeze(0)
-        e_a_parts.append(e_chunk)
-
-    dataset = {
-        "h_t": torch.stack(h_t_list, dim=0),            # [N, 2560] BF16
-        "gdn_t": torch.stack(gdn_t_list, dim=0),        # [N, 3, 512] BF16
-        "e_a": torch.cat(e_a_parts, dim=0),             # [N, 2560] BF16
-        "h_next": torch.stack(h_n_list, dim=0),         # [N, 2560] BF16
-        "gdn_next": torch.stack(gdn_n_list, dim=0),     # [N, 3, 512] BF16
-        "outcome": torch.tensor(y_list, dtype=torch.float32),
-        "task_idx": torch.tensor(tid_list, dtype=torch.long),
-    }
+    dataset = _replay_harvest_transitions(model, raw_traces, cfg, chunk_stride=stride, dev=dev)
 
     n_pos_tr = sum(1 for _, _, y, _ in raw_traces if y > 0.5)
     n_neg_tr = len(raw_traces) - n_pos_tr
@@ -576,13 +596,16 @@ def generate_with_jepa_copilot(
         return tid
 
     nxt = _pick_next(logits, h_last, pkv)
+    hit_eos = False
 
     for step_i in range(int(max_new_tokens)):
         if nxt in eos_set:
+            hit_eos = True
             break
         gen.append(nxt)
         if stop_on_boxed_repeat > 0 and (step_i + 1) % 32 == 0:
             if _has_repeated_closed_boxed(tok.decode(gen, skip_special_tokens=True), min_repeats=int(stop_on_boxed_repeat)):
+                hit_eos = True
                 break
         if step_i == int(max_new_tokens) - 1:
             break
@@ -602,6 +625,7 @@ def generate_with_jepa_copilot(
     return {
         "text": txt,
         "n_tokens": n_toks,
+        "hit_eos": bool(hit_eos),
         "n_forks": n_forks,
         "n_calls": n_calls,
         "fork_rate": round(n_forks / max(1, n_toks), 4),

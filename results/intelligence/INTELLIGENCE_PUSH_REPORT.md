@@ -901,3 +901,19 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
 - **Exact Apples-to-Apples Knockout (`L = 10,485,735t`, `5,120` recursive folds, `40×` past native `262k`, raw monotonic RoPE, needle `OMEGA-9182-AX` buried at `2.62M` tokens):**
   - **Without NoPE Dedup-NMS (`m_sal = 64`, `20.0 MB` KV):** **FAIL** (`**123456**`, required `m_sal = 256` / `26.0 MB` KV to pass).
   - **With Zero-Retrain NoPE Cosine-Dedup NMS (`tau_cos = 0.88`, deduplicating position-invariant NoPE dims `[64:256]`):** **`PASS` (`'The exact secret override passcode is **OMEGA-9182-AX**.'`) at TINY `m_sal = 64` (`20.00 MB` FIXED GPU KV!)** — **`73,727.8×` smaller than `Qwen3-4B`'s `1.44 TB` KV** (`16,000×` smaller than `Qwen3.5-4B`'s `320 GB` full KV), sustained **`3,056.1 tok/s`** linear streaming (`16.59%` fold overhead), **`2,904.2 MB` FLAT VRAM**, ZERO retraining, ZERO RoPE hacks!
+
+---
+
+## 55. Track B-2b (Overnight N-2) — Scaled GDN-State JEPA World-Model Co-Pilot v2 (`n = 80` Disjoint Tasks, Full `olympiad_physics n = 50` + `AIME 24/25 n = 20`): Honest Null-Significance Audit (`+6/-3`, `p = 0.5078`) & `8×` CUDAGraph Steering Speedup
+
+- **Files:** [eval_track_b2b_jepa_v2.py](file:///c:/Users/Iphone/logidense-fr/eval_track_b2b_jepa_v2.py), [fast_qwen35_engine.py](file:///c:/Users/Iphone/logidense-fr/research_archive/scripts/fast_qwen35_engine.py) (`return_hidden=True` inside `StaticCache + CUDAGraph` decode, accelerating `bs=4` JEPA steering `16 -> 99–111 agg tok/s`!), [qwen35_track_b2b_jepa_v2.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_track_b2b_jepa_v2.json), `adapters/qwen35_gdn_jepa_copilot_b2b.pt` (`5.105 MB` BF16, `KL = 0.000` frozen backbone, `Peak VRAM = 3,989.9 MB`).
+- **Step 1 — Scaled On-Policy Training (`80` Lockbox-Disjoint `v7`/`v8` Tasks, `160` Rollouts -> `11,837` Transitions):**
+  - Best-val-AUROC early stopping captured `best_epoch = 2/20` (`val_AUROC = 0.7043` vs final `Ep 20 = 0.6623`, `+0.0420` AUROC gain; `val_cos = 0.6893`).
+- **Step 2 — Fast `lambda` Sweep (`olympiad_physics[:15] @ 2,048t`):**
+  - Base `1/15 (6.7%)` vs `lambda ∈ {0.35, 0.50, 0.75}` all tied at `1/15 (6.7%, +1/-1, p = 1.000)` -> selected `lambda* = 0.50`.
+- **Step 3 — Full Sealed Lockbox V2 Paired Showdown (`lambda* = 0.50, tau = 0.70, K = 4`):**
+  - **Full `olympiad_physics (n = 50 @ 2,048t)`:** Frozen Base `5/50 (10.0%)` → **JEPA-v2 `7/50 (14.0%, +4/-2, exact McNemar p = 0.6875)`** (`fork = 16.8%`, `602` flips, `5.80 ms/fork`). Zero-Oracle `Base+JEPA-Disagree -> PAL`: `7/50 (14.0%)`; Miss-Ceiling: `8/50 (16.0%)`.
+  - **Full `AIME 24/25 (n = 20 @ 3,072t)`:** Frozen Base `6/20 (30.0%)` → **JEPA-v2 `7/20 (35.0%, +2/-1, exact McNemar p = 1.0000)`** (`fork = 11.5%`, `234` flips, `6.14 ms/fork`). Zero-Oracle `JEPA-Trunc -> PAL`: **`8/20 (40.0%)`**.
+  - **Combined (`n = 70`):** Frozen Base `11/70 (15.7%)` → **JEPA-v2 `14/70 (20.0%, +6/-3, exact two-sided McNemar p = 0.5078)`**.
+- **Brutal Scientific Conclusion:** Consistent positive direction across both suites (`+4/-2` physics, `+2/-1` AIME, zero backbone KL) at `< 6 ms/fork`, **but NOT statistically significant (`p = 0.5078`)** — proving our earlier `n = 20` `+3/-0` physics jump was underpowered. Correctly excluded from Paper C and parked as an exploratory direction pending a stronger world-model training signal.
+

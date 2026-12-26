@@ -528,11 +528,13 @@ def create_qwen35_cudagraph_decode_step(
     max_cache_len: int,
     batch_size: int = 1,
     dtype: torch.dtype = torch.bfloat16,
+    return_hidden: bool = False,
 ) -> Any:
     """Capture ALL 32 hybrid `Qwen3.5-4B` layers (`24` GDN + `8` Full Attn) + `lm_head` into ONE CUDAGraph!
 
     Works with `CPUOffloadEmbedding` (embedding lookup happens cleanly outside the graph -> `g_embeds.copy_`),
     so both `B=1` single-stream AND left-padded `B=4..12` batched Lockbox eval run with ~0 Python dispatch tax!
+    When `return_hidden=True`, returns `(g_logits, g_hidden)` (`[B, V]`, `[B, H]`) for zero-overhead JEPA steering.
     """
     dev = next(model.lm_head.buffers()).device if len(list(model.lm_head.buffers())) > 0 else next(model.lm_head.parameters()).device
     B = int(batch_size)
@@ -549,6 +551,7 @@ def create_qwen35_cudagraph_decode_step(
     g_full_mask[..., 0] = True
     kv_idx = torch.arange(max_len, device=dev, dtype=torch.long).view(1, 1, 1, -1)
     g_logits = torch.zeros((B, vocab_size), dtype=dtype, device=dev)
+    g_hidden = torch.zeros((B, H), dtype=dtype, device=dev) if bool(return_hidden) else None
 
     # Snapshot ALL StaticCache layer state (`cumulative_length`, `conv_states`, `recurrent_states`) before warmup/capture!
     saved_full_cumlens: list[tuple[Any, torch.Tensor]] = []
@@ -593,6 +596,8 @@ def create_qwen35_cudagraph_decode_step(
                 cache_position=g_cpos,
             )
         h = model.model.norm(h)
+        if g_hidden is not None:
+            g_hidden.copy_(h[:, -1, :])
         lg = model.lm_head(h[:, -1:, :])[:, -1, :]
         g_logits.copy_(lg)
 
@@ -613,7 +618,7 @@ def create_qwen35_cudagraph_decode_step(
     _restore_states()
 
     _keepalive = (
-        g_embeds, g_text_pos, g_mrope_pos, g_cpos, g_full_mask, kv_idx, g_logits,
+        g_embeds, g_text_pos, g_mrope_pos, g_cpos, g_full_mask, kv_idx, g_logits, g_hidden,
         static_cache, saved_full_cumlens, saved_gdn_states,
     )
 
@@ -622,7 +627,7 @@ def create_qwen35_cudagraph_decode_step(
         text_pos: torch.LongTensor,
         cpos_val: int,
         left_pad_lens: torch.LongTensor | None = None,
-    ) -> torch.Tensor:
+    ) -> Any:
         _ = _keepalive
         emb = model.model.embed_tokens(tok_ids)
         g_embeds.copy_(emb)
@@ -634,7 +639,7 @@ def create_qwen35_cudagraph_decode_step(
         else:
             g_full_mask.copy_((kv_idx <= int(cpos_val)) & (kv_idx >= left_pad_lens.view(B, 1, 1, 1)))
         graph.replay()
-        return g_logits
+        return (g_logits, g_hidden) if g_hidden is not None else g_logits
 
     return _replay
 
