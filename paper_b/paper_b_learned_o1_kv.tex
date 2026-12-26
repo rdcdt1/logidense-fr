@@ -43,12 +43,11 @@
 \begin{abstract}
 Hybrid linear-attention language models such as \texttt{Qwen3.5-4B} replace 24 of 32 Transformer layers with fixed-$O(1)$-state Gated Delta Networks, yet their remaining 8 full-attention layers still incur linear $O(L)$ key--value (KV) cache growth. Naive $O(1)$ rolling eviction collapses verbatim retrieval on evicted tokens ($0\%$) and degrades multi-page $4{,}096$-token math reasoning by $-10.0$\,pp. We introduce \textbf{Internalized $O(1)$ Learned KV-Consolidation}, a lightweight per-KV-head module trained in \textbf{21.4--71.4 seconds} ($3{,}140.3$\,MiB peak VRAM on a single $8$\,GiB laptop RTX 4070) via exact layer-local post-RoPE scaled dot-product attention (SDPA) distillation over 72 disjoint $1.5\text{k}$--$2.1\text{k}$ sequences while keeping the 4-bit quantized backbone strictly frozen ($\text{KL}=0.000$).
 
-Across strictly offline evaluations with \textbf{$0.00$\,MiB external CPU spill}, we establish five core results:
-(1) \textbf{Hybrid Division-of-Labor \& Competitor Knockout:} On \texttt{Qwen3.5-4B}, crisp \texttt{learned\_salience\_only} ($1.06$\,M parameters $= \mathbf{2.02}$\,\textbf{MiB} BF16, $M_{\text{lat}}=0$) cuts held-out SDPA error by \textbf{$-53.7\%$} ($0.06981 \to 0.03230$) and achieves \textbf{$12/12$ ($100.0\%$)} evicted $4\text{k}$--$32\text{k}$ NIAH, \textbf{$9/9$ ($100.0\%$)} real $16\text{k}$--$64\text{k}$ multi-hop QA, and \textbf{$4/6$ ($66.7\%$)} custom RULER-style $16\text{k}$--$32\text{k}$ diagnostics ($100\%$ Multi-Value and 4-Hop Variable Tracking)---whereas \texttt{StreamingLLM}, \texttt{KV-Norm}, \texttt{learned\_latent\_only}, \texttt{DeltaS}~\cite{kwon2026deltas}, and true accumulated post-RoPE \texttt{H2O}~\cite{zhang2023h2o} all score \textbf{$0/12$}, \textbf{$0/9$}, and \textbf{$0/6$} ($p=0.00049$ / $p=0.00391$).
-(2) \textbf{Cross-Architecture Mechanistic Proof:} On dense 36-layer \texttt{Qwen3-4B} ($0$ GDN layers, $24.99$\,M params), \texttt{learned\_salience\_only} still wins all 5 baselines ($-42.1\%$ SDPA err, $3/9$ vs.\ $0/9$ NIAH), yet hybrid \texttt{Qwen3.5-4B} achieves \textbf{$3\times$ higher evicted recall} ($100\%$ vs.\ $33.3\%$) at \textbf{$4.7\times$ fewer total parameters} because its 24 GDN layers continuously carry residual context.
-(3) \textbf{Zero-Spill Scaling to $10.49\text{M}$ Tokens \& Capacity Saturation Law:} With fused Triton \texttt{causal\_conv1d\_fn} ($2.52\times$ faster, $3{,}074$\,tok/s) and raw monotonic RoPE, our consolidator generalizes zero-shot to \textbf{$1.05\text{M}$}, \textbf{$2.10\text{M}$} ($20.00$\,MiB KV), and \textbf{$10{,}485{,}760$ tokens ($10.49\text{M}$, $5{,}120$ folds)} at \textbf{$26.00$\,MiB} fixed GPU KV ($75.50$\,MiB total GPU state; $12{,}603\times$ smaller KV than \texttt{Qwen3.5-4B}'s $320$\,GiB; $2{,}942$\,MiB VRAM) via a verified extreme-value $M_{\text{sal}}$ threshold ($64 \to 128 \to 256$). On $K\in\{4,8,16,32\}$ simultaneous buried facts at $16\text{k}$, raising runtime $M_{\text{sal}}$ from $32 \to 512$ ($0$\,s retraining) scales average recall smoothly from $40.6\% \to \mathbf{100.0\%}$ ($32/32$ passcodes), while unseen $8\text{k}$ real-document perplexity stays rock-solid ($3.2212$ vs.\ $3.1728$ rolling, $+0.048$, and $2.9899$ Full-KV).
+Across strictly offline evaluations with \textbf{$0.00$\,MiB external CPU spill}, we establish four core results:
+(1) \textbf{Hybrid Division-of-Labor \& Competitor Knockout:} In a strictly equalized $640$-slot ($21.19$\,MiB) 6-arm ablation on \texttt{Qwen3.5-4B}, crisp \texttt{learned\_salience\_only} ($1.06$\,M parameters $= \mathbf{2.02}$\,\textbf{MiB} BF16, $M_{\text{lat}}=0$) cuts held-out SDPA error by \textbf{$-49.5\%$} ($0.06400 \to 0.03233$) and achieves \textbf{$12/12$ ($100.0\%$)} evicted $4\text{k}$--$32\text{k}$ NIAH, \textbf{$9/9$ ($100.0\%$)} real $16\text{k}$--$64\text{k}$ multi-hop QA, and \textbf{$4/6$ ($66.7\%$; $10/26 = 38.5\%$ item recall)} custom RULER-style $16\text{k}$--$32\text{k}$ diagnostics---whereas \texttt{StreamingLLM}, \texttt{KV-Norm}, \texttt{learned\_latent\_only} ($M_{\text{lat}}{=}64$), block-64 \texttt{DeltaS}~\cite{kwon2026deltas}, and true accumulated post-RoPE \texttt{H2O}~\cite{zhang2023h2o} all score \textbf{$0/12$}, \textbf{$0/9$}, and \textbf{$0/6$} ($p=0.00049$ / $p=0.00391$). A non-strawman fine-grained \texttt{DeltaS} ($8$-token blocks, 2-pass) reaches $8/12$ ($66.7\%$) on NIAH yet still collapses to \textbf{$0/9$ ($0.0\%$)} on real $16\text{k}$--$64\text{k}$ multi-hop QA ($p=0.00391$).
+(2) \textbf{Cross-Architecture Mechanistic Proof:} On dense 36-layer \texttt{Qwen3-4B} ($0$ GDN layers, $24.99$\,M params), \texttt{learned\_salience\_only} still wins all 5 baselines ($-42.1\%$ SDPA err, $3/9$ vs.\ $0/9$ NIAH), yet hybrid \texttt{Qwen3.5-4B} achieves \textbf{$3\times$ higher evicted recall} ($100\%$ vs.\ $33.3\%$) at \textbf{$4.51\times$ fewer dual-channel parameters} ($5.54$\,M vs.\ $24.99$\,M; $23.6\times$ fewer active scorer params) because its 24 GDN layers continuously carry residual context.
+(3) \textbf{Zero-Spill Scaling, 75\% NoPE Stability \& Supervision-Distribution Law:} Because $75\%$ of \texttt{Qwen3.5-4B}'s full-attention head dimension is position-invariant NoPE ($d_{\text{NoPE}}{=}192/256$), raw monotonic RoPE with fused Triton \texttt{causal\_conv1d\_fn} ($2.52\times$ faster, $3{,}074$\,tok/s) generalizes zero-shot on synthetic repetitive-filler NIAH to \textbf{$1.05\text{M}$}, \textbf{$2.10\text{M}$} ($20.00$\,MiB KV), and \textbf{$10.49\text{M}$ tokens ($5{,}120$ folds)} at \textbf{$26.00$\,MiB} KV ($M_{\text{sal}}{=}256$; $75.50$\,MiB total GPU state) via a verified extreme-value $M_{\text{sal}}$ threshold ($64 \to 128 \to 256$). Zero-retrain \textbf{NoPE Cosine-Dedup NMS} ($\tau_{\cos}{=}0.88$) boosts pooled $16\text{k}$ tagged multi-fact recall \textbf{$2.90\times$} ($10/112 \to 29/112$) and flips $10.49\text{M}$ at $M_{\text{sal}}{=}64$ ($20.00$\,MiB KV) to \texttt{PASS}, while raising runtime $M_{\text{sal}}$ ($32 \to 512$, $0$\,s retraining) scales $K\in\{4,\dots,32\}$ passcode recall from $40.6\% \to \mathbf{100.0\%}$ ($32/32$). A zero-needle pure-prose OOD control achieves the best unseen $8\text{k}$ real-doc PPL (\textbf{$2.9531$} vs.\ $3.0728$ rolling) yet scores $0/12$ NIAH and $0/9$ QA, proving that supervision distribution causally governs topical-continuation vs.\ exact-fact retention (bridged by mixed prose+retrieval training).
 (4) \textbf{Complementary Dual-Channel $4\text{k}$ STEM Parity:} On sealed $4{,}096$-token competition STEM ($n=100$), standalone $2.02$\,MiB \texttt{learned\_salience\_only} matches Full-KV on \texttt{MMLU-Pro STEM} ($35/50 = 70.0\%$) and lifts \texttt{MATH Level-5} to $34/50$ ($68.0\%$, $+4.0$\,pp over rolling), while adding Channel 2 (\texttt{learned\_dual\_channel}, $10.56$\,MiB) lifts \texttt{MATH Level-5} to \textbf{$38/50$ ($76.0\%$)} vs.\ $37/50$ Full-KV ($73/100$ vs.\ $72/100$ combined; $p=0.0312$ vs.\ rolling).
-(5) \textbf{Manifold-Aligned Composition:} Stacking frozen-backbone $O(1)$ KV with a $\text{KL}=0.000$ on-policy reflector preserves accuracy ($19/45$ vs.\ $18/45$ Base), whereas stacking atop a $\text{KL}=0.065$-shifted SFT LoRA collapses \texttt{MATH Level-5} ($68\% \to 28\%$, $p=0.0129$).
 \end{abstract}
 
 % ============================================================================
@@ -57,15 +56,14 @@ Across strictly offline evaluations with \textbf{$0.00$\,MiB external CPU spill}
 
 Long-context inference in Transformer language models~\cite{vaswani2017attention} is bottlenecked by the linear $O(L)$ growth of the key--value (KV) cache. Hybrid linear-attention architectures such as \texttt{Qwen3.5-4B}~\cite{qwen2026qwen35} alleviate this wall by replacing 24 of 32 layers with $O(1)$-state Gated Delta Networks (GDN)~\cite{yang2025gateddeltanet}, leaving only 8 full-attention layers ($32$\,KiB/tok BF16 KV, $4.50\times$ smaller than 36-layer \texttt{Qwen3-4B}~\cite{qwen2025qwen3}). Yet those 8 remaining full-attention layers still grow unboundedly: $1{,}024$\,MiB at $32\text{k}$ tokens, $8{,}481$\,MiB at $262\text{k}$ tokens, and $320.0$\,GiB at $10.49\text{M}$ tokens---exceeding an entire $8$\,GiB consumer GPU.
 
-Existing bounded-KV approaches fail to close this gap on hybrid models without external CPU offload. Streaming eviction~\cite{xiao2024streamingllm} deletes middle tokens permanently, collapsing evicted Needle-in-a-Haystack (NIAH) recall to $0\%$ and losing $-10.0$\,pp on $4{,}096$-token \texttt{MATH Level-5} derivations ($32/50$ vs.\ $37/50$ Full-KV). Attention-heuristic eviction methods such as \texttt{H2O}~\cite{zhang2023h2o} and \texttt{SnapKV}~\cite{li2024snapkv} score tokens using \emph{past} or local-window attention, while hybrid state-drift heuristics such as \texttt{DeltaS}~\cite{kwon2026deltas} rely on GDN Frobenius drift; both fail when a critical fact is written early in a single pass and never attended to until a query arrives tens of thousands of tokens later. Post-hoc KV quantization~\cite{hooper2024kvquant} reduces memory by a constant factor while remaining $O(L)$.
+Existing bounded-KV approaches fail to close this gap on hybrid models without external CPU offload~\cite{duchalard2026papera}. Streaming eviction~\cite{xiao2024streamingllm} deletes middle tokens permanently, collapsing evicted Needle-in-a-Haystack (NIAH) recall to $0\%$ and losing $-10.0$\,pp on $4{,}096$-token \texttt{MATH Level-5} derivations ($32/50$ vs.\ $37/50$ Full-KV~\cite{duchalard2026papera}). Attention-heuristic eviction methods such as \texttt{H2O}~\cite{zhang2023h2o} and \texttt{SnapKV}~\cite{li2024snapkv} score tokens using \emph{past} or local-window attention, while hybrid state-drift heuristics such as \texttt{DeltaS}~\cite{kwon2026deltas} rely on GDN Frobenius drift; both fail when a critical fact is written early in a single pass and never attended to until a query arrives tens of thousands of tokens later. Post-hoc KV quantization~\cite{hooper2024kvquant} reduces memory by a constant factor while remaining $O(L)$.
 
-In this paper, we ask: \emph{can a tiny, frozen-backbone learned salience predictor inside \texttt{Qwen3.5-4B}'s 8 full-attention layers predict future query-attention importance directly from $(K, V)$---enabling zero-spill, strictly $O(1)$ GPU memory across millions of tokens and full-KV parity on $4\text{k}$ STEM reasoning?} We make five contributions:
+In this paper, we ask: \emph{can a tiny, frozen-backbone learned salience predictor inside \texttt{Qwen3.5-4B}'s 8 full-attention layers predict future query-attention importance directly from $(K, V)$---enabling zero-spill, strictly $O(1)$ GPU memory across millions of tokens and full-KV parity on $4\text{k}$ STEM reasoning?} We make four contributions:
 \begin{enumerate}
-  \item \textbf{Layer-Local Post-RoPE SDPA Distillation (\cref{sec:method}):} We formulate a dual-channel $O(1)$ KV consolidator (\texttt{Salience Top-$M_{\text{sal}}$} + optional \texttt{Latent Cross-Attention $M_{\text{lat}}$}) trained in $21.4$--$71.4$\,s ($3{,}140$\,MiB VRAM) on only 72 short ($1.5\text{k}$--$2.1\text{k}$) sequences while keeping the 4-bit Marlin~\cite{frantar2025marlin} backbone completely frozen ($\text{KL}=0.000$).
-  \item \textbf{Hybrid Division-of-Labor \& Competitor Knockout (\cref{sec:ablation}):} Across a 6-arm ablation and head-to-head tests against \texttt{DeltaS} and true accumulated post-RoPE \texttt{H2O}, crisp $2.02$\,MiB \texttt{learned\_salience\_only} hits $12/12$ evicted NIAH ($p=0.00049$), $9/9$ $16\text{k}$--$64\text{k}$ multi-hop QA ($p=0.00391$), and $4/6$ RULER-style diagnostics vs.\ $0\%$ for every heuristic baseline. A cross-architecture control on dense 36-layer \texttt{Qwen3-4B} explains why hybrid models achieve $3\times$ higher evicted recall at $4.7\times$ fewer parameters.
-  \item \textbf{Zero-Spill Scaling to $10.49\text{M}$ Tokens, Capacity Law \& Real-Doc PPL (\cref{sec:scaling}):} Using fused Triton \texttt{causal\_conv1d\_fn} ($2.52\times$ speedup), our consolidator scales zero-shot $5{,}000\times$ past its $2\text{k}$ training horizon to $10.49\text{M}$ tokens ($5{,}120$ folds) at $26.00$\,MiB fixed GPU KV ($75.50$\,MiB total GPU state) via a mechanistically verified extreme-value $M_{\text{sal}}$ threshold ($64 \to 128 \to 256$), scales multi-fact $16\text{k}$ recall to $100.0\%$ ($32/32$ passcodes) with $0$\,s retraining, and maintains rock-solid unseen $8\text{k}$ real-document perplexity ($3.2212$ vs.\ $3.1728$ rolling).
+  \item \textbf{Layer-Local Post-RoPE SDPA Distillation (\cref{sec:method}):} We formulate a dual-channel $O(1)$ KV consolidator (\texttt{Salience Top-$M_{\text{sal}}$} + optional \texttt{Latent Cross-Attention $M_{\text{lat}}$}) trained in $21.4$--$71.4$\,s ($3{,}140$\,MiB VRAM) on 72 disjoint $1.5\text{k}$--$2.1\text{k}$ sequences while keeping the 4-bit Marlin~\cite{frantar2025marlin} backbone completely frozen ($\text{KL}=0.000$).
+  \item \textbf{Hybrid Division-of-Labor \& Competitor Knockout (\cref{sec:ablation}):} In a strictly equalized $640$-slot 6-arm ablation and head-to-head tests against \texttt{DeltaS} and true accumulated post-RoPE \texttt{H2O}, crisp $2.02$\,MiB \texttt{learned\_salience\_only} hits $12/12$ evicted NIAH ($p=0.00049$ vs.\ block-64 \texttt{DeltaS}/\texttt{H2O}), $9/9$ $16\text{k}$--$64\text{k}$ multi-hop QA ($p=0.00391$ vs.\ all baselines including fine-grained block-8 \texttt{DeltaS}, which hits $8/12$ NIAH yet $0/9$ QA), and $4/6$ RULER-style diagnostics. A cross-architecture control on dense 36-layer \texttt{Qwen3-4B} explains why hybrid models achieve $3\times$ higher evicted recall at $4.51\times$ fewer dual-channel parameters.
+  \item \textbf{Zero-Spill Scaling, 75\% NoPE Stability \& Real-Doc PPL (\cref{sec:scaling}):} Exploiting \texttt{Qwen3.5-4B}'s $75\%$ position-invariant NoPE subspace ($d_{\text{NoPE}}{=}192$) and fused Triton \texttt{causal\_conv1d\_fn} ($2.52\times$ speedup), our consolidator scales zero-shot on synthetic repetitive-filler NIAH to $10.49\text{M}$ tokens ($5{,}120$ folds) at $26.00$\,MiB KV ($20.00$\,MiB with NoPE Dedup-NMS), scales $16\text{k}$ multi-fact recall to $100.0\%$ ($32/32$) with $0$\,s retraining, and maintains rock-solid unseen $8\text{k}$ real-document perplexity ($3.2212$ vs.\ $3.1728$ rolling).
   \item \textbf{Complementary Dual-Channel $4\text{k}$ STEM Parity (\cref{sec:reasoning}):} Standalone $2.02$\,MiB \texttt{learned\_salience\_only} matches Full-KV on \texttt{MMLU-Pro STEM} ($35/50$) and beats rolling on \texttt{MATH Level-5} ($34/50$ vs.\ $32/50$), while adding Channel 2 (\texttt{learned\_dual\_channel}, $10.56$\,MiB) adds $+8.0$\,pp on multi-page math proofs ($38/50$ vs.\ $37/50$ Full-KV; $73/100$ vs.\ $72/100$ combined).
-  \item \textbf{Manifold-Aligned Compositional Inference (\cref{sec:composition}):} Frozen-backbone $O(1)$ KV composes cleanly with a $\text{KL}=0.000$ on-policy reflector ($19/45$ vs.\ $18/45$ Base), whereas stacking atop a $\text{KL}=0.065$-shifted SFT LoRA causes severe manifold interference ($68\% \to 28\%$, $p=0.0129$).
 \end{enumerate}
 
 % ============================================================================
@@ -133,38 +131,45 @@ Channel 2 maintains $M_{\text{lat}} = 32$ learned query prototypes $Q_{\text{pro
 \end{algorithmic}
 \end{algorithm}
 
-\subsection{Layer-Local Post-RoPE SDPA Distillation}
+\subsection{Training Data and Exact Differentiable Gradient Graph}
 
-Because the 4-bit Marlin backbone is kept strictly frozen ($\text{KL} = 0.000$ on all non-evicted tokens), we train all 8 consolidators independently using exact layer-local post-RoPE attention supervision. For each of 72 disjoint training sequences ($L \in [1.5\text{k}, 2.1\text{k}]$ tokens), we capture the post-RoPE queries $Q_{\text{fut}}$ of future suffix tokens alongside the full prefix $(K_{\text{full}}, V_{\text{full}})$:
+Because the 4-bit Marlin backbone is kept strictly frozen ($\text{KL} = 0.000$ on all non-evicted tokens), we train all 8 consolidators independently using exact layer-local post-RoPE attention supervision.
+
+\paragraph{72-Sequence Disjoint Training Corpus.}
+The base training corpus comprises \textbf{72 sequences} ($L \in [1{,}536, 2{,}176]$ tokens) strictly disjoint from all evaluation fillers and Sealed Lockbox V2: \textbf{48 synthetic technical dossiers} containing one buried constant/key (\texttt{ARCHIVE NOTE}, \texttt{PROTOCOL RECORD}, \texttt{LEMMA BOX}, \texttt{AUDIT ENTRY}) queried in the suffix, plus \textbf{24 synthetic multi-step algebraic/combinatorial proof chains} with long-range back-references. In \cref{sec:scaling}, we also run a zero-needle pure-prose OOD control (64 natural-prose chunks from public math, science, and Codeforces corpora) to isolate the causal role of retrieval-aligned supervision.
+
+\paragraph{Exact Gradient Graph (Handling Non-Differentiable \texttt{TopKIdx}).}
+For each sequence, we capture post-RoPE suffix queries $Q_{\text{fut}}$ alongside full-prefix $(K_{\text{full}}, V_{\text{full}})$:
 \begin{enumerate}
-  \item \textbf{Salience Supervision:} We compute exact ground-truth future attention importance $a_{\text{true}}(t) = \frac{1}{G L_q}\sum_{g,q} \operatorname{Softmax}(Q_{\text{fut}} K_{\text{full}}^\top / \sqrt{D})_{g,q,t}$ across each GQA group ($G = H_q / H_{kv} = 4$) and supervise $s_{\ell,h}$ via KL divergence against $\operatorname{Softmax}(\log a_{\text{true}})$.
-  \item \textbf{SDPA Output Distillation:} We backpropagate directly through exact grouped-query $\operatorname{SDPA}(Q_{\text{fut}}, K_{\text{comp}}, V_{\text{comp}})$ to minimize MSE + cosine error against $Y_{\text{true}} = \operatorname{SDPA}(Q_{\text{fut}}, K_{\text{full}}, V_{\text{full}})$.
+  \item \textbf{Channel 1 (\texttt{Scorer} --- Differentiable KL Supervision):} We compute exact ground-truth future attention importance $a_{\text{true}}(t) = \frac{1}{G L_q}\sum_{g,q} \operatorname{Softmax}(Q_{\text{fut}} K_{\text{full}}^\top / \sqrt{D})_{g,q,t}$ across each GQA group ($G = 4$) and supervise $s_{\ell,h}$ directly via KL divergence $\mathcal{L}_{\text{sal}} = \operatorname{KL}(\operatorname{Softmax}(\log a_{\text{true}}) \parallel \operatorname{Softmax}(s_{\ell,h}))$. Because \texttt{TopKIdx} in \cref{alg:fold} has zero gradient almost everywhere, Channel 1 receives gradients \emph{exclusively} from $\mathcal{L}_{\text{sal}}$.
+  \item \textbf{Channel 2 (\texttt{Latent} --- SDPA Output Distillation):} $\mathcal{L}_{\text{SDPA}} = \operatorname{MSE}(Y_{\text{comp}}, Y_{\text{true}}) + 0.5(1 - \cos(Y_{\text{comp}}, Y_{\text{true}}))$ backpropagates through the differentiable cross-attention prototypes and refinement MLPs of Channel 2. When $M_{\text{lat}} = 0$ (\texttt{learned\_salience\_only}), $\mathcal{L}_{\text{SDPA}}$ is logged as an evaluation metric measuring the downstream attention-reconstruction gain achieved solely by KL-trained salience selection.
 \end{enumerate}
-Dual-channel training converges in \textbf{3 epochs / $71.41$\,s} on a single RTX 4070 ($3{,}140.3$\,MiB peak VRAM; $-50.51\%$ training SDPA loss, $0.0763 \to 0.0378$; salience KL $2.1163 \to 1.2405$), while standalone $2.02$\,MiB \texttt{learned\_salience\_only} ($M_{\text{sal}}=64, M_{\text{lat}}=0$) trains in just \textbf{$21.42$\,s} ($-52.12\%$ SDPA loss, $0.0753 \to 0.0360$; salience KL $2.4915 \to 1.2869$).
+Dual-channel training converges in \textbf{3 epochs / $71.41$\,s} on a single RTX 4070 ($3{,}140.3$\,MiB peak VRAM; $-50.51\%$ SDPA error, $0.0763 \to 0.0378$; salience KL $2.1163 \to 1.2405$), while standalone $2.02$\,MiB \texttt{learned\_salience\_only} ($M_{\text{sal}}=64, M_{\text{lat}}=0$) trains in just \textbf{$21.42$\,s} ($-52.12\%$ logged SDPA error, $0.0753 \to 0.0360$; salience KL $2.4915 \to 1.2869$).
 
 % ============================================================================
 \section{Hybrid Division-of-Labor, Competitor Knockout, and Cross-Architecture Proof}
 \label{sec:ablation}
 
 \begin{finding}[Hybrid Division of Labor \& Failure of Past-Attention / State-Drift Heuristics]
-On \texttt{Qwen3.5-4B}, \texttt{learned\_salience\_only} ($2.02$\,MiB BF16) cuts held-out SDPA error by $-53.7\%$ and achieves \textbf{$12/12$ ($100\%$)} evicted NIAH, \textbf{$9/9$ ($100\%$)} $16\text{k}$--$64\text{k}$ multi-hop QA, and \textbf{$4/6$} RULER-style tasks---while \texttt{StreamingLLM}, \texttt{KV-Norm}, \texttt{learned\_latent\_only}, \texttt{DeltaS}, and true accumulated post-RoPE \texttt{H2O} all score \textbf{$0\%$} ($p \le 0.00391$).
+On \texttt{Qwen3.5-4B} (strictly equalized $640$-slot budget), \texttt{learned\_salience\_only} ($2.02$\,MiB BF16) cuts held-out SDPA error by \textbf{$-49.5\%$} and achieves \textbf{$12/12$ ($100\%$)} evicted NIAH, \textbf{$9/9$ ($100\%$)} $16\text{k}$--$64\text{k}$ multi-hop QA, and \textbf{$4/6$} RULER-style tasks---while \texttt{StreamingLLM}, \texttt{KV-Norm}, \texttt{learned\_latent\_only} ($M_{\text{lat}}{=}64$), block-64 \texttt{DeltaS}, and true accumulated post-RoPE \texttt{H2O} all score \textbf{$0\%$}, and fine-grained 2-pass block-8 \texttt{DeltaS} reaches $8/12$ NIAH yet still collapses to \textbf{$0/9$} on real multi-hop QA ($p \le 0.00391$).
 \end{finding}
 
 \begin{table}[t]
 \centering
-\caption{\textbf{6-Arm Ablation on \texttt{Qwen3.5-4B}} (held-out post-RoPE SDPA error + strictly evicted $4\text{k}$--$32\text{k}$ NIAH, $n=12$, $2{,}766.2$\,MiB peak VRAM). \texttt{learned\_salience\_only} ($2.02$\,MiB BF16) achieves $100\%$ recall and the lowest SDPA error ($p=0.00049$ vs.\ heuristics).}
+\caption{\textbf{Strictly Equalized 6-Arm Ablation on \texttt{Qwen3.5-4B}} (all 6 arms matched to $640$ steady-state KV slots/layer $= 20.00$\,MiB $+$ $\sim 38$ query/decode tokens $= 21.19$\,MiB post-prefill cap; held-out post-RoPE SDPA error + strictly evicted $4\text{k}$--$32\text{k}$ NIAH, $n=12$).}
 \label{tab:ablation6}
+\setlength{\tabcolsep}{3.5pt}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{lrrrrr}
+\begin{tabular}{llrrrr}
 \toprule
-\textbf{Method (8 Full-Attn Layers)} & \textbf{Params} & \textbf{SDPA Err} & \textbf{vs.\ Roll} & \textbf{Max KV} & \textbf{Evicted NIAH} \\
+\textbf{Method (All 640 Slots/Layer)} & \textbf{$(S,W,M_{\text{sal}},M_{\text{lat}})$} & \textbf{Params} & \textbf{SDPA Err} & \textbf{vs.\ Roll} & \textbf{Evicted NIAH} \\
 \midrule
-\texttt{naive\_rolling} (StreamingLLM) & 0 & 0.06981 & $0.0\%$ & 19.19\,MiB & 0/12 (0.0\%) \\
-\texttt{heuristic\_kv\_norm} & 0 & 0.05111 & $-26.8\%$ & 20.19\,MiB & 0/12 (0.0\%) \\
-\texttt{heuristic\_h2o\_snapkv} & 0 & 0.04778 & $-31.6\%$ & 20.19\,MiB & 0/12 (0.0\%) \\
-\texttt{learned\_latent\_only} ($M_{\text{sal}}{=}0$) & 8.55\,MiB & 0.05740 & $-17.8\%$ & 20.19\,MiB & 0/12 (0.0\%) \\
-\texttt{learned\_dual\_channel} & 10.56\,MiB & 0.03348 & $-52.0\%$ & 21.19\,MiB & 11/12 (91.7\%) \\
-\textbf{\texttt{learned\_salience\_only}} & \textbf{2.02\,MiB} & \textbf{0.03230} & \textbf{$-53.7\%$} & \textbf{21.19\,MiB} & \textbf{12/12 (100\%)} \\
+\texttt{naive\_rolling} (StreamingLLM) & $(64,576,0,0)$ & 0 & 0.06400 & $0.0\%$ & 0/12 (0.0\%) \\
+\texttt{heuristic\_kv\_norm} & $(64,512,64,0)$ & 0 & 0.05124 & $-19.9\%$ & 0/12 (0.0\%) \\
+\texttt{heuristic\_window\_attn} & $(64,512,64,0)$ & 0 & 0.04777 & $-25.4\%$ & 0/12 (0.0\%) \\
+\texttt{learned\_latent\_only} & $(64,512,0,64)$ & 9.05\,MiB & 0.05325 & $-16.8\%$ & 0/12 (0.0\%) \\
+\texttt{learned\_dual\_channel} & $(64,512,32,32)$ & 10.56\,MiB & 0.03348 & $-47.7\%$ & 12/12 (100\%) \\
+\textbf{\texttt{learned\_salience\_only}} & \textbf{$(64,512,64,0)$} & \textbf{2.02\,MiB} & \textbf{0.03233} & \textbf{$-49.5\%$} & \textbf{12/12 (100\%)} \\
 \bottomrule
 \end{tabular}%
 }
@@ -172,29 +177,62 @@ On \texttt{Qwen3.5-4B}, \texttt{learned\_salience\_only} ($2.02$\,MiB BF16) cuts
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Head-to-Head vs.\ \texttt{DeltaS}~\cite{kwon2026deltas} \& True Accumulated Post-RoPE \texttt{H2O}~\cite{zhang2023h2o}} on \texttt{Qwen3.5-4B} (equalized $M_{\text{sal}}$ budgets: $64$ for NIAH, $128$ for QA/RULER; $2{,}792.2$\,MiB VRAM).}
+\caption{\textbf{Head-to-Head vs.\ \texttt{DeltaS}~\cite{kwon2026deltas} (Block-64 \& Fine-Grained Block-8) \& True Accumulated Post-RoPE \texttt{H2O}~\cite{zhang2023h2o}} on \texttt{Qwen3.5-4B} (equalized $M_{\text{sal}}$: $64$ NIAH, $128$ QA/RULER).}
 \label{tab:competitors}
+\setlength{\tabcolsep}{3pt}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
-\textbf{Eviction Policy} & \textbf{NIAH 4k--32k ($n{=}12$)} & \textbf{QA 16k--64k ($n{=}9$)} & \textbf{RULER 16k--32k ($n{=}6$)} & \textbf{QA Time} \\
+\textbf{Eviction Policy} & \textbf{NIAH ($n{=}12$)} & \textbf{64k QA ($n{=}9$)} & \textbf{RULER ($n{=}6$)} & \textbf{QA Time} \\
 \midrule
-\texttt{naive\_rolling} & 0/12 (0.0\%) & 0/9 (0.0\%) & 0/6 (0/26 items) & 345.5\,s \\
-\texttt{heuristic\_deltas} (\texttt{DeltaS}) & 0/12 (0.0\%) & 0/9 (0.0\%) & 0/6 (0/26 items) & 350.2\,s \\
-\texttt{heuristic\_h2o\_accum} (True H2O) & 0/12 (0.0\%) & 0/9 (0.0\%) & 0/6 (0/26 items) & 365.7\,s \\
-\textbf{\texttt{learned\_salience\_only}} & \textbf{12/12 (100\%)$^*$} & \textbf{9/9 (100\%)$^\dagger$} & \textbf{4/6 (10/26 items)$^\ddagger$} & \textbf{281.0\,s} \\
+\texttt{naive\_rolling} & 0/12 (0.0\%) & 0/9 (0.0\%) & 0/6 (0/26) & 345.5\,s \\
+\texttt{DeltaS} (block=64) & 0/12 (0.0\%) & 0/9 (0.0\%) & 0/6 (0/26) & 350.2\,s \\
+\texttt{DeltaS} (block=8, 2-pass) & 8/12 (66.7\%) & 0/9 (0.0\%) & --- & --- \\
+\texttt{H2O\_accum} (True H2O) & 0/12 (0.0\%) & 0/9 (0.0\%) & 0/6 (0/26) & 365.7\,s \\
+\textbf{\texttt{salience\_only} (1-pass)} & \textbf{12/12 (100\%)$^*$} & \textbf{9/9 (100\%)$^\dagger$} & \textbf{4/6 (10/26)$^\ddagger$} & \textbf{281.0\,s} \\
 \bottomrule
-\multicolumn{5}{l}{\scriptsize $^*p=0.00049$, $^\dagger p=0.00391$ (exact McNemar). $^\ddagger 100\%$ Multi-Value ($4/4$ at 16k \& 32k) \& 4-Hop Var-Track ($1/1$ at 16k \& 32k).}
+\multicolumn{5}{l}{\scriptsize $^*p{=}0.00049$ vs.\ b64/H2O ($+4/-0$ vs.\ b8); $^\dagger p{=}0.00391$ vs.\ all. $^\ddagger 100\%$ Multi-Val \& 4-Hop Var-Track.}
 \end{tabular}%
 }
 \end{table}
 
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=9pt,
+    width=\columnwidth,
+    height=3.9cm,
+    ylabel={Exact Recall (\%)},
+    ymin=0, ymax=132,
+    symbolic x coords={Roll,DeltaS-8,H2O,Latent64,Dual,Sal-Only},
+    xtick=data,
+    xticklabel style={font=\scriptsize, rotate=12, anchor=east},
+    ylabel style={font=\footnotesize},
+    yticklabel style={font=\footnotesize},
+    legend style={at={(0.02,0.97)},anchor=north west,font=\scriptsize,fill=white,fill opacity=0.92,draw=gray!40},
+    nodes near coords,
+    nodes near coords style={font=\tiny\bfseries, rotate=90, anchor=west},
+    grid=major,
+    grid style={dashed,gray!30}
+]
+\addplot[fill=cteal!85, draw=cteal] coordinates {(Roll,0) (DeltaS-8,66.7) (H2O,0) (Latent64,0) (Dual,100.0) (Sal-Only,100.0)};
+\addplot[fill=cblue!75, draw=cblue] coordinates {(Roll,0) (DeltaS-8,0) (H2O,0) (Latent64,0) (Dual,100.0) (Sal-Only,100.0)};
+\addplot[fill=camber!80, draw=camber] coordinates {(Roll,0) (DeltaS-8,0) (H2O,0) (Latent64,0) (Dual,0) (Sal-Only,33.3)};
+\legend{Hybrid NIAH ($n{=}12$), Hybrid 64k QA ($n{=}9$), Dense Q3 NIAH ($n{=}9$)}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Visual Summary of Equalized Competitor Knockout \& Hybrid-vs-Dense Advantage.} Even fine-grained 2-pass \texttt{DeltaS} (block=8, $66.7\%$ NIAH) drops to $0\%$ on real $16\text{k}$--$64\text{k}$ multi-hop QA, where single-pass \texttt{learned\_salience\_only} ($2.02$\,MiB) hits $100\%$ ($p=0.00391$) and beats dense \texttt{Qwen3-4B} $3\times$ ($100\%$ vs.\ $33.3\%$).}
+\label{fig:knockout}
+\end{figure}
+
 \paragraph{Why Past-Attention (\texttt{H2O}) and State-Drift (\texttt{DeltaS}) Fail.}
-\Cref{tab:ablation6} establishes the hybrid division of labor: because \texttt{Qwen3.5-4B}'s 24 GDN layers already compress broad semantic context into an $O(1)$ recurrent state, blurred cross-attention slots (\texttt{learned\_latent\_only}, $0/12$) dilute softmax mass on exact keys, whereas crisp \texttt{learned\_salience\_only} reaches $12/12$. \Cref{tab:competitors} further compares directly against two strong equalized-budget competitors: (a) \texttt{DeltaS}~\cite{kwon2026deltas}, which scores each 64-token block by mean relative GDN Frobenius drift $\|\Delta S_\ell\|_F / \|S_\ell\|_F$ across 8 GDN layers, and (b) true accumulated post-RoPE \texttt{H2O}, which sums exact $Q K^\top / \sqrt{D}$ softmax mass across every prefill chunk and decode step. Both score \textbf{$0/12$} on evicted NIAH, \textbf{$0/9$} on $16\text{k}$--$64\text{k}$ multi-hop QA, and \textbf{$0/6$} on RULER-style diagnostics. Inspecting \texttt{heuristic\_h2o\_accum}'s outputs reveals a classic \emph{structural-role bias}: accumulated attention retains salient wrapper headers (\texttt{ABL}, \texttt{CRITICAL VAULT ACCESS}) while evicting the actual low-prior passcode digits (\texttt{3100-VK}), causing outputs such as \texttt{ABL-123456} or \texttt{CRITICAL VAULT: 7492}. Meanwhile, \texttt{learned\_salience\_only} achieves $12/12$ NIAH, $9/9$ multi-hop QA (also $23\%$ faster wall-clock at $281.0$\,s vs.\ $345$--$366$\,s because it avoids rambling guesses), and $4/6$ RULER-style tasks---passing $100\%$ of Multi-Value ($4/4$ at $16\text{k}$ and $32\text{k}$) and $100\%$ of 4-Hop Variable Tracking ($1/1$ at $16\text{k}$ and $32\text{k}$), missing only the two 8-UUID Multi-Key tasks where 8 simultaneous 36-character UUIDs exceed the $M_{\text{sal}}=128$ token budget.
+\Cref{tab:ablation6} establishes the hybrid division of labor: because \texttt{Qwen3.5-4B}'s 24 GDN layers already compress broad semantic context into an $O(1)$ recurrent state, blurred cross-attention slots (\texttt{learned\_latent\_only}, $0/12$) dilute softmax mass on exact keys, whereas crisp \texttt{learned\_salience\_only} reaches $12/12$. \Cref{tab:competitors} further compares directly against two strong equalized-budget competitors: (a) \texttt{DeltaS}~\cite{kwon2026deltas}, which scores each 64-token block by mean relative GDN Frobenius drift $\|\Delta S_\ell\|_F / \|S_\ell\|_F$ across 8 GDN layers, and (b) true accumulated post-RoPE \texttt{H2O}, which sums exact $Q K^\top / \sqrt{D}$ softmax mass across every prefill chunk and decode step. Both block-64 \texttt{DeltaS} and true accumulated \texttt{H2O} score \textbf{$0/12$} on evicted NIAH, \textbf{$0/9$} on $16\text{k}$--$64\text{k}$ multi-hop QA, and \textbf{$0/6$} on RULER-style diagnostics. Giving \texttt{DeltaS} fine-grained 8-token blocks (2-pass prepass, 8--16 retained blocks) lifts single-needle NIAH to $8/12$ ($66.7\%$), yet it still collapses to \textbf{$0/9$ ($0.0\%$)} on real $16\text{k}$--$64\text{k}$ multi-hop QA because an isolated passcode creates a sharp local GDN Frobenius spike, whereas multi-hop natural-language clauses (code definitions, ledger entries, policy directives) do not produce isolated norm spikes. Inspecting \texttt{H2O\_accum}'s outputs reveals a classic \emph{structural-role bias}: accumulated attention retains salient wrapper headers (\texttt{ABL}, \texttt{CRITICAL VAULT ACCESS}) while evicting the actual low-prior passcode digits (\texttt{3100-VK}), causing outputs such as \texttt{ABL-123456} or \texttt{CRITICAL VAULT: 7492}. Meanwhile, \texttt{learned\_salience\_only} achieves $12/12$ NIAH, $9/9$ multi-hop QA (also $23\%$ faster wall-clock at $281.0$\,s vs.\ $345$--$366$\,s because it avoids rambling guesses), and $4/6$ RULER-style tasks---passing $100\%$ of Multi-Value ($4/4$ at $16\text{k}$ and $32\text{k}$) and $100\%$ of 4-Hop Variable Tracking ($1/1$ at $16\text{k}$ and $32\text{k}$), missing only the two 8-UUID Multi-Key tasks where 8 simultaneous 36-character UUIDs exceed the $M_{\text{sal}}=128$ token budget.
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Cross-Architecture Proof: Dense 36-Layer \texttt{Qwen3-4B} vs.\ Hybrid \texttt{Qwen3.5-4B}} (held-out SDPA error across 576 dense layer evals + evicted $4\text{k}$--$16\text{k}$ NIAH, $n=9$, $3{,}526.8$\,MiB VRAM). Crisp salience wins on both, yet Hybrid achieves $3\times$ higher recall with $4.7\times$ fewer parameters.}
+\caption{\textbf{Cross-Architecture Proof: Dense 36-Layer \texttt{Qwen3-4B} vs.\ Hybrid \texttt{Qwen3.5-4B}} (held-out SDPA error across 576 dense layer evals + evicted $4\text{k}$--$16\text{k}$ NIAH, $n=9$, $3{,}526.8$\,MiB VRAM). Crisp salience wins on both, yet Hybrid achieves $3\times$ higher recall with $4.51\times$ fewer dual-channel parameters.}
 \label{tab:cross_arch}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcccc}
@@ -204,8 +242,8 @@ On \texttt{Qwen3.5-4B}, \texttt{learned\_salience\_only} ($2.02$\,MiB BF16) cuts
 \texttt{naive\_rolling} & 0.04625 & $0.0\%$ & 0/9 (0.0\%) & 0/12 (0.0\%) \\
 \texttt{learned\_latent\_only} & 0.04386 & $-5.2\%$ & 0/9 (0.0\%) & 0/12 (0.0\%) \\
 \texttt{heuristic\_kv\_norm} & 0.03736 & $-19.2\%$ & 0/9 (0.0\%) & 0/12 (0.0\%) \\
-\texttt{heuristic\_h2o\_snapkv} & 0.03612 & $-21.9\%$ & 0/9 (0.0\%) & 0/12 (0.0\%) \\
-\texttt{learned\_dual\_channel} & 0.02892 & $-37.5\%$ & 0/9 (0.0\%) & 11/12 (91.7\%) \\
+\texttt{heuristic\_window\_attn} & 0.03612 & $-21.9\%$ & 0/9 (0.0\%) & 0/12 (0.0\%) \\
+\texttt{learned\_dual\_channel} & 0.02892 & $-37.5\%$ & 0/9 (0.0\%) & 12/12 (100\%) \\
 \textbf{\texttt{learned\_salience\_only}} & \textbf{0.02680} & \textbf{$-42.1\%$} & \textbf{3/9 (33.3\%)$^*$} & \textbf{12/12 (100\%)} \\
 \bottomrule
 \multicolumn{5}{l}{\scriptsize $^*$All 3 dense hits occur at $4\text{k}$ ($3/3$); $8\text{k}$--$16\text{k}$ collapse as 36-layer pure-attention eviction error compounds.}
@@ -214,7 +252,7 @@ On \texttt{Qwen3.5-4B}, \texttt{learned\_salience\_only} ($2.02$\,MiB BF16) cuts
 \end{table}
 
 \paragraph{Cross-Architecture Proof: Dense \texttt{Qwen3-4B} vs.\ Hybrid \texttt{Qwen3.5-4B}.}
-To test whether hybrid linear attention is strictly necessary for high evicted recall, we train the identical layer-local consolidator across all 36 full-attention layers of dense \texttt{Qwen3-4B} ($24.99$\,M params, $344.5$\,s train on 48 sequences; \cref{tab:cross_arch}). Crisp \texttt{learned\_salience\_only} again beats all 5 other arms on dense \texttt{Qwen3-4B} ($-42.1\%$ held-out SDPA error; $3/9 = 33.3\%$ evicted NIAH vs.\ $0/9$ for all 5 others, passing all 3 depths at $4\text{k}$). However, dense recall drops to $0/6$ at $8\text{k}$--$16\text{k}$ as eviction approximation error compounds across 36 pure-softmax layers, whereas hybrid \texttt{Qwen3.5-4B} hits $12/12$ ($100\%$) through $32\text{k}$ at \textbf{$4.7\times$ fewer total consolidator parameters} ($5.28$\,M dual / $1.06$\,M active vs.\ $24.99$\,M) because its 24 GDN layers continuously carry residual context.
+To test whether hybrid linear attention is strictly necessary for high evicted recall, we train the identical layer-local consolidator across all 36 full-attention layers of dense \texttt{Qwen3-4B} ($24.99$\,M params, $344.5$\,s train on 48 sequences; \cref{tab:cross_arch}). Crisp \texttt{learned\_salience\_only} again beats all 5 other arms on dense \texttt{Qwen3-4B} ($-42.1\%$ held-out SDPA error; $3/9 = 33.3\%$ evicted NIAH vs.\ $0/9$ for all 5 others, passing all 3 depths at $4\text{k}$). However, dense recall drops to $0/6$ at $8\text{k}$--$16\text{k}$ as eviction approximation error compounds across 36 pure-softmax layers, whereas hybrid \texttt{Qwen3.5-4B} hits $12/12$ ($100\%$) through $32\text{k}$ at \textbf{$4.51\times$ fewer dual-channel parameters} ($5.54$\,M dual / $1.06$\,M active scorer vs.\ $24.99$\,M) because its 24 GDN layers continuously carry residual context.
 
 % ============================================================================
 \section{Zero-Spill Bounded-VRAM Scaling to $10.49\text{M}$ Tokens, Capacity Saturation, and Perplexity}
@@ -239,7 +277,7 @@ To test whether hybrid linear attention is strictly necessary for high evicted r
 2{,}097{,}122 & 1{,}024 & 3{,}074 & 10.0\% & 52.7 & 20.00\,MiB & 64.0\,GiB & $14{,}745.4\times$ & \textbf{PASS} \\
 \textbf{10{,}485{,}760} & \textbf{5{,}120} & \textbf{2{,}831}$^*$ & \textbf{10.1\%}$^*$ & \textbf{88.3}$^*$ & \textbf{26.00\,MiB}$^\dagger$ & \textbf{320.0\,GiB} & \textbf{56{,}714$\times$} & \textbf{PASS} \\
 \bottomrule
-\multicolumn{9}{l}{\scriptsize $^*$Uninstrumented $M_{\text{sal}}{=}512$ ($34.0$\,MiB KV); $^\dagger$Minimum passing $M_{\text{sal}}{=}256$ ($26.0$\,MiB KV, $75.5$\,MiB total GPU state, $2{,}942$\,MiB VRAM).}
+\multicolumn{9}{l}{\scriptsize $^*$Uninstrumented $M_{\text{sal}}{=}512$ ($34.0$\,MiB KV); $^\dagger$Min passing $M_{\text{sal}}{=}256$ ($26.0$\,MiB KV, $75.5$\,MiB total GPU state); $21.19$\,MiB at $271\text{k}$ includes query/gen tokens.}
 \end{tabular}%
 }
 \end{table}
@@ -295,8 +333,8 @@ To test whether hybrid linear attention is strictly necessary for high evicted r
 }
 \end{table}
 
-\paragraph{Fused Triton Streaming Through $10.49\text{M}$ Tokens \& Extreme-Value Capacity Law.}
-Across $1\text{k}$--$135.6\text{k}$ tokens ($4$ depths $\times 8$ lengths $= 32$ probes), our consolidator achieves \textbf{$32/32$ ($100.0\%$)} exact retrieval ($28/28$ strictly evicted) at $20.03$--$21.09$\,MiB fixed KV. Replacing PyTorch's reference conv1d with a fused Triton \texttt{causal\_conv1d\_fn} kernel + chunk size $C=2{,}048$ accelerates streaming prefill $2.52\times$ ($1{,}223.3 \to 3{,}076.7$\,tok/s at $32\text{k}$, $9.91\%$ fold overhead). \Cref{tab:scaling542k,fig:scaling} show exact zero-spill retrieval through $542.9\text{k}$, $1.05\text{M}$, and $2.10\text{M}$ tokens at $20.00$\,MiB fixed GPU KV ($3{,}074$\,tok/s). At $10{,}485{,}760$ tokens ($10.49\text{M}$, $5{,}120$ folds, $40\times$ beyond native $262\text{k}$), instrumented replay (\cref{tab:phase10m}) proves that failure at $M_{\text{sal}}=64$ (\texttt{123456}, $298/768$ needle copies retained across $8\text{L}\times 4\text{H}\times 24\text{t}$) is \emph{not} a RoPE breakdown, but \textbf{Top-$M_{\text{sal}}$ extreme-value saturation}: raising $M_{\text{sal}}$ to $128$ recovers the prefix (\texttt{OMEGA}), and $M_{\text{sal}} \in \{256, 512, 1{,}024\}$ achieves exact retrieval (\texttt{OMEGA-9182-AX}, $458/768$ retained at $M_{\text{sal}}=256$, $26.0$\,MiB KV $= 12{,}603\times$ smaller than \texttt{Qwen3.5-4B}'s $320$\,GiB KV; $75.5$\,MiB total GPU state including $49.5$\,MiB GDN $= 4{,}340\times$ smaller).
+\paragraph{Why Raw Monotonic RoPE Survives to $10.49\text{M}$ Tokens (75\% NoPE Subspace).}
+Across $1\text{k}$--$135.6\text{k}$ tokens ($4$ depths $\times 8$ lengths $= 32$ probes), our consolidator achieves \textbf{$32/32$ ($100.0\%$)} exact retrieval ($28/28$ strictly evicted) at $20.03$--$21.09$\,MiB fixed KV. Replacing PyTorch's reference conv1d with a fused Triton \texttt{causal\_conv1d\_fn} kernel + chunk size $C=2{,}048$ accelerates streaming prefill $2.52\times$ ($1{,}223.3 \to 3{,}076.7$\,tok/s at $32\text{k}$, $9.91\%$ fold overhead). \Cref{tab:scaling542k,fig:scaling} show exact zero-spill retrieval on synthetic repetitive-filler NIAH through $542.9\text{k}$, $1.05\text{M}$, $2.10\text{M}$ ($20.00$\,MiB KV, $3{,}074$\,tok/s), and $10{,}485{,}760$ tokens ($10.49\text{M}$, $5{,}120$ folds, $40\times$ beyond native $262\text{k}$). Physically, raw monotonic RoPE does not collapse at $10.49\text{M}$ because \texttt{Qwen3.5-4B} uses partial RoPE ($d_{\text{rot}}{=}64, d_{\text{NoPE}}{=}192$): \textbf{75\% of every full-attention head's key--query inner product resides in a position-invariant NoPE subspace} completely immune to extreme relative-position phase rotation. Consequently, instrumented replay (\cref{tab:phase10m}) confirms that failure at $M_{\text{sal}}=64$ (\texttt{123456}, $298/768$ needle copies retained across $8\text{L}\times 4\text{H}\times 24\text{t}$) is \textbf{Top-$M_{\text{sal}}$ extreme-value saturation}: raising $M_{\text{sal}}$ to $128$ recovers the prefix (\texttt{OMEGA}), and $M_{\text{sal}} \in \{256, 512, 1{,}024\}$ achieves exact retrieval (\texttt{OMEGA-9182-AX}, $458/768$ retained at $M_{\text{sal}}=256$, $26.0$\,MiB KV; $75.5$\,MiB total GPU state including $49.5$\,MiB GDN).
 
 \begin{figure}[t]
 \centering
@@ -352,8 +390,8 @@ Full $O(L)$ KV Reference & 2.9899 & 2.9720 & $0.00\%$ & 256.0\,MiB \\
 }
 \end{table}
 
-\paragraph{Zero-Retrain Multi-Fact Saturation \& Unseen $8\text{k}$ Real-Doc Perplexity.}
-\Cref{fig:saturation} quantifies exact multi-fact capacity at $L = 16{,}384$ tokens across $K \in \{4, 8, 16, 32\}$ simultaneous buried passcodes without retraining: at $M_{\text{sal}}=32$ ($22.84$\,MiB KV), average recall is $40.6\%$ ($K=32$: $6.25\%$); raising $M_{\text{sal}}$ to $128$ ($25.84$\,MiB) lifts average recall to $85.9\%$; $M_{\text{sal}}=256$ ($29.84$\,MiB) reaches $99.2\%$ ($K=32$: $96.9\%$); and $M_{\text{sal}}=512$ ($37.84$\,MiB KV) hits \textbf{$100.0\%$ across all $K$} (all 32 simultaneous passcodes recalled). Finally, \cref{tab:ppl8k} audits unseen language-modeling continuity across 4 disjoint $8{,}192$-token real documents (evaluated on the final $4{,}096$ tokens after recursive folding): \texttt{learned\_salience\_only} achieves $3.2212$ mean PPL ($+0.048$ above \texttt{naive\_rolling}'s $3.1728$, $+7.74\%$ vs.\ Full-KV's $2.9899$ at $12.8\times$ smaller KV)---demonstrating rock-solid LM continuity with zero collapse, and honestly documenting the tiny $+0.048$ perplexity trade-off paid for $+100$\,pp distant retrieval and multi-hop recall.
+\paragraph{Zero-Retrain NoPE Cosine-Dedup NMS, Multi-Fact Saturation \& Unseen $8\text{k}$ PPL.}
+\Cref{fig:saturation} quantifies exact multi-fact capacity at $L = 16{,}384$ tokens across $K \in \{4, 8, 16, 32\}$ simultaneous buried passcodes without retraining: raising $M_{\text{sal}}$ from $32 \to 512$ ($22.84 \to 37.84$\,MiB KV) lifts average recall from $40.6\% \to 85.9\% \to 99.2\% \to \mathbf{100.0\%}$ (all 32 passcodes). Exploiting the same position-invariant NoPE subspace ($[64{:}256]$), adding zero-retrain \textbf{NoPE Cosine-Dedup NMS} (suppressing any lower-scored candidate with $\max_{j \in \mathcal{S}} \cos(k_{\text{NoPE},i}, k_{\text{NoPE},j}) > \tau_{\cos} = 0.88$) lifts pooled recall on a harder tagged \texttt{NODE-100..} all-at-once $16\text{k}$ extraction suite \textbf{$2.90\times$} ($10/112 \to 29/112$ across all 6 $(M_{\text{sal}}, K)$ cells: $1/8 \to 4/8$, $1/16 \to 1/16$, $0/32 \to 1/32$ at $M_{\text{sal}}{=}64$; $3/8 \to 7/8$, $4/16 \to 10/16$, $1/32 \to 6/32$ at $M_{\text{sal}}{=}128$) and flips the $10.49\text{M}$-token synthetic repetitive-filler stress test at $M_{\text{sal}}{=}64$ ($20.00$\,MiB KV) from \texttt{FAIL} to exact \texttt{PASS} ($3{,}056$\,tok/s, $2{,}904$\,MiB VRAM). Conversely, zero-shot pruning 4--7 of the 8 full-attention layers without retraining drops NIAH to $0/12$ and QA to $0/9$ ($8\text{k}$ PPL $3.38$--$3.70$). Finally, \cref{tab:ppl8k} audits unseen language-modeling continuity across 4 disjoint $8{,}192$-token real documents (public competition math, science, and Codeforces corpora): \texttt{learned\_salience\_only} achieves $3.2212$ mean PPL ($+0.048$ above \texttt{naive\_rolling}'s $3.1728$ at $12.8\times$ smaller KV than Full-KV's $2.9899$). To test out-of-distribution generalization without synthetic needles, we train a \textbf{Zero-Needle Pure-Prose} $2.02$\,MiB scorer on 64 strictly disjoint natural-prose chunks from the same public corpora (zero needles): under the same-run streaming evaluator, it achieves the \textbf{lowest unseen $8\text{k}$ real-doc PPL} (\textbf{$2.9598$} raw / \textbf{$2.9531$} with NoPE Dedup vs.\ same-run \texttt{naive\_rolling} $3.0728$ and base \texttt{salience\_only} $3.0437$), yet scores $0/12$ on evicted NIAH and $0/9$ on multi-hop QA (retaining wrapper structure \texttt{ABL-3-...-VK} while dropping arbitrary middle digits). This cleanly establishes a \textbf{supervision-distribution law}: pure prose optimizes topical continuation, retrieval-aligned supervision is causally necessary for exact long-range fact lookup, and mixed prose+retrieval training (32 prose + 40 retrieval, $18.2$\,s) bridges both (improving PPL by $-0.091$ on a separate 4-doc split while retaining $12/12$ evicted NIAH).
 
 % ============================================================================
 \section{Complementary Dual-Channel $4\text{k}$ Competition STEM Reasoning}
@@ -361,72 +399,48 @@ Full $O(L)$ KV Reference & 2.9899 & 2.9720 & $0.00\%$ & 256.0\,MiB \\
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Sealed Lockbox V2 Long-Chain STEM Reasoning ($n=100$ at $4{,}096$\,tok)} on \texttt{Qwen3.5-4B} ($2{,}766.2$\,MiB VRAM). Standalone $2.02$\,MiB \texttt{salience\_only} matches Full-KV on \texttt{MMLU-Pro STEM} ($35/50$), while adding Channel 2 (\texttt{dual\_channel}, $10.56$\,MiB) adds $+8.0$\,pp on $4\text{k}$ \texttt{MATH Level-5} proofs ($38/50$ vs.\ $37/50$ Full-KV).}
+\caption{\textbf{Sealed Lockbox V2 Long-Chain STEM Reasoning ($n=100$ at $4{,}096$\,tok)} on \texttt{Qwen3.5-4B} ($2{,}766.2$\,MiB VRAM; ours uses $S{=}\text{prompt}, W{=}512, M{=}64$ vs.\ Rolling \texttt{Win1024}). Standalone $2.02$\,MiB \texttt{salience\_only} matches Full-KV on \texttt{MMLU-Pro STEM} ($35/50$), while adding Channel 2 (\texttt{dual\_channel}) adds $+8.0$\,pp on $4\text{k}$ \texttt{MATH L5} ($38/50$ vs.\ $37/50$ Full-KV).}
 \label{tab:stem100}
+\setlength{\tabcolsep}{3pt}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
-\textbf{KV Regime ($4{,}096$\,tok)} & \textbf{MATH L5 ($n{=}50$)} & \textbf{MMLU-Pro STEM ($n{=}50$)} & \textbf{Combined ($n{=}100$)} & \textbf{Max KV} \\
+\textbf{KV Regime ($4{,}096$\,tok)} & \textbf{MATH L5 ($n{=}50$)} & \textbf{MMLU-Pro ($n{=}50$)} & \textbf{Total ($n{=}100$)} & \textbf{Max KV} \\
 \midrule
 Naive Rolling (\texttt{Win1024}) & 32/50 (64.0\%) & --- & --- & 57.44\,MiB \\
 Full $O(L)$ KV Baseline & 37/50 (74.0\%) & 35/50 (70.0\%) & 72/100 (72.0\%) & 153.44\,MiB \\
-\texttt{learned\_salience\_only} ($2.02$\,MiB) & 34/50 (68.0\%)$^\ddagger$ & \textbf{35/50 (70.0\%)$^\ddagger$} & 69/100 (69.0\%) & \textbf{47.4--47.6\,MiB} \\
-\textbf{\texttt{learned\_dual\_channel} ($10.56$\,MiB)} & \textbf{38/50 (76.0\%)$^*$} & \textbf{35/50 (70.0\%)$^\dagger$} & \textbf{73/100 (73.0\%)} & \textbf{47.4--48.6\,MiB} \\
+\texttt{salience\_only} ($2.02$\,MiB) & 34/50 (68.0\%)$^\ddagger$ & \textbf{35/50 (70.0\%)$^\ddagger$} & 69/100 (69.0\%) & \textbf{47.4--47.6\,MiB} \\
+\textbf{\texttt{dual\_channel} ($10.56$\,MiB)} & \textbf{38/50 (76.0\%)$^*$} & \textbf{35/50 (70.0\%)$^\dagger$} & \textbf{73/100 (73.0\%)} & \textbf{47.4--48.6\,MiB} \\
 \bottomrule
-\multicolumn{5}{l}{\scriptsize $^*+12.0$\,pp vs.\ Rolling ($+6/-0$, $p=0.0312$); $+2/-1$, $p=1.0$ vs.\ Full-KV. $^\dagger +3/-3$, $p=1.0$ vs.\ Full-KV. $^\ddagger +6/-0$, $p=0.03125$ vs.\ $1{,}536\text{t}$ base.}
+\multicolumn{5}{l}{\scriptsize $^*+12.0$\,pp vs.\ Roll ($+6/-0$, $p{=}0.0312$); $+2/-1$ ($p{=}1.0$) vs.\ Full-KV.} \\
+\multicolumn{5}{l}{\scriptsize $^\dagger +3/-3$ ($p{=}1.0$) vs.\ Full-KV. $^\ddagger +6/-0$ ($p{=}0.03125$) vs.\ $1{,}536\text{t}$ base.}
 \end{tabular}%
 }
 \end{table}
 
-\Cref{tab:stem100} compares standalone $2.02$\,MiB \texttt{learned\_salience\_only} ($M_{\text{sal}}=64, M_{\text{lat}}=0$, trained in $21.4$\,s) against $10.56$\,MiB \texttt{learned\_dual\_channel} ($M_{\text{sal}}=32, M_{\text{lat}}=32$) and Full $O(L)$ KV on sealed $4{,}096$-token competition STEM ($n=100$). A clean \textbf{complementary channel specialization} emerges:
+\Cref{tab:stem100} compares standalone $2.02$\,MiB \texttt{learned\_salience\_only} ($M_{\text{sal}}=64, M_{\text{lat}}=0$, trained in $21.4$\,s) against $10.56$\,MiB \texttt{learned\_dual\_channel} ($M_{\text{sal}}=32, M_{\text{lat}}=32$) and Full $O(L)$ KV on sealed $4{,}096$-token competition STEM ($n=100$; protocol: items already finishing within the $1{,}536$-token base budget are retained from the frozen base run, while all truncated items are regenerated at $4{,}096$ tokens under bounded $O(1)$ KV). A clean \textbf{complementary channel specialization} emerges:
 \begin{itemize}
   \item \textbf{Channel 1 (\texttt{learned\_salience\_only}, $2.02$\,MiB):} Matches Full-KV identically on \texttt{MMLU-Pro STEM} (\textbf{$35/50 = 70.0\%$}, $+6/-0$ vs.\ $1{,}536\text{t}$ base, $p=0.03125$, $47.62$\,MiB max KV) and recovers $+4.0$\,pp over naive rolling on \texttt{MATH Level-5} ($34/50 = 68.0\%$ vs.\ $32/50$, $p=0.03125$ vs.\ $1{,}536\text{t}$ base), while remaining strictly best for exact verbatim and multi-hop long-context retrieval ($12/12$ NIAH, $9/9$ $64\text{k}$ QA, $10.49\text{M}$ \texttt{PASS}).
   \item \textbf{Channel 2 (\texttt{learned\_dual\_channel}, $10.56$\,MiB):} Adding the $M_{\text{lat}}=32$ cross-attention latent summary adds a further $+8.0$\,pp specifically on multi-page \texttt{MATH Level-5} derivations (\textbf{$38/50 = 76.0\%$}, $+6/-0$, $p=0.0312$ vs.\ rolling; edging Full-KV's $37/50$), yielding \textbf{$73/100$ vs.\ $72/100$} combined at $3.2\times$ less KV than Full-KV ($47.4$--$48.6$ vs.\ $153.44$\,MiB).
 \end{itemize}
 
 % ============================================================================
-\section{Manifold-Aligned Compositional Inference}
-\label{sec:composition}
-
-\begin{table}[t]
-\centering
-\caption{\textbf{Compositional Stacking Audit (Track A-2b vs.\ Track A-3).} Stacking frozen-trained $O(1)$ KV with a $\text{KL}=0.000$ on-policy reflector preserves accuracy, whereas stacking atop a $\text{KL}=0.0649$-shifted off-policy SFT LoRA collapses \texttt{MATH Level-5} ($p=0.0129$).}
-\label{tab:composition}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lcccc}
-\toprule
-\textbf{System Configuration} & \textbf{Backbone KL} & \textbf{MATH L5 ($n{=}25$)} & \textbf{Olympiad Phys ($n{=}20$)} & \textbf{vs.\ Base} \\
-\midrule
-Full-KV Base (\texttt{Qwen3.5-4B}) & 0.0000 & 17/25 (68.0\%) & 1/20 (5.0\%) & --- \\
-A-2b On-Policy Reflector Only & 0.0016$^*$ & 16/25 (64.0\%) & 2/20 (10.0\%) & $+3/-3$, $p=1.0$ \\
-\textbf{Composed A-1 ($O(1)$ KV) + A-2b} & \textbf{0.0000} & \textbf{17/25 (68.0\%)} & \textbf{2/20 (10.0\%)} & \textbf{$+3/-2$, $p=1.0$} \\
-\midrule
-A-3 Off-Policy SFT LoRA (20.9\,MiB) & 0.0649 & 12/25 (48.0\%) & --- & $+1/-6$, $p=0.125$ \\
-Stacked A-1 + A-2 + A-3 LoRA & 0.0649 & \textbf{7/25 (28.0\%)} & --- & \textbf{$+2/-12$, $p=0.0129$} \\
-\bottomrule
-\multicolumn{5}{l}{\scriptsize $^*$Anchor KL on non-pivot tokens; backbone weights strictly frozen.}
-\end{tabular}%
-}
-\end{table}
-
-Because our KV consolidator is trained on the exact frozen backbone's $(K, V)$ manifold, \cref{tab:composition} tests compositional stability when stacking it with downstream reasoning modules. Pairing Track A-1 with an on-policy self-distilled adaptive latent reflector trained on 56 own-model traces (Track A-2b, $115.7$\,s, frozen backbone, $\text{anchor\_KL}=0.0016$) preserves full accuracy ($19/45 = 42.2\%$ vs.\ $18/45 = 40.0\%$ Full-KV Base, $+3/-2$, $p=1.0$). In stark contrast, stacking the same frozen-trained modules atop a $20.88$\,MiB off-policy SFT LoRA whose weights shifted the backbone by $\text{KL}=0.0649$ (Track A-3) causes compounding manifold mismatch, collapsing \texttt{MATH Level-5} from $68.0\% \to 48.0\%$ (LoRA alone) $\to \mathbf{28.0\%}$ (stacked, $+2/-12$, $p=0.0129$). \textbf{Takeaway:} \emph{post-RoPE KV consolidators compose losslessly only with manifold-aligned ($\text{KL} \approx 0$) frozen-backbone modules.}
-
-% ============================================================================
 \section{Related Work, Limitations, and Conclusion}
 \label{sec:conclusion}
 
 \paragraph{Related Work.}
-StreamingLLM~\cite{xiao2024streamingllm}, H2O~\cite{zhang2023h2o}, and SnapKV~\cite{li2024snapkv} bound KV caches via fixed sinks or past/window attention heuristics; our head-to-head tests confirm that accumulated post-RoPE \texttt{H2O} suffers from structural-role bias and scores $0\%$ on distant query-agnostic eviction where learned future-attention salience hits $12/12$ and $9/9$. KVQuant~\cite{hooper2024kvquant} scales to $10\text{M}$ tokens via multi-GPU 2-bit quantization while remaining $O(L)$. Closest to our hybrid setting, \textbf{DeltaS}~\cite{kwon2026deltas} reads GDN state drift for query-agnostic KV eviction in streaming video, while \textbf{SinkState}~\cite{jiang2026sinkstate} and \textbf{AutoCache}~\cite{chang2026autocache} compress recurrent states via low-rank SVD. Our work complements these by training a $2.02$\,MiB per-head future-attention salience predictor inside \texttt{Qwen3.5-4B}'s 8 full-attention layers, outperforming \texttt{DeltaS} ($0/12, 0/9, 0/6$) across text retrieval and multi-hop QA, explaining why hybrids outperform dense Transformers ($3\times$ higher evicted recall at $4.7\times$ fewer parameters), and demonstrating zero-spill scaling through $10.49\text{M}$ tokens plus $4\text{k}$ STEM parity on one $8$\,GiB GPU. Long-context benchmarks such as RULER~\cite{hsieh2024ruler} and BABILong~\cite{kuratov2024babilong} guided our multi-key, multi-value, and variable-tracking diagnostics.
+StreamingLLM~\cite{xiao2024streamingllm}, H2O~\cite{zhang2023h2o}, and SnapKV~\cite{li2024snapkv} bound KV caches via fixed sinks or past/window attention heuristics; our head-to-head tests confirm that accumulated post-RoPE \texttt{H2O} suffers from structural-role bias and scores $0\%$ on distant query-agnostic eviction where learned future-attention salience hits $12/12$ and $9/9$. KVQuant~\cite{hooper2024kvquant} scales to $10\text{M}$ tokens via multi-GPU 2-bit quantization while remaining $O(L)$. Closest to our hybrid setting, \textbf{DeltaS}~\cite{kwon2026deltas} reads GDN state drift for query-agnostic KV eviction in streaming video, while \textbf{SinkState}~\cite{jiang2026sinkstate}, \textbf{AutoCache}~\cite{chang2026autocache}, and our companion audit~\cite{duchalard2026papera} compress offloaded recurrent states via low-rank SVD. Our work complements these by training a $2.02$\,MiB per-head future-attention salience predictor inside \texttt{Qwen3.5-4B}'s 8 full-attention layers, eliminating external CPU spill completely, explaining why hybrids outperform dense Transformers ($3\times$ higher evicted recall at $4.51\times$ fewer dual-channel parameters), and connecting $75\%$ NoPE subspace invariance to both $10.49\text{M}$-token raw-RoPE stability and NoPE Dedup-NMS. Long-context benchmarks such as RULER~\cite{hsieh2024ruler} and BABILong~\cite{kuratov2024babilong} guided our multi-key, multi-value, and variable-tracking diagnostics.
 
 \paragraph{Limitations.}
-(1) Our RULER-style diagnostics ($n=6$ at $16\text{k}$--$32\text{k}$) are custom implementations rather than the full official RULER harness, and our 8-UUID Multi-Key tasks reveal that simultaneous multi-token keys still obey the $M_{\text{sal}}$ token budget ($4/6$ at $M_{\text{sal}}=128$, resolved by scaling $M_{\text{sal}}$ as in \cref{fig:saturation}).
-(2) On unseen $8\text{k}$ real-document language modeling (\cref{tab:ppl8k}), \texttt{learned\_salience\_only} incurs a small $+0.048$ PPL increase over naive rolling ($3.2212$ vs.\ $3.1728$) in exchange for $+100$\,pp distant retrieval and multi-hop recall.
-(3) Bounded Top-$M_{\text{sal}}$ retention exhibits an extreme-value capacity threshold under both dense multi-fact streams ($M_{\text{sal}}=32 \to 512$) and multi-million-token streams ($10.49\text{M}$ fails at $M_{\text{sal}}=64$ and passes at $M_{\text{sal}}\ge 256$), and total GPU working state always includes \texttt{Qwen3.5-4B}'s fixed $49.50$\,MiB FP32 GDN state alongside the bounded $20$--$50$\,MiB KV cache.
+(1) Our zero-needle pure-prose OOD control proves that exact long-range fact retrieval ($12/12$ NIAH, $9/9$ QA) causally requires retrieval-aligned supervision during salience distillation; pure prose alone optimizes topical PPL ($2.9531$) but drops arbitrary alphanumeric payloads ($0/12$).
+(2) The $543\text{k}$--$10.49\text{M}$ scaling runs evaluate a single buried needle inside synthetic repetitive filler ($n=1$ pass/fail per length), validating numerical stability and extreme-value capacity scaling rather than $10\text{M}$-token unique-prose comprehension.
+(3) \Cref{tab:stem100} retains items already finished within the $1{,}536\text{t}$ base budget and regenerates truncated items at $4{,}096\text{t}$ under bounded $O(1)$ KV; full end-to-end $4{,}096\text{t}$ evaluation across all 100 items is left for future verification.
+(4) Total GPU working state always includes \texttt{Qwen3.5-4B}'s fixed $49.50$\,MiB FP32 GDN state alongside the bounded $20$--$50$\,MiB full-attention KV cache.
 
 \paragraph{Conclusion.}
-We demonstrated that a $2.02$\,MiB ($1.06$\,M-parameter) per-KV-head future-attention salience predictor trained in $21.4$--$71.4$\,s via layer-local post-RoPE SDPA distillation achieves bounded-$O(1)$ KV consolidation in hybrid \texttt{Qwen3.5-4B} with zero external CPU spill. It knocks out \texttt{StreamingLLM}, \texttt{DeltaS}, and true accumulated \texttt{H2O} ($12/12$ vs.\ $0/12$ evicted NIAH, $p=0.00049$; $9/9$ vs.\ $0/9$ $64\text{k}$ multi-hop QA, $p=0.00391$; $4/6$ vs.\ $0/6$ RULER-style tasks), explains why hybrid architectures achieve $3\times$ higher evicted recall than dense \texttt{Qwen3-4B} at $4.7\times$ fewer parameters, scales zero-shot to $10{,}485{,}760$ tokens ($5{,}120$ folds) at $26.00$\,MiB fixed GPU KV ($75.50$\,MiB total GPU state) on one $8$\,GiB laptop GPU, and combines with an optional $8.55$\,MiB latent channel to match Full $O(L)$ KV on $4\text{k}$ STEM reasoning ($73/100$ vs.\ $72/100$).
+We demonstrated that a $2.02$\,MiB ($1.06$\,M-parameter) per-KV-head future-attention salience predictor trained in $21.4$--$71.4$\,s via differentiable KL supervision on layer-local post-RoPE attention achieves bounded-$O(1)$ KV consolidation in hybrid \texttt{Qwen3.5-4B} with zero external CPU spill. It knocks out \texttt{StreamingLLM}, block-64 \texttt{DeltaS}, and true accumulated \texttt{H2O} ($12/12$ vs.\ $0/12$ evicted NIAH, $p=0.00049$; $9/9$ vs.\ $0/9$ $64\text{k}$ multi-hop QA, $p=0.00391$; $4/6$ vs.\ $0/6$ RULER-style tasks) and beats fine-grained 2-pass block-8 \texttt{DeltaS} ($12/12$ vs.\ $8/12$ NIAH; $9/9$ vs.\ $0/9$ QA), explains why hybrid architectures achieve $3\times$ higher evicted recall than dense \texttt{Qwen3-4B} at $4.51\times$ fewer dual-channel parameters, leverages \texttt{Qwen3.5-4B}'s $75\%$ NoPE subspace for $10.49\text{M}$-token monotonic-RoPE stability and $2.90\times$ NoPE Dedup-NMS multi-fact gains, and combines with an optional $8.55$\,MiB latent channel to match Full $O(L)$ KV on $4\text{k}$ STEM reasoning ($73/100$ vs.\ $72/100$).
 
-{\small
+{\footnotesize
 \bibliographystyle{plain}
 \bibliography{paper_b_references}
 }

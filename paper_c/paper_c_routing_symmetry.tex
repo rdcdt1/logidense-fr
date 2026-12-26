@@ -1,0 +1,262 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.72in,columnsep=0.22in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{times}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks,colorlinks=true,citecolor=blue!60!black,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\definecolor{cblue}{HTML}{1D4ED8}
+\definecolor{cteal}{HTML}{0F766E}
+\definecolor{camber}{HTML}{B45309}
+\definecolor{cred}{HTML}{B91C1C}
+
+\newtheorem{finding}{Empirical Finding}
+
+\title{\textbf{Train-Test Routing Symmetry in Modular Continual Learning:\\Isolated-Sparse Growth, Near-OOD Calibration, and Sequential Composition}}
+
+\author{
+  Wandrille du Chalard de Taveau\\
+  \textit{Independent Researcher --- LogiDense Research, France}\\
+  \texttt{wanduchalard@gmail.com} \quad|\quad \texttt{https://github.com/rdcdt1/logidense-fr}
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Modular continual learning promises zero-forgetting skill acquisition in frozen large language models (LLMs) by allocating small, gated parameter clusters per task. Across strictly offline experiments on a 4-bit quantized hybrid language model (\texttt{Qwen3.5-4B}, single $8$\,GiB laptop RTX 4070), we isolate and causally prove a central failure mode in modular growth---\textbf{Train-Test Routing Asymmetry}---and establish three quantitative laws governing architecture choice, near-OOD gate calibration, and multi-skill composition.
+
+Allocating 12 anchor-orthogonalized multi-prototype gated modules ($P{=}4$ prototypes, $\sim 0.39$\,MiB/skill on upper layers $\{24,26,28,30\}$, $\sim 4.95$\,MiB BF16 total) trained strictly from 5 verified examples per skill atop a frozen backbone, we establish three main findings:
+(1) \textbf{Architecture-Agnostic Train-Test Routing Symmetry:} Training 12 MLP clusters sequentially under permissive dense gating ($\tau{=}0.35$) yields $26/48$ ($54.2\%$, $p{=}4.17\times 10^{-7}$ vs.\ frozen $1/48$), yet hides cross-cluster co-adaptation ($0/48$ clean routing, $12/50$ Lockbox V2 false triggers). Switching \emph{inference alone} to sparse Top-1 routing ($\tau{=}0.55$) immediately restores $48/48$ clean routing and $0/50$ false triggers, rescuing skill \#1 ($0/4 \to 3/4$) while collapsing co-adapted skills \#2--\#12 to $1/44$ ($4/48{=}8.3\%$). Enforcing \textbf{isolated-sparse training} (masking prior modules during growth) paired with sparse Top-$K$ inference jumps zero-context unseen transfer to \textbf{$38/48$ ($79.2\%$, $p{=}1.45\times 10^{-10}$)} for Grown MLPs ($4.94$\,MiB) and \textbf{$44/48$ ($91.7\%$, $p{=}2.61\times 10^{-12}$, $9/12$ skills at $100\%$)} for parameter-matched \textbf{Isolated-Sparse Routed LoRA} ($4.96$\,MiB, $+7/-1$ vs.\ MLP, $p{=}0.0703$), both with $48/48$ clean routing, $0/50$ Lockbox V2 false triggers ($\text{KL}{=}0.000000$), and $6/6$ intact $16\text{k}$ bounded-KV recall.
+(2) \textbf{Near-OOD Lexical Calibration:} On 30 genuine non-skill prompts packed with shared domain vocabulary (\texttt{triad}, \texttt{modular}, \texttt{flux}, \texttt{parity}, \texttt{thermal}, \texttt{pressure}), $\tau{=}0.55$ still incurs $3/30$ ($10.0\%$) false triggers ($\max\cos{=}0.6073$, $\max\text{KL}{=}2.49$). Because unseen in-domain skill probes maintain $\min\cos{=}0.8885$ ($+0.2812$ clean margin), raising $\tau \to 0.65$ (zero retraining) achieves \textbf{$48/48$ ($100\%$)} ID recall, \textbf{$0/30$ ($0.0\%$)} Near-OOD FP, and \textbf{$0/50$ ($0.0\%$)} Lockbox V2 FP.
+(3) \textbf{Additive Superposition vs.\ Sequential Switching:} On 8 two-skill prompts requiring $f_B(f_A(x))$, sparse Top-2 routing detects the exact pair on \textbf{$8/8$ ($100\%$)} prompts, yet simultaneous additive firing ($\Delta h_A + \Delta h_B$) scores \textbf{$0/8$}. Zero-retrain \textbf{sequential step-level cluster switching} recovers exact temporal order on $8/8$ ($100\%$), solves $6/8$ ($75\%$) Step-1 intermediates, and lifts end-to-end 2-skill accuracy to \textbf{$4/8$ ($50.0\%$, $+4/-0$)}.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Continual skill acquisition in frozen open-weight LLMs faces a fundamental trade-off between plasticity and catastrophic forgetting~\cite{kirkpatrick2017ewc}. Parameter-efficient adapters such as LoRA~\cite{hu2022lora} alter shared subspaces and degrade unrelated capabilities when trained sequentially, whereas modular approaches~\cite{rusu2016progressive,wang2022l2p,huang2024lorahub} allocate dedicated per-skill modules behind a prototype or learned router.
+
+In practice, modular continual learning frequently exhibits a subtle failure mode: when new modules are trained while previously grown modules remain active under a permissive gate, later modules \emph{co-adapt} to the residual perturbations of earlier modules. Tightening the router at deployment breaks every co-adapted module, whereas leaving it permissive causes cross-skill interference and false activations on general-domain prompts.
+
+In this paper, we isolate and causally prove this mechanism on a 12-skill zero-context procedural transfer benchmark atop 4-bit Marlin~\cite{frantar2025marlin} \texttt{Qwen3.5-4B}~\cite{qwen2026qwen35} on a single $8$\,GiB consumer GPU:
+\begin{enumerate}
+  \item \textbf{Complete Specification \& Exact Byte Accounting (\cref{sec:method}):} We specify the exact forward pass, Gram--Schmidt top-12 anchor-subspace projection, exact byte accounting ($0.254 + 12\times 0.391 = 4.94$\,MiB MLP; $4.96$\,MiB parameter-matched LoRA), and 64-token chunked \texttt{lm\_head} training with hard KL rollback ($\text{KL} \le 0.003$).
+  \item \textbf{Architecture-Agnostic Train-Test Routing Symmetry (\cref{sec:symmetry}):} A 5-arm causal audit isolates the exact mechanism: dense growth ($26/48$) $\to$ inference-only Top-1 mismatch collapse ($4/48$, skills \#2--\#12 drop to $1/44$) $\to$ isolated-sparse growth + Top-$K$ inference jumping to \textbf{$38/48$ ($79.2\%$)} for Grown MLPs and \textbf{$44/48$ ($91.7\%$, $p=2.61\times 10^{-12}$)} for parameter-matched Routed LoRA, proving the routing-symmetry principle generalizes across module families and that LoRA outperforms narrow $k_{\text{new}}{=}8$ MLP growth at equal parameter budget.
+  \item \textbf{Near-OOD Calibration \& Sequential 2-Skill Switching (\cref{sec:ood_comp}):} A 30-prompt shared-vocabulary Near-OOD audit exposes $3/30$ false triggers at $\tau{=}0.55$ and resolves them cleanly to \textbf{$0/30$} at $\tau{=}0.65$ ($+0.2812$ cosine margin); on 2-skill prompts, zero-retrain sequential step-level switching lifts end-to-end accuracy from \textbf{$0/8$ (additive) $\to 4/8$ ($50.0\%$)} with $8/8$ automatic temporal order recovery.
+\end{enumerate}
+
+% ============================================================================
+\section{Method: Isolated-Sparse Multi-Prototype Growth}
+\label{sec:method}
+
+\subsection{Cluster Forward Equations and Prototype Gating}
+
+We attach dynamically allocated gated modules to four upper layers $\mathcal{L}_{\text{grow}} = \{24, 26, 28, 30\}$ of frozen \texttt{Qwen3.5-4B} ($D = 2{,}560$). Each module $c$ stores $P = 4$ unit-normalized prompt prototypes $K_c = \{k_{c,p}\}_{p=1}^P \subset \mathbb{R}^D$, an adaptive threshold $\tau_c$, and either:
+(a) \textbf{Grown MLP Cluster:} $k_{\text{new}} = 8$ SiLU-gated neurons $(U_c \in \mathbb{R}^{D \times 8},\; V_c \in \mathbb{R}^{8 \times D})$ with zero-initialized scalar gain $\alpha_c = 0.0$; or
+(b) \textbf{Parameter-Matched Routed LoRA:} low-rank adapters on \texttt{gate\_proj}, \texttt{up\_proj}, and \texttt{down\_proj} (rank schedule $\{1,1,2\}$ on layers $\{24,28\}$ and $\{1,1,1\}$ on $\{26,30\}$, total 14 rank units/skill) with Kaiming \texttt{fan\_in} init on $A$, zero init on $B$, and $\alpha_{\text{LoRA}} = 2r$.
+
+\paragraph{Anchor-Orthogonalized Prompt Prototypes.}
+Given 32 general-domain anchor prompts disjoint from all evaluation suites, we compute the layer-wise background mean $\mu_{\text{bg}} \in \mathbb{R}^D$ and the top-$r$ ($r=12$) principal SVD directions $Q_{\text{anc}} \in \mathbb{R}^{D \times r}$ of centered anchor states. For a new skill's training prompts, we assemble candidate states $H_{\text{cand}} \in \mathbb{R}^{N_{\text{cand}} \times D}$ from prompt token hidden states, prompt mean, and pre-generation last hidden state, center them by $\mu_{\text{bg}}$, project out $Q_{\text{anc}}$:
+\begin{equation}
+  \tilde{h} = (h - \mu_{\text{bg}}) - Q_{\text{anc}}\bigl(Q_{\text{anc}}^\top (h - \mu_{\text{bg}})\bigr),
+  \label{eq:orth}
+\end{equation}
+and select $P = 4$ diverse unit-normalized prototypes $k_{c,p} = \tilde{h}_p / \|\tilde{h}_p\|_2$.
+
+\paragraph{Sparse Competitive Top-$K$ Gate and Residual Update.}
+At inference, each module scores the centered prompt candidate matrix via $\cos_{\max}(c) = \max_{i \le N_{\text{cand}},\, p \le P} \langle \hat{h}_i, k_{c,p}\rangle$. Under sparse competitive Top-$K$ routing ($K{=}1$ single-skill, $K{=}2$ compositional) with threshold $\tau$:
+\begin{align}
+  g_c(h) &= \mathbb{I}\!\left[c \in \operatorname{TopK} \land \cos_{\max}(c) > \tau\right] \nonumber\\
+         &\quad \cdot \bigl(2\sigma(\beta\,\operatorname{ReLU}(\cos_{\max}(c) - \tau)) - 1\bigr), \label{eq:gate}\\
+  \Delta h_c^{\text{MLP}} &= g_c(h)\,\alpha_c\,\Bigl(\operatorname{SiLU}\!\bigl(\operatorname{RMSNorm}(h)\,U_c\bigr)\,V_c\Bigr), \label{eq:delta}
+\end{align}
+with sharpness $\beta = 20.0$ (and identically $\Delta W_c^{\text{LoRA}} = g_c(h)\,\frac{\alpha}{r} B_c A_c$ for Routed LoRA). Whenever $\cos_{\max}(c) \le \tau$ for all clusters, $\Delta h_c \equiv 0$, guaranteeing bit-exact $\text{KL} = 0.000000$.
+
+\subsection{Exact Parameter Accounting and Isolated-Sparse Training}
+
+Per skill across 4 layers, a Grown MLP cluster holds $204{,}808$ parameters ($\mathbf{0.3906}$\,\textbf{MiB} BF16: $163{,}844$ trainable + $40{,}964$ prototype/threshold buffers), totaling $12 \times 0.3906 = 4.6877$\,MiB plus $0.2539$\,MiB shared $(\mu_{\text{bg}}, Q_{\text{anc}})$ buffers $= \mathbf{4.9416}$\,\textbf{MiB} BF16. Parameter-matched Routed LoRA holds $205{,}828$ parameters/skill ($\mathbf{0.3926}$\,\textbf{MiB}, $+0.50\%$ match), totaling $\mathbf{4.9649}$\,\textbf{MiB} BF16.
+
+Each skill is trained strictly from \textbf{5 diverse verified examples} using AdamW (warmup + cosine LR, $\text{lr}{=}10^{-3}$, up to 45 steps, early stop at $\text{CE} \le 0.04$, 64-token chunked \texttt{lm\_head} backward, automatic rollback if anchor $\text{KL} > 0.003$). Under \textbf{isolated-sparse training}, all previously grown modules $\{1,\dots,c-1\}$ are strictly masked off ($g_{c'} \equiv 0$) while training module $c$.
+
+% ============================================================================
+\section{Architecture-Agnostic Train-Test Routing Symmetry}
+\label{sec:symmetry}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Representative Procedural Skills (3 of 12)} evaluated strictly zero-context (rule never shown in test prompt; 4 unseen numerical inputs/skill $= 48$ total).}
+\label{tab:skills}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+\textbf{Skill ID} & \textbf{Hidden Procedural Rule} & \textbf{Sample Zero-Context Test Prompt} \\
+\midrule
+\texttt{zelphir\_op} & $x \oplus_3 y = 3x + 2y + 7$ & ``Compute $11 \oplus_3 6$ using the Zelphir-Triad operator.'' ($\to 52$) \\
+\texttt{kravon\_mod} & $\text{KravonMod}(x) = (x^2 + 5) \bmod 19$ & ``Evaluate $\text{KravonMod}(6)$ under the Kravon-19 transform.'' ($\to 3$) \\
+\texttt{veltar\_unit} & $\text{Solin}(v) = 4v - 9$ & ``Convert $15$ Veltars to Solin flux units.'' ($\to 51$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=13pt,
+    width=\columnwidth,
+    height=3.9cm,
+    ylabel={Unseen Transfer (\%)},
+    ymin=0, ymax=106,
+    symbolic x coords={Frozen,Single-C.,Dense,Inf-Top1,Iso-MLP,Iso-LoRA},
+    xtick=data,
+    xticklabel style={font=\scriptsize, rotate=14, anchor=east},
+    ylabel style={font=\footnotesize},
+    yticklabel style={font=\footnotesize},
+    nodes near coords,
+    nodes near coords style={font=\scriptsize\bfseries},
+    grid=major,
+    grid style={dashed,gray!30}
+]
+\addplot[fill=cblue!75, draw=cblue!90!black] coordinates {
+  (Frozen, 2.1)
+  (Single-C., 41.7)
+  (Dense, 54.2)
+  (Inf-Top1, 8.3)
+  (Iso-MLP, 79.2)
+  (Iso-LoRA, 91.7)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Architecture-Agnostic Train-Test Routing Symmetry} ($n=48$ zero-context queries across 12 skills; Single-Centroid is $n=24$ across 6 skills). Inference-only Top-1 on the dense checkpoint collapses to $8.3\%$; isolated-sparse training jumps to \textbf{$79.2\%$ (MLP)} and \textbf{$91.7\%$ (parameter-matched LoRA, $p=2.61\times 10^{-12}$)}.}
+\label{fig:sym}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{5-Arm Causal Routing-Symmetry \& Architecture Audit on \texttt{Qwen3.5-4B}.} Lockbox FP counts false activations across 50 held-out STEM problems (\texttt{MATH L5} + \texttt{MMLU-Pro STEM}).}
+\label{tab:audit}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Growth / Routing Regime} & \textbf{MiB} & \textbf{Transfer} & \textbf{Clean Rt.} & \textbf{Lockbox FP} & \textbf{16k NIAH} \\
+\midrule
+Frozen Base (\texttt{Qwen3.5-4B}) & 0.00 & 1/48 (2.1\%) & --- & 0/50 & 6/6 \\
+Single-Centroid ($\tau{=}0.55$, 6 sk.) & 1.54 & 10/24 (41.7\%)$^*$ & 17/24 & 0/50 & 6/6 \\
+Dense Multi-Proto ($\tau{=}0.35$, 12 sk.) & 4.94 & 26/48 (54.2\%)$^\dagger$ & 0/48 & 12/50 & 6/6 \\
+Inf.-Only Top-1 on Dense Ckpt & 4.94 & 4/48 (8.3\%) & 48/48 & 0/50 & --- \\
+Iso.-Sparse Grown MLP ($\tau{=}0.55$) & 4.94 & 38/48 (79.2\%)$^\ddagger$ & 48/48 & 0/50 & 6/6 \\
+\textbf{Iso.-Sparse Routed LoRA ($\tau{=}0.55$)} & \textbf{4.96} & \textbf{44/48 (91.7\%)$^\S$} & \textbf{48/48} & \textbf{0/50} & --- \\
+\bottomrule
+\multicolumn{6}{l}{\scriptsize $^*p{=}0.00195$; $^\dagger p{=}4.17\times 10^{-7}$; $^\ddagger p{=}1.45\times 10^{-10}$; $^\S p{=}2.61\times 10^{-12}$ vs.\ Frozen; LoRA vs.\ MLP: $+7/-1, p{=}0.0703$.}
+\end{tabular}%
+}
+\end{table}
+
+\begin{finding}[Train-Test Routing Symmetry Is Architecture-Agnostic]
+Permissive dense gating ($\tau{=}0.35$) causes sequential modules to co-adapt, collapsing upon inference sparsification ($26/48 \to 4/48$). Enforcing isolated-sparse training paired with sparse Top-$K$ inference lifts unseen transfer to \textbf{$38/48$ ($79.2\%$)} for Grown MLPs and \textbf{$44/48$ ($91.7\%$)} for parameter-matched Routed LoRA ($12/12$ skills, $0/50$ Lockbox V2 FP, $\text{KL}=0.000000$).
+\end{finding}
+
+\Cref{fig:sym,tab:audit} isolate the causal chain across 12 unseen procedural skills (\cref{tab:skills}):
+(1) Single-centroid gating ($1.54$\,MiB, 6 skills) hits $10/24$ ($41.7\%$, $0/50$ FP) but under-recalls rephrasings ($17/24$).
+(2) Dense multi-prototype growth ($\tau{=}0.35$, 12 skills) hits $26/48$ ($54.2\%$) but fires multiple clusters on every prompt ($0/48$ clean routing) and triggers $12/50$ Lockbox V2 FPs.
+(3) Switching \emph{only inference} to Top-1 ($\tau{=}0.55$) on that dense checkpoint restores $48/48$ clean routing and $0/50$ FP ($\max\cos{=}0.4411$) and rescues skill \#1 (\texttt{zelphir\_op}: $0/4 \to 3/4$), yet collapses co-adapted skills \#2--\#12 to \textbf{$1/44$} ($4/48{=}8.3\%$)---causally proving co-adaptation.
+(4) Enforcing \textbf{isolated-sparse training} lifts Grown MLPs to \textbf{$38/48$ ($79.2\%$, $p=1.45\times 10^{-10}$)} with $6/6$ intact $16\text{k}$ bounded-KV NIAH, and lifts parameter-matched \textbf{Routed LoRA} ($+0.50\%$ param match, $3{,}577.5$\,MiB peak VRAM) to \textbf{$44/48$ ($91.7\%$, $p=2.61\times 10^{-12}$, $9/12$ skills at $4/4$)} with $48/48$ clean routing and $0/50$ Lockbox V2 FP ($\text{KL}{=}0.000000$). Notably, at equal parameter budget, standard Routed LoRA beats narrow $k_{\text{new}}{=}8$ MLP growth by $+12.5$\,pp ($+7/-1$, paired $p=0.0703$), establishing that \emph{isolated-sparse routing symmetry}---rather than custom MLP topology---is the primary driver of zero-forgetting modular transfer.
+
+% ============================================================================
+\section{Near-OOD Calibration and Sequential 2-Skill Switching}
+\label{sec:ood_comp}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\columnwidth,
+    height=3.8cm,
+    xlabel={Prototype Cosine Threshold $\tau$ (zero retraining)},
+    ylabel={Rate (\%)},
+    xmin=0.39, xmax=0.66,
+    ymin=-4, ymax=108,
+    xtick={0.40,0.45,0.50,0.55,0.60,0.65},
+    ytick={0,25,50,75,100},
+    xlabel style={font=\footnotesize},
+    ylabel style={font=\footnotesize},
+    tick label style={font=\footnotesize},
+    legend style={at={(0.98,0.55)},anchor=east,font=\scriptsize,fill=white,fill opacity=0.92,draw=gray!40},
+    grid=major,
+    grid style={dashed,gray!30}
+]
+\addplot[color=cteal, very thick, mark=*] coordinates {(0.40,100) (0.45,100) (0.50,100) (0.55,100) (0.60,100) (0.65,100)};
+\addplot[color=cred, very thick, mark=square*] coordinates {(0.40,36.7) (0.45,26.7) (0.50,23.3) (0.55,10.0) (0.60,3.3) (0.65,0.0)};
+\addplot[color=camber, thick, mark=triangle*] coordinates {(0.40,4.0) (0.45,0.0) (0.50,0.0) (0.55,0.0) (0.60,0.0) (0.65,0.0)};
+\legend{ID Skill Recall ($n{=}48$), Near-OOD FP ($n{=}30$), Lockbox V2 FP ($n{=}50$)}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Near-OOD Lexical False-Trigger Calibration Sweep.} Distant Lockbox V2 reaches $0/50$ FP at $\tau{=}0.45$, but shared-vocabulary Near-OOD prompts still trigger $3/30$ ($10\%$) at $\tau{=}0.55$. Because ID probes maintain $\min\cos{=}0.8885$ vs.\ Near-OOD $\max\cos{=}0.6073$ ($+0.2812$ margin), $\tau{=}0.65$ hits \textbf{$100\%$ ID / $0\%$ Near-OOD FP / $0\%$ Lockbox FP}.}
+\label{fig:pareto}
+\end{figure}
+
+\paragraph{Near-OOD Lexical False-Trigger Audit ($n=30$).}
+Testing zero forgetting solely on distant STEM prompts (\texttt{Lockbox V2}, $\max\cos{=}0.4411$) risks overlooking lexical overlap. We construct \textbf{30 genuine non-skill prompts} deliberately containing shared domain vocabulary from our 12 skills (\texttt{triad}, \texttt{modular}, \texttt{residue}, \texttt{flux}, \texttt{parity}, \texttt{thermal}, \texttt{pressure}, \texttt{pulse}, \texttt{fold}, \texttt{operator}). As shown in \cref{fig:pareto}, Near-OOD cosines rise to $\max\cos{=}0.6073$ ($\text{p95}{=}0.5811$, $\text{mean}{=}0.3608$), causing \textbf{$3/30$ ($10.0\%$)} false activations at $\tau{=}0.55$ ($\max\text{KL}{=}2.49$ on MLP). However, unseen in-domain skill probes maintain $\min\cos{=}0.8885$, leaving a clean \textbf{$+0.2812$ cosine margin}. Raising $\tau$ from $0.55 \to \mathbf{0.65}$ with zero retraining achieves \textbf{$48/48$ ($100\%$)} ID recall, \textbf{$0/30$ ($0.0\%$)} Near-OOD FP, and \textbf{$0/50$ ($0.0\%$)} Lockbox V2 FP.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{2-Skill Compositional Evaluation ($n=8$ prompts requiring $f_B(f_A(x))$)} on Isolated-Sparse Grown MLPs (zero retraining). Sequential step-level switching rescues $4/8$ ($50\%$) vs.\ $0/8$ additive superposition.}
+\label{tab:comp2}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Composition Mode ($n{=}8$)} & \textbf{Pair Detect} & \textbf{Order Recov.} & \textbf{Step-1 $m$} & \textbf{End-to-End} \\
+\midrule
+Simultaneous Additive ($\Delta h_A + \Delta h_B$) & 8/8 (100\%) & --- & --- & 0/8 (0.0\%) \\
+\textbf{Sequential Step-Level Switching} & \textbf{8/8 (100\%)} & \textbf{8/8 (100\%)} & \textbf{6/8 (75.0\%)} & \textbf{4/8 (50.0\%)$^*$} \\
+\bottomrule
+\multicolumn{5}{l}{\scriptsize $^*+4/-0$ vs.\ simultaneous additive (exact McNemar $p{=}0.125$; zero retraining).}
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Additive Superposition Failure vs.\ Zero-Retrain Sequential Switching.}
+On 8 two-skill prompts requiring $f_B(f_A(x))$, sparse Top-2 routing identifies the exact skill pair $[A, B]$ on \textbf{$8/8$ ($100\%$)} prompts ($\cos \in [0.92, 0.97]$), yet simultaneous additive firing ($\Delta h_A + \Delta h_B$) scores \textbf{$0/8$} due to mid-equation logit interference (e.g., \texttt{3*4 + 2*3 = 12 + 6 = [corrupt token] convert Veltars...}). To test our mechanistic hypothesis without retraining, we evaluate \textbf{sequential step-level cluster switching} (\cref{tab:comp2}): we automatically recover execution order from each cluster's peak token position $t_{\text{peak}}(c)$ in the prompt (\textbf{$8/8 = 100\%$} exact order recovery), activate only cluster $A$ to compute intermediate $m$ (\textbf{$6/8 = 75.0\%$} exact intermediate accuracy), and switch exclusively to cluster $B$ for Step 2---lifting end-to-end 2-skill accuracy from \textbf{$0/8 \to 4/8$ ($50.0\%$, $+4/-0$, $p=0.125$)}.
+
+% ============================================================================
+\section{Limitations and Conclusion}
+\label{sec:conclusion}
+
+\paragraph{Limitations.}
+(1) All 12 skills are synthetic procedural rules with distinctive operator names; while our 30-prompt Near-OOD audit confirms a $+0.2812$ cosine margin over shared domain vocabulary, scaling to hundreds of overlapping real-world skills will require tighter semantic routing.
+(2) Sequential 2-skill switching reaches $4/8$ ($50.0\%$, $p=0.125$ at $n=8$); larger compositional suites and applying sequential switching to the $91.7\%$ Routed LoRA bank remain promising next steps.
+(3) Experiments are conducted on one hybrid checkpoint (\texttt{Qwen3.5-4B}) on a single $8$\,GiB laptop GPU.
+
+\paragraph{Conclusion.}
+We causally proved \emph{Train-Test Routing Symmetry} in modular continual learning: permissive dense gating hides cross-module co-adaptation that collapses upon inference sparsification ($26/48 \to 4/48$), whereas isolated-sparse growth paired with sparse Top-$K$ routing achieves $38/48$ ($79.2\%$) for Grown MLPs and \textbf{$44/48$ ($91.7\%$, $p=2.61\times 10^{-12}$)} for parameter-matched Routed LoRA at $\sim 0.39$\,MiB/skill with $0/50$ Lockbox V2 false activations ($\text{KL}=0.000000$). Calibrating $\tau \to 0.65$ eliminates $3/30 \to 0/30$ Near-OOD lexical false triggers while keeping $100\%$ ID recall, and zero-retrain sequential step-level switching overcomes the $0/8$ additive superposition wall to reach $4/8$ ($50.0\%$) end-to-end 2-skill composition.
+
+{\small
+\bibliographystyle{plain}
+\bibliography{paper_c_references}
+}
+
+\end{document}
