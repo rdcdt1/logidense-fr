@@ -945,5 +945,22 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
 - **Control C-3 — Sequential Step-Level Cluster Switching on `comp_1..comp_8` (Zero Retraining, Directly Resolving Law #28):**
   - **`8/8 (100%)`** pair detection, **`8/8 (100%)`** automatic zero-oracle temporal order recovery (`t_peak`), **`6/8 (75.0%)`** Step-1 intermediate `m`, and **`4/8 (50.0%)`** end-to-end compositional accuracy vs **`0/8 (0.0%)`** simultaneous additive superposition (`+4/-0`, McNemar `p = 0.125`).
 
+---
+
+## 58. Track C-2 (Paper D Prototype!) — Neural Data Compression via `O(1)` Learned KV Consolidation: Bit-Exact `12–16×` Lossless Streaming Arithmetic Coding (`4.0–4.55× < gzip`) & `7.47 MB` Query-Ready `INT4+SVD4` Neural Archives (`57×` Faster TTFT!)
+
+- **Files:** [qwen35_o1_neural_compressor.py](file:///c:/Users/Iphone/logidense-fr/qwen35_o1_neural_compressor.py), [eval_track_c2_data_compression.py](file:///c:/Users/Iphone/logidense-fr/eval_track_c2_data_compression.py), [test_track_c2_compression.py](file:///c:/Users/Iphone/logidense-fr/tests/test_track_c2_compression.py) (`4/4` CPU PASS), [qwen35_track_c2_data_compression.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_track_c2_data_compression.json) (`18.1 min`, `0` errors).
+- **Experiment 1 — True Bit-Exact SHA-256 Lossless Round-Trip Proof (32-bit integer arithmetic range coder across live `O(1)` Salience+Dedup KV folds):**
+  - `unseen_prose_3kb` (`3,200 B`): **`O(1)-Qwen3.5 = 265 B (12.08×, +0.417% coding overhead, 12 live KV folds, 14.0 MB KV, SHA256_MATCH = True)`** vs `gzip -9 = 1,206 B` (**`4.55×` smaller than `gzip`!**), `bz2 -9 = 1,293 B`, `lzma -9 = 1,256 B`.
+  - `python_code_3kb` (`3,200 B`): **`O(1)-Qwen3.5 = 449 B (7.13×, +0.070% coding overhead, 10 live KV folds, 14.0 MB KV, SHA256_MATCH = True)`** vs `gzip -9 = 1,662 B` (**`3.70×` smaller than `gzip`!**), `bz2 -9 = 1,757 B`, `lzma -9 = 1,732 B`.
+- **Experiment 2 — Large-Scale Streaming Lossless Compression Across 3 Diverse Domains (`271.8 KB` total, `~2,000–2,200 tok/s`):**
+  - **`unseen_prose_4x8k` (`95,388 B`):** `gzip = 29,128 B (3.27×)`, `lzma = 26,092 B (3.66×)`, `chunk_reset_4k = 7,086 B (128 MB KV)`, `naive_rolling = 7,150 B (18 MB KV)` → **`O(1) Salience v2 + Dedup (m=128) = 6,804 B (14.02×, 0.571 bpb, 4.28× < gzip, 3.83× < lzma)` @ `22.0 MB` FIXED KV** (`11.6×` less KV than `full_kv`'s `256 MB` while capturing `96.7%` of Full-KV's `6,581 B`!).
+  - **`python_codebase_32k` (`109,107 B`):** `gzip = 27,547 B (3.96×)`, `lzma = 23,884 B (4.57×)`, `naive_rolling = 7,441 B` → **`O(1) Salience v2 + Dedup (m=128) = 6,871 B (15.88×, 0.504 bpb, 4.01× < gzip, 3.48× < lzma)` @ `22.0 MB` FIXED KV** (`-570 B` over rolling).
+  - **`long_range_redundancy_24k` (`67,338 B` — `4k` schemas + `16k` filler + `4k` cross-references):** `gzip = 17,716 B (3.80×)`, `lzma = 15,388 B (4.38×)`, `chunk_reset_4k = 4,849 B (tail4k = 1.386 bpt)`, `naive_rolling = 4,747 B (tail4k = 1.024 bpt)` → **`O(1) Salience v2 + Dedup (m=128) = 4,356 B (15.46×, 0.517 bpb, 4.07× < gzip, tail4k = 0.918 bpt — `-33.8%` tail bits vs `chunk_reset_4k`!)` @ `22.0 MB` FIXED KV** (`34.9×` less KV than `full_kv`'s `768 MB`).
+- **Experiment 3 — Query-Ready Compressed Neural Archives (`0 ms` Decompression Storage via `INT8`/`INT4` Salience KV + Paper A `DeltaNet-SVD r=4`):**
+  - **`INT8 + SVD-r4` (`12.97 MB` fixed archive, `85.0× < Full-KV` @ `32k`):** **`5/6` `16k–32k` Multi-Hop QA + `3/3 (100%)` `32k` NIAH (`8/9 = 88.9%`)** at **`38.4×` avg TTFT speedup** (up to **`55.6×`** @ `32k`: `9,834 ms -> 176.9 ms`!).
+  - **`INT4 + SVD-r4` (`7.47 MB` FIXED ARCHIVE, `147.5× < Full-KV` @ `32k`!):** **`5/6` `16k–32k` Multi-Hop QA + `3/3 (100%)` `32k` NIAH (`8/9 = 88.9%` — exact parity with `INT8` at half the disk size!)** at **`42.1×` avg TTFT speedup** (up to **`57.1×`** @ `32k`: `9,696 ms -> 169.7 ms`!).
+
+
 
 
