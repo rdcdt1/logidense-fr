@@ -931,4 +931,19 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
   - **Evicted `4k–32k` NIAH (`n=12`):** **`8/12 (66.7%) @ 21.84 MiB`** (strong non-strawman baseline vs our single-pass `12/12 = 100%`).
   - **Real `16k–64k` Multi-Hop QA (`n=9, max_new=512`):** **`0/9 (0.0%) @ 26.00 MiB`** (vs our single-pass `9/9 = 100%`, `p = 0.0039`).
 
+---
+
+## 57. Paper C Surgical Controls — Architecture-Agnostic Routed LoRA (`44/48 = 91.7%`, `p = 2.61e-12`), Near-OOD Separation (`+0.281` Margin, `0/30` @ `tau=0.65`), & Sequential Step-Level Switching (`4/8` vs `0/8` Additive)
+
+- **Files:** [eval_paper_c_controls.py](file:///c:/Users/Iphone/logidense-fr/eval_paper_c_controls.py), [test_paper_c_controls.py](file:///c:/Users/Iphone/logidense-fr/tests/test_paper_c_controls.py) (`5/5` CPU PASS), [qwen35_paper_c_controls.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_paper_c_controls.json), `adapters/qwen35_paper_c_routed_lora_n12.pt` (`4.9649 MiB` BF16).
+- **Control C-1 — Parameter-Matched Isolated-Sparse Routed LoRA (`+0.50%` match: `0.3926 MiB/skill` vs MLP `0.3906 MiB/skill`, identical `P=4` Anchor-Orthogonalized Gate & `isolated_sparse_train=True`):**
+  - Converged smoothly on 12/12 skills (`CE -> 0.027–0.030` in `26–33` steps, `KL = 0.000000`, `0` rollbacks; note: caught and fixed an initial transposed `kaiming_uniform_` `fan_in=r` bug so LoRA is a genuine, converged baseline).
+  - **12-Skill Zero-Context Unseen Transfer (`n=48`):** **`44/48 (91.7%)`** (`9/12` skills at `4/4`, `12/12` transferred, **`48/48` clean routing**, exact McNemar vs Frozen `1/48`: **`p = 2.61 × 10^-12`**; paired vs Track B-3d MLP `38/48`: `+7/-1`, `p = 0.0703`).
+  - **Sealed Lockbox V2 (`n=50`):** **`0/50 (0.0%)` FP**, `max_cos = 0.4411`, `max_KL = 0.000000` — proving **Law #27b (Train-Test Routing Symmetry + Isolated-Sparse Growth)** is **architecture-agnostic**!
+- **Control C-2 — Adversarial Shared-Vocab Near-OOD Audit (`n=30` genuine non-skill prompts stuffed with `triad/modular/flux/parity/thermal/pressure/pulse/fold/operator/step rule`):**
+  - Clean **`+0.2812` cosine margin** (`Lockbox max = 0.4411`, `Near-OOD max = 0.6073`, `In-Domain min = 0.8885`): **`48/48` ID recall, `0/30` Near-OOD FP, and `0/50` Lockbox FP simultaneously at `tau = 0.65`** (`3/30` at `tau = 0.55`, `1/30` at `tau = 0.60`).
+- **Control C-3 — Sequential Step-Level Cluster Switching on `comp_1..comp_8` (Zero Retraining, Directly Resolving Law #28):**
+  - **`8/8 (100%)`** pair detection, **`8/8 (100%)`** automatic zero-oracle temporal order recovery (`t_peak`), **`6/8 (75.0%)`** Step-1 intermediate `m`, and **`4/8 (50.0%)`** end-to-end compositional accuracy vs **`0/8 (0.0%)`** simultaneous additive superposition (`+4/-0`, McNemar `p = 0.125`).
+
+
 

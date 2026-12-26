@@ -788,7 +788,9 @@ class RoutedLoRACluster(nn.Module):
                 raise ValueError(f"Unsupported MLP projection name for RoutedLoRA: {pname}")
             a_param = nn.Parameter(torch.empty(in_f, r, dtype=torch.float32))
             b_param = nn.Parameter(torch.zeros(r, out_f, dtype=torch.float32))  # Exact zero-init B!
-            nn.init.kaiming_uniform_(a_param, a=math.sqrt(5.0))
+            # Exact nn.Linear(in_f, r) Kaiming fan_in=in_f init (avoiding kaiming_uniform_'s shape[1]=r trap!)
+            bound = 1.0 / math.sqrt(float(in_f))
+            nn.init.uniform_(a_param, -bound, bound)
             self.lora_A[pname] = a_param
             self.lora_B[pname] = b_param
 
@@ -1595,7 +1597,7 @@ def consolidate_skill_routed_lora(
     train_examples: Sequence[tuple[list[int], list[int], int, int | None]],
     *,
     steps: int = 45,
-    lr: float = 2.5e-3,
+    lr: float = 1.0e-3,
     weight_decay: float = 1e-4,
     max_grad_norm: float = 1.0,
     min_tau: float = 0.55,
@@ -2471,7 +2473,7 @@ def run_control_c1(
     n_skills: int = 12,
     save_ckpt: str = "adapters/qwen35_paper_c_routed_lora_n12.pt",
     steps: int = 45,
-    lr: float = 2.5e-3,
+    lr: float = 1.0e-3,
     lora_alpha_mult: float = 2.0,
     tau_floor: float = 0.55,
     max_new_single: int = 180,
@@ -2724,7 +2726,7 @@ def main() -> None:
     ap.add_argument("--n-skills", type=int, default=12)
     ap.add_argument("--tau-floor", type=float, default=0.55)
     ap.add_argument("--lora-steps", type=int, default=45)
-    ap.add_argument("--lora-lr", type=float, default=2.5e-3)
+    ap.add_argument("--lora-lr", type=float, default=1.0e-3)
     ap.add_argument("--lora-alpha-mult", type=float, default=2.0)
     ap.add_argument("--max-new-single", type=int, default=180)
     ap.add_argument("--max-new-comp", type=int, default=220)
