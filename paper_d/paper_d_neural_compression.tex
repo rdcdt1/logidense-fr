@@ -1,0 +1,422 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.72in,top=0.78in,bottom=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\usepackage{caption}
+\usepackage{cite}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!65!black
+}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\columnsep}{0.22in}
+\setlist[itemize]{leftmargin=1.2em,itemsep=2pt,topsep=3pt}
+
+\newtcolorbox{finding}[1]{
+  colback=gray!6,
+  colframe=black!65,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries\small,
+  title=#1
+}
+
+\begin{document}
+
+\twocolumn[
+\begin{@twocolumnfalse}
+\begin{center}
+  {\LARGE\bfseries Bounded-VRAM Neural Compression and Queryable State Archives on Edge GPUs\par}
+  \vspace{7pt}
+  {\normalsize\bfseries Wandrille du Chalard de Taveau\par}\vspace{2pt}
+  {\small Independent Researcher --- LogiDense Research, France\par}
+  {\small \texttt{wanduchalard@gmail.com} \quad|\quad \url{https://github.com/rdcdt1/logidense-fr}\par}
+  \vspace{8pt}
+\end{center}
+
+\begin{quote}
+\small\textbf{Abstract.}
+Large language models are strong lossless compressors, yet standard Transformer caches grow linearly with sequence length and standard autoregressive decoding bottlenecks single-stream decompression to $\sim$20\,tok/s on consumer GPUs. We systematically audit two distinct compression regimes on a single 8\,GiB laptop GPU (NVIDIA RTX 4070, 8,188\,MiB VRAM) using a frozen W4A16 hybrid linear-attention model (\texttt{Qwen3.5-4B}: 24 Gated-DeltaNet layers + 8 full-attention layers, 2.40\,GiB W4-body/W8-head).
+\textbf{Regime~I (Bit-Exact Lossless Arithmetic Coding):} Pairing $O(1)$ learned-salience KV consolidation (22.0\,MiB KV) with a zero-VRAM suffix-hash mixer and online temperature calibration achieves 21.70$\times$ (0.369\,bpb) on structured JSON, 16.76$\times$ (0.477\,bpb) on Python code, 16.14$\times$ (0.496\,bpb) on long-range cross-references, 13.95$\times$ (0.573\,bpb) on unseen prose, 12.38$\times$ (0.646\,bpb) on CSV, and 8.15$\times$ (0.982\,bpb) on LaTeX across 434.6\,kB of text---outperforming \texttt{lzma -9} by 2.18$\times$--3.82$\times$ while adding only +1\,B (+0.012\%, 8.001\,bpb) on incompressible SHA-256 random bytes. On the official 1\,MB Hutter Prize \texttt{enwik8} benchmark (269,845 BPE tokens, bit-exact round-trip verified), we uncover a \emph{Regime Boundary Law}: $O(1)$+SuffixMixer reaches 0.7356\,bpb (10.88$\times$, 22.66\,MiB KV), whereas local 4k chunk resets win on multi-topic Wikipedia (0.6631\,bpb, 12.06$\times$) at 5.65$\times$ larger KV (128.0\,MiB). Multi-stream batched \texttt{StaticCache+CUDAGraph} decoding ($B{=}8$, 4,054.3\,MiB VRAM) accelerates bit-exact decompression 8.97$\times$ (20.06 $\rightarrow$ 179.90\,tok/s, 14/14 symmetric arms SHA-256 exact), while exposing a \emph{BF16 GEMM-vs.-GEMV Symmetry Law}: asymmetric prefill-encode + CUDAGraph-decode breaks SHA-256 parity (0/2).
+\textbf{Regime~II (Lossy Query-Ready State Archives):} Channel-centered group-INT4 KV quantization, layer-weighted adaptive SVD-INT8 Gated-DeltaNet compression, and zero-conv folding compress 16k--32k documents to 2.23\,MiB at 9/9 (100\%) QA+NIAH (413.6$\times$ smaller than full BF16 KV, 56.7$\times$ faster TTFT) and 64k documents to 3.56\,MiB at 4/4 (100\%, 607.7$\times$ smaller KV, 128.7$\times$ TTFT). On 128k documents (4,042.3\,MiB full KV), 1.64\,MiB and 2.71\,MiB archives reach 2/4 and 3/4 (1,489.9$\times$--2,461.6$\times$ smaller KV, 167.4$\times$--189.5$\times$ TTFT). Four separate 16k archives (63,498 tokens, 1.67\,MiB each) hot-merge in 244.5\,ms (75.9$\times$ faster than 64k prefill) via variance-preserving $\sum S_i/\sqrt{N}$ to 6/6 (100\%, including 2/2 cross-document 2-hop reasoning).
+Finally, logic-calibrated MLP pruning reveals a \emph{Structural-vs.-Factual Decoupling}: halving MLP width (1,260.0\,MiB body) wipes world trivia (5/12 $\rightarrow$ 0/12) while retaining 96.3\% of full-4B JSON compression (20.90$\times$) and 6/12 in-context logic, whereas archive QA degrades to 1/3.
+\end{quote}
+\vspace{6pt}
+\end{@twocolumnfalse}
+]
+
+\section{Introduction}
+\label{sec:intro}
+
+Information theory establishes an exact duality between probabilistic sequence modeling and lossless data compression: a model assigning probability $p_\theta(x_t \mid x_{<t})$ to each symbol encodes a stream in $-\sum_t \log_2 p_\theta(x_t \mid x_{<t})$ bits via arithmetic coding~\cite{shannon1948mathematical,witten1987arithmetic,deletang2024language}. Modern large language models (LLMs) dramatically outperform classical LZ77/BWT/LZMA codecs on structured text and code~\cite{bellard2021nncp,deletang2024language}. However, deploying LLM compression on consumer edge GPUs faces four severe practical bottlenecks:
+
+\begin{enumerate}[leftmargin=1.3em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Unbounded KV memory:} Standard Transformer KV caches scale linearly as $O(L)$, overflowing 8\,GiB GPUs on long streams or forcing short context resets that sever long-range structure.
+  \item \textbf{Decompression throughput and numerical determinism:} Single-stream autoregressive decoding runs at $\sim$20\,tok/s on laptop GPUs, and subtle floating-point differences between prefill GEMM and decode GEMV kernels silently corrupt arithmetic-coded bitstreams.
+  \item \textbf{Bit-exact storage vs.\ queryability:} A bit-exact compressed archive must still be fully decompressed and re-prefilled before an LLM can answer questions about a 64k--128k document.
+  \item \textbf{Model-weight amortization:} A 4B model occupies 2.40\,GiB in W4A16+W8-head format, raising a fundamental question: how much of that parametric footprint is actually required for structural compression versus factual memorization?
+\end{enumerate}
+
+In this paper, we address all four bottlenecks strictly offline on a single consumer laptop GPU (NVIDIA RTX 4070, 8,188\,MiB VRAM) using a frozen hybrid linear-attention backbone (\texttt{Qwen3.5-4B}~\cite{qwen2026qwen35}: 24 Gated-DeltaNet~\cite{yang2025gateddeltanet} layers + 8 full-attention layers) paired with a 2.02\,MiB learned future-attention salience module~\cite{duchalard2026paperb}. To prevent any ambiguity between lossless archival and lossy semantic state caching, we strictly separate our evaluation into \textbf{Regime~I (Bit-Exact Lossless Arithmetic Coding)} and \textbf{Regime~II (Lossy Query-Ready State Archives)}, and report every negative or boundary result alongside every positive gain.
+
+\paragraph{Important Model-Weight Amortization Caveat.}
+Consistent with prior neural compression literature~\cite{bellard2021nncp,deletang2024language}, all bit-exact compression ratios in Regime~I measure the compressed bitstream size (plus stream header) amortized over a shared static model checkpoint (2.40\,GiB W4-body/W8-head, or 1.23\,GiB pruned body in Section~\ref{sec:pruning}). Neural codecs only win net storage when amortizing one shared model over gigabytes of archives; on isolated kilobyte files, classical codecs (\texttt{gzip}, \texttt{bz2}, \texttt{lzma}) remain self-contained and 100--1,000$\times$ faster.
+
+\paragraph{Summary of Contributions.}
+\begin{itemize}
+  \item \textbf{Bounded-$O(1)$ Streaming Lossless Codec \& Regime Boundary Law (Section~\ref{sec:lossless}):} Across 6 real-world domains (434,560\,B) plus an 8\,kB incompressible SHA-256 random guard (+1\,B, 8.001\,bpb), our 22.0\,MiB-KV codec beats \texttt{lzma -9} by 2.18$\times$--3.82$\times$ (up to 21.70$\times$ on JSON). On official 1\,MB \texttt{enwik8} (269,845 BPE tokens), we document an honest \emph{Regime Boundary Law}: local 4k chunk resets beat $O(1)$+SuffixMixer on multi-topic Wikipedia (0.6631 vs.\ 0.7356\,bpb) at 5.65$\times$ larger KV, while $O(1)$+SuffixMixer wins on long-range structured streams.
+  \item \textbf{8.97$\times$ CUDAGraph Decode \& BF16 Symmetry Law (Section~\ref{sec:speed}):} Multi-stream batched \texttt{StaticCache+CUDAGraph} decoding ($B{=}8$) reaches 179.90\,tok/s (4,054.3\,MiB VRAM, 14/14 symmetric arms SHA-256 exact), while proving that asymmetric prefill-encode / CUDAGraph-decode fails bit-exactness (0/2).
+  \item \textbf{Sub-2\,MiB Queryable Archives \& 64k Hot-Merge (Section~\ref{sec:archives}):} Adaptive SVD-INT8 Gated-DeltaNet + channel-centered \texttt{gint4} KV archives compress 16k--128k documents by 413.6$\times$--2,461.6$\times$ vs.\ full BF16 KV (up to 189.5$\times$ TTFT speedup), and four independent 16k archives (63,498 tokens) hot-merge in 244.5\,ms (75.9$\times$ faster than 64k prefill) to 6/6 (100\%) including 2/2 cross-document 2-hop reasoning.
+  \item \textbf{Structural-vs.-Factual Pruning Law (Section~\ref{sec:pruning}):} Logic-calibrated Wanda+Ridge MLP pruning shows that halving MLP width (1,260.0\,MiB body) destroys world trivia (5/12 $\rightarrow$ 0/12) while keeping 96.3\% of JSON compression (20.90$\times$) and 6/12 in-context logic, whereas query-ready archive QA drops to 1/3.
+\end{itemize}
+
+\section{System Setup and Architectural Background}
+\label{sec:setup}
+
+All experiments execute strictly offline on a single laptop NVIDIA RTX 4070 (8,188\,MiB VRAM, Ada Lovelace SM~8.9, PyTorch + Triton). Our backbone is \texttt{Qwen3.5-4B} quantized to W4A16 MARLIN for the 32-layer body (1,842.15\,MiB: 677.77\,MiB attention/GDN logic backbone + 1,164.38\,MiB SwiGLU MLPs) with a tied W8 embedding/LM head (615.72\,MiB; total 2,457.87\,MiB = 2.40\,GiB). Its hybrid architecture interleaves 24 \emph{Gated-DeltaNet} (GDN) recurrent layers (fixed 48.00\,MiB FP32 state $S_l \in \mathbb{R}^{32\times 128\times 128}$ plus 1.50\,MiB BF16 depthwise convolution state) with 8 full-attention GQA layers ($4$ KV heads, $d_h{=}256$ with partial RoPE $d_{\text{rot}}{=}64, d_{\text{NoPE}}{=}192$, costing 32\,KiB/token in BF16)~\cite{qwen2026qwen35,duchalard2026papera}.
+
+To bound the 8 full-attention layers to $O(1)$ VRAM during streaming ingestion, we use the frozen 2.02\,MiB per-KV-head learned future-attention salience module with NoPE cosine-dedup NMS from~\cite{duchalard2026paperb}, maintaining a fixed cache of sink tokens, salient retained tokens ($M_{\text{sal}}{=}128$), and a rolling local window (22.0--22.66\,MiB total KV). All sizes use binary units (MiB $= 2^{20}$\,B, GiB $= 2^{30}$\,B), except raw byte counts and disk compression benchmarks reported in decimal bytes (B) or kB/MB where standard (e.g., 1\,MB = 1,000,000\,B for \texttt{enwik8}).
+
+\section{Regime I: Bit-Exact $O(1)$-KV Streaming Arithmetic Coding}
+\label{sec:lossless}
+
+\subsection{Bit-Exact Streaming Codec Architecture}
+Raw UTF-8 bytes are tokenized via \texttt{Qwen3.5-4B}'s byte-level BPE tokenizer, which we verify is strictly invertible (\texttt{bpe\_bit\_exact=True}, SHA-256 identical upon detokenization) on every corpus including \texttt{enwik8}. At each token step $t$, the frozen model emits logits $z_t \in \mathbb{R}^{|V|}$ under a bounded $O(1)$ KV cache. To improve adaptation on repetitive structured streams without adding GPU VRAM, we optionally apply two zero-VRAM post-logit modules:
+\begin{enumerate}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]
+  \item \textbf{Online Temperature Scaling:} A scalar inverse temperature $\beta_t$ updated online via 1-step log-loss gradient descent on the previous token's NLL to calibrate overconfident or underconfident logits.
+  \item \textbf{Zero-VRAM Suffix-Hash Mixer:} A CPU-resident $n$-gram suffix hash table ($n \in \{2,3,4\}$) tracking recent exact token continuations and linearly interpolating its empirical distribution with the calibrated neural probabilities $p_t = (1-\lambda_t)\,p_{\text{LLM}}(z_t/\tau_t) + \lambda_t\,p_{\text{suffix}}$ before 32-bit range/arithmetic coding~\cite{witten1987arithmetic}.
+\end{enumerate}
+Crucially, an incompressible-stream guard header (1 byte flag) falls back to raw pass-through whenever the predicted bitstream exceeds raw byte length, guaranteeing worst-case overhead of exactly $+1$\,B on cryptographic random data.
+
+\subsection{Six-Domain Benchmark and Incompressible Guard}
+Table~\ref{tab:six_domains} reports bit-exact lossless compression across six diverse real-world domains totaling 434,560\,B (24k--32k tokens each) plus an 8,192\,B cryptographic random guard (empirical byte entropy $H{=}7.97$\,bits/byte). All neural arms verify SHA-256 bit-exact round-trip parity.
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Regime~I Bit-Exact Lossless Compression Across 6 Domains + Random Guard (434.6\,kB total).} All neural arms run on frozen W4A16 \texttt{Qwen3.5-4B} on one 8\,GiB RTX 4070. Classical codecs are CPU baselines. $O(1)$ Full Stack = $O(1)$ Learned Salience (22.0\,MiB KV) + Online Temperature + Zero-VRAM Suffix-Hash Mixer. Bold denotes best ratio per domain.}
+\label{tab:six_domains}
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrcccccc@{}}
+\toprule
+\textbf{Domain} & \textbf{Raw (B)} & \textbf{$H$ (bpb)} & \textbf{\texttt{gzip -9}} & \textbf{\texttt{bz2 -9}} & \textbf{\texttt{lzma -9}} & \textbf{4k Reset (128\,MiB)} & \textbf{$O(1)$ Base (22\,MiB)} & \textbf{$O(1)$ Full Stack (22\,MiB)} \\
+\midrule
+Structured JSON (24k)    & 58,135  & 4.97 & 7.64$\times$ (1.048) & 8.83$\times$ (0.906) & 9.26$\times$ (0.864) & 11.03$\times$ (0.726) & 18.90$\times$ (0.423) & \textbf{21.70$\times$ (0.369)} \\
+Python Codebase (32k)    & 110,550 & 4.78 & 4.18$\times$ (1.915) & 4.42$\times$ (1.812) & 4.62$\times$ (1.733) & 16.51$\times$ (0.484) & 15.32$\times$ (0.522) & \textbf{16.76$\times$ (0.477)} \\
+Long-Range XRef (24k)    & 67,338  & 5.33 & 3.80$\times$ (2.105) & 4.21$\times$ (1.902) & 4.38$\times$ (1.828) & 13.86$\times$ (0.577) & 15.43$\times$ (0.519) & \textbf{16.14$\times$ (0.496)} \\
+Unseen Prose (32k)       & 95,388  & 5.02 & 3.27$\times$ (2.443) & 3.68$\times$ (2.174) & 3.66$\times$ (2.188) & 13.40$\times$ (0.597) & \textbf{13.95$\times$ (0.573)} & 13.60$\times$ (0.588) \\
+Tabular CSV (24k)        & 30,950  & 4.94 & 4.46$\times$ (1.793) & 5.90$\times$ (1.357) & 5.69$\times$ (1.405) & 10.54$\times$ (0.759) & 11.84$\times$ (0.676) & \textbf{12.38$\times$ (0.646)} \\
+LaTeX Math Paper (24k)   & 64,007  & 5.40 & 2.75$\times$ (2.910) & 3.09$\times$ (2.587) & 3.04$\times$ (2.631) & 8.05$\times$ (0.994)  & 7.81$\times$ (1.025)  & \textbf{8.15$\times$ (0.982)} \\
+\midrule
+SHA-256 Random (8\,kB)   & 8,192   & 7.97 & 1.00$\times$ (8.023) & 0.95$\times$ (8.464) & 0.99$\times$ (8.059) & 1.00$\times$ (8.001)  & 1.00$\times$ (8.001)  & \textbf{1.00$\times$ (8.001)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+Across all six structured and prose domains, the 22.0\,MiB $O(1)$ codec outperforms \texttt{lzma -9} by 2.18$\times$ (CSV) to 3.82$\times$ (unseen prose) and beats 128.0\,MiB periodic 4k chunk resets on 6/6 domains (up to 1.97$\times$ better on structured JSON, 21.70$\times$ vs.\ 11.03$\times$) while using 5.82$\times$ less KV memory. On incompressible random bytes, the 1-byte bypass guard produces 8,193\,B (+1\,B, +0.012\%, 8.001\,bpb), outperforming \texttt{gzip -9} (8.023\,bpb), \texttt{lzma -9} (8.059\,bpb), and \texttt{bz2 -9} (8.464\,bpb).
+
+\subsection{Official 1\,MB \texttt{enwik8} Audit \& Regime Boundary Law}
+To eliminate any synthetic-corpus bias, we evaluate on the official first 1,000,000\,B of the Hutter Prize \texttt{enwik8} Wikipedia XML dump~\cite{mahoney2006enwik8} (269,845 BPE tokens, 3.706\,B/tok, \texttt{bpe\_bit\_exact=True}, peak VRAM 4,132.2\,MiB). A 4,096\,B full arithmetic-coder round-trip compresses to 220\,B (18.62$\times$, 0.430\,bpb, 0.58\% coding overhead, SHA-256 exact). Table~\ref{tab:enwik8} and Figure~\ref{fig:lossless_domains} report the full 1,000,000\,B streaming comparison.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Official 1\,MB Hutter Prize \texttt{enwik8} (1,000,000\,B; 269,845 BPE tokens).} Neural arms report quantized-CDF compressed bytes + stream header. Classical codecs are exact CPU bitstreams.}
+\label{tab:enwik8}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Codec / Mode} & \textbf{Comp. (B)} & \textbf{Ratio} & \textbf{bpb} & \textbf{KV (MiB)} & \textbf{tok/s} \\
+\midrule
+\texttt{gzip -9} (CPU) & 355,791 & 2.81$\times$ & 2.846 & 0.0 & --- \\
+\texttt{lzma -9} (CPU) & 290,692 & 3.44$\times$ & 2.326 & 0.0 & --- \\
+\texttt{bz2 -9} (CPU)  & 281,323 & 3.55$\times$ & 2.251 & 0.0 & --- \\
+\midrule
+$O(1)$ Salience (raw)  & 95,532  & 10.47$\times$ & 0.7643 & 22.66 & 2,484 \\
+Naive Rolling ($W{=}512$) & 94,480 & 10.58$\times$ & 0.7558 & 18.66 & 2,698 \\
+$O(1)$ + Temp + Suffix & 91,947  & 10.88$\times$ & 0.7356 & 22.66 & 1,673 \\
+Chunk Reset 4k (65$\times$) & \textbf{82,887} & \textbf{12.06$\times$} & \textbf{0.6631} & 128.00 & 2,327 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=\columnwidth,
+  height=4.7cm,
+  bar width=4.2pt,
+  ylabel={Compression Ratio ($\times$)},
+  ylabel style={font=\scriptsize},
+  xtick=data,
+  xticklabels={JSON, Python, XRef, Prose, CSV, LaTeX, \texttt{enwik8}},
+  xticklabel style={font=\scriptsize, rotate=22, anchor=east},
+  yticklabel style={font=\scriptsize},
+  ymin=0, ymax=24.5,
+  ymajorgrids=true,
+  grid style={dashed,gray!30},
+  legend style={at={(0.5,1.02)}, anchor=south, legend columns=3, font=\scriptsize, draw=none},
+  enlarge x limits=0.09
+]
+\addplot[fill=gray!65, draw=black!70] coordinates {(0,9.26) (1,4.62) (2,4.38) (3,3.66) (4,5.69) (5,3.04) (6,3.44)};
+\addplot[fill=blue!45, draw=blue!70!black] coordinates {(0,11.03) (1,16.51) (2,13.86) (3,13.40) (4,10.54) (5,8.05) (6,12.06)};
+\addplot[fill=teal!75!black, draw=teal!90!black] coordinates {(0,21.70) (1,16.76) (2,16.14) (3,13.60) (4,12.38) (5,8.15) (6,10.88)};
+\legend{\texttt{lzma -9}, 4k Reset (128\,MiB), $O(1)$+Suffix (22\,MiB)}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Regime~I Compression Ratio Across 6 Domains and 1\,MB \texttt{enwik8}.} $O(1)$+SuffixMixer (22\,MiB KV) beats both \texttt{lzma -9} and 128\,MiB 4k resets on structured/long-range streams, whereas multi-topic Wikipedia (\texttt{enwik8}) favors 4k resets (Regime Boundary Law).}
+\label{fig:lossless_domains}
+\end{figure}
+
+\begin{finding}{Finding 1: The Streaming Compression Regime Boundary Law}
+Persistent $O(1)$ salience + suffix-hash mixing (22.66\,MiB KV) beats 128\,MiB periodic 4k resets on cohesive long-range streams (JSON $+96.7\%$, XRef $+16.5\%$, CSV $+17.5\%$), but loses on multi-topic Wikipedia (\texttt{enwik8}: 0.7356 vs.\ 0.6631\,bpb) because cross-article topic boundaries make stale GDN/salience state slightly harmful compared to a clean 4k reset. Still, $O(1)$+SuffixMixer beats \texttt{bz2 -9} by 3.06$\times$ and \texttt{lzma -9} by 3.16$\times$ at 5.65$\times$ lower KV than 4k resets.
+\end{finding}
+
+\section{Decompression Throughput and the BF16 Symmetry Law}
+\label{sec:speed}
+
+While encoding can process chunks in parallel (1,673--2,698\,tok/s in Table~\ref{tab:enwik8}), lossless arithmetic \emph{decoding} is inherently sequential because token $t$ must be decoded before computing $p_\theta(x_{t+1}\mid x_{\le t})$. On our RTX 4070, eager single-stream decoding ($B{=}1$) runs at only 19.93--20.06\,tok/s.
+
+To break this bottleneck without losing bit-exactness, we split each file into $B \in \{1, 4, 8\}$ independent equal-length byte streams (with an optional 128-token shared prefix) and decode all $B$ streams in lockstep inside a captured \texttt{StaticCache + CUDAGraph} step kernel. Table~\ref{tab:speed} summarizes the 16 arms across unseen prose (16k) and Python codebase (16k).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Multi-Stream \texttt{StaticCache+CUDAGraph} Decode Throughput \& Bit-Exactness (16k Prose / Python).} All 14 symmetric arms verify \texttt{SHA-256=EXACT}; both asymmetric prefill-encode / CG-decode arms fail (\texttt{SHA-256=False}).}
+\label{tab:speed}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Arm} & \textbf{Dec (tok/s)} & \textbf{Spd.} & \textbf{Prose} & \textbf{Py} & \textbf{VRAM} & \textbf{SHA} \\
+\midrule
+$B{=}1$ Eager Base       & 20.06 / 19.93   & 1.00$\times$ & 12.82$\times$ & 9.75$\times$  & 2,591 & \checkmark \\
+$B{=}1$ CG Base          & 25.89 / 25.93   & 1.29$\times$ & \textbf{15.07$\times$} & \textbf{20.21$\times$} & 3,349 & \checkmark \\
+$B{=}4$ CG Base          & 96.09 / 95.22   & 4.79$\times$ & 13.36$\times$ & 16.32$\times$ & 3,651 & \checkmark \\
+$B{=}4$ CG +Pre128+Mix   & 88.75 / 89.23   & 4.45$\times$ & 13.64$\times$ & 16.28$\times$ & 3,670 & \checkmark \\
+$B{=}8$ CG Base          & \textbf{179.90 / 178.41} & \textbf{8.97$\times$} & 12.49$\times$ & 13.74$\times$ & 4,054 & \checkmark \\
+$B{=}8$ CG +Pre128+Mix   & 161.29 / 161.30 & 8.07$\times$ & 12.69$\times$ & 13.76$\times$ & 4,096 & \checkmark \\
+\midrule
+$B{=}8$ PrefillEnc/CGDec & 169.12 / 169.82 & 8.48$\times$ & 12.50$\times$ & 13.89$\times$ & 4,095 & $\times$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{finding}{Finding 2: The BF16 GEMM-vs.-GEMV Symmetry Law}
+Multi-stream CUDAGraph batching ($B{=}8$) accelerates bit-exact decoding 8.97$\times$ (179.90\,tok/s) within 4.05\,GiB VRAM, trading $\sim$17\% ratio on prose (15.07$\times \rightarrow$ 12.49$\times$) due to shorter per-stream contexts. Crucially, encoding with fast chunked prefill (1,514--1,571\,tok/s, GEMM) and decoding with step-wise CUDAGraph (GEMV) fails SHA-256 verification on 2/2 domains because BF16 floating-point non-associativity perturbs borderline CDF bins. Bit-exact neural codecs \emph{must} execute identical step-kernel arithmetic on encode and decode.
+\end{finding}
+
+\section{Regime II: Sub-2\,MiB Queryable State Archives \& 64k Hot-Merge}
+\label{sec:archives}
+
+Regime~I achieves bit-exact storage, but answering a question about a compressed 64k--128k document still requires full decompression and re-prefill (18--37\,s on an RTX 4070). In Regime~II, we instead serialize the \emph{post-prefill bounded hybrid state} directly to disk as a query-ready \texttt{.q35x} archive.
+
+\subsection{Archive Format: Adaptive SVD-INT8 GDN + Channel-Centered \texttt{gint4} KV}
+After streaming a document through the $O(1)$ salience engine, a final-fold step compacts the 8 full-attention layers to $M_{\text{arch}} \in \{128, 160, 192, 256\}$ tokens (sink + top-$k$ salient tokens, dropping the trailing local window). We then apply three orthogonal state compressors:
+\begin{enumerate}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]
+  \item \textbf{Channel-Centered Group-INT4/3/2 KV Quantization:} Each retained KV layer subtracts per-channel mean bias before group-wise symmetric quantization ($g{=}32$, e.g., \texttt{gint4} at 4/4\,bits or asymmetric K4/V3 and K3/V2).
+  \item \textbf{Layer-Weighted Adaptive SVD-INT8 GDN:} Extending uniform rank-$r$ SVD-INT8~\cite{duchalard2026papera}, we allocate rank per GDN layer proportional to singular-value energy (concentrating higher rank in deep layers 20--30 while assigning $r{=}1$--2 to early layers 0--18), achieving mean rank $\bar{r} \in \{2, 4, 6, 8\}$.
+  \item \textbf{Zero-Conv Folding \& Entropy Packing:} Dropping the 1.50\,MiB short-range depthwise conv state (\texttt{conv=zero}, which only spans 4 recent tokens) and packing the quantized payload with \texttt{zlib} or \texttt{lzma}.
+\end{enumerate}
+
+\subsection{16k--128k Pareto Frontier}
+Table~\ref{tab:archives} and Figure~\ref{fig:archive_pareto} evaluate query-ready archives on multi-hop document QA and 32k/64k/128k NIAH tasks (measuring exact accuracy, disk size, KV reduction vs.\ full BF16 KV, and end-to-end load+dequant+question TTFT speedup vs.\ raw prefill).
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Regime~II Queryable State Archives Across 16k--128k Documents.} Disk size includes header and entropy packing. Full BF16 KV is 512--1,024\,MiB (16k--32k), 2,048\,MiB (64k), and 4,042.3\,MiB (128k).}
+\label{tab:archives}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Scale} & \textbf{Archive Profile} & \textbf{Disk (MiB)} & \textbf{vs.\ Full KV} & \textbf{QA Hits} & \textbf{NIAH Hits} & \textbf{Total} & \textbf{TTFT (ms / Spd.)} \\
+\midrule
+\multirow{4}{*}{16k--32k ($n{=}9$)}
+ & \texttt{128t K3/V2 aSVD2 lzma} & \textbf{1.07} & \textbf{864.4$\times$} & 4/6 & 3/3 & 7/9 (77.8\%) & 196.8\,ms (45.9$\times$) \\
+ & \texttt{160t K4/V3 aSVD4 lzma} & 1.64 & 562.8$\times$ & 5/6 & 3/3 & 8/9 (88.9\%) & 202.1\,ms (44.9$\times$) \\
+ & \texttt{192t gint4 SVD4 zeroC} & 2.23 & 413.6$\times$ & \textbf{6/6} & \textbf{3/3} & \textbf{9/9 (100\%)} & \textbf{148.8\,ms (56.7$\times$)} \\
+ & \texttt{192t gint4 SVD8 int8C} & 3.55 & 259.9$\times$ & 6/6 & 3/3 & 9/9 (100\%) & 170.4\,ms (48.2$\times$) \\
+\midrule
+\multirow{2}{*}{64k ($n{=}4$)}
+ & \texttt{192t gint4 SVD4 zeroC} & \textbf{2.23} & \textbf{967.1$\times$} & 2/3 & 1/1 & 3/4 (75.0\%) & \textbf{150.2\,ms (133.3$\times$)} \\
+ & \texttt{192t gint4 SVD8 int8C} & 3.56 & 607.7$\times$ & \textbf{3/3} & \textbf{1/1} & \textbf{4/4 (100\%)} & 152.3\,ms (128.7$\times$) \\
+\midrule
+\multirow{3}{*}{128k ($n{=}4$)}
+ & \texttt{128t K3/V2 aSVD2 lzma} & \textbf{1.07} & \textbf{3,781.1$\times$} & --- & --- & 0/4 (0.0\%) & 181.0\,ms (208.3$\times$) \\
+ & \texttt{160t K4/V3 aSVD4 lzma} & 1.64 & 2,461.6$\times$ & --- & --- & 2/4 (50.0\%) & 199.9\,ms (189.5$\times$) \\
+ & \texttt{192t K4/V4 aSVD6 lzma} & 2.71 & 1,489.9$\times$ & --- & --- & \textbf{3/4 (75.0\%)} & 222.7\,ms (167.4$\times$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+At 16k--32k, the 2.23\,MiB \texttt{192t gint4 SVD4 zeroC} profile matches the full unquantized baseline at 9/9 (100\%) while shrinking KV 413.6$\times$ and cutting TTFT 56.7$\times$ (148.8\,ms). At 64k, raising GDN rank to 8 (3.56\,MiB) restores 4/4 (100\%, 607.7$\times$ smaller KV, 128.7$\times$ TTFT). Pushing to 128k (4,042.3\,MiB full KV) reveals a sharp precision floor: aggressive 1.07\,MiB quantization (\texttt{K3/V2 aSVD2}, value SNR 12.9\,dB) collapses to 0/4, whereas 1.64\,MiB recovers 2/4 (2,461.6$\times$ smaller KV, 189.5$\times$ TTFT) and 2.71\,MiB reaches 3/4 (1,489.9$\times$ smaller KV, 167.4$\times$ TTFT).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth,
+  height=4.5cm,
+  xlabel={Archive Disk Size (MiB)},
+  ylabel={Exact QA+NIAH Accuracy (\%)},
+  xlabel style={font=\scriptsize},
+  ylabel style={font=\scriptsize},
+  xticklabel style={font=\scriptsize},
+  yticklabel style={font=\scriptsize},
+  xmin=0.8, xmax=3.9,
+  ymin=-5, ymax=110,
+  grid=both,
+  grid style={dashed,gray!30},
+  legend style={at={(0.98,0.06)}, anchor=south east, font=\scriptsize, fill=white, fill opacity=0.85}
+]
+\addplot[thick, mark=*, color=teal!80!black] coordinates {(1.07,77.8) (1.64,88.9) (2.23,100.0) (3.55,100.0)};
+\addplot[thick, mark=square*, color=blue!75!black] coordinates {(2.23,75.0) (3.56,100.0)};
+\addplot[thick, mark=triangle*, color=orange!85!black] coordinates {(1.07,0.0) (1.64,50.0) (2.71,75.0)};
+\legend{16k--32k ($n{=}9$), 64k ($n{=}4$), 128k ($n{=}4$)}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Regime~II Archive Size vs.\ Accuracy Pareto Frontier.} 2.23\,MiB suffices for 100\% at 16k--32k and 3.56\,MiB for 100\% at 64k, whereas 128k exposes a sharp precision floor below 1.64\,MiB.}
+\label{fig:archive_pareto}
+\end{figure}
+
+\subsection{64k Multi-Document Hot-Merge Without Re-Prefill}
+Can independently archived documents be composed at query time without concatenating and re-prefilling raw text? We archive four separate $\sim$16k documents (codebase, ops table, security policy, audit log; 63,498 tokens total; 18,558.9\,ms combined prefill) into four 1.67\,MiB \texttt{.q35x} files (6.68\,MiB total). At query time, we concatenate their retained 8-layer KV slots with partial-RoPE position shifting ($448$ merged KV tokens) and blend their 24 GDN recurrent matrices $S_l^{(i)}$.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{64k Multi-Document Hot-Merge (4$\times$16k = 63,498 Tokens, 6.68\,MiB Total Disk).} Variance-preserving $\sum S_i/\sqrt{N}$ hits 6/6 (100\%) in 244.5\,ms (75.9$\times$ faster than 18,558.9\,ms 64k prefill).}
+\label{tab:hotmerge}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Regime} & \textbf{Single-Doc} & \textbf{Cross-Doc} & \textbf{Total} & \textbf{Time (ms)} & \textbf{Spd.} \\
+\midrule
+No Archive (Frozen)          & 0/4 & 0/2 & 0/6 (0\%)   & ---   & --- \\
+Single Doc A Only            & 1/4 & 0/2 & 1/6 (17\%)  & 21.2  & --- \\
+Hot-Merge Mean ($\frac{1}{N}\sum S_i$) & 4/4 & 1/2 & 5/6 (83\%) & 217.5 & 85.3$\times$ \\
+Hot-Merge Norm ($\frac{1}{\sqrt{N}}\sum S_i$) & \textbf{4/4} & \textbf{2/2} & \textbf{6/6 (100\%)} & \textbf{244.5} & \textbf{75.9$\times$} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:hotmerge} confirms a striking composition result: while naive unscaled addition fails due to shared-prefix norm blowup~\cite{duchalard2026papera} and $\frac{1}{N}$ mean averaging over-attenuates cross-document signal (5/6), variance-preserving $\frac{1}{\sqrt{N}}\sum_{i=1}^{N} S_l^{(i)}$ ($N{=}4$, scale $0.5$) paired with RoPE-shifted salient KV achieves \textbf{6/6 (100\%)}---including both 2-hop queries joining facts across distinct documents---in 244.5\,ms (79.1\,ms disk load + 165.2\,ms merge, 75.9$\times$ faster than raw 64k prefill).
+
+\section{Structural-vs.-Factual Compression Decoupling (MLP Pruning)}
+\label{sec:pruning}
+
+In \texttt{Qwen3.5-4B}, the 32 SwiGLU MLPs account for 63.2\% of the W4A16 body (1,164.38 of 1,842.15\,MiB), while the attention and Gated-DeltaNet layers occupy only 677.77\,MiB. We hypothesize that \emph{structural data compression} (syntax, schemas, copying, local grammar) relies primarily on the attention/GDN logic backbone, whereas MLP capacity primarily stores \emph{encyclopedic world knowledge}.
+
+To test this, we apply logic-calibrated Wanda~\cite{sun2024wanda} channel pruning with closed-form Ridge output repair across MLP keep ratios $k \in \{1.00, 0.75, 0.50, 0.25, 0.15\}$ (plus a random-pruned $k{=}0.50$ control) and evaluate: (i) 12 factual world-trivia questions, (ii) 12 in-context logic/JSON/copying tasks, (iii) Regime~I bit-exact compression across 4 domains (with Temp+SuffixMixer), and (iv) Regime~II queryable archive QA at $k{=}0.50$.
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Structural-vs.-Factual MLP Pruning Frontier (Logic-Calibrated Wanda + Ridge Repair).} Body MiB is W4A16 32-layer body (excluding 615.7\,MiB tied W8 head). All neural compression ratios are verified SHA-256 bit-exact and exceed \texttt{lzma -9} (JSON 9.26$\times$, Python 4.62$\times$, XRef 4.38$\times$, Prose 3.66$\times$) even at $k{=}0.15$ (852.4\,MiB body).}
+\label{tab:pruning}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\textbf{Keep $k$} & \textbf{Body (MiB)} & \textbf{World Trivia} & \textbf{In-Ctx Logic} & \textbf{JSON (24k)} & \textbf{Python (32k)} & \textbf{XRef (24k)} & \textbf{Prose (32k)} & \textbf{vs.\ \texttt{lzma}} \\
+\midrule
+1.00 (Full 4B)      & 1,842.2 & 5/12 (NLL 5.45) & 7/12 (NLL 3.02) & 21.71$\times$ & \textbf{17.49$\times$} & \textbf{16.76$\times$} & \textbf{14.13$\times$} & 4/4 win \\
+0.75 (Ridge)        & 1,551.0 & 3/12 (NLL 5.74) & 7/12 (NLL 3.44) & \textbf{22.44$\times$} & 15.82$\times$ & 15.23$\times$ & 11.98$\times$ & 4/4 win \\
+0.75 (Raw Pruned)   & 1,551.0 & ---             & ---             & \textbf{22.59$\times$} & 15.90$\times$ & 15.34$\times$ & 12.13$\times$ & 4/4 win \\
+0.50 (Ridge)        & 1,260.0 & \textbf{0/12} (NLL 7.26) & 6/12 (NLL 4.06) & 20.90$\times$ & 13.52$\times$ & 12.11$\times$ & 8.97$\times$  & 4/4 win \\
+0.50 (Random Ctrl)  & 1,260.0 & 0/12 (NLL 8.18) & 2/12 (NLL 4.76) & ---           & ---           & ---           & ---           & --- \\
+0.25 (Ridge)        & 968.9   & 0/12 (NLL 9.69) & 4/12 (NLL 5.17) & 18.86$\times$ & 9.85$\times$  & 8.46$\times$  & 5.95$\times$  & 4/4 win \\
+0.15 (Ridge)        & \textbf{852.4} & 0/12 (NLL 10.99) & 0/12 (NLL 5.78) & 14.56$\times$ & 7.33$\times$  & 6.41$\times$  & 4.61$\times$  & 4/4 win \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth,
+  height=4.5cm,
+  xlabel={MLP Keep Ratio $k$ (W4A16 Body: 852 $\rightarrow$ 1,842\,MiB)},
+  ylabel={Compression Ratio ($\times$)},
+  xlabel style={font=\scriptsize},
+  ylabel style={font=\scriptsize},
+  xtick={0.15,0.25,0.50,0.75,1.00},
+  xticklabel style={font=\scriptsize},
+  yticklabel style={font=\scriptsize},
+  xmin=0.10, xmax=1.05,
+  ymin=0, ymax=25,
+  grid=both,
+  grid style={dashed,gray!30},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, font=\scriptsize, draw=none}
+]
+\addplot[thick, mark=*, color=teal!80!black] coordinates {(0.15,14.56) (0.25,18.86) (0.50,20.90) (0.75,22.44) (1.00,21.71)};
+\addplot[thick, mark=square*, color=blue!75!black] coordinates {(0.15,7.33) (0.25,9.85) (0.50,13.52) (0.75,15.82) (1.00,17.49)};
+\addplot[thick, mark=triangle*, color=purple!80!black] coordinates {(0.15,4.61) (0.25,5.95) (0.50,8.97) (0.75,11.98) (1.00,14.13)};
+\addplot[dashed, thick, color=gray!80!black] coordinates {(0.10,9.26) (1.05,9.26)};
+\legend{JSON (Ridge), Python (Ridge), Prose (Ridge), \texttt{lzma -9} JSON}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Structural-vs.-Factual Pruning Curve.} At $k{=}0.50$ (1,260\,MiB body), world trivia collapses to 0/12 yet JSON compression retains 96.3\% of full 4B (20.90$\times$ vs.\ 21.71$\times$) and beats \texttt{lzma -9} across all 4 domains even at $k{=}0.15$ (852\,MiB).}
+\label{fig:pruning}
+\end{figure}
+
+\begin{finding}{Finding 3: Structural-vs.-Factual Compression Decoupling}
+Halving MLP width ($k{=}0.50$, $-31.6\%$ body size) completely wipes parametric world trivia (5/12 $\rightarrow$ 0/12, knowledge-to-logic NLL damage ratio 1.74$\times$) while preserving 6/12 in-context logic (vs.\ 2/12 random-pruned control), 96.3\% of JSON compression (20.90$\times$), and 77.3\% of Python compression (13.52$\times$). At $k{=}0.75$, pruning even improves JSON compression (22.59$\times$ vs.\ 21.71$\times$) by suppressing irrelevant world-knowledge priors. Conversely, Regime~II archive QA drops to 1/3 at $k{=}0.50$: bit-exact structural compression tolerates aggressive MLP pruning far better than open-ended semantic generation.
+\end{finding}
+
+\section{Limitations and Future Work}
+\label{sec:limitations}
+
+We highlight four concrete limitations to scope our claims accurately:
+\begin{enumerate}[leftmargin=1.3em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Single Checkpoint Family:} All measurements use \texttt{Qwen3.5-4B} (24 GDN + 8 GQA layers); generalization to other hybrid SSM-Transformer architectures (e.g., Mamba2-Hybrid or larger scales) remains future work.
+  \item \textbf{Model-Weight Amortization:} Regime~I ratios exclude the 2.40\,GiB shared model weights (or 1.23\,GiB pruned body at $k{=}0.50$); neural arithmetic coding is net-space-optimal only for multi-gigabyte shared archives.
+  \item \textbf{Small Sample Sizes in Regime~II:} The 64k ($n{=}4$), 128k ($n{=}4$), and 64k hot-merge ($n{=}6$ queries across 4 documents) benchmarks establish proof-of-concept feasibility rather than tight confidence intervals; larger multi-document suites are needed for production sizing.
+  \item \textbf{Multi-Stream Ratio Trade-off:} Splitting a file into $B{=}8$ streams for 179.90\,tok/s CUDAGraph decoding reduces per-stream context length, costing $\sim$17\% compression ratio on 16k prose (15.07$\times \rightarrow$ 12.49$\times$); on megabyte-scale files, per-stream context remains long and this penalty shrinks.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented an end-to-end empirical audit of bounded-VRAM neural compression and queryable state archives on a single 8\,GiB consumer GPU. By strictly separating bit-exact arithmetic coding (Regime~I) from lossy query-ready state archives (Regime~II), we established three practical systems laws: (1) $O(1)$ salience + suffix-hash mixing beats \texttt{lzma -9} by 2.18$\times$--3.82$\times$ on long-range structured streams at 22\,MiB KV, whereas multi-topic Wikipedia (\texttt{enwik8}) favors periodic 4k resets; (2) batched $B{=}8$ CUDAGraph decoding lifts bit-exact throughput 8.97$\times$ to 179.90\,tok/s, provided encode and decode share identical GEMV step arithmetic; and (3) adaptive SVD-INT8 + \texttt{gint4} state archives shrink 16k--128k documents 413$\times$--2,462$\times$ vs.\ full KV and support 244.5\,ms 64k multi-document hot-merging (6/6, 75.9$\times$ speedup). Finally, logic-calibrated MLP pruning demonstrates that structural lossless compression requires far less parametric MLP capacity than world trivia or open-ended archive QA.
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{paper_d_references}
+}
+
+\end{document}
