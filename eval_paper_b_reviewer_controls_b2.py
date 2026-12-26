@@ -1485,9 +1485,13 @@ def compute_deltas_block_scores(
     full_set = set(FULL_LAYERS)
     S, W, trig = int(sink_tokens), int(window_tokens), int(fold_trigger)
 
+    gdn_set = set(gdn_layers)
     layer_drifts: dict[int, list[torch.Tensor]] = {l: [] for l in gdn_layers}
     tracked_states: dict[int, torch.Tensor | None] = {l: None for l in gdn_layers}
     saved_methods: list[tuple[Any, Any, Any]] = []
+    saved_module_fns: list[tuple[Any, str, Any]] = []
+    hook_handles: list[Any] = []
+    active_layer: list[int] = [-1]
 
     def _extract_gdn_args(args: tuple[Any, ...], kwargs: dict[str, Any]):
         key = kwargs.get("key", args[1] if len(args) > 1 else None)
@@ -1498,25 +1502,65 @@ def compute_deltas_block_scores(
         use_l2 = kwargs.get("use_qk_l2norm_in_kernel", args[7] if len(args) > 7 else True)
         return key, value, g, beta, init_st, bool(use_l2)
 
+    def _record_layer_drift(layer_idx: int, args: tuple[Any, ...], kwargs: dict[str, Any]) -> None:
+        key, value, g, beta, init_st, use_l2 = _extract_gdn_args(args, kwargs)
+        s_in = init_st if init_st is not None else tracked_states[layer_idx]
+        drifts_blk, s_end = compute_gdn_block_drifts(
+            key, value, g, beta, initial_state=s_in, block_size=block_size, use_qk_l2norm=use_l2
+        )
+        layer_drifts[layer_idx].append(drifts_blk)
+        tracked_states[layer_idx] = s_end.detach()
+
     def _wrap_fn(layer_idx: int, orig_fn: Any):
         def _wrapped(*args: Any, **kwargs: Any):
-            key, value, g, beta, init_st, use_l2 = _extract_gdn_args(args, kwargs)
-            s_in = init_st if init_st is not None else tracked_states[layer_idx]
-            drifts_blk, s_end = compute_gdn_block_drifts(
-                key, value, g, beta, initial_state=s_in, block_size=block_size, use_qk_l2norm=use_l2
-            )
-            layer_drifts[layer_idx].append(drifts_blk)
-            tracked_states[layer_idx] = s_end.detach()
+            _record_layer_drift(layer_idx, args, kwargs)
             return orig_fn(*args, **kwargs)
         return _wrapped
 
+    def _wrap_global_fn(orig_fn: Any):
+        def _wrapped(*args: Any, **kwargs: Any):
+            l_cur = active_layer[0]
+            if l_cur in gdn_set:
+                _record_layer_drift(l_cur, args, kwargs)
+            return orig_fn(*args, **kwargs)
+        return _wrapped
+
+    use_global_hooks = False
     for l_idx in gdn_layers:
         lin_mod = model.model.layers[l_idx].linear_attn
-        orig_chunk = lin_mod.chunk_gated_delta_rule
-        orig_rec = lin_mod.recurrent_gated_delta_rule
-        saved_methods.append((lin_mod, orig_chunk, orig_rec))
-        lin_mod.chunk_gated_delta_rule = _wrap_fn(l_idx, orig_chunk)
-        lin_mod.recurrent_gated_delta_rule = _wrap_fn(l_idx, orig_rec)
+        if hasattr(lin_mod, "chunk_gated_delta_rule") and hasattr(lin_mod, "recurrent_gated_delta_rule"):
+            orig_chunk = lin_mod.chunk_gated_delta_rule
+            orig_rec = lin_mod.recurrent_gated_delta_rule
+            saved_methods.append((lin_mod, orig_chunk, orig_rec))
+            lin_mod.chunk_gated_delta_rule = _wrap_fn(l_idx, orig_chunk)
+            lin_mod.recurrent_gated_delta_rule = _wrap_fn(l_idx, orig_rec)
+        else:
+            use_global_hooks = True
+            def _make_pre(idx_val: int):
+                def _pre(_mod: Any, _inp: Any) -> None:
+                    active_layer[0] = idx_val
+                return _pre
+            def _post(_mod: Any, _inp: Any, _out: Any) -> None:
+                active_layer[0] = -1
+            hook_handles.append(lin_mod.register_forward_pre_hook(_make_pre(l_idx)))
+            hook_handles.append(lin_mod.register_forward_hook(_post))
+
+    if use_global_hooks:
+        import sys as _sys
+        mod_name = type(model.model.layers[gdn_layers[0]].linear_attn).__module__
+        q35_mod = _sys.modules.get(mod_name)
+        if q35_mod is None:
+            from transformers.models.qwen3_5 import modeling_qwen3_5 as q35_mod
+        for fn_name in (
+            "torch_chunk_gated_delta_rule",
+            "torch_recurrent_gated_delta_rule",
+            "chunk_gated_delta_rule",
+            "fused_recurrent_gated_delta_rule",
+        ):
+            orig_gfn = getattr(q35_mod, fn_name, None)
+            if callable(orig_gfn):
+                saved_module_fns.append((q35_mod, fn_name, orig_gfn))
+                setattr(q35_mod, fn_name, _wrap_global_fn(orig_gfn))
 
     t0 = time.perf_counter()
     pkv: Any = None
@@ -1557,6 +1601,10 @@ def compute_deltas_block_scores(
         for lin_mod, orig_chunk, orig_rec in saved_methods:
             lin_mod.chunk_gated_delta_rule = orig_chunk
             lin_mod.recurrent_gated_delta_rule = orig_rec
+        for q35_mod, fn_name, orig_gfn in saved_module_fns:
+            setattr(q35_mod, fn_name, orig_gfn)
+        for h in hook_handles:
+            h.remove()
         del pkv, tracked_states
         _cleanup_cuda()
 
@@ -2184,16 +2232,112 @@ def build_arg_parser() -> argparse.ArgumentParser:
     return ap
 
 
+def run_control_b2b_deltas_only(
+    model: Any,
+    tok: Any,
+    *,
+    out_path: str,
+    deltas_block_size: int = 8,
+) -> dict[str, Any]:
+    """Run ONLY Control B-2b (fine-grained block-8 DeltaS on evicted NIAH n=12 + Multi-Hop QA n=9)."""
+    from eval_grow_before_loop import _cleanup_cuda, _peak_vram_mb
+
+    probes = _make_a1c_evicted_niah_probes(tok)
+    t_2b = time.perf_counter()
+    print(f"\n=== [Control B-2b: Fine-Grained block_size={deltas_block_size} DeltaS on Evicted NIAH (n=12, m_sal=64) & Multi-Hop QA (n=9, m_sal=128)] ===", flush=True)
+
+    ds_niah_rows = []
+    ds_niah_hits = 0
+    ds_niah_kv = 0.0
+    for idx_p, (L_t, d_val, code, ids_p) in enumerate(probes):
+        sc_tok, pre_meta = compute_deltas_block_scores(model, ids_p, block_size=deltas_block_size)
+        r = generate_deltas_o1(
+            model, tok, ids_p, sc_tok, m_sal=64, block_size=deltas_block_size,
+            sink_tokens=64, window_tokens=512, fold_trigger=128, prefill_chunk=512, max_new_tokens=24,
+        )
+        ok = code in r["text"]
+        ds_niah_hits += int(ok)
+        ds_niah_kv = max(ds_niah_kv, r["max_kv_mib"])
+        ds_niah_rows.append({
+            "idx": idx_p, "len": L_t, "depth": d_val, "code": code, "actual_toks": int(ids_p.shape[1]),
+            "ok": bool(ok), "pred": r["text"][:64], "max_kv_mib": r["max_kv_mib"],
+            "n_blocks": pre_meta["n_blocks"], "prepass_s": pre_meta["prepass_s"],
+            "gen_s": r["elapsed_s"], "retained_blocks_l15": r["retained_distinct_blocks_l15"],
+        })
+        print(
+            f"  [DeltaS blk={deltas_block_size} NIAH {idx_p+1:2d}/12 L={L_t:5d} d={d_val:.2f}] ok={int(ok)} | "
+            f"blks={pre_meta['n_blocks']} | kept_blks_L15={r['retained_distinct_blocks_l15']} | pred={r['text'][:32]!r}",
+            flush=True,
+        )
+        _cleanup_cuda()
+    print(f"  ==> [DeltaS blk={deltas_block_size} NIAH DONE] {ds_niah_hits}/12 ({100*ds_niah_hits/12:.1f}%) @ {ds_niah_kv:.2f}MiB", flush=True)
+
+    qa_tasks = _make_a1c_real_qa_tasks(tok)
+    ds_qa_rows = []
+    ds_qa_hits = 0
+    ds_qa_kv = 0.0
+    for idx_q, (L_t, t_name, gold, ids_q) in enumerate(qa_tasks):
+        sc_tok, pre_meta = compute_deltas_block_scores(model, ids_q, block_size=deltas_block_size)
+        r = generate_deltas_o1(
+            model, tok, ids_q, sc_tok, m_sal=128, block_size=deltas_block_size,
+            sink_tokens=64, window_tokens=512, fold_trigger=128, prefill_chunk=512, max_new_tokens=512,
+        )
+        ok = _grade_qa_answer(r["text"], gold)
+        ds_qa_hits += int(ok)
+        ds_qa_kv = max(ds_qa_kv, r["max_kv_mib"])
+        ds_qa_rows.append({
+            "idx": idx_q, "len": L_t, "actual_toks": int(ids_q.shape[1]), "task": t_name, "gold": gold,
+            "ok": bool(ok), "n_tokens": r["n_tokens"], "max_kv_mib": r["max_kv_mib"],
+            "n_blocks": pre_meta["n_blocks"], "prepass_s": pre_meta["prepass_s"],
+            "gen_s": r["elapsed_s"], "retained_blocks_l15": r["retained_distinct_blocks_l15"],
+            "pred": r["text"][-220:].replace("\n", " "),
+        })
+        print(
+            f"  [DeltaS blk={deltas_block_size} QA {idx_q+1}/9 L={L_t:5d} {t_name:17s}] ok={int(ok)} | "
+            f"blks={pre_meta['n_blocks']} | kept_blks_L15={r['retained_distinct_blocks_l15']} | {r['n_tokens']}t",
+            flush=True,
+        )
+        _cleanup_cuda()
+    print(f"  ==> [DeltaS blk={deltas_block_size} QA DONE] {ds_qa_hits}/9 ({100*ds_qa_hits/9:.1f}%) @ {ds_qa_kv:.2f}MiB", flush=True)
+
+    part2b_payload = {
+        "status": "complete",
+        "block_size": int(deltas_block_size),
+        "gdn_layers": list(DELTAS_GDN_LAYERS),
+        "definition": (
+            f"Fine-grained DeltaS (arXiv:2609.27470) with block_size={deltas_block_size}: "
+            "per 8-token block across 8 GDN layers [2,6,10,14,18,22,26,30], drift_l=||S_after-S_before||_F/(||S_before||_F+1e-6); "
+            "memory-safe rolling Sink64+Win512 prepass; selects 8 distinct 8-token blocks at m_sal=64 (NIAH) and 16 distinct 8-token blocks at m_sal=128 (QA)."
+        ),
+        "evicted_niah_4k_32k_n12_msal64": {
+            "hits": ds_niah_hits, "n": len(probes), "acc": round(ds_niah_hits / len(probes), 4),
+            "blocks_per_budget": 64 // int(deltas_block_size),
+            "max_kv_mib": round(ds_niah_kv, 2),
+            "rows": ds_niah_rows,
+        },
+        "real_multihop_qa_16k_64k_n9_max512_msal128": {
+            "hits": ds_qa_hits, "n": len(qa_tasks), "acc": round(ds_qa_hits / len(qa_tasks), 4),
+            "blocks_per_budget": 128 // int(deltas_block_size),
+            "max_kv_mib": round(ds_qa_kv, 2),
+            "rows": ds_qa_rows,
+        },
+        "elapsed_s": round(time.perf_counter() - t_2b, 2),
+        "peak_vram_mb": _peak_vram_mb(),
+    }
+    _save_merged_atomic(out_path, "control_b2b_deltas_block8", part2b_payload)
+    return part2b_payload
+
+
 def main() -> None:
     ap = build_arg_parser()
     args = ap.parse_args()
     selected = {tok_s.strip().lower() for tok_s in str(args.only).split(",") if tok_s.strip()}
-    valid = {"b1", "b2"}
+    valid = {"b1", "b2", "b2b"}
     unknown = selected - valid
     if unknown:
-        raise SystemExit(f"Unknown --only entries: {sorted(unknown)}. Allowed: b1, b2")
+        raise SystemExit(f"Unknown --only entries: {sorted(unknown)}. Allowed: b1, b2, b2b")
 
-    from eval_grow_before_loop import _peak_vram_mb
+    from eval_grow_before_loop import _cleanup_cuda, _peak_vram_mb
     from eval_qwen35_kvfree_cognitive import _qwen35_device
     from fast_qwen35_engine import load_fast_qwen35_marlin, patch_qwen35_triton_conv1d
 
@@ -2235,6 +2379,12 @@ def main() -> None:
             ckpt_lat64=args.ckpt_lat64_out,
             out_path=args.out,
             epochs_lat64=int(args.epochs),
+            deltas_block_size=int(args.deltas_block_size),
+        )
+    elif "b2b" in selected:
+        run_control_b2b_deltas_only(
+            model, tok,
+            out_path=args.out,
             deltas_block_size=int(args.deltas_block_size),
         )
 

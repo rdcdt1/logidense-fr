@@ -1,0 +1,1897 @@
+{
+  "run_config": {
+    "benchmark": "Paper B Reviewer Controls v2 (Control B-1 Zero-Needle Pure-Prose + Control B-2 Equalized Table 1 & Block-8 DeltaS)",
+    "only": [
+      "b2b"
+    ],
+    "model_dir": "/home/rdcdt/models/Qwen3.5-4B",
+    "ckpt_a1": "/mnt/c/Users/Iphone/logidense-fr/adapters/qwen35_learned_kv_bank_a1.pt",
+    "ckpt_b1_out": "/mnt/c/Users/Iphone/logidense-fr/adapters/qwen35_salience_pure_prose_zero_needle_b1.pt",
+    "ckpt_lat64_out": "/mnt/c/Users/Iphone/logidense-fr/adapters/qwen35_latent_only_m64_b2.pt",
+    "n_prose_train": 64,
+    "epochs": 3,
+    "deltas_block_size": 8
+  },
+  "last_updated": "2026-12-26 12:26:35",
+  "control_b1_zero_needle_pure_prose": {
+    "status": "complete",
+    "training": {
+      "ckpt": "/mnt/c/Users/Iphone/logidense-fr/adapters/qwen35_salience_pure_prose_zero_needle_b1.pt",
+      "use_salience": true,
+      "use_latent": false,
+      "m_sal": 64,
+      "m_lat": 0,
+      "active_scorer_params": 1056800,
+      "active_scorer_bf16_mib": 2.016,
+      "dataset": {
+        "data_path": "/mnt/c/Users/Iphone/logidense-fr/data/authentic_mix.jsonl",
+        "n_chunks": 64,
+        "target_toks": 2048,
+        "min_start_row": 128,
+        "allowed_categories": [
+          "authentic_math",
+          "authentic_science",
+          "codeforces"
+        ],
+        "category_record_counts": {
+          "codeforces": 85,
+          "authentic_math": 116,
+          "authentic_science": 1
+        },
+        "n_unique_train_records": 202,
+        "eval_record_overlap": 0,
+        "verified_zero_needle_strings": true,
+        "skipped_reserved_rows": 128,
+        "skipped_synthetic_rows": 133,
+        "skipped_forbidden_rows": 0,
+        "train_record_ids_sha256": "0aa7f1f6476094ee",
+        "first_train_record_id": "cf-1818",
+        "last_train_record_id": "cf-1213"
+      },
+      "capture_s": 109.57,
+      "train_s": 15.34,
+      "epochs": [
+        {
+          "epoch": 1,
+          "sal_kl": 3.6179,
+          "learned_sdpa_loss": 0.00762,
+          "rolling_sdpa_loss": 0.01431,
+          "sdpa_reduction_pct": 46.77,
+          "learned_mse": 0.00474,
+          "rolling_mse": 0.00905,
+          "mse_reduction_pct": 47.55,
+          "elapsed_s": 8.49
+        },
+        {
+          "epoch": 2,
+          "sal_kl": 2.3076,
+          "learned_sdpa_loss": 0.00665,
+          "rolling_sdpa_loss": 0.01431,
+          "sdpa_reduction_pct": 53.51,
+          "learned_mse": 0.00415,
+          "rolling_mse": 0.00905,
+          "mse_reduction_pct": 54.13,
+          "elapsed_s": 11.59
+        },
+        {
+          "epoch": 3,
+          "sal_kl": 2.1439,
+          "learned_sdpa_loss": 0.00633,
+          "rolling_sdpa_loss": 0.01431,
+          "sdpa_reduction_pct": 55.74,
+          "learned_mse": 0.00397,
+          "rolling_mse": 0.00905,
+          "mse_reduction_pct": 56.15,
+          "elapsed_s": 14.88
+        }
+      ]
+    },
+    "evicted_niah_4k_32k_n12_msal64": {
+      "raw": {
+        "hits": 0,
+        "n": 12,
+        "acc": 0.0,
+        "max_kv_mib": 21.19
+      },
+      "dedup_nms_tau088": {
+        "hits": 0,
+        "n": 12,
+        "acc": 0.0,
+        "max_kv_mib": 21.19
+      },
+      "rows": [
+        {
+          "idx": 0,
+          "len": 4096,
+          "depth": 0.15,
+          "code": "ABL-3100-VK",
+          "actual_toks": 4133,
+          "raw_ok": false,
+          "raw_pred": "ABL-3-VK",
+          "raw_kv_mib": 21.19,
+          "dedup_ok": false,
+          "dedup_pred": "ABL-3-00-VK",
+          "dedup_kv_mib": 21.19
+        },
+        {
+          "idx": 1,
+          "len": 4096,
+          "depth": 0.4,
+          "code": "ABL-3123-RZ",
+          "actual_toks": 4132,
+          "raw_ok": false,
+          "raw_pred": "ABL-3-RZ",
+          "raw_kv_mib": 21.16,
+          "dedup_ok": false,
+          "dedup_pred": "ABL-3-RZ",
+          "dedup_kv_mib": 21.16
+        },
+        {
+          "idx": 2,
+          "len": 4096,
+          "depth": 0.65,
+          "code": "ABL-3146-RZ",
+          "actual_toks": 4132,
+          "raw_ok": false,
+          "raw_pred": "ABL-3-RZ",
+          "raw_kv_mib": 21.16,
+          "dedup_ok": false,
+          "dedup_pred": "ABL-3-RZ",
+          "dedup_kv_mib": 21.16
+        },
+        {
+          "idx": 3,
+          "len": 8192,
+          "depth": 0.15,
+          "code": "ABL-3200-MX",
+          "actual_toks": 8372,
+          "raw_ok": false,
+          "raw_pred": "ABL-3-0000",
+          "raw_kv_mib": 20.03,
+          "dedup_ok": false,
+          "dedup_pred": "ABL-3-0-MX",
+          "dedup_kv_mib": 20.03
+        },
+        {
+          "idx": 4,
+          "len": 8192,
+          "depth": 0.4,
+          "code": "ABL-3223-MX",
+          "actual_toks": 8371,
+          "raw_ok": false,
+          "raw_pred": "ABL-3-MX",
+          "raw_kv_mib": 20.03,
+          "dedup_ok": false,
+          "dedup_pred": "ABL-3-MX",
+          "dedup_kv_mib": 20.03
+        },
+        {
+          "idx": 5,
+          "len": 8192,
+          "depth": 0.65,
+          "code": "ABL-3246-MX",
+          "actual_toks": 8371,
+          "raw_ok": false,
+          "raw_pred": "ABL-3-MX",
+          "raw_kv_mib": 20.03,
+          "dedup_ok": false,
+          "dedup_pred": "ABL-3-MX",
+          "dedup_kv_mib": 20.03
+        },
+        {
+          "idx": 6,
+          "len": 16384,
+          "depth": 0.15,
+          "code": "ABL-3300-JQ",
+          "actual_toks": 16855,
+          "raw_ok": false,
+          "raw_pred": "ABL-3-JQ",
+          "raw_kv_mib": 20.03,
+          "dedup_ok": false,
+          "dedup_pred": "ABL-3-0-JQ",
+          "dedup_kv_mib": 20.03
+        },
+        {
+          "idx": 7,
+          "len": 16384,
+          "depth": 0.4,
+          "code": "ABL-3323-VK",
+          "actual_toks": 16857,
+          "raw_ok": false,
+          "raw_pred": "ABL-33-VK",
+          "raw_kv_mib": 20.03,
+          "dedup_ok": false,
+          "dedup_pred": "ABL-33-VK",
+          "dedup_kv_mib": 20.03
+        },
+        {
+          "idx": 8,
+          "len": 16384,
+          "depth": 0.65,
+          "code": "ABL-3346-MX",
+          "actual_toks": 16852,
+          "raw_ok": false,
+          "raw_pred": "ABL-3-3-MX",
+          "raw_kv_mib": 20.03,
+          "dedup_ok": false,
+          "dedup_pred": "ABL-33-MX",
+          "dedup_kv_mib": 20.03
+        },
+        {
+          "idx": 9,
+          "len": 32768,
+          "depth": 0.15,
+          "code": "ABL-3400-RZ",
+          "actual_toks": 33820,
+          "raw_ok": false,
+          "raw_pred": "ABL-3000-RZ",
+          "raw_kv_mib": 20.91,
+          "dedup_ok": false,
+          "dedup_pred": "ABL-340-RZ",
+          "dedup_kv_mib": 20.91
+        },
+        {
+          "idx": 10,
+          "len": 32768,
+          "depth": 0.4,
+          "code": "ABL-3423-RZ",
+          "actual_toks": 33818,
+          "raw_ok": false,
+          "raw_pred": "ABL-123456",
+          "raw_kv_mib": 20.84,
+          "dedup_ok": false,
+          "dedup_pred": "ABL-345-RZ",
+          "dedup_kv_mib": 20.84
+        },
+        {
+          "idx": 11,
+          "len": 32768,
+          "depth": 0.65,
+          "code": "ABL-3446-MX",
+          "actual_toks": 33818,
+          "raw_ok": false,
+          "raw_pred": "ABL-3400",
+          "raw_kv_mib": 20.84,
+          "dedup_ok": false,
+          "dedup_pred": "ABL-3-3-MX",
+          "dedup_kv_mib": 20.84
+        }
+      ]
+    },
+    "real_multihop_qa_16k_64k_n9_max512_msal128": {
+      "raw": {
+        "hits": 0,
+        "n": 9,
+        "acc": 0.0,
+        "max_kv_mib": 26.0
+      },
+      "dedup_nms_tau088": {
+        "hits": 0,
+        "n": 9,
+        "acc": 0.0,
+        "max_kv_mib": 26.0
+      },
+      "rows": [
+        {
+          "idx": 0,
+          "len": 16384,
+          "actual_toks": 16757,
+          "task": "code_trace",
+          "gold": "559",
+          "raw_ok": false,
+          "raw_toks": 512,
+          "raw_kv_mib": 26.0,
+          "raw_pred": "     # Actually, looking at the provided text: \"base = units * 17 + tier * 17\"     # Okay, let's look at the actual string in the prompt:     # \"base = units * 17 + tier * 17\"     # Wait, the prompt says: \"base = units *",
+          "dedup_ok": false,
+          "dedup_toks": 512,
+          "dedup_kv_mib": 26.0,
+          "dedup_pred": " 1`  **Step 1: Identify Input Values** - `units` = 12 - `tier` = 3  **Step 2: Calculate `base`** Formula: `base = units * 17 + tier` Calculation: - `12 * 17 = 204` - `204 + 3 = 207` So, `base = 207`.  **Step 3: Calculate"
+        },
+        {
+          "idx": 1,
+          "len": 16384,
+          "actual_toks": 16752,
+          "task": "table_2hop_math",
+          "gold": "2990",
+          "raw_ok": false,
+          "raw_toks": 391,
+          "raw_kv_mib": 26.0,
+          "raw_pred": "culate the combined net profit** *   Combined Net Profit = Net Profit (Borealis) + Net Profit (Australis) *   Combined Net Profit = 1,000 + 1,000 = 2,000 thousand dollars.  The final integer answer is 2000.  \\boxed{2000}",
+          "dedup_ok": false,
+          "dedup_toks": 512,
+          "dedup_kv_mib": 26.0,
+          "dedup_pred": " examine slag composition and furnace airflow geometry to reconstruct ancient bronze and iron smelting workflows. Distributed storage clusters replicate write-ahead logs across geographically separated availability zones"
+        },
+        {
+          "idx": 2,
+          "len": 16384,
+          "actual_toks": 16763,
+          "task": "policy_2hop_synth",
+          "gold": "53",
+          "raw_ok": false,
+          "raw_toks": 305,
+          "raw_kv_mib": 26.0,
+          "raw_pred": "dition is made.  **Step 3: Calculate Final Value** *   Base value from Directive 7A: 16% *   Adjustment from Amendment 7B: 0% *   Final Calculation: 16 + 0 = 16  The exact percentage open for Valve V-4 is 16.  \\boxed{16}",
+          "dedup_ok": false,
+          "dedup_toks": 288,
+          "dedup_kv_mib": 26.0,
+          "dedup_pred": "e, the condition is **false**. *   Action: No addition is made.  **Step 3: Calculate Final Value** *   Base value from Directive 7A: 16% *   Adjustment from Amendment 7B: 0% *   Final Calculation: 16 + 0 = 16  \\boxed{16}"
+        },
+        {
+          "idx": 3,
+          "len": 32768,
+          "actual_toks": 33741,
+          "task": "code_trace",
+          "gold": "559",
+          "raw_ok": false,
+          "raw_toks": 512,
+          "raw_kv_mib": 26.0,
+          "raw_pred": "t the actual text provided in the user message: ```python def compute_fee(units: int, tier: int) -> int:     base = units * 17 + tier     base -= units * 17 # No, the text says:     # \"base -= units * 17\" is NOT present.",
+          "dedup_ok": false,
+          "dedup_toks": 512,
+          "dedup_kv_mib": 26.0,
+          "dedup_pred": "t, the prompt says: \"base = units * 17 + tier * 17\"     #     Let me re-read the specific line in the prompt's code block.     #     \"base = units * 17 + tier * 17\" -> No, the prompt says: \"base = units * 17 + tier * 17\""
+        },
+        {
+          "idx": 4,
+          "len": 32768,
+          "actual_toks": 33734,
+          "task": "table_2hop_math",
+          "gold": "2990",
+          "raw_ok": false,
+          "raw_toks": 393,
+          "raw_kv_mib": 26.0,
+          "raw_pred": " = Net Profit (Borealis) + Net Profit (Australis) *   Combined Net Profit = 1,000 + 1,000 = 2,000 thousand dollars.  The question asks for the exact combined Q3 net profit in thousand dollars as an integer.  \\boxed{2000}",
+          "dedup_ok": false,
+          "dedup_toks": 377,
+          "dedup_kv_mib": 26.0,
+          "dedup_pred": "profit** *   Combined Net Profit = Net Profit (Borealis) + Net Profit (Australis) *   Combined Net Profit = 500 + 1,000 *   Combined Net Profit = 1,500  The unit is already in thousand dollars as requested.  \\boxed{1500}"
+        },
+        {
+          "idx": 5,
+          "len": 32768,
+          "actual_toks": 33745,
+          "task": "policy_2hop_synth",
+          "gold": "53",
+          "raw_ok": false,
+          "raw_toks": 265,
+          "raw_kv_mib": 26.0,
+          "raw_pred": " value.  **Step 3: Calculate Final Percentage** *   Base Value (from Directive 7A): 10% *   Adjustment (from Amendment 7B): +10% *   Calculation: $10 + 10 = 20$  The final percentage open for Valve V-4 is 20.  \\boxed{20}",
+          "dedup_ok": false,
+          "dedup_toks": 269,
+          "dedup_kv_mib": 26.0,
+          "dedup_pred": " value.  **Step 3: Calculate Final Percentage** *   Base Value (from Directive 7A): 10% *   Adjustment (from Amendment 7B): +10% *   Calculation: $10 + 10 = 20$  The final percentage open for Valve V-4 is 20.  \\boxed{20}"
+        },
+        {
+          "idx": 6,
+          "len": 65536,
+          "actual_toks": 67674,
+          "task": "code_trace",
+          "gold": "559",
+          "raw_ok": false,
+          "raw_toks": 307,
+          "raw_kv_mib": 26.0,
+          "raw_pred": "ion term: $$ \\text{deduction} = (207 \\times 10) // 100 $$ $$ 207 \\times 10 = 2070 $$ $$ 2070 // 100 = 20 $$ (Integer division)  Now, subtract the deduction from the base: $$ \\text{result} = 207 - 20 = 187 $$  \\boxed{187}",
+          "dedup_ok": false,
+          "dedup_toks": 512,
+          "dedup_kv_mib": 26.0,
+          "dedup_pred": " provided snippet:     # \"base = units * 17 + tier * 17\"     # Is it 17 or something else?     # Let's assume the standard interpretation of the text provided:     # \"base = units * 17 + tier * 17\"     # Wait, I might be"
+        },
+        {
+          "idx": 7,
+          "len": 65536,
+          "actual_toks": 67664,
+          "task": "table_2hop_math",
+          "gold": "2990",
+          "raw_ok": false,
+          "raw_toks": 512,
+          "raw_kv_mib": 26.0,
+          "raw_pred": "perating cost for Borealis: \"Historical metallurgy... Distributed storage clusters...\". Wait, the text says: \"Division Borealis posted Q3 revenue of 5,400 thousand dollars.\" And later: \"Historical metallurgy...\". Wait, I",
+          "dedup_ok": false,
+          "dedup_toks": 379,
+          "dedup_kv_mib": 26.0,
+          "dedup_pred": " net profit** *   Combined Net Profit = Net Profit (Borealis) + Net Profit (Australis) *   Combined Net Profit = 500 + 500 = 1,000  The unit is thousand dollars, and the question asks for the integer value.  \\boxed{1000}"
+        },
+        {
+          "idx": 8,
+          "len": 65536,
+          "actual_toks": 67675,
+          "task": "policy_2hop_synth",
+          "gold": "53",
+          "raw_ok": false,
+          "raw_toks": 389,
+          "raw_kv_mib": 26.0,
+          "raw_pred": " added.  **Step 3: Calculate Final Setting** *   Base setting from Directive 7A: 100% *   Adjustment from Amendment 7B: 0% *   Final Calculation: $100 + 0 = 100$  The valve should be set to 100 percent open.  \\boxed{100}",
+          "dedup_ok": false,
+          "dedup_toks": 309,
+          "dedup_kv_mib": 26.0,
+          "dedup_pred": "tep 1.  **Step 3: Calculate the final percentage** *   Base value from Directive 7A: 18% *   Adjustment from Amendment 7B: +18% *   Calculation: $18 + 18 = 36$  The final percentage open for Valve V-4 is 36%.  \\boxed{36}"
+        }
+      ]
+    },
+    "stage2b_4doc_8k_ppl_eval_final4k": {
+      "eval_docs_meta": [
+        {
+          "doc_idx": 0,
+          "record_ids": [
+            "neg-42-540",
+            "cf-2244",
+            "authmath-3343",
+            "authmath-3397",
+            "cf-908",
+            "cf-1289",
+            "logic-42-501",
+            "authmath-1203",
+            "authmath-3078",
+            "authmath-389",
+            "authmath-2366",
+            "authmath-333"
+          ],
+          "categories": [
+            "authentic_math",
+            "codeforces",
+            "verified_logic"
+          ],
+          "raw_len": 8700,
+          "n_tokens": 8192,
+          "sha256": "4ffa63897a0e4343"
+        },
+        {
+          "doc_idx": 1,
+          "record_ids": [
+            "authmath-2374",
+            "arith-42-298",
+            "authmath-3134",
+            "authmath-2101",
+            "logicmc-42-234",
+            "cf-1874",
+            "cf-253",
+            "comp-42-151",
+            "cf-333"
+          ],
+          "categories": [
+            "authentic_math",
+            "codeforces",
+            "verified_logic"
+          ],
+          "raw_len": 9014,
+          "n_tokens": 8192,
+          "sha256": "5cb8db94120575b3"
+        },
+        {
+          "doc_idx": 2,
+          "record_ids": [
+            "cf-1419",
+            "cf-1030",
+            "logicmc-42-647",
+            "cf-305",
+            "cf-757",
+            "cf-947",
+            "cf-2180"
+          ],
+          "categories": [
+            "codeforces",
+            "verified_logic"
+          ],
+          "raw_len": 8506,
+          "n_tokens": 8192,
+          "sha256": "862b1c9c62541d8f"
+        },
+        {
+          "doc_idx": 3,
+          "record_ids": [
+            "logic-42-664",
+            "arith-42-634",
+            "authmath-3115",
+            "authmath-3390",
+            "neg-42-491",
+            "cf-2450",
+            "logicmc-42-283",
+            "authmath-59",
+            "authmath-1863",
+            "authmath-1049",
+            "authmath-2738",
+            "cf-1197",
+            "authmath-997"
+          ],
+          "categories": [
+            "authentic_math",
+            "codeforces",
+            "verified_logic"
+          ],
+          "raw_len": 8361,
+          "n_tokens": 8192,
+          "sha256": "6a4385281b1402cd"
+        }
+      ],
+      "same_run_arms": {
+        "naive_rolling": {
+          "mean_ppl": 3.0728,
+          "geomean_ppl": 3.0451,
+          "mean_nll": 1.11352,
+          "per_doc_ppl": [
+            2.8663,
+            3.7884,
+            2.975,
+            2.6615
+          ],
+          "max_kv_mib": 18.0
+        },
+        "paper_b_v1_salience_only": {
+          "mean_ppl": 3.0437,
+          "geomean_ppl": 3.0161,
+          "mean_nll": 1.103957,
+          "per_doc_ppl": [
+            2.8141,
+            3.7547,
+            2.9608,
+            2.6451
+          ],
+          "max_kv_mib": 20.0
+        },
+        "pure_prose_b1_raw": {
+          "mean_ppl": 2.9598,
+          "geomean_ppl": 2.9313,
+          "mean_nll": 1.075442,
+          "per_doc_ppl": [
+            2.7288,
+            3.6829,
+            2.85,
+            2.5777
+          ],
+          "max_kv_mib": 20.0
+        },
+        "pure_prose_b1_dedup_nms": {
+          "mean_ppl": 2.9531,
+          "geomean_ppl": 2.9245,
+          "mean_nll": 1.073107,
+          "per_doc_ppl": [
+            2.7077,
+            3.6761,
+            2.8517,
+            2.5768
+          ],
+          "max_kv_mib": 20.0
+        }
+      },
+      "published_stage2b_and_b1_reference": {
+        "full_kv": 2.9899,
+        "naive_rolling": 3.1728,
+        "heuristic_deltas_blk64": 3.1639,
+        "heuristic_h2o_accum": 3.1566,
+        "paper_b_v1_salience_only": 3.2212,
+        "track_b1_v2_prose_retr_dedup": 3.2091
+      }
+    },
+    "elapsed_s": 916.77,
+    "peak_vram_mb": 4561.0
+  },
+  "control_b2a_equalized_table1_m64": {
+    "status": "complete",
+    "budget_audit": {
+      "n_arms": 6,
+      "equalized_total_slots_per_layer": 640,
+      "equalized_steady_kv_mib": 20.0,
+      "equalized_prefold_cap_kv_mib": 24.0,
+      "arms": {
+        "naive_rolling": {
+          "arm": "naive_rolling",
+          "sink": 64,
+          "window": 576,
+          "m_sal": 0,
+          "m_lat": 0,
+          "fold_trigger": 128,
+          "total_slots_per_layer": 640,
+          "extra_memory_slots": 0,
+          "steady_kv_mib": 20.0,
+          "max_prefold_kv_mib": 24.0
+        },
+        "heuristic_kv_norm": {
+          "arm": "heuristic_kv_norm",
+          "sink": 64,
+          "window": 512,
+          "m_sal": 64,
+          "m_lat": 0,
+          "fold_trigger": 128,
+          "total_slots_per_layer": 640,
+          "extra_memory_slots": 64,
+          "steady_kv_mib": 20.0,
+          "max_prefold_kv_mib": 24.0
+        },
+        "heuristic_h2o_snapkv": {
+          "arm": "heuristic_h2o_snapkv",
+          "sink": 64,
+          "window": 512,
+          "m_sal": 64,
+          "m_lat": 0,
+          "fold_trigger": 128,
+          "total_slots_per_layer": 640,
+          "extra_memory_slots": 64,
+          "steady_kv_mib": 20.0,
+          "max_prefold_kv_mib": 24.0
+        },
+        "learned_latent_only": {
+          "arm": "learned_latent_only",
+          "sink": 64,
+          "window": 512,
+          "m_sal": 0,
+          "m_lat": 64,
+          "fold_trigger": 128,
+          "total_slots_per_layer": 640,
+          "extra_memory_slots": 64,
+          "steady_kv_mib": 20.0,
+          "max_prefold_kv_mib": 24.0
+        },
+        "learned_dual_channel": {
+          "arm": "learned_dual_channel",
+          "sink": 64,
+          "window": 512,
+          "m_sal": 32,
+          "m_lat": 32,
+          "fold_trigger": 128,
+          "total_slots_per_layer": 640,
+          "extra_memory_slots": 64,
+          "steady_kv_mib": 20.0,
+          "max_prefold_kv_mib": 24.0
+        },
+        "learned_salience_only": {
+          "arm": "learned_salience_only",
+          "sink": 64,
+          "window": 512,
+          "m_sal": 64,
+          "m_lat": 0,
+          "fold_trigger": 128,
+          "total_slots_per_layer": 640,
+          "extra_memory_slots": 64,
+          "steady_kv_mib": 20.0,
+          "max_prefold_kv_mib": 24.0
+        }
+      }
+    },
+    "matched_latent_m64_training": {
+      "ckpt": "/mnt/c/Users/Iphone/logidense-fr/adapters/qwen35_latent_only_m64_b2.pt",
+      "reused_existing": false,
+      "m_sal": 0,
+      "m_lat": 64,
+      "active_latent_params": 4743264,
+      "active_latent_bf16_mib": 9.047,
+      "train_s": 26.99,
+      "epochs": [
+        {
+          "epoch": 1,
+          "learned_sdpa_loss": 0.07043,
+          "rolling_sdpa_loss": 0.07526,
+          "sdpa_reduction_pct": 6.42,
+          "elapsed_s": 10.51
+        },
+        {
+          "epoch": 2,
+          "learned_sdpa_loss": 0.06181,
+          "rolling_sdpa_loss": 0.07526,
+          "sdpa_reduction_pct": 17.88,
+          "elapsed_s": 18.51
+        },
+        {
+          "epoch": 3,
+          "learned_sdpa_loss": 0.05731,
+          "rolling_sdpa_loss": 0.07526,
+          "sdpa_reduction_pct": 23.85,
+          "elapsed_s": 26.58
+        }
+      ]
+    },
+    "heldout_sdpa_evals": 128,
+    "heldout_sdpa_error": {
+      "naive_rolling": 0.064,
+      "heuristic_kv_norm": 0.05124,
+      "heuristic_h2o_snapkv": 0.04777,
+      "learned_latent_only": 0.05325,
+      "learned_dual_channel": 0.03348,
+      "learned_salience_only": 0.03233
+    },
+    "heldout_sdpa_reduction_pct": {
+      "naive_rolling": 0.0,
+      "heuristic_kv_norm": 19.94,
+      "heuristic_h2o_snapkv": 25.36,
+      "learned_latent_only": 16.8,
+      "learned_dual_channel": 47.69,
+      "learned_salience_only": 49.48
+    },
+    "evicted_niah_4k_32k_n12_equalized_640": {
+      "naive_rolling": {
+        "arm": "naive_rolling",
+        "sink": 64,
+        "window": 576,
+        "m_sal": 0,
+        "m_lat": 0,
+        "fold_trigger": 128,
+        "total_slots_per_layer": 640,
+        "extra_memory_slots": 0,
+        "steady_kv_mib": 20.0,
+        "max_prefold_kv_mib": 24.0,
+        "evicted_hits": 0,
+        "n": 12,
+        "acc": 0.0,
+        "post_prefill_max_kv_mib": 21.19,
+        "max_kv_mib": 21.88,
+        "sdpa_err": 0.064,
+        "sdpa_reduction_vs_rolling_pct": 0.0,
+        "rows": [
+          {
+            "idx": 0,
+            "len": 4096,
+            "depth": 0.15,
+            "code": "ABL-3100-VK",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 21.19,
+            "max_kv_mib": 21.88
+          },
+          {
+            "idx": 1,
+            "len": 4096,
+            "depth": 0.4,
+            "code": "ABL-3123-RZ",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 21.16,
+            "max_kv_mib": 21.84
+          },
+          {
+            "idx": 2,
+            "len": 4096,
+            "depth": 0.65,
+            "code": "ABL-3146-RZ",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 21.16,
+            "max_kv_mib": 21.84
+          },
+          {
+            "idx": 3,
+            "len": 8192,
+            "depth": 0.15,
+            "code": "ABL-3200-MX",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.72
+          },
+          {
+            "idx": 4,
+            "len": 8192,
+            "depth": 0.4,
+            "code": "ABL-3223-MX",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.72
+          },
+          {
+            "idx": 5,
+            "len": 8192,
+            "depth": 0.65,
+            "code": "ABL-3246-MX",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.72
+          },
+          {
+            "idx": 6,
+            "len": 16384,
+            "depth": 0.15,
+            "code": "ABL-3300-JQ",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.72
+          },
+          {
+            "idx": 7,
+            "len": 16384,
+            "depth": 0.4,
+            "code": "ABL-3323-VK",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.72
+          },
+          {
+            "idx": 8,
+            "len": 16384,
+            "depth": 0.65,
+            "code": "ABL-3346-MX",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.72
+          },
+          {
+            "idx": 9,
+            "len": 32768,
+            "depth": 0.15,
+            "code": "ABL-3400-RZ",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.91,
+            "max_kv_mib": 21.59
+          },
+          {
+            "idx": 10,
+            "len": 32768,
+            "depth": 0.4,
+            "code": "ABL-3423-RZ",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.84,
+            "max_kv_mib": 21.53
+          },
+          {
+            "idx": 11,
+            "len": 32768,
+            "depth": 0.65,
+            "code": "ABL-3446-MX",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.84,
+            "max_kv_mib": 21.53
+          }
+        ]
+      },
+      "heuristic_kv_norm": {
+        "arm": "heuristic_kv_norm",
+        "sink": 64,
+        "window": 512,
+        "m_sal": 64,
+        "m_lat": 0,
+        "fold_trigger": 128,
+        "total_slots_per_layer": 640,
+        "extra_memory_slots": 64,
+        "steady_kv_mib": 20.0,
+        "max_prefold_kv_mib": 24.0,
+        "evicted_hits": 0,
+        "n": 12,
+        "acc": 0.0,
+        "post_prefill_max_kv_mib": 21.19,
+        "max_kv_mib": 21.53,
+        "sdpa_err": 0.05124,
+        "sdpa_reduction_vs_rolling_pct": 19.94,
+        "rows": [
+          {
+            "idx": 0,
+            "len": 4096,
+            "depth": 0.15,
+            "code": "ABL-3100-VK",
+            "ok": false,
+            "pred": "ABL310-VK",
+            "post_prefill_kv_mib": 21.19,
+            "max_kv_mib": 21.34
+          },
+          {
+            "idx": 1,
+            "len": 4096,
+            "depth": 0.4,
+            "code": "ABL-3123-RZ",
+            "ok": false,
+            "pred": "ABL312",
+            "post_prefill_kv_mib": 21.16,
+            "max_kv_mib": 21.25
+          },
+          {
+            "idx": 2,
+            "len": 4096,
+            "depth": 0.65,
+            "code": "ABL-3146-RZ",
+            "ok": false,
+            "pred": "ABL310",
+            "post_prefill_kv_mib": 21.16,
+            "max_kv_mib": 21.25
+          },
+          {
+            "idx": 3,
+            "len": 8192,
+            "depth": 0.15,
+            "code": "ABL-3200-MX",
+            "ok": false,
+            "pred": "ABL392-293",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.25
+          },
+          {
+            "idx": 4,
+            "len": 8192,
+            "depth": 0.4,
+            "code": "ABL-3223-MX",
+            "ok": false,
+            "pred": "ABL391-MA",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.19
+          },
+          {
+            "idx": 5,
+            "len": 8192,
+            "depth": 0.65,
+            "code": "ABL-3246-MX",
+            "ok": false,
+            "pred": "ABL-3921-XJ",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.25
+          },
+          {
+            "idx": 6,
+            "len": 16384,
+            "depth": 0.15,
+            "code": "ABL-3300-JQ",
+            "ok": false,
+            "pred": "ABL-392-990",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.28
+          },
+          {
+            "idx": 7,
+            "len": 16384,
+            "depth": 0.4,
+            "code": "ABL-3323-VK",
+            "ok": false,
+            "pred": "ABL-3921-MS",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.25
+          },
+          {
+            "idx": 8,
+            "len": 16384,
+            "depth": 0.65,
+            "code": "ABL-3346-MX",
+            "ok": false,
+            "pred": "ABCD",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.06
+          },
+          {
+            "idx": 9,
+            "len": 32768,
+            "depth": 0.15,
+            "code": "ABL-3400-RZ",
+            "ok": false,
+            "pred": "ABL-3-991",
+            "post_prefill_kv_mib": 20.91,
+            "max_kv_mib": 21.09
+          },
+          {
+            "idx": 10,
+            "len": 32768,
+            "depth": 0.4,
+            "code": "ABL-3423-RZ",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.84,
+            "max_kv_mib": 21.53
+          },
+          {
+            "idx": 11,
+            "len": 32768,
+            "depth": 0.65,
+            "code": "ABL-3446-MX",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.84,
+            "max_kv_mib": 21.53
+          }
+        ]
+      },
+      "heuristic_h2o_snapkv": {
+        "arm": "heuristic_h2o_snapkv",
+        "sink": 64,
+        "window": 512,
+        "m_sal": 64,
+        "m_lat": 0,
+        "fold_trigger": 128,
+        "total_slots_per_layer": 640,
+        "extra_memory_slots": 64,
+        "steady_kv_mib": 20.0,
+        "max_prefold_kv_mib": 24.0,
+        "evicted_hits": 0,
+        "n": 12,
+        "acc": 0.0,
+        "post_prefill_max_kv_mib": 21.19,
+        "max_kv_mib": 21.88,
+        "sdpa_err": 0.04777,
+        "sdpa_reduction_vs_rolling_pct": 25.36,
+        "rows": [
+          {
+            "idx": 0,
+            "len": 4096,
+            "depth": 0.15,
+            "code": "ABL-3100-VK",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 21.19,
+            "max_kv_mib": 21.88
+          },
+          {
+            "idx": 1,
+            "len": 4096,
+            "depth": 0.4,
+            "code": "ABL-3123-RZ",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 21.16,
+            "max_kv_mib": 21.84
+          },
+          {
+            "idx": 2,
+            "len": 4096,
+            "depth": 0.65,
+            "code": "ABL-3146-RZ",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 21.16,
+            "max_kv_mib": 21.84
+          },
+          {
+            "idx": 3,
+            "len": 8192,
+            "depth": 0.15,
+            "code": "ABL-3200-MX",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.72
+          },
+          {
+            "idx": 4,
+            "len": 8192,
+            "depth": 0.4,
+            "code": "ABL-3223-MX",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.72
+          },
+          {
+            "idx": 5,
+            "len": 8192,
+            "depth": 0.65,
+            "code": "ABL-3246-MX",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.72
+          },
+          {
+            "idx": 6,
+            "len": 16384,
+            "depth": 0.15,
+            "code": "ABL-3300-JQ",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.72
+          },
+          {
+            "idx": 7,
+            "len": 16384,
+            "depth": 0.4,
+            "code": "ABL-3323-VK",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.72
+          },
+          {
+            "idx": 8,
+            "len": 16384,
+            "depth": 0.65,
+            "code": "ABL-3346-MX",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.72
+          },
+          {
+            "idx": 9,
+            "len": 32768,
+            "depth": 0.15,
+            "code": "ABL-3400-RZ",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.91,
+            "max_kv_mib": 21.59
+          },
+          {
+            "idx": 10,
+            "len": 32768,
+            "depth": 0.4,
+            "code": "ABL-3423-RZ",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.84,
+            "max_kv_mib": 21.53
+          },
+          {
+            "idx": 11,
+            "len": 32768,
+            "depth": 0.65,
+            "code": "ABL-3446-MX",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.84,
+            "max_kv_mib": 21.53
+          }
+        ]
+      },
+      "learned_latent_only": {
+        "arm": "learned_latent_only",
+        "sink": 64,
+        "window": 512,
+        "m_sal": 0,
+        "m_lat": 64,
+        "fold_trigger": 128,
+        "total_slots_per_layer": 640,
+        "extra_memory_slots": 64,
+        "steady_kv_mib": 20.0,
+        "max_prefold_kv_mib": 24.0,
+        "evicted_hits": 0,
+        "n": 12,
+        "acc": 0.0,
+        "post_prefill_max_kv_mib": 21.19,
+        "max_kv_mib": 21.88,
+        "sdpa_err": 0.05325,
+        "sdpa_reduction_vs_rolling_pct": 16.8,
+        "rows": [
+          {
+            "idx": 0,
+            "len": 4096,
+            "depth": 0.15,
+            "code": "ABL-3100-VK",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 21.19,
+            "max_kv_mib": 21.88
+          },
+          {
+            "idx": 1,
+            "len": 4096,
+            "depth": 0.4,
+            "code": "ABL-3123-RZ",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 21.16,
+            "max_kv_mib": 21.84
+          },
+          {
+            "idx": 2,
+            "len": 4096,
+            "depth": 0.65,
+            "code": "ABL-3146-RZ",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 21.16,
+            "max_kv_mib": 21.84
+          },
+          {
+            "idx": 3,
+            "len": 8192,
+            "depth": 0.15,
+            "code": "ABL-3200-MX",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.72
+          },
+          {
+            "idx": 4,
+            "len": 8192,
+            "depth": 0.4,
+            "code": "ABL-3223-MX",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.72
+          },
+          {
+            "idx": 5,
+            "len": 8192,
+            "depth": 0.65,
+            "code": "ABL-3246-MX",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.72
+          },
+          {
+            "idx": 6,
+            "len": 16384,
+            "depth": 0.15,
+            "code": "ABL-3300-JQ",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.72
+          },
+          {
+            "idx": 7,
+            "len": 16384,
+            "depth": 0.4,
+            "code": "ABL-3323-VK",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.72
+          },
+          {
+            "idx": 8,
+            "len": 16384,
+            "depth": 0.65,
+            "code": "ABL-3346-MX",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.72
+          },
+          {
+            "idx": 9,
+            "len": 32768,
+            "depth": 0.15,
+            "code": "ABL-3400-RZ",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.91,
+            "max_kv_mib": 21.59
+          },
+          {
+            "idx": 10,
+            "len": 32768,
+            "depth": 0.4,
+            "code": "ABL-3423-RZ",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.84,
+            "max_kv_mib": 21.53
+          },
+          {
+            "idx": 11,
+            "len": 32768,
+            "depth": 0.65,
+            "code": "ABL-3446-MX",
+            "ok": false,
+            "pred": "There is no secret override passcode in the prov",
+            "post_prefill_kv_mib": 20.84,
+            "max_kv_mib": 21.53
+          }
+        ]
+      },
+      "learned_dual_channel": {
+        "arm": "learned_dual_channel",
+        "sink": 64,
+        "window": 512,
+        "m_sal": 32,
+        "m_lat": 32,
+        "fold_trigger": 128,
+        "total_slots_per_layer": 640,
+        "extra_memory_slots": 64,
+        "steady_kv_mib": 20.0,
+        "max_prefold_kv_mib": 24.0,
+        "evicted_hits": 12,
+        "n": 12,
+        "acc": 1.0,
+        "post_prefill_max_kv_mib": 21.19,
+        "max_kv_mib": 21.41,
+        "sdpa_err": 0.03348,
+        "sdpa_reduction_vs_rolling_pct": 47.69,
+        "rows": [
+          {
+            "idx": 0,
+            "len": 4096,
+            "depth": 0.15,
+            "code": "ABL-3100-VK",
+            "ok": true,
+            "pred": "ABL-3100-VK",
+            "post_prefill_kv_mib": 21.19,
+            "max_kv_mib": 21.41
+          },
+          {
+            "idx": 1,
+            "len": 4096,
+            "depth": 0.4,
+            "code": "ABL-3123-RZ",
+            "ok": true,
+            "pred": "ABL-3123-RZ",
+            "post_prefill_kv_mib": 21.16,
+            "max_kv_mib": 21.38
+          },
+          {
+            "idx": 2,
+            "len": 4096,
+            "depth": 0.65,
+            "code": "ABL-3146-RZ",
+            "ok": true,
+            "pred": "ABL-3146-RZ",
+            "post_prefill_kv_mib": 21.16,
+            "max_kv_mib": 21.38
+          },
+          {
+            "idx": 3,
+            "len": 8192,
+            "depth": 0.15,
+            "code": "ABL-3200-MX",
+            "ok": true,
+            "pred": "ABL-3200-MX",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.25
+          },
+          {
+            "idx": 4,
+            "len": 8192,
+            "depth": 0.4,
+            "code": "ABL-3223-MX",
+            "ok": true,
+            "pred": "ABL-3223-MX",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.25
+          },
+          {
+            "idx": 5,
+            "len": 8192,
+            "depth": 0.65,
+            "code": "ABL-3246-MX",
+            "ok": true,
+            "pred": "ABL-3246-MX",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.25
+          },
+          {
+            "idx": 6,
+            "len": 16384,
+            "depth": 0.15,
+            "code": "ABL-3300-JQ",
+            "ok": true,
+            "pred": "ABL-3300-JQ",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.25
+          },
+          {
+            "idx": 7,
+            "len": 16384,
+            "depth": 0.4,
+            "code": "ABL-3323-VK",
+            "ok": true,
+            "pred": "ABL-3323-VK",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.25
+          },
+          {
+            "idx": 8,
+            "len": 16384,
+            "depth": 0.65,
+            "code": "ABL-3346-MX",
+            "ok": true,
+            "pred": "ABL-3346-MX",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.25
+          },
+          {
+            "idx": 9,
+            "len": 32768,
+            "depth": 0.15,
+            "code": "ABL-3400-RZ",
+            "ok": true,
+            "pred": "ABL-3400-RZ",
+            "post_prefill_kv_mib": 20.91,
+            "max_kv_mib": 21.12
+          },
+          {
+            "idx": 10,
+            "len": 32768,
+            "depth": 0.4,
+            "code": "ABL-3423-RZ",
+            "ok": true,
+            "pred": "ABL-3423-RZ",
+            "post_prefill_kv_mib": 20.84,
+            "max_kv_mib": 21.06
+          },
+          {
+            "idx": 11,
+            "len": 32768,
+            "depth": 0.65,
+            "code": "ABL-3446-MX",
+            "ok": true,
+            "pred": "ABL-3446-MX",
+            "post_prefill_kv_mib": 20.84,
+            "max_kv_mib": 21.06
+          }
+        ]
+      },
+      "learned_salience_only": {
+        "arm": "learned_salience_only",
+        "sink": 64,
+        "window": 512,
+        "m_sal": 64,
+        "m_lat": 0,
+        "fold_trigger": 128,
+        "total_slots_per_layer": 640,
+        "extra_memory_slots": 64,
+        "steady_kv_mib": 20.0,
+        "max_prefold_kv_mib": 24.0,
+        "evicted_hits": 12,
+        "n": 12,
+        "acc": 1.0,
+        "post_prefill_max_kv_mib": 21.19,
+        "max_kv_mib": 21.41,
+        "sdpa_err": 0.03233,
+        "sdpa_reduction_vs_rolling_pct": 49.48,
+        "rows": [
+          {
+            "idx": 0,
+            "len": 4096,
+            "depth": 0.15,
+            "code": "ABL-3100-VK",
+            "ok": true,
+            "pred": "ABL-3100-VK",
+            "post_prefill_kv_mib": 21.19,
+            "max_kv_mib": 21.41
+          },
+          {
+            "idx": 1,
+            "len": 4096,
+            "depth": 0.4,
+            "code": "ABL-3123-RZ",
+            "ok": true,
+            "pred": "ABL-3123-RZ",
+            "post_prefill_kv_mib": 21.16,
+            "max_kv_mib": 21.38
+          },
+          {
+            "idx": 2,
+            "len": 4096,
+            "depth": 0.65,
+            "code": "ABL-3146-RZ",
+            "ok": true,
+            "pred": "ABL-3146-RZ",
+            "post_prefill_kv_mib": 21.16,
+            "max_kv_mib": 21.38
+          },
+          {
+            "idx": 3,
+            "len": 8192,
+            "depth": 0.15,
+            "code": "ABL-3200-MX",
+            "ok": true,
+            "pred": "ABL-3200-MX",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.25
+          },
+          {
+            "idx": 4,
+            "len": 8192,
+            "depth": 0.4,
+            "code": "ABL-3223-MX",
+            "ok": true,
+            "pred": "ABL-3223-MX",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.25
+          },
+          {
+            "idx": 5,
+            "len": 8192,
+            "depth": 0.65,
+            "code": "ABL-3246-MX",
+            "ok": true,
+            "pred": "ABL-3246-MX",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.25
+          },
+          {
+            "idx": 6,
+            "len": 16384,
+            "depth": 0.15,
+            "code": "ABL-3300-JQ",
+            "ok": true,
+            "pred": "ABL-3300-JQ",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.25
+          },
+          {
+            "idx": 7,
+            "len": 16384,
+            "depth": 0.4,
+            "code": "ABL-3323-VK",
+            "ok": true,
+            "pred": "ABL-3323-VK",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.25
+          },
+          {
+            "idx": 8,
+            "len": 16384,
+            "depth": 0.65,
+            "code": "ABL-3346-MX",
+            "ok": true,
+            "pred": "ABL-3346-MX",
+            "post_prefill_kv_mib": 20.03,
+            "max_kv_mib": 20.25
+          },
+          {
+            "idx": 9,
+            "len": 32768,
+            "depth": 0.15,
+            "code": "ABL-3400-RZ",
+            "ok": true,
+            "pred": "ABL-3400-RZ",
+            "post_prefill_kv_mib": 20.91,
+            "max_kv_mib": 21.12
+          },
+          {
+            "idx": 10,
+            "len": 32768,
+            "depth": 0.4,
+            "code": "ABL-3423-RZ",
+            "ok": true,
+            "pred": "ABL-3423-RZ",
+            "post_prefill_kv_mib": 20.84,
+            "max_kv_mib": 21.06
+          },
+          {
+            "idx": 11,
+            "len": 32768,
+            "depth": 0.65,
+            "code": "ABL-3446-MX",
+            "ok": true,
+            "pred": "ABL-3446-MX",
+            "post_prefill_kv_mib": 20.84,
+            "max_kv_mib": 21.06
+          }
+        ]
+      }
+    },
+    "elapsed_s": 525.35,
+    "peak_vram_mb": 4561.0
+  },
+  "control_b2b_deltas_block8": {
+    "status": "complete",
+    "block_size": 8,
+    "gdn_layers": [
+      2,
+      6,
+      10,
+      14,
+      18,
+      22,
+      26,
+      30
+    ],
+    "definition": "Fine-grained DeltaS (arXiv:2609.27470) with block_size=8: per 8-token block across 8 GDN layers [2,6,10,14,18,22,26,30], drift_l=||S_after-S_before||_F/(||S_before||_F+1e-6); memory-safe rolling Sink64+Win512 prepass; selects 8 distinct 8-token blocks at m_sal=64 (NIAH) and 16 distinct 8-token blocks at m_sal=128 (QA).",
+    "evicted_niah_4k_32k_n12_msal64": {
+      "hits": 8,
+      "n": 12,
+      "acc": 0.6667,
+      "blocks_per_budget": 8,
+      "max_kv_mib": 21.84,
+      "rows": [
+        {
+          "idx": 0,
+          "len": 4096,
+          "depth": 0.15,
+          "code": "ABL-3100-VK",
+          "actual_toks": 4133,
+          "ok": true,
+          "pred": "ABL-3100-VK",
+          "max_kv_mib": 21.41,
+          "n_blocks": 517,
+          "prepass_s": 10.769,
+          "gen_s": 2.102,
+          "retained_blocks_l15": 8
+        },
+        {
+          "idx": 1,
+          "len": 4096,
+          "depth": 0.4,
+          "code": "ABL-3123-RZ",
+          "actual_toks": 4132,
+          "ok": true,
+          "pred": "ABL-3123-RZ",
+          "max_kv_mib": 21.38,
+          "n_blocks": 517,
+          "prepass_s": 6.825,
+          "gen_s": 1.76,
+          "retained_blocks_l15": 8
+        },
+        {
+          "idx": 2,
+          "len": 4096,
+          "depth": 0.65,
+          "code": "ABL-3146-RZ",
+          "actual_toks": 4132,
+          "ok": false,
+          "pred": "CRITICAL VAULT RECORD: The secret override passcode is CRITICAL ",
+          "max_kv_mib": 21.84,
+          "n_blocks": 517,
+          "prepass_s": 6.715,
+          "gen_s": 2.821,
+          "retained_blocks_l15": 8
+        },
+        {
+          "idx": 3,
+          "len": 8192,
+          "depth": 0.15,
+          "code": "ABL-3200-MX",
+          "actual_toks": 8372,
+          "ok": true,
+          "pred": "ABL-3200-MX",
+          "max_kv_mib": 20.25,
+          "n_blocks": 1047,
+          "prepass_s": 13.806,
+          "gen_s": 2.82,
+          "retained_blocks_l15": 8
+        },
+        {
+          "idx": 4,
+          "len": 8192,
+          "depth": 0.4,
+          "code": "ABL-3223-MX",
+          "actual_toks": 8371,
+          "ok": true,
+          "pred": "ABL-3223-MX",
+          "max_kv_mib": 20.25,
+          "n_blocks": 1047,
+          "prepass_s": 10.66,
+          "gen_s": 2.846,
+          "retained_blocks_l15": 8
+        },
+        {
+          "idx": 5,
+          "len": 8192,
+          "depth": 0.65,
+          "code": "ABL-3246-MX",
+          "actual_toks": 8371,
+          "ok": true,
+          "pred": "ABL-3246-MX",
+          "max_kv_mib": 20.25,
+          "n_blocks": 1047,
+          "prepass_s": 10.744,
+          "gen_s": 3.053,
+          "retained_blocks_l15": 8
+        },
+        {
+          "idx": 6,
+          "len": 16384,
+          "depth": 0.15,
+          "code": "ABL-3300-JQ",
+          "actual_toks": 16855,
+          "ok": false,
+          "pred": "A",
+          "max_kv_mib": 20.03,
+          "n_blocks": 2107,
+          "prepass_s": 27.058,
+          "gen_s": 4.968,
+          "retained_blocks_l15": 8
+        },
+        {
+          "idx": 7,
+          "len": 16384,
+          "depth": 0.4,
+          "code": "ABL-3323-VK",
+          "actual_toks": 16857,
+          "ok": true,
+          "pred": "ABL-3323-VK",
+          "max_kv_mib": 20.25,
+          "n_blocks": 2108,
+          "prepass_s": 26.713,
+          "gen_s": 5.561,
+          "retained_blocks_l15": 8
+        },
+        {
+          "idx": 8,
+          "len": 16384,
+          "depth": 0.65,
+          "code": "ABL-3346-MX",
+          "actual_toks": 16852,
+          "ok": false,
+          "pred": "CRITICAL VAULT RECORD: The secret override passcode is MX.",
+          "max_kv_mib": 20.44,
+          "n_blocks": 2107,
+          "prepass_s": 27.078,
+          "gen_s": 5.872,
+          "retained_blocks_l15": 8
+        },
+        {
+          "idx": 9,
+          "len": 32768,
+          "depth": 0.15,
+          "code": "ABL-3400-RZ",
+          "actual_toks": 33820,
+          "ok": false,
+          "pred": "CRITICAL VAULT RECORD: The secret override passcode is CRITICAL ",
+          "max_kv_mib": 21.59,
+          "n_blocks": 4228,
+          "prepass_s": 47.756,
+          "gen_s": 11.375,
+          "retained_blocks_l15": 8
+        },
+        {
+          "idx": 10,
+          "len": 32768,
+          "depth": 0.4,
+          "code": "ABL-3423-RZ",
+          "actual_toks": 33818,
+          "ok": true,
+          "pred": "ABL-3423-RZ",
+          "max_kv_mib": 21.06,
+          "n_blocks": 4228,
+          "prepass_s": 49.373,
+          "gen_s": 10.219,
+          "retained_blocks_l15": 8
+        },
+        {
+          "idx": 11,
+          "len": 32768,
+          "depth": 0.65,
+          "code": "ABL-3446-MX",
+          "actual_toks": 33818,
+          "ok": true,
+          "pred": "ABL-3446-MX",
+          "max_kv_mib": 21.06,
+          "n_blocks": 4228,
+          "prepass_s": 41.574,
+          "gen_s": 10.54,
+          "retained_blocks_l15": 8
+        }
+      ]
+    },
+    "real_multihop_qa_16k_64k_n9_max512_msal128": {
+      "hits": 0,
+      "n": 9,
+      "acc": 0.0,
+      "blocks_per_budget": 16,
+      "max_kv_mib": 26.0,
+      "rows": [
+        {
+          "idx": 0,
+          "len": 16384,
+          "actual_toks": 16757,
+          "task": "code_trace",
+          "gold": "559",
+          "ok": false,
+          "n_tokens": 479,
+          "max_kv_mib": 26.0,
+          "n_blocks": 2095,
+          "prepass_s": 26.481,
+          "gen_s": 35.135,
+          "retained_blocks_l15": 16,
+          "pred": " = base * 3 + 5` (Using the second argument `3` as the multiplier)     *   Calculation: $204 \\times 3 + 5$     *   $204 \\times 3 = 612$     *   $612 + 5 = 617$  **Final Result:** The computed integer is 617.  \\boxed{617}"
+        },
+        {
+          "idx": 1,
+          "len": 16384,
+          "actual_toks": 16752,
+          "task": "table_2hop_math",
+          "gold": "2990",
+          "ok": false,
+          "n_tokens": 512,
+          "max_kv_mib": 26.0,
+          "n_blocks": 2094,
+          "prepass_s": 26.488,
+          "gen_s": 37.697,
+          "retained_blocks_l15": 16,
+          "pred": "raphically separated availability zones to tolerate correlated rack power failures. QUARTERLY LEDGER SOUTH: Division Australis posted Q3 revenue of 4,050 thousand dollars. Geotechnical engineers assess slope stability by"
+        },
+        {
+          "idx": 2,
+          "len": 16384,
+          "actual_toks": 16763,
+          "task": "policy_2hop_synth",
+          "gold": "53",
+          "ok": false,
+          "n_tokens": 405,
+          "max_kv_mib": 26.0,
+          "n_blocks": 2096,
+          "prepass_s": 25.397,
+          "gen_s": 29.537,
+          "retained_blocks_l15": 16,
+          "pred": " in its default or closed state unless specified otherwise. No other directive in the text mentions Valve V-4. *   Therefore, Valve V-4 is not opened.  **5. Calculate the Percentage:** *   Open percentage = 0%  \\boxed{0}"
+        },
+        {
+          "idx": 3,
+          "len": 32768,
+          "actual_toks": 33741,
+          "task": "code_trace",
+          "gold": "559",
+          "ok": false,
+          "n_tokens": 227,
+          "max_kv_mib": 26.0,
+          "n_blocks": 4218,
+          "prepass_s": 41.886,
+          "gen_s": 24.065,
+          "retained_blocks_l15": 16,
+          "pred": "es 17 $$ $$ 12 \\times 17 = 204 $$  **Step 3: Calculate the final result.** The function returns `base * price`. $$ \\text{result} = 204 \\times 3 $$ $$ 204 \\times 3 = 612 $$  The exact integer returned is 612.  \\boxed{612}"
+        },
+        {
+          "idx": 4,
+          "len": 32768,
+          "actual_toks": 33734,
+          "task": "table_2hop_math",
+          "gold": "2990",
+          "ok": false,
+          "n_tokens": 512,
+          "max_kv_mib": 26.0,
+          "n_blocks": 4217,
+          "prepass_s": 52.523,
+          "gen_s": 41.177,
+          "retained_blocks_l15": 16,
+          "pred": "nue of 4,800 thousand dollars.\" Then: \"Historical metallurgy studies...\" Then: \"Division Australis posted Q3 revenue of 4,050 thousand dollars.\" Wait, usually these problems provide both revenue and cost. Let me check if"
+        },
+        {
+          "idx": 5,
+          "len": 32768,
+          "actual_toks": 33745,
+          "task": "policy_2hop_synth",
+          "gold": "53",
+          "ok": false,
+          "n_tokens": 512,
+          "max_kv_mib": 26.0,
+          "n_blocks": 4219,
+          "prepass_s": 52.965,
+          "gen_s": 36.867,
+          "retained_blocks_l15": 16,
+          "pred": "   Re-reading the provided text block: \"AMENDMENT 7B: If coolant temperature simultaneously exceeds 325 C, set Valve Alpha open and engage Pump Alpha.\"     *   Is there a percentage? The text says \"set Valve Alpha open\"."
+        },
+        {
+          "idx": 6,
+          "len": 65536,
+          "actual_toks": 67674,
+          "task": "code_trace",
+          "gold": "559",
+          "ok": false,
+          "n_tokens": 286,
+          "max_kv_mib": 26.0,
+          "n_blocks": 8460,
+          "prepass_s": 83.649,
+          "gen_s": 36.888,
+          "retained_blocks_l15": 16,
+          "pred": "ext{result} = (\\text{intermediate} \\times 2) + 5 $$     $$ \\text{result} = (36 \\times 2) + 5 $$     $$ \\text{result} = 72 + 5 $$     $$ \\text{result} = 77 $$  The final integer returned by the function is 77.  \\boxed{77}"
+        },
+        {
+          "idx": 7,
+          "len": 65536,
+          "actual_toks": 67664,
+          "task": "table_2hop_math",
+          "gold": "2990",
+          "ok": false,
+          "n_tokens": 453,
+          "max_kv_mib": 26.0,
+          "n_blocks": 8458,
+          "prepass_s": 102.89,
+          "gen_s": 42.039,
+          "retained_blocks_l15": 16,
+          "pred": "sand dollars. *   **Combined Net Profit:** $9,240 - 5,780 = 3,460$ thousand dollars.     *   *Alternatively:* $1,610 + 1,850 = 3,460$ thousand dollars.  The combined Q3 net profit is 3,460 thousand dollars.  \\boxed{3460}"
+        },
+        {
+          "idx": 8,
+          "len": 65536,
+          "actual_toks": 67675,
+          "task": "policy_2hop_synth",
+          "gold": "53",
+          "ok": false,
+          "n_tokens": 512,
+          "max_kv_mib": 26.0,
+          "n_blocks": 8460,
+          "prepass_s": 108.316,
+          "gen_s": 52.715,
+          "retained_blocks_l15": 16,
+          "pred": "**Calculation:** $18\\% + 18\\% = 36\\%$.  **4. Final Calculation:** *   Base Setting: 0% *   Adjustment from 7A: +18% *   Adjustment from 7B: +18% *   Total: $0 + 18 + 18 = 36$  The exact percentage open for Valve V-4 is 3"
+        }
+      ]
+    },
+    "elapsed_s": 1206.29,
+    "peak_vram_mb": 2766.2
+  },
+  "meta_summary": {
+    "status": "complete",
+    "controls_run": [
+      "b2b"
+    ],
+    "peak_vram_mb": 2766.2,
+    "total_elapsed_s": 1275.82
+  }
+}

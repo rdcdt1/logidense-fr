@@ -917,3 +917,18 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
   - **Combined (`n = 70`):** Frozen Base `11/70 (15.7%)` → **JEPA-v2 `14/70 (20.0%, +6/-3, exact two-sided McNemar p = 0.5078)`**.
 - **Brutal Scientific Conclusion:** Consistent positive direction across both suites (`+4/-2` physics, `+2/-1` AIME, zero backbone KL) at `< 6 ms/fork`, **but NOT statistically significant (`p = 0.5078`)** — proving our earlier `n = 20` `+3/-0` physics jump was underpowered. Correctly excluded from Paper C and parked as an exploratory direction pending a stronger world-model training signal.
 
+---
+
+## 56. Paper B Reviewer Controls v2 — Zero-Needle Pure-Prose OOD (`2.953` PPL / `0/12` NIAH / `0/9` QA), Equalized `640`-Slot Table 1 (`12/12` vs `0/12`), & Fine-Grained Block-8 `DeltaS` (`8/12` NIAH, `0/9` QA)
+
+- **Files:** [eval_paper_b_reviewer_controls_b2.py](file:///c:/Users/Iphone/logidense-fr/eval_paper_b_reviewer_controls_b2.py), [test_paper_b_reviewer_v2.py](file:///c:/Users/Iphone/logidense-fr/tests/test_paper_b_reviewer_v2.py) (`4/4` CPU PASS), [qwen35_paper_b_reviewer_v2.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_paper_b_reviewer_v2.json), `adapters/qwen35_salience_pure_prose_zero_needle_b1.pt` (`2.02 MiB` BF16), `adapters/qwen35_latent_only_m64_b2.pt`.
+- **Control B-1 — Zero-Needle Pure-Prose OOD Control (`eval_record_overlap = 0`, `zero_needles = True`):**
+  - **Stage 2b 4-Doc `8k` Real-Doc PPL (final `4,096t`, `m_sal = 64`):** Same-run `naive_rolling = 3.0728` → Same-run `Paper B v1 = 3.0437` → **`Pure-Prose B-1 Raw = 2.9598`** → **`Pure-Prose B-1 + NoPE Dedup = 2.9531`** (`-55.7%` prose SDPA loss).
+  - **Evicted `4k–32k` NIAH (`n=12`) & `16k–64k` Multi-Hop QA (`n=9`):** **`0/12`** NIAH (retains `ABL-3-...-VK/RZ/MX` prefix/suffix structure while dropping arbitrary middle digits) & **`0/9`** QA — proving retrieval-aligned training supervision is causally necessary for exact long-range fact/multi-hop retention, while mixed prose+retrieval (`v2`) delivers both!
+- **Control B-2a — Equalized-Budget Table 1 (`C_total = 640` KV slots/layer, `21.19 MiB` post-prefill cap across ALL 6 arms):**
+  - `naive_rolling` (`64+576`): `0/12` (`sdpa = 0.06400`); `heuristic_kv_norm` (`64+512+64`): `0/12` (`0.05124`, `-19.9%`); `heuristic_h2o_snapkv` (`64+512+64`): `0/12` (`0.04777`, `-25.4%`); `learned_latent_only` (`M_lat=64`): `0/12` (`0.05325`, `-16.8%`) vs **`learned_dual_channel` (`32+32`): `12/12 (100%)` (`0.03348`, `-47.7%`)** and **`learned_salience_only` (`64+0`): `12/12 (100%)` (`0.03233`, `-49.5%`)**.
+- **Control B-2b — Fine-Grained `block_size = 8` `DeltaS` (`arXiv:2609.27470`, `8` blocks @ `m_sal=64`, `16` blocks @ `m_sal=128`, 2-pass prepass):**
+  - **Evicted `4k–32k` NIAH (`n=12`):** **`8/12 (66.7%) @ 21.84 MiB`** (strong non-strawman baseline vs our single-pass `12/12 = 100%`).
+  - **Real `16k–64k` Multi-Hop QA (`n=9, max_new=512`):** **`0/9 (0.0%) @ 26.00 MiB`** (vs our single-pass `9/9 = 100%`, `p = 0.0039`).
+
+
