@@ -1047,6 +1047,25 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
     - **`b8_cg_base`:** **`178.4 tok/s` (`8.95×` faster!! `13.74×` = `3.65× < gzip`, `3.44× < lzma`, `SHA256 = True`)**
 - **Systems Law — BF16 GEMM-vs-GEMV Arithmetic Coding Asymmetry:** Pairing chunked GEMM prefill encoding (`1,514–1,572 tok/s`) with CUDAGraph GEMV decoding (`169–170 tok/s`) produces **`SHA256 = False`** on BOTH domains due to BF16 GEMM-vs-GEMV rounding flips in `V = 248,320` CDF bins, proving **`exact_symmetric_cg`** (`14/14` `SHA256 = True`) is strictly required for bit-exact BF16 GPU range coding!
 
+---
+
+## 64. Stage D-5 (Track C-2f — BREAKTHROUGH!) — Knowledge-Cleaned Logic-Only Tiny Model (`LayerTrim`-Style Attention-Preserving MLP Trimming + Closed-Form Ridge Repair): `0/12` World Trivia Yet `20.90×` JSON (`96.3%` of Full 4B) & `22.59×` at `keep=0.75` (BEATING Full 4B!)
+
+- **Files:** [qwen35_logic_only_pruner.py](file:///c:/Users/Iphone/logidense-fr/qwen35_logic_only_pruner.py), [eval_track_c2f_logic_only_compressor.py](file:///c:/Users/Iphone/logidense-fr/eval_track_c2f_logic_only_compressor.py), [test_track_c2f_logic_only_pruner.py](file:///c:/Users/Iphone/logidense-fr/tests/test_track_c2f_logic_only_pruner.py) (`6/6` CPU PASS), [qwen35_track_c2f_logic_only_compressor.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_track_c2f_logic_only_compressor.json) (`27.7 min`, `0` errors).
+- **Exp 1 — Causal Logic-vs-Knowledge Disentanglement (`12` Closed-Book World Trivia vs `12` In-Context Logic Probes, `35.9–40.3×` Ridge MSE reduction):**
+  - `full_4b_1.00`: Trivia `5/12` | Logic `7/12`.
+  - `logic_0.75_ridge` (`-25%` MLP, `566M` params deleted): Trivia `3/12` | **Logic `7/12 (100% retained!)`**.
+  - **`logic_0.50_ridge` (`-50%` MLP, `1.13B` params deleted):** **Trivia WIPED to `0/12 (0%)`** | **Logic `6/12 (85.7% retained!)`** vs `random_0.50_raw` `1/12` & `random_0.50_ridge` `2/12` (`3–6×` higher logic survival than blind pruning!).
+  - **`logic_0.25_ridge` (`-75%` MLP, `1.70B` params deleted):** Trivia `0/12` | **Logic `4/12`** (`2×` higher than `random_0.50_ridge` at half the MLP width!).
+- **Exp 2 — Model-Size vs Lossless Compression Pareto Frontier (`22.0 MB` fixed `O(1)` KV + CausalTemp + SuffixMixer):**
+  - `keep=1.00` (`1,842 MB` INT4 body): JSON `21.71×` | Python `17.49×` | Long-Range `16.76×` | Prose `14.13×`.
+  - **`keep=0.75` (`1,551 MB` body):** **JSON `22.59×` (`104.0%` — BEATS UNPRUNED FULL `4B`! Pure LLM `18.98× -> 22.15× = +16.7%`!)** | Python `15.90×` (`90.9%`) | Long-Range `15.34×` (`91.5%`) | Prose `12.13×` (`85.8%`).
+  - **`keep=0.50` (`1,260 MB` body, `0/12` trivia!):** **JSON `20.90×` (`96.3%`, `2.26× < lzma`)** | **Python `13.52×` (`77.3%`, `2.93× < lzma`)** | **Long-Range `12.11×` (`72.2%`, `2.77× < lzma`)** | Prose `8.97×` (`63.5%`, `2.45× < lzma`) — cleanly proving structured domains rely on logic/syntax while English prose pays a steeper factual-knowledge tax!
+  - **`keep=0.25` (`969 MB` body, `-75%` MLP!):** **JSON `18.86×` (`86.9%`, `2.04× < lzma`)** | Python `9.85×` (`2.13× < lzma`) | Long-Range `8.46×` (`1.93× < lzma`) | Prose `5.95×` (`1.63× < lzma`).
+  - **`keep=0.15` (`852 MB` body, `-85%` MLP!):** STILL beats `lzma -9` on ALL 4 domains (`14.56×` JSON, `7.33×` Python, `6.41×` Long-Range, `4.61×` Prose = `1.26–1.59× < lzma`)!
+- **Exp 2b (`4/4` `SHA256 = EXACT`) & Exp 3 (Honest Query-Ready Archive Check):** `0.75` and `0.50` pruned models pass `4/4` bit-exact `SHA256` lossless round-trips (`11.29×`/`10.17×` JSON, `8.33×`/`7.60×` Python); on `2.24 MB` queryable archives, `keep=0.50` retains **`niah_32k_d40` (`PASS`, `71.4×` TTFT)** while multi-step reasoning QA degrades without fine-tuning (`1/3`).
+
+
 
 
 
