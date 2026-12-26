@@ -682,11 +682,13 @@ class LayerMultiProtoGatedNeurons(nn.Module):
     def latch_prompt_states(
         self,
         h_cand: torch.Tensor,
+        *,
+        isolated_cluster_id: str | None = None,
     ) -> dict[str, tuple[float, float, float]]:
         """Latch sequence-level multi-prototype gates from prompt candidate states `[N_cand, D]` (or `[D]`).
 
-        Returns `{cluster_id: (gate_val, max_cos, tau_cluster)}`.
-        Multiple clusters can fire simultaneously (cooperative 2-skill compositional transfer!).
+        When `isolated_cluster_id` is set (Law #27b Isolated Sparse Training), ONLY that cluster is latched
+        to `gate = 1.0` and all prior clusters are forced to exact `0.0`, preventing cross-cluster co-adaptation!
         """
         dev = self.bg_mean.device
         hm = h_cand.detach().float().to(dev)
@@ -697,10 +699,17 @@ class LayerMultiProtoGatedNeurons(nn.Module):
         summary: dict[str, tuple[float, float, float]] = {}
         for c in self.clusters:
             gate, cos_max = c.score_prompt_candidates(hc)  # [1, 1, 1]
-            g_val = float(gate.item())
             c_val = float(cos_max.item())
             t_val = c.tau_value
-            latched[c.cluster_id] = (gate.detach(), c_val, t_val)
+            if isolated_cluster_id is not None:
+                if c.cluster_id == isolated_cluster_id:
+                    gate_use = torch.ones_like(gate)
+                else:
+                    gate_use = torch.zeros_like(gate)
+            else:
+                gate_use = gate
+            g_val = float(gate_use.item())
+            latched[c.cluster_id] = (gate_use.detach(), c_val, t_val)
             summary[c.cluster_id] = (g_val, c_val, t_val)
         self._latched_gates = latched
         return summary
@@ -1344,6 +1353,7 @@ class Qwen35LivingBrainV2:
         beta_kl: float | None = None,
         loss_stop: float = 0.03,
         enforce_kl_rollback: bool = True,
+        isolated_sparse_train: bool = False,
     ) -> dict[str, Any]:
         """Sleep Consolidation -> Live Tier 3 MultiProtoGatedCluster Growth with:
           - `P = 4` discriminative anchor-orthogonalized prototypes per layer
@@ -1474,7 +1484,10 @@ class Qwen35LivingBrainV2:
 
             for st_item in cached_train:
                 for l_idx, h_cand in st_item["prompt_cands"].items():
-                    self.tier3_neurons.layers[str(l_idx)].latch_prompt_states(h_cand)
+                    self.tier3_neurons.layers[str(l_idx)].latch_prompt_states(
+                        h_cand,
+                        isolated_cluster_id=skill_id if isolated_sparse_train else None,
+                    )
                 h_norm = _run_upper(st_item)
                 pl = int(st_item["pl"])
                 h_pred = h_norm[0, pl - 1 : -1, :]

@@ -1,0 +1,1631 @@
+{
+  "benchmark": "Track B-3d (Paper C Crown Jewel): Law #27b Isolated-Sparse 12-Skill Living 3-Tier Brain",
+  "ckpt": "adapters/qwen35_track_b3d_isolated_sparse_n12.pt",
+  "bf16_mb": 4.9416,
+  "lockbox_n50_max_mean_cos": 0.4411,
+  "tau_zero_fp": 0.55,
+  "lockbox_n50_false_activations": 0,
+  "grow_logs": [
+    {
+      "skill_id": "zelphir_op",
+      "steps_run": 39,
+      "ce_before": 0.9843,
+      "ce_after": 0.0292,
+      "tau_cluster_mean": 0.55,
+      "tau_cluster_range": [
+        0.55,
+        0.55
+      ],
+      "max_anchor_cos": 0.1702,
+      "min_train_cos": 0.9385,
+      "kl_before": 0.0,
+      "kl_after_raw": 0.0,
+      "kl_final": 0.0,
+      "law25_aligned": true,
+      "rolled_back": false,
+      "num_clusters": 1,
+      "bank_bf16_mb": 0.6445,
+      "per_layer_proto_stats": {
+        "24": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1344,
+          "min_train_cos": 0.9385,
+          "mean_train_cos": 0.9574,
+          "train_margin_above_tau": 0.3885,
+          "max_cross_skill_cos": 0.0
+        },
+        "26": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1638,
+          "min_train_cos": 0.9605,
+          "mean_train_cos": 0.9713,
+          "train_margin_above_tau": 0.4105,
+          "max_cross_skill_cos": 0.0
+        },
+        "28": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1702,
+          "min_train_cos": 0.9543,
+          "mean_train_cos": 0.968,
+          "train_margin_above_tau": 0.4043,
+          "max_cross_skill_cos": 0.0
+        },
+        "30": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1681,
+          "min_train_cos": 0.9499,
+          "mean_train_cos": 0.9608,
+          "train_margin_above_tau": 0.3999,
+          "max_cross_skill_cos": 0.0
+        }
+      },
+      "wall_s": 51.81
+    },
+    {
+      "skill_id": "kravon_mod",
+      "steps_run": 29,
+      "ce_before": 1.0431,
+      "ce_after": 0.0291,
+      "tau_cluster_mean": 0.55,
+      "tau_cluster_range": [
+        0.55,
+        0.55
+      ],
+      "max_anchor_cos": 0.1951,
+      "min_train_cos": 0.9333,
+      "kl_before": 0.0,
+      "kl_after_raw": 0.0,
+      "kl_final": 0.0,
+      "law25_aligned": true,
+      "rolled_back": false,
+      "num_clusters": 2,
+      "bank_bf16_mb": 1.0352,
+      "per_layer_proto_stats": {
+        "24": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1951,
+          "min_train_cos": 0.9333,
+          "mean_train_cos": 0.9626,
+          "train_margin_above_tau": 0.3833,
+          "max_cross_skill_cos": 0.2642
+        },
+        "26": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1909,
+          "min_train_cos": 0.9508,
+          "mean_train_cos": 0.9687,
+          "train_margin_above_tau": 0.4008,
+          "max_cross_skill_cos": 0.2393
+        },
+        "28": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1595,
+          "min_train_cos": 0.9554,
+          "mean_train_cos": 0.968,
+          "train_margin_above_tau": 0.4054,
+          "max_cross_skill_cos": 0.277
+        },
+        "30": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1685,
+          "min_train_cos": 0.9477,
+          "mean_train_cos": 0.963,
+          "train_margin_above_tau": 0.3977,
+          "max_cross_skill_cos": 0.3931
+        }
+      },
+      "wall_s": 40.74
+    },
+    {
+      "skill_id": "veltar_unit",
+      "steps_run": 31,
+      "ce_before": 1.7125,
+      "ce_after": 0.0267,
+      "tau_cluster_mean": 0.55,
+      "tau_cluster_range": [
+        0.55,
+        0.55
+      ],
+      "max_anchor_cos": 0.2392,
+      "min_train_cos": 0.8542,
+      "kl_before": 0.0,
+      "kl_after_raw": 0.0,
+      "kl_final": 0.0,
+      "law25_aligned": true,
+      "rolled_back": false,
+      "num_clusters": 3,
+      "bank_bf16_mb": 1.4258,
+      "per_layer_proto_stats": {
+        "24": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.2217,
+          "min_train_cos": 0.9053,
+          "mean_train_cos": 0.9491,
+          "train_margin_above_tau": 0.3553,
+          "max_cross_skill_cos": 0.3724
+        },
+        "26": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.22,
+          "min_train_cos": 0.8909,
+          "mean_train_cos": 0.943,
+          "train_margin_above_tau": 0.3409,
+          "max_cross_skill_cos": 0.3539
+        },
+        "28": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.2392,
+          "min_train_cos": 0.8818,
+          "mean_train_cos": 0.9286,
+          "train_margin_above_tau": 0.3318,
+          "max_cross_skill_cos": 0.3877
+        },
+        "30": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.2082,
+          "min_train_cos": 0.8542,
+          "mean_train_cos": 0.9135,
+          "train_margin_above_tau": 0.3042,
+          "max_cross_skill_cos": 0.4065
+        }
+      },
+      "wall_s": 45.25
+    },
+    {
+      "skill_id": "myrka_fold",
+      "steps_run": 35,
+      "ce_before": 0.9547,
+      "ce_after": 0.0276,
+      "tau_cluster_mean": 0.55,
+      "tau_cluster_range": [
+        0.55,
+        0.55
+      ],
+      "max_anchor_cos": 0.2209,
+      "min_train_cos": 0.9138,
+      "kl_before": 0.0,
+      "kl_after_raw": 0.0,
+      "kl_final": 0.0,
+      "law25_aligned": true,
+      "rolled_back": false,
+      "num_clusters": 4,
+      "bank_bf16_mb": 1.8165,
+      "per_layer_proto_stats": {
+        "24": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.2209,
+          "min_train_cos": 0.9488,
+          "mean_train_cos": 0.9657,
+          "train_margin_above_tau": 0.3988,
+          "max_cross_skill_cos": 0.3593
+        },
+        "26": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1947,
+          "min_train_cos": 0.9551,
+          "mean_train_cos": 0.9695,
+          "train_margin_above_tau": 0.4051,
+          "max_cross_skill_cos": 0.4763
+        },
+        "28": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1868,
+          "min_train_cos": 0.9366,
+          "mean_train_cos": 0.9712,
+          "train_margin_above_tau": 0.3866,
+          "max_cross_skill_cos": 0.4781
+        },
+        "30": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.2016,
+          "min_train_cos": 0.9138,
+          "mean_train_cos": 0.96,
+          "train_margin_above_tau": 0.3638,
+          "max_cross_skill_cos": 0.4584
+        }
+      },
+      "wall_s": 51.67
+    },
+    {
+      "skill_id": "dravin_step",
+      "steps_run": 35,
+      "ce_before": 1.123,
+      "ce_after": 0.0297,
+      "tau_cluster_mean": 0.55,
+      "tau_cluster_range": [
+        0.55,
+        0.55
+      ],
+      "max_anchor_cos": 0.2491,
+      "min_train_cos": 0.9377,
+      "kl_before": 0.0,
+      "kl_after_raw": 0.0,
+      "kl_final": 0.0,
+      "law25_aligned": true,
+      "rolled_back": false,
+      "num_clusters": 5,
+      "bank_bf16_mb": 2.2071,
+      "per_layer_proto_stats": {
+        "24": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.2491,
+          "min_train_cos": 0.9583,
+          "mean_train_cos": 0.9645,
+          "train_margin_above_tau": 0.4083,
+          "max_cross_skill_cos": 0.4481
+        },
+        "26": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.2357,
+          "min_train_cos": 0.946,
+          "mean_train_cos": 0.9671,
+          "train_margin_above_tau": 0.396,
+          "max_cross_skill_cos": 0.4507
+        },
+        "28": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.2063,
+          "min_train_cos": 0.9424,
+          "mean_train_cos": 0.966,
+          "train_margin_above_tau": 0.3924,
+          "max_cross_skill_cos": 0.3478
+        },
+        "30": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1769,
+          "min_train_cos": 0.9377,
+          "mean_train_cos": 0.9651,
+          "train_margin_above_tau": 0.3877,
+          "max_cross_skill_cos": 0.3994
+        }
+      },
+      "wall_s": 54.49
+    },
+    {
+      "skill_id": "orlith_energy",
+      "steps_run": 34,
+      "ce_before": 1.0786,
+      "ce_after": 0.0281,
+      "tau_cluster_mean": 0.55,
+      "tau_cluster_range": [
+        0.55,
+        0.55
+      ],
+      "max_anchor_cos": 0.2163,
+      "min_train_cos": 0.9141,
+      "kl_before": 0.0,
+      "kl_after_raw": 0.0,
+      "kl_final": 0.0,
+      "law25_aligned": true,
+      "rolled_back": false,
+      "num_clusters": 6,
+      "bank_bf16_mb": 2.5977,
+      "per_layer_proto_stats": {
+        "24": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1573,
+          "min_train_cos": 0.9145,
+          "mean_train_cos": 0.9573,
+          "train_margin_above_tau": 0.3645,
+          "max_cross_skill_cos": 0.348
+        },
+        "26": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.2163,
+          "min_train_cos": 0.9141,
+          "mean_train_cos": 0.9584,
+          "train_margin_above_tau": 0.3641,
+          "max_cross_skill_cos": 0.5054
+        },
+        "28": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1887,
+          "min_train_cos": 0.9575,
+          "mean_train_cos": 0.9692,
+          "train_margin_above_tau": 0.4075,
+          "max_cross_skill_cos": 0.507
+        },
+        "30": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1467,
+          "min_train_cos": 0.938,
+          "mean_train_cos": 0.9662,
+          "train_margin_above_tau": 0.388,
+          "max_cross_skill_cos": 0.4716
+        }
+      },
+      "wall_s": 56.18
+    },
+    {
+      "skill_id": "tarkon_mix",
+      "steps_run": 32,
+      "ce_before": 1.0882,
+      "ce_after": 0.0299,
+      "tau_cluster_mean": 0.55,
+      "tau_cluster_range": [
+        0.55,
+        0.55
+      ],
+      "max_anchor_cos": 0.1859,
+      "min_train_cos": 0.9349,
+      "kl_before": 0.0,
+      "kl_after_raw": 0.0,
+      "kl_final": 0.0,
+      "law25_aligned": true,
+      "rolled_back": false,
+      "num_clusters": 7,
+      "bank_bf16_mb": 2.9884,
+      "per_layer_proto_stats": {
+        "24": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1811,
+          "min_train_cos": 0.9609,
+          "mean_train_cos": 0.9748,
+          "train_margin_above_tau": 0.4109,
+          "max_cross_skill_cos": 0.3755
+        },
+        "26": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1859,
+          "min_train_cos": 0.9644,
+          "mean_train_cos": 0.9781,
+          "train_margin_above_tau": 0.4144,
+          "max_cross_skill_cos": 0.3739
+        },
+        "28": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1317,
+          "min_train_cos": 0.9526,
+          "mean_train_cos": 0.9719,
+          "train_margin_above_tau": 0.4026,
+          "max_cross_skill_cos": 0.292
+        },
+        "30": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.181,
+          "min_train_cos": 0.9349,
+          "mean_train_cos": 0.9671,
+          "train_margin_above_tau": 0.3849,
+          "max_cross_skill_cos": 0.4793
+        }
+      },
+      "wall_s": 54.61
+    },
+    {
+      "skill_id": "nyxar_pressure",
+      "steps_run": 39,
+      "ce_before": 1.6455,
+      "ce_after": 0.0292,
+      "tau_cluster_mean": 0.55,
+      "tau_cluster_range": [
+        0.55,
+        0.55
+      ],
+      "max_anchor_cos": 0.2155,
+      "min_train_cos": 0.9024,
+      "kl_before": 0.0,
+      "kl_after_raw": 0.0,
+      "kl_final": 0.0,
+      "law25_aligned": true,
+      "rolled_back": false,
+      "num_clusters": 8,
+      "bank_bf16_mb": 3.379,
+      "per_layer_proto_stats": {
+        "24": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.2155,
+          "min_train_cos": 0.908,
+          "mean_train_cos": 0.9502,
+          "train_margin_above_tau": 0.358,
+          "max_cross_skill_cos": 0.403
+        },
+        "26": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1594,
+          "min_train_cos": 0.9027,
+          "mean_train_cos": 0.9411,
+          "train_margin_above_tau": 0.3527,
+          "max_cross_skill_cos": 0.4196
+        },
+        "28": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1885,
+          "min_train_cos": 0.9024,
+          "mean_train_cos": 0.9376,
+          "train_margin_above_tau": 0.3524,
+          "max_cross_skill_cos": 0.4981
+        },
+        "30": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1851,
+          "min_train_cos": 0.9411,
+          "mean_train_cos": 0.9527,
+          "train_margin_above_tau": 0.3911,
+          "max_cross_skill_cos": 0.4182
+        }
+      },
+      "wall_s": 65.44
+    },
+    {
+      "skill_id": "virex_mod",
+      "steps_run": 32,
+      "ce_before": 1.0868,
+      "ce_after": 0.0269,
+      "tau_cluster_mean": 0.55,
+      "tau_cluster_range": [
+        0.55,
+        0.55
+      ],
+      "max_anchor_cos": 0.2407,
+      "min_train_cos": 0.9322,
+      "kl_before": 0.0,
+      "kl_after_raw": 0.0,
+      "kl_final": 0.0,
+      "law25_aligned": true,
+      "rolled_back": false,
+      "num_clusters": 9,
+      "bank_bf16_mb": 3.7697,
+      "per_layer_proto_stats": {
+        "24": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1269,
+          "min_train_cos": 0.9519,
+          "mean_train_cos": 0.9626,
+          "train_margin_above_tau": 0.4019,
+          "max_cross_skill_cos": 0.3515
+        },
+        "26": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1521,
+          "min_train_cos": 0.9533,
+          "mean_train_cos": 0.9661,
+          "train_margin_above_tau": 0.4033,
+          "max_cross_skill_cos": 0.3317
+        },
+        "28": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1231,
+          "min_train_cos": 0.9322,
+          "mean_train_cos": 0.95,
+          "train_margin_above_tau": 0.3822,
+          "max_cross_skill_cos": 0.3276
+        },
+        "30": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.2407,
+          "min_train_cos": 0.9428,
+          "mean_train_cos": 0.9571,
+          "train_margin_above_tau": 0.3928,
+          "max_cross_skill_cos": 0.4706
+        }
+      },
+      "wall_s": 55.49
+    },
+    {
+      "skill_id": "kestrel_hop",
+      "steps_run": 32,
+      "ce_before": 1.1236,
+      "ce_after": 0.0287,
+      "tau_cluster_mean": 0.55,
+      "tau_cluster_range": [
+        0.55,
+        0.55
+      ],
+      "max_anchor_cos": 0.2436,
+      "min_train_cos": 0.9124,
+      "kl_before": 0.0,
+      "kl_after_raw": 0.0,
+      "kl_final": 0.0,
+      "law25_aligned": true,
+      "rolled_back": false,
+      "num_clusters": 10,
+      "bank_bf16_mb": 4.1603,
+      "per_layer_proto_stats": {
+        "24": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.2436,
+          "min_train_cos": 0.9468,
+          "mean_train_cos": 0.9696,
+          "train_margin_above_tau": 0.3968,
+          "max_cross_skill_cos": 0.3863
+        },
+        "26": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.199,
+          "min_train_cos": 0.9449,
+          "mean_train_cos": 0.9747,
+          "train_margin_above_tau": 0.3949,
+          "max_cross_skill_cos": 0.3675
+        },
+        "28": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1757,
+          "min_train_cos": 0.9316,
+          "mean_train_cos": 0.9688,
+          "train_margin_above_tau": 0.3816,
+          "max_cross_skill_cos": 0.4025
+        },
+        "30": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1796,
+          "min_train_cos": 0.9124,
+          "mean_train_cos": 0.9607,
+          "train_margin_above_tau": 0.3624,
+          "max_cross_skill_cos": 0.4349
+        }
+      },
+      "wall_s": 59.57
+    },
+    {
+      "skill_id": "pyrax_pulse",
+      "steps_run": 35,
+      "ce_before": 1.1288,
+      "ce_after": 0.0298,
+      "tau_cluster_mean": 0.55,
+      "tau_cluster_range": [
+        0.55,
+        0.55
+      ],
+      "max_anchor_cos": 0.2052,
+      "min_train_cos": 0.9185,
+      "kl_before": 0.0,
+      "kl_after_raw": 0.0,
+      "kl_final": 0.0,
+      "law25_aligned": true,
+      "rolled_back": false,
+      "num_clusters": 11,
+      "bank_bf16_mb": 4.5509,
+      "per_layer_proto_stats": {
+        "24": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1753,
+          "min_train_cos": 0.9233,
+          "mean_train_cos": 0.9565,
+          "train_margin_above_tau": 0.3733,
+          "max_cross_skill_cos": 0.5425
+        },
+        "26": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.158,
+          "min_train_cos": 0.9264,
+          "mean_train_cos": 0.9569,
+          "train_margin_above_tau": 0.3764,
+          "max_cross_skill_cos": 0.392
+        },
+        "28": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1606,
+          "min_train_cos": 0.9272,
+          "mean_train_cos": 0.9598,
+          "train_margin_above_tau": 0.3772,
+          "max_cross_skill_cos": 0.5644
+        },
+        "30": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.2052,
+          "min_train_cos": 0.9185,
+          "mean_train_cos": 0.957,
+          "train_margin_above_tau": 0.3685,
+          "max_cross_skill_cos": 0.5163
+        }
+      },
+      "wall_s": 64.22
+    },
+    {
+      "skill_id": "sylvex_gap",
+      "steps_run": 34,
+      "ce_before": 1.1889,
+      "ce_after": 0.0288,
+      "tau_cluster_mean": 0.55,
+      "tau_cluster_range": [
+        0.55,
+        0.55
+      ],
+      "max_anchor_cos": 0.2294,
+      "min_train_cos": 0.9137,
+      "kl_before": 0.0,
+      "kl_after_raw": 0.0,
+      "kl_final": 0.0,
+      "law25_aligned": true,
+      "rolled_back": false,
+      "num_clusters": 12,
+      "bank_bf16_mb": 4.9416,
+      "per_layer_proto_stats": {
+        "24": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.1409,
+          "min_train_cos": 0.9189,
+          "mean_train_cos": 0.9317,
+          "train_margin_above_tau": 0.3689,
+          "max_cross_skill_cos": 0.389
+        },
+        "26": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.2095,
+          "min_train_cos": 0.9137,
+          "mean_train_cos": 0.9384,
+          "train_margin_above_tau": 0.3637,
+          "max_cross_skill_cos": 0.545
+        },
+        "28": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.2294,
+          "min_train_cos": 0.9497,
+          "mean_train_cos": 0.9616,
+          "train_margin_above_tau": 0.3997,
+          "max_cross_skill_cos": 0.5496
+        },
+        "30": {
+          "tau_cluster": 0.55,
+          "max_anchor_cos": 0.2193,
+          "min_train_cos": 0.9206,
+          "mean_train_cos": 0.9492,
+          "train_margin_above_tau": 0.3706,
+          "max_cross_skill_cos": 0.5102
+        }
+      },
+      "wall_s": 64.73
+    }
+  ],
+  "single_skill_n48": {
+    "ok": 38,
+    "n": 48,
+    "acc": 0.7917,
+    "clean_only": 48,
+    "mcnemar_p_vs_frozen_1_48": 1.455e-10,
+    "rows": [
+      {
+        "skill": "zelphir_op",
+        "gold": "52",
+        "ok": true,
+        "selected": [
+          "zelphir_op"
+        ],
+        "top4": {
+          "zelphir_op": 0.9684,
+          "myrka_fold": 0.585,
+          "sylvex_gap": 0.4722,
+          "orlith_energy": 0.4407
+        },
+        "pred": "tion: x \u2295_3 y = 3*x + 2*y + 7 For x = 11 and y = 6: 3*11 + 2*6 + 7 = 33 + 12 + 7 = 52 Final answer: \\boxed{52}"
+      },
+      {
+        "skill": "zelphir_op",
+        "gold": "60",
+        "ok": true,
+        "selected": [
+          "zelphir_op"
+        ],
+        "top4": {
+          "zelphir_op": 0.9695,
+          "myrka_fold": 0.5679,
+          "sylvex_gap": 0.4819,
+          "orlith_energy": 0.4568
+        },
+        "pred": "+ 7), For x = 15 and y = 4: 3*15 + 2*4 + 7 = 45 + 8 + 7 = 60. Therefore the exact integer value is \\boxed{60}."
+      },
+      {
+        "skill": "zelphir_op",
+        "gold": "58",
+        "ok": true,
+        "selected": [
+          "zelphir_op"
+        ],
+        "top4": {
+          "zelphir_op": 0.9601,
+          "myrka_fold": 0.5558,
+          "sylvex_gap": 0.464,
+          "kestrel_hop": 0.4417
+        },
+        "pred": " as x \u2295_3 y = 3*x + 2*y + 7. For x = 9 and y = 12: 3*9 + 2*12 + 7 = 27 + 24 + 7 = 58. Final answer: \\boxed{58}"
+      },
+      {
+        "skill": "zelphir_op",
+        "gold": "81",
+        "ok": true,
+        "selected": [
+          "zelphir_op"
+        ],
+        "top4": {
+          "zelphir_op": 0.9655,
+          "myrka_fold": 0.5372,
+          "sylvex_gap": 0.4606,
+          "orlith_energy": 0.4353
+        },
+        "pred": "le, x \u2295_3 y = 3*x + 2*y + 7. For x = 20 and y = 7: 3*20 + 2*7 + 7 = 60 + 14 + 7 = 81. Final answer: \\boxed{81}"
+      },
+      {
+        "skill": "kravon_mod",
+        "gold": "3",
+        "ok": true,
+        "selected": [
+          "kravon_mod"
+        ],
+        "top4": {
+          "kravon_mod": 0.9639,
+          "myrka_fold": 0.5455,
+          "zelphir_op": 0.4698,
+          "sylvex_gap": 0.4023
+        },
+        "pred": " gives KravonMod(n) = (5*n + 11) mod 19. For n = 6: (5*6 + 11) mod 19 = 41 mod 19 = 3. Final answer: \\boxed{3}"
+      },
+      {
+        "skill": "kravon_mod",
+        "gold": "0",
+        "ok": true,
+        "selected": [
+          "kravon_mod"
+        ],
+        "top4": {
+          "kravon_mod": 0.97,
+          "myrka_fold": 0.5586,
+          "zelphir_op": 0.4496,
+          "dravin_step": 0.4383
+        },
+        "pred": "sing KravonMod(n) = (5*n + 11) mod 19: For n = 13: (5*13 + 11) mod 19 = 76 mod 19 = 0. Final answer: \\boxed{0}"
+      },
+      {
+        "skill": "kravon_mod",
+        "gold": "15",
+        "ok": false,
+        "selected": [
+          "kravon_mod"
+        ],
+        "top4": {
+          "kravon_mod": 0.9568,
+          "sylvex_gap": 0.5077,
+          "myrka_fold": 0.4996,
+          "dravin_step": 0.4402
+        },
+        "pred": "es KravonMod(n) = (5*n + 11) mod 19. For n = 16: (5*16 + 11) mod 19 = 91 mod 19 = 11. Final answer: \\boxed{11}"
+      },
+      {
+        "skill": "kravon_mod",
+        "gold": "7",
+        "ok": true,
+        "selected": [
+          "kravon_mod"
+        ],
+        "top4": {
+          "kravon_mod": 0.9553,
+          "myrka_fold": 0.5675,
+          "zelphir_op": 0.4672,
+          "dravin_step": 0.4324
+        },
+        "pred": "ule KravonMod(n) = (5*n + 11) mod 19. For n = 22: (5*22 + 11) mod 19 = 121 mod 19 = 7. Final answer: \\boxed{7}"
+      },
+      {
+        "skill": "veltar_unit",
+        "gold": "51",
+        "ok": true,
+        "selected": [
+          "veltar_unit"
+        ],
+        "top4": {
+          "veltar_unit": 0.975,
+          "nyxar_pressure": 0.4172,
+          "zelphir_op": 0.374,
+          "pyrax_pulse": 0.331
+        },
+        "pred": "onversion rule, Solin(v) = 4*v - 9. For v = 15 Veltars: 4*15 - 9 = 60 - 9 = 51 Solin. Final answer: \\boxed{51}"
+      },
+      {
+        "skill": "veltar_unit",
+        "gold": "75",
+        "ok": true,
+        "selected": [
+          "veltar_unit"
+        ],
+        "top4": {
+          "veltar_unit": 0.9137,
+          "nyxar_pressure": 0.4209,
+          "zelphir_op": 0.4181,
+          "dravin_step": 0.3305
+        },
+        "pred": "rmula (Solin(v) = 4*v - 9), For v = 21 Veltars: 4*21 - 9 = 84 - 9 = 75 Solin. The exact integer is \\boxed{75}."
+      },
+      {
+        "skill": "veltar_unit",
+        "gold": "27",
+        "ok": true,
+        "selected": [
+          "veltar_unit"
+        ],
+        "top4": {
+          "veltar_unit": 0.8885,
+          "nyxar_pressure": 0.3926,
+          "zelphir_op": 0.3857,
+          "dravin_step": 0.3306
+        },
+        "pred": "= 4*v - 9 for Veltar-to-Solin flux units. For 9 Veltars: 4*9 - 9 = 36 - 9 = 27 Solin. Final answer: \\boxed{27}"
+      },
+      {
+        "skill": "veltar_unit",
+        "gold": "111",
+        "ok": true,
+        "selected": [
+          "veltar_unit"
+        ],
+        "top4": {
+          "veltar_unit": 0.9305,
+          "nyxar_pressure": 0.4143,
+          "zelphir_op": 0.391,
+          "virex_mod": 0.3544
+        },
+        "pred": "on formula (Solin(v) = 4*v - 9), For v = 30 Veltars: 4*30 - 9 = 120 - 9 = 111 Solin. Final answer: \\boxed{111}"
+      },
+      {
+        "skill": "myrka_fold",
+        "gold": "60",
+        "ok": true,
+        "selected": [
+          "myrka_fold"
+        ],
+        "top4": {
+          "myrka_fold": 0.9773,
+          "zelphir_op": 0.8634,
+          "sylvex_gap": 0.4123,
+          "pyrax_pulse": 0.3852
+        },
+        "pred": " 7*(a - b) + 4. For a = 15 and b = 7: 7*(15 - 7) + 4 = 7*8 + 4 = 56 + 4 = 60. The exact integer is \\boxed{60}."
+      },
+      {
+        "skill": "myrka_fold",
+        "gold": "74",
+        "ok": true,
+        "selected": [
+          "myrka_fold"
+        ],
+        "top4": {
+          "myrka_fold": 0.9585,
+          "zelphir_op": 0.8267,
+          "sylvex_gap": 0.4223,
+          "kravon_mod": 0.3887
+        },
+        "pred": " a = 21 and b = 11: 7*(21 - 11) + 4 = 7*10 + 4 = 70 + 4 = 74. Therefore the exact integer value is \\boxed{74}."
+      },
+      {
+        "skill": "myrka_fold",
+        "gold": "46",
+        "ok": false,
+        "selected": [
+          "myrka_fold"
+        ],
+        "top4": {
+          "myrka_fold": 0.9478,
+          "zelphir_op": 0.832,
+          "sylvex_gap": 0.3735,
+          "pyrax_pulse": 0.3735
+        },
+        "pred": "d as a - 7*(b - 4). For a = 14 and b = 8: 14 - 7*(8 - 4) = 14 - 7*4 = 14 - 28 = -14. Final answer: \\boxed{-14}"
+      },
+      {
+        "skill": "myrka_fold",
+        "gold": "81",
+        "ok": false,
+        "selected": [
+          "myrka_fold"
+        ],
+        "top4": {
+          "myrka_fold": 0.9339,
+          "zelphir_op": 0.8192,
+          "sylvex_gap": 0.4065,
+          "kravon_mod": 0.3908
+        },
+        "pred": "r a \u2297_7 b = 7*(a - b) + 4. For a \u2297_7 b = 7*(a - b) + 4. For a \u2297_7 b = 7*(a - b) + 4. For a \u2297_7 b = 7*(a - b) +"
+      },
+      {
+        "skill": "dravin_step",
+        "gold": "18",
+        "ok": true,
+        "selected": [
+          "dravin_step"
+        ],
+        "top4": {
+          "dravin_step": 0.9719,
+          "myrka_fold": 0.5778,
+          "pyrax_pulse": 0.5621,
+          "kestrel_hop": 0.5029
+        },
+        "pred": "is odd then DravinStep(m) = 2*m + 5. Since m = 10 is even: 10 / 2 + 13 = 5 + 13 = 18. Final answer: \\boxed{18}"
+      },
+      {
+        "skill": "dravin_step",
+        "gold": "19",
+        "ok": true,
+        "selected": [
+          "dravin_step"
+        ],
+        "top4": {
+          "dravin_step": 0.9713,
+          "pyrax_pulse": 0.5985,
+          "myrka_fold": 0.5709,
+          "kestrel_hop": 0.5237
+        },
+        "pred": " 2) + 13; if m is odd then DravinStep(m) = 2*m + 5. Since m = 7 is odd: 2*7 + 5 = 19. Final answer: \\boxed{19}"
+      },
+      {
+        "skill": "dravin_step",
+        "gold": "25",
+        "ok": true,
+        "selected": [
+          "dravin_step"
+        ],
+        "top4": {
+          "dravin_step": 0.9561,
+          "pyrax_pulse": 0.588,
+          "kestrel_hop": 0.5662,
+          "sylvex_gap": 0.5198
+        },
+        "pred": "s odd then DravinStep(m) = 2*m + 5. Since m = 24 is even: 24 / 2 + 13 = 12 + 13 = 25. Final answer: \\boxed{25}"
+      },
+      {
+        "skill": "dravin_step",
+        "gold": "27",
+        "ok": false,
+        "selected": [
+          "dravin_step"
+        ],
+        "top4": {
+          "dravin_step": 0.9696,
+          "pyrax_pulse": 0.5736,
+          "myrka_fold": 0.5721,
+          "kestrel_hop": 0.5223
+        },
+        "pred": "dd then DravinStep(m) = 2*m + 5. Since m = 11 is odd: 2*1 + 5 = 2 + 5 = 7. Therefore the integer is \\boxed{7}."
+      },
+      {
+        "skill": "orlith_energy",
+        "gold": "24",
+        "ok": true,
+        "selected": [
+          "orlith_energy"
+        ],
+        "top4": {
+          "orlith_energy": 0.9668,
+          "zelphir_op": 0.504,
+          "sylvex_gap": 0.3715,
+          "pyrax_pulse": 0.3206
+        },
+        "pred": "rlith(t, c) = 2*t + 5*c - 6. For t = 10 and c = 2: 2*10 + 5*2 - 6 = 20 + 10 - 6 = 24. Final answer: \\boxed{24}"
+      },
+      {
+        "skill": "orlith_energy",
+        "gold": "31",
+        "ok": false,
+        "selected": [
+          "orlith_energy"
+        ],
+        "top4": {
+          "orlith_energy": 0.9653,
+          "zelphir_op": 0.5103,
+          "sylvex_gap": 0.367,
+          "pyrax_pulse": 0.3288
+        },
+        "pred": "orlith(t, c) = 2*t + 5*c - 6. For t = 6 and c = 5: 2*6 + 5*5 - 6 = 12 + 25 - 6 = 26. Exact integer: \\boxed{26}"
+      },
+      {
+        "skill": "orlith_energy",
+        "gold": "52",
+        "ok": true,
+        "selected": [
+          "orlith_energy"
+        ],
+        "top4": {
+          "orlith_energy": 0.9714,
+          "zelphir_op": 0.5022,
+          "pyrax_pulse": 0.375,
+          "dravin_step": 0.3554
+        },
+        "pred": "_orlith(t, c) = 2*t + 5*c - 6, For t = 9 and c = 8: 2*9 + 5*8 - 6 = 18 + 40 - 6 = 52. Final answer: \\boxed{52}"
+      },
+      {
+        "skill": "orlith_energy",
+        "gold": "33",
+        "ok": true,
+        "selected": [
+          "orlith_energy"
+        ],
+        "top4": {
+          "orlith_energy": 0.9595,
+          "zelphir_op": 0.5017,
+          "sylvex_gap": 0.3544,
+          "pyrax_pulse": 0.3195
+        },
+        "pred": "rlith(t, c) = 2*t + 5*c - 6. For t = 12 and c = 3: 2*12 + 5*3 - 6 = 24 + 15 - 6 = 33. Final answer: \\boxed{33}"
+      },
+      {
+        "skill": "tarkon_mix",
+        "gold": "56",
+        "ok": false,
+        "selected": [
+          "tarkon_mix"
+        ],
+        "top4": {
+          "tarkon_mix": 0.9566,
+          "zelphir_op": 0.6893,
+          "pyrax_pulse": 0.4395,
+          "sylvex_gap": 0.4257
+        },
+        "pred": "mula: x \u2605_4 y = 4*x + 5*y - 3. For x = 6 and y = 7: 4*6 + 5*7 - 3 = 22 + 35 - 3 = 54. Final answer: \\boxed{54}"
+      },
+      {
+        "skill": "tarkon_mix",
+        "gold": "57",
+        "ok": true,
+        "selected": [
+          "tarkon_mix"
+        ],
+        "top4": {
+          "tarkon_mix": 0.9715,
+          "zelphir_op": 0.6392,
+          "myrka_fold": 0.4177,
+          "dravin_step": 0.376
+        },
+        "pred": "a (x \u2605_4 y = 4*x + 5*y - 3), For x = 10 and y = 4: 4*10 + 5*4 - 3 = 40 + 20 - 3 = 57. Final answer: \\boxed{57}"
+      },
+      {
+        "skill": "tarkon_mix",
+        "gold": "54",
+        "ok": true,
+        "selected": [
+          "tarkon_mix"
+        ],
+        "top4": {
+          "tarkon_mix": 0.9724,
+          "zelphir_op": 0.6618,
+          "myrka_fold": 0.4012,
+          "dravin_step": 0.3882
+        },
+        "pred": "mula: x \u2605_4 y = 4*x + 5*y - 3. For x = 8 and y = 5: 4*8 + 5*5 - 3 = 32 + 25 - 3 = 54. Final answer: \\boxed{54}"
+      },
+      {
+        "skill": "tarkon_mix",
+        "gold": "75",
+        "ok": true,
+        "selected": [
+          "tarkon_mix"
+        ],
+        "top4": {
+          "tarkon_mix": 0.972,
+          "zelphir_op": 0.6539,
+          "myrka_fold": 0.3708,
+          "dravin_step": 0.3672
+        },
+        "pred": " = 4*x + 5*y - 3. For x = 12 and y = 6: 4*12 + 5*6 - 3 = 48 + 30 - 3 = 75. Therefore the result is \\boxed{75}."
+      },
+      {
+        "skill": "nyxar_pressure",
+        "gold": "49",
+        "ok": true,
+        "selected": [
+          "nyxar_pressure"
+        ],
+        "top4": {
+          "nyxar_pressure": 0.9615,
+          "zelphir_op": 0.3874,
+          "veltar_unit": 0.3794,
+          "pyrax_pulse": 0.372
+        },
+        "pred": "e conversion is Pelor(n) = 6*n + 13. For n = 6 Nyxars: 6*6 + 13 = 36 + 13 = 49 Pelor. Final answer: \\boxed{49}"
+      },
+      {
+        "skill": "nyxar_pressure",
+        "gold": "67",
+        "ok": false,
+        "selected": [
+          "nyxar_pressure"
+        ],
+        "top4": {
+          "nyxar_pressure": 0.9494,
+          "pyrax_pulse": 0.3933,
+          "zelphir_op": 0.3876,
+          "veltar_unit": 0.3822
+        },
+        "pred": " = 50 Pelor. The Nyxar-to-Pelor pressure conversion is Pelor(n) = 6*n + 13. For n = 3, the exact formula gives"
+      },
+      {
+        "skill": "nyxar_pressure",
+        "gold": "85",
+        "ok": true,
+        "selected": [
+          "nyxar_pressure"
+        ],
+        "top4": {
+          "nyxar_pressure": 0.9043,
+          "zelphir_op": 0.4095,
+          "veltar_unit": 0.3756,
+          "pyrax_pulse": 0.353
+        },
+        "pred": "for Nyxar-to-Pelor pressure units. For n = 12 Nyxars: 6*12 + 13 = 72 + 13 = 85 Pelor. Final answer: \\boxed{85}"
+      },
+      {
+        "skill": "nyxar_pressure",
+        "gold": "121",
+        "ok": true,
+        "selected": [
+          "nyxar_pressure"
+        ],
+        "top4": {
+          "nyxar_pressure": 0.9543,
+          "pyrax_pulse": 0.4046,
+          "zelphir_op": 0.3862,
+          "veltar_unit": 0.361
+        },
+        "pred": "version is Pelor(n) = 6*n + 13. For n = 18 Nyxars: 6*18 + 13 = 108 + 13 = 121 Pelor. Final answer: \\boxed{121}"
+      },
+      {
+        "skill": "virex_mod",
+        "gold": "4",
+        "ok": false,
+        "selected": [
+          "virex_mod"
+        ],
+        "top4": {
+          "virex_mod": 0.9585,
+          "kravon_mod": 0.8524,
+          "myrka_fold": 0.5379,
+          "zelphir_op": 0.48
+        },
+        "pred": "VirexMod(n) = (4*n + 9) mod 17. For n = 3: (4*3 + 9) mod 17 = 30 mod 17 = 14. The exact integer is \\boxed{14}."
+      },
+      {
+        "skill": "virex_mod",
+        "gold": "16",
+        "ok": true,
+        "selected": [
+          "virex_mod"
+        ],
+        "top4": {
+          "virex_mod": 0.966,
+          "kravon_mod": 0.8656,
+          "myrka_fold": 0.5315,
+          "pyrax_pulse": 0.4567
+        },
+        "pred": "17 rule VirexMod(n) = (4*n + 9) mod 17. For n = 6: (4*6 + 9) mod 17 = 33 mod 17 = 16. Final answer: \\boxed{16}"
+      },
+      {
+        "skill": "virex_mod",
+        "gold": "11",
+        "ok": false,
+        "selected": [
+          "virex_mod"
+        ],
+        "top4": {
+          "virex_mod": 0.9521,
+          "kravon_mod": 0.8493,
+          "sylvex_gap": 0.5095,
+          "myrka_fold": 0.4769
+        },
+        "pred": "ule gives VirexMod(n) = (4*n + 9) mod 17. For n = 9: (4*9 + 9) mod 17 = 45 mod 17 = 7. Final answer: \\boxed{7}"
+      },
+      {
+        "skill": "virex_mod",
+        "gold": "1",
+        "ok": false,
+        "selected": [
+          "virex_mod"
+        ],
+        "top4": {
+          "virex_mod": 0.9531,
+          "kravon_mod": 0.8583,
+          "myrka_fold": 0.5405,
+          "pyrax_pulse": 0.4378
+        },
+        "pred": "e gives VirexMod(n) = (4*n + 9) mod 17. For n = 15: (4*15 + 9) mod 17 = 69 mod 17 = 8. Final answer: \\boxed{8}"
+      },
+      {
+        "skill": "kestrel_hop",
+        "gold": "23",
+        "ok": true,
+        "selected": [
+          "kestrel_hop"
+        ],
+        "top4": {
+          "kestrel_hop": 0.9685,
+          "dravin_step": 0.9003,
+          "myrka_fold": 0.5341,
+          "kravon_mod": 0.4409
+        },
+        "pred": "estrelHop(m) = 3*m + 4), Since m = 8 is even: 8 / 2 + 19 = 4 + 19 = 23. Therefore, KestrelHop(8) = \\boxed{23}."
+      },
+      {
+        "skill": "kestrel_hop",
+        "gold": "43",
+        "ok": true,
+        "selected": [
+          "kestrel_hop"
+        ],
+        "top4": {
+          "kestrel_hop": 0.9659,
+          "dravin_step": 0.9173,
+          "myrka_fold": 0.5399,
+          "kravon_mod": 0.4429
+        },
+        "pred": "hen KestrelHop(m) = 3*m + 4), Since m = 13 is odd: 3*13 + 4 = 39 + 4 = 43. Therefore the answer is \\boxed{43}."
+      },
+      {
+        "skill": "kestrel_hop",
+        "gold": "27",
+        "ok": true,
+        "selected": [
+          "kestrel_hop"
+        ],
+        "top4": {
+          "kestrel_hop": 0.9727,
+          "dravin_step": 0.866,
+          "sylvex_gap": 0.5157,
+          "myrka_fold": 0.4612
+        },
+        "pred": "KestrelHop(m) = 3*m + 4), Since m = 16 is even: 16 / 2 + 19 = 8 + 19 = 27. Therefore the answer is \\boxed{27}."
+      },
+      {
+        "skill": "kestrel_hop",
+        "gold": "37",
+        "ok": true,
+        "selected": [
+          "kestrel_hop"
+        ],
+        "top4": {
+          "kestrel_hop": 0.9686,
+          "dravin_step": 0.9187,
+          "myrka_fold": 0.5413,
+          "kravon_mod": 0.503
+        },
+        "pred": " m is odd then KestrelHop(m) = 3*m + 4. Since m = 11 is odd: 3*11 + 4 = 33 + 4 = 37. Exact integer: \\boxed{37}"
+      },
+      {
+        "skill": "pyrax_pulse",
+        "gold": "21",
+        "ok": true,
+        "selected": [
+          "pyrax_pulse"
+        ],
+        "top4": {
+          "pyrax_pulse": 0.9549,
+          "myrka_fold": 0.5429,
+          "nyxar_pressure": 0.529,
+          "dravin_step": 0.5008
+        },
+        "pred": "k) = a_2 = 2*a_1 + 3. Start with a_0 = 3: a_1 = 2*3 + 3 = 9; then a_2 = 2*9 + 3 = 21. Final answer: \\boxed{21}"
+      },
+      {
+        "skill": "pyrax_pulse",
+        "gold": "29",
+        "ok": true,
+        "selected": [
+          "pyrax_pulse"
+        ],
+        "top4": {
+          "pyrax_pulse": 0.966,
+          "myrka_fold": 0.5516,
+          "nyxar_pressure": 0.5346,
+          "dravin_step": 0.5009
+        },
+        "pred": " = a_2 = 2*a_1 + 3. Start with a_0 = 5: a_1 = 2*5 + 3 = 13; then a_2 = 2*13 + 3 = 29. Final answer: \\boxed{29}"
+      },
+      {
+        "skill": "pyrax_pulse",
+        "gold": "41",
+        "ok": true,
+        "selected": [
+          "pyrax_pulse"
+        ],
+        "top4": {
+          "pyrax_pulse": 0.9663,
+          "dravin_step": 0.5613,
+          "nyxar_pressure": 0.5309,
+          "sylvex_gap": 0.5153
+        },
+        "pred": " = a_2 = 2*a_1 + 3. Start with a_0 = 8: a_1 = 2*8 + 3 = 19; then a_2 = 2*19 + 3 = 41. Final answer: \\boxed{41}"
+      },
+      {
+        "skill": "pyrax_pulse",
+        "gold": "57",
+        "ok": true,
+        "selected": [
+          "pyrax_pulse"
+        ],
+        "top4": {
+          "pyrax_pulse": 0.9452,
+          "myrka_fold": 0.5417,
+          "nyxar_pressure": 0.514,
+          "dravin_step": 0.4902
+        },
+        "pred": " a_2 = 2*a_1 + 3. Start with a_0 = 12: a_1 = 2*12 + 3 = 27; then a_2 = 2*27 + 3 = 57. Final answer: \\boxed{57}"
+      },
+      {
+        "skill": "sylvex_gap",
+        "gold": "43",
+        "ok": true,
+        "selected": [
+          "sylvex_gap"
+        ],
+        "top4": {
+          "sylvex_gap": 0.9479,
+          "zelphir_op": 0.5699,
+          "myrka_fold": 0.4639,
+          "pyrax_pulse": 0.4611
+        },
+        "pred": " rule, a \u25c7_6 b = 6*a - 2*b + 9. For a = 6 and b = 1: 6*6 - 2*1 + 9 = 36 - 2 + 9 = 43. Final answer: \\boxed{43}"
+      },
+      {
+        "skill": "sylvex_gap",
+        "gold": "53",
+        "ok": true,
+        "selected": [
+          "sylvex_gap"
+        ],
+        "top4": {
+          "sylvex_gap": 0.9453,
+          "zelphir_op": 0.5527,
+          "myrka_fold": 0.4518,
+          "pyrax_pulse": 0.416
+        },
+        "pred": " rule, a \u25c7_6 b = 6*a - 2*b + 9. For a = 8 and b = 2: 6*8 - 2*2 + 9 = 48 - 4 + 9 = 53. Final answer: \\boxed{53}"
+      },
+      {
+        "skill": "sylvex_gap",
+        "gold": "63",
+        "ok": true,
+        "selected": [
+          "sylvex_gap"
+        ],
+        "top4": {
+          "sylvex_gap": 0.9394,
+          "zelphir_op": 0.5475,
+          "myrka_fold": 0.4452,
+          "pyrax_pulse": 0.4363
+        },
+        "pred": "ule, a \u25c7_6 b = 6*a - 2*b + 9. For a = 10 and b = 3: 6*10 - 2*3 + 9 = 60 - 6 + 9 = 63. Final answer: \\boxed{63}"
+      },
+      {
+        "skill": "sylvex_gap",
+        "gold": "77",
+        "ok": true,
+        "selected": [
+          "sylvex_gap"
+        ],
+        "top4": {
+          "sylvex_gap": 0.9363,
+          "zelphir_op": 0.537,
+          "myrka_fold": 0.4345,
+          "pyrax_pulse": 0.4156
+        },
+        "pred": " as a \u25c7_6 b = 6*a - 2*b + 9. For a = 13 and b = 5: 6*13 - 2*5 + 9 = 78 - 10 + 9 = 77. Final answer: \\boxed{77}"
+      }
+    ]
+  },
+  "compositional_2skill_n8": {
+    "ok": 0,
+    "n": 8,
+    "acc": 0.0,
+    "both_clean": 8,
+    "rows": [
+      {
+        "id": "comp_1_zelphir_veltar",
+        "skills": [
+          "zelphir_op",
+          "veltar_unit"
+        ],
+        "selected": [
+          "veltar_unit",
+          "zelphir_op"
+        ],
+        "both_clean": true,
+        "gold": "91",
+        "ok": false,
+        "top4": {
+          "zelphir_op": 0.96,
+          "veltar_unit": 0.9274,
+          "myrka_fold": 0.5561,
+          "sylvex_gap": 0.47
+        },
+        "pred": "d y = 3: 3*4 + 2*3 = 12 + 6 = \u8d75 convert Veltars to Solin flux using the formula: For v = 4 convert to Solin = 4*9 = 36 Final exact integer: \\boxed{36}"
+      },
+      {
+        "id": "comp_2_myrka_dravin",
+        "skills": [
+          "myrka_fold",
+          "dravin_step"
+        ],
+        "selected": [
+          "dravin_step",
+          "myrka_fold"
+        ],
+        "both_clean": true,
+        "gold": "29",
+        "ok": false,
+        "top4": {
+          "dravin_step": 0.9564,
+          "myrka_fold": 0.9421,
+          "zelphir_op": 0.8287,
+          "pyrax_pulse": 0.6281
+        },
+        "pred": "nce-fold operator: m = 10 \u2297_7 6 = 2 - 6 = -4 Then the Dravin-Parity step: DravinStep(-4) = 5 + (-4) =  Therefore the exact final integer is \\boxed{1}."
+      },
+      {
+        "id": "comp_3_kravon_nyxar",
+        "skills": [
+          "kravon_mod",
+          "nyxar_pressure"
+        ],
+        "selected": [
+          "kravon_mod",
+          "nyxar_pressure"
+        ],
+        "both_clean": true,
+        "gold": "121",
+        "ok": false,
+        "top4": {
+          "nyxar_pressure": 0.9469,
+          "kravon_mod": 0.9349,
+          "myrka_fold": 0.571,
+          "zelphir_op": 0.4471
+        },
+        "pred": "Applying Kravon-19(n) = (5*n + 1 mod 6*n + 1) = 5*n + 1 mod 6*n +  Nyxar-to-Pelor = (5*n + 1 + 1) = 5*n + 2 = 5*1 + 2 = 7 = \\boxed{7}"
+      },
+      {
+        "id": "comp_4_tarkon_virex",
+        "skills": [
+          "tarkon_mix",
+          "virex_mod"
+        ],
+        "selected": [
+          "tarkon_mix",
+          "virex_mod"
+        ],
+        "both_clean": true,
+        "gold": "15",
+        "ok": false,
+        "top4": {
+          "tarkon_mix": 0.9571,
+          "virex_mod": 0.9081,
+          "kravon_mod": 0.8387,
+          "zelphir_op": 0.692
+        },
+        "pred": "Recall the Tarkon-Star rule gives VirexMod(m) = 17 mod\u89c4\u5219\u3002For x = 5 \u2605_4 2 = 17\uff0cVirexMod(17) = 17 mod 17 = 0\u3002Final answer: \\boxed{0}"
+      },
+      {
+        "id": "comp_5_veltar_kestrel",
+        "skills": [
+          "veltar_unit",
+          "kestrel_hop"
+        ],
+        "selected": [
+          "kestrel_hop",
+          "veltar_unit"
+        ],
+        "both_clean": true,
+        "gold": "61",
+        "ok": false,
+        "top4": {
+          "veltar_unit": 0.9545,
+          "kestrel_hop": 0.9405,
+          "dravin_step": 0.8944,
+          "myrka_fold": 0.5298
+        },
+        "pred": "Applying the Kestrel-Parity hop rule: Since m is even (4), KestrelHop(m) = (m / 2) + 49 = 2 + 49 = \u8d75. Therefore the exact final integer is \\boxed{49}."
+      },
+      {
+        "id": "comp_6_pyrax_veltar",
+        "skills": [
+          "pyrax_pulse",
+          "veltar_unit"
+        ],
+        "selected": [
+          "pyrax_pulse",
+          "veltar_unit"
+        ],
+        "both_clean": true,
+        "gold": "107",
+        "ok": false,
+        "top4": {
+          "veltar_unit": 0.9271,
+          "pyrax_pulse": 0.9223,
+          "dravin_step": 0.5148,
+          "nyxar_pressure": 0.5055
+        },
+        "pred": "Applying the Pyrax-2Step recurrence rule (a_0 = k, a_1 = 2*a_0 + 3, PyraxPulse(k) = a_2 = 2*a_ Veltars(Solin) = 4*v - 9), exact integer: \\boxed{11}`"
+      },
+      {
+        "id": "comp_7_sylvex_kravon",
+        "skills": [
+          "sylvex_gap",
+          "kravon_mod"
+        ],
+        "selected": [
+          "kravon_mod",
+          "sylvex_gap"
+        ],
+        "both_clean": true,
+        "gold": "17",
+        "ok": false,
+        "top4": {
+          "sylvex_gap": 0.9424,
+          "kravon_mod": 0.926,
+          "myrka_fold": 0.5945,
+          "zelphir_op": 0.5745
+        },
+        "pred": "*b + 9*n + 11 + 5*b + 19*n + 11 + 2*b + 9*n + 11 + 5*b + 19*n + 11 + 2*b + 9*n + 11 + 5*b + 19*n + 11 + 2*b + 9*n + 11 + 5*b + 19*n + 11 + 2*b + 9*n +"
+      },
+      {
+        "id": "comp_8_orlith_dravin",
+        "skills": [
+          "orlith_energy",
+          "dravin_step"
+        ],
+        "selected": [
+          "dravin_step",
+          "orlith_energy"
+        ],
+        "both_clean": true,
+        "gold": "51",
+        "ok": false,
+        "top4": {
+          "orlith_energy": 0.9649,
+          "dravin_step": 0.9427,
+          "pyrax_pulse": 0.6121,
+          "myrka_fold": 0.552
+        },
+        "pred": " + 6*t*c + 7*t + 5*c + 6*t*c + 7*t + 5*c + 6*t*c + 7*t + 5*c + 6*t*c + 7*t + 5*c + 6*t*c + 7*t + 5*c + 6*t*c + 7*t + 5*c + 6*t*c + 7*t + 5*c + 6*t*c +"
+      }
+    ]
+  },
+  "law25_a1_16k_niah": {
+    "hits": 6,
+    "n": 6,
+    "rows": [
+      {
+        "depth": 0.12,
+        "gold": "B3D-8100-BR",
+        "pred": "B3D-8100-BR",
+        "ok": true,
+        "sel": [],
+        "kv_mb": 20.0
+      },
+      {
+        "depth": 0.24,
+        "gold": "B3D-8129-DM",
+        "pred": "B3D-8129-DM",
+        "ok": true,
+        "sel": [],
+        "kv_mb": 20.0
+      },
+      {
+        "depth": 0.36,
+        "gold": "B3D-8158-CT",
+        "pred": "B3D-8158-CT",
+        "ok": true,
+        "sel": [],
+        "kv_mb": 20.0
+      },
+      {
+        "depth": 0.48,
+        "gold": "B3D-8187-AK",
+        "pred": "B3D-8187-AK",
+        "ok": true,
+        "sel": [],
+        "kv_mb": 20.0
+      },
+      {
+        "depth": 0.6,
+        "gold": "B3D-8216-CT",
+        "pred": "B3D-8216-CT",
+        "ok": true,
+        "sel": [],
+        "kv_mb": 20.0
+      },
+      {
+        "depth": 0.72,
+        "gold": "B3D-8245-CT",
+        "pred": "B3D-8245-CT",
+        "ok": true,
+        "sel": [],
+        "kv_mb": 20.0
+      }
+    ]
+  },
+  "peak_vram_mb": 5537.5,
+  "elapsed_s": 1158.29
+}

@@ -1,0 +1,917 @@
+{
+  "benchmark": "Track B-3c (Overnight N-3b): Zero-Retrain Sparse Competitive Top-K Routing on 12-Skill Living Brain v2",
+  "ckpt": "adapters/qwen35_track_b3b_living_v2_n12.pt",
+  "bf16_mb": 4.9416,
+  "lockbox_n50_max_mean_cos": 0.4411,
+  "tau_zero_fp": 0.55,
+  "lockbox_n50_false_activations": 0,
+  "single_skill_n48": {
+    "ok": 4,
+    "n": 48,
+    "acc": 0.0833,
+    "target_gate_on": 48,
+    "clean_only": 48,
+    "vs_track_b3b_dense_gate_26_48": "4/48 vs 26/48 (-45.8 pp)",
+    "mcnemar_p_vs_frozen_1_48": 0.375,
+    "rows": [
+      {
+        "skill": "zelphir_op",
+        "gold": "52",
+        "ok": true,
+        "selected": [
+          "zelphir_op"
+        ],
+        "top4": {
+          "zelphir_op": 0.9642,
+          "myrka_fold": 0.5871,
+          "sylvex_gap": 0.4738,
+          "orlith_energy": 0.4432
+        },
+        "pred": " For x = 11 and y = 6: 3*11 + 2*6 + 7 = 33 + 12 + 7 = 52. Therefore the exact integer is \\boxed{52}."
+      },
+      {
+        "skill": "zelphir_op",
+        "gold": "60",
+        "ok": true,
+        "selected": [
+          "zelphir_op"
+        ],
+        "top4": {
+          "zelphir_op": 0.9655,
+          "myrka_fold": 0.5652,
+          "sylvex_gap": 0.4823,
+          "orlith_energy": 0.4568
+        },
+        "pred": "he calculation is 3*15 + 2*4 + 7 = 45 + 8 + 7 = 60. Therefore the exact integer value is \\boxed{60}."
+      },
+      {
+        "skill": "zelphir_op",
+        "gold": "58",
+        "ok": false,
+        "selected": [
+          "zelphir_op"
+        ],
+        "top4": {
+          "zelphir_op": 0.962,
+          "myrka_fold": 0.5584,
+          "sylvex_gap": 0.4652,
+          "orlith_energy": 0.4422
+        },
+        "pred": "and y = 2, the result is 3*9 + 2*2 + 7 = 27 + 4 + 7 = 38. Therefore the exact integer is \\boxed{38}."
+      },
+      {
+        "skill": "zelphir_op",
+        "gold": "81",
+        "ok": true,
+        "selected": [
+          "zelphir_op"
+        ],
+        "top4": {
+          "zelphir_op": 0.9539,
+          "myrka_fold": 0.5293,
+          "sylvex_gap": 0.4563,
+          "orlith_energy": 0.4278
+        },
+        "pred": "*y + 7. For x = 20 and y = 7: 3*20 + 2*7 + 7 = 60 + 14 + 7 = 81. Therefore the result is \\boxed{81}."
+      },
+      {
+        "skill": "kravon_mod",
+        "gold": "3",
+        "ok": false,
+        "selected": [
+          "kravon_mod"
+        ],
+        "top4": {
+          "kravon_mod": 0.9588,
+          "myrka_fold": 0.5315,
+          "zelphir_op": 0.4508,
+          "sylvex_gap": 0.3861
+        },
+        "pred": "6$ into the formula:\n    $$ \\text{KravonMod}(6) = \\frac{6(6+1)}{2} $$\n2.  Calculate the value inside"
+      },
+      {
+        "skill": "kravon_mod",
+        "gold": "0",
+        "ok": false,
+        "selected": [
+          "kravon_mod"
+        ],
+        "top4": {
+          "kravon_mod": 0.9649,
+          "myrka_fold": 0.5533,
+          "zelphir_op": 0.4501,
+          "dravin_step": 0.4297
+        },
+        "pred": "straint or rule where the modulus is fixed at 19, or the rule yields the remainder when divided by 1"
+      },
+      {
+        "skill": "kravon_mod",
+        "gold": "15",
+        "ok": false,
+        "selected": [
+          "kravon_mod"
+        ],
+        "top4": {
+          "kravon_mod": 0.943,
+          "sylvex_gap": 0.4999,
+          "myrka_fold": 0.495,
+          "zelphir_op": 0.4329
+        },
+        "pred": " In problems of this type where a specific, non-standard function name is given without a definition"
+      },
+      {
+        "skill": "kravon_mod",
+        "gold": "7",
+        "ok": false,
+        "selected": [
+          "kravon_mod"
+        ],
+        "top4": {
+          "kravon_mod": 0.9496,
+          "myrka_fold": 0.5636,
+          "zelphir_op": 0.4618,
+          "dravin_step": 0.4267
+        },
+        "pred": "- The input is $n = 22$.\n\n**2. Formulate the Rule**\nGiven the context of modular arithmetic problems"
+      },
+      {
+        "skill": "veltar_unit",
+        "gold": "51",
+        "ok": false,
+        "selected": [
+          "veltar_unit"
+        ],
+        "top4": {
+          "veltar_unit": 0.9656,
+          "nyxar_pressure": 0.4085,
+          "zelphir_op": 0.3679,
+          "pyrax_pulse": 0.3323
+        },
+        "pred": " flux conversion is Solin(v) = 4*v - 15. For v = 15 Veltars, the exact integer answer is \\boxed{30}."
+      },
+      {
+        "skill": "veltar_unit",
+        "gold": "75",
+        "ok": false,
+        "selected": [
+          "veltar_unit"
+        ],
+        "top4": {
+          "veltar_unit": 0.9078,
+          "nyxar_pressure": 0.4181,
+          "zelphir_op": 0.4155,
+          "dravin_step": 0.324
+        },
+        "pred": "lin(v) = 4*v - 19. For v = 21 Veltars, the Solin flux is 4*21 - 19 = 84 - 19 = 65 Solin.\n\n\\boxed{65}"
+      },
+      {
+        "skill": "veltar_unit",
+        "gold": "27",
+        "ok": false,
+        "selected": [
+          "veltar_unit"
+        ],
+        "top4": {
+          "veltar_unit": 0.8696,
+          "zelphir_op": 0.3874,
+          "nyxar_pressure": 0.3823,
+          "dravin_step": 0.3247
+        },
+        "pred": "v) is Veltar.\n\nTherefore, the Solin flux unit equivalent of 9 Veltars is exactly 9 Solin.\n\n\\boxed{9}"
+      },
+      {
+        "skill": "veltar_unit",
+        "gold": "111",
+        "ok": false,
+        "selected": [
+          "veltar_unit"
+        ],
+        "top4": {
+          "veltar_unit": 0.9244,
+          "nyxar_pressure": 0.4086,
+          "zelphir_op": 0.381,
+          "virex_mod": 0.3618
+        },
+        "pred": " flux conversion is Solin(v) = 4*v - 9. For v = 30 Veltars, the exact integer answer is \\boxed{101}."
+      },
+      {
+        "skill": "myrka_fold",
+        "gold": "60",
+        "ok": false,
+        "selected": [
+          "myrka_fold"
+        ],
+        "top4": {
+          "myrka_fold": 0.9754,
+          "zelphir_op": 0.8525,
+          "sylvex_gap": 0.3968,
+          "kravon_mod": 0.3863
+        },
+        "pred": " sometimes imply a folding process over a range, but in the context of a binary operation denoted by"
+      },
+      {
+        "skill": "myrka_fold",
+        "gold": "74",
+        "ok": false,
+        "selected": [
+          "myrka_fold"
+        ],
+        "top4": {
+          "myrka_fold": 0.9409,
+          "zelphir_op": 0.825,
+          "sylvex_gap": 0.4212,
+          "kravon_mod": 0.3892
+        },
+        "pred": " \\otimes_n b = (a - b) + n $$\nHowever, the term \"fold\" often implies multiplication by the base or a"
+      },
+      {
+        "skill": "myrka_fold",
+        "gold": "46",
+        "ok": false,
+        "selected": [
+          "myrka_fold"
+        ],
+        "top4": {
+          "myrka_fold": 0.966,
+          "zelphir_op": 0.8277,
+          "sylvex_gap": 0.3715,
+          "pyrax_pulse": 0.3711
+        },
+        "pred": "number game or a specific variation in the \"Difference-Fold\" family of operators defined by John Myr"
+      },
+      {
+        "skill": "myrka_fold",
+        "gold": "81",
+        "ok": false,
+        "selected": [
+          "myrka_fold"
+        ],
+        "top4": {
+          "myrka_fold": 0.9181,
+          "zelphir_op": 0.8193,
+          "sylvex_gap": 0.4045,
+          "kravon_mod": 0.3906
+        },
+        "pred": " second number.\n\n**2. Identify the Parameters**\nFrom the problem statement:\n- The first number ($a$)"
+      },
+      {
+        "skill": "dravin_step",
+        "gold": "18",
+        "ok": false,
+        "selected": [
+          "dravin_step"
+        ],
+        "top4": {
+          "dravin_step": 0.9651,
+          "myrka_fold": 0.5654,
+          "pyrax_pulse": 0.5481,
+          "kestrel_hop": 0.4879
+        },
+        "pred": "n, if not explicitly defined in the prompt, usually follows a recursive or iterative structure based"
+      },
+      {
+        "skill": "dravin_step",
+        "gold": "19",
+        "ok": false,
+        "selected": [
+          "dravin_step"
+        ],
+        "top4": {
+          "dravin_step": 0.9655,
+          "pyrax_pulse": 0.58,
+          "myrka_fold": 0.5546,
+          "kestrel_hop": 0.5163
+        },
+        "pred": "mpetitions, the rule might be defined slightly differently (e.g., just $(m/2) + 1$ for even and $(m+"
+      },
+      {
+        "skill": "dravin_step",
+        "gold": "25",
+        "ok": false,
+        "selected": [
+          "dravin_step"
+        ],
+        "top4": {
+          "dravin_step": 0.9493,
+          "pyrax_pulse": 0.579,
+          "kestrel_hop": 0.5563,
+          "sylvex_gap": 0.513
+        },
+        "pred": "Alternatively, this can be expressed using integer division (floor division):\n$$ \\text{DravinStep}(n"
+      },
+      {
+        "skill": "dravin_step",
+        "gold": "27",
+        "ok": false,
+        "selected": [
+          "dravin_step"
+        ],
+        "top4": {
+          "dravin_step": 0.9623,
+          "pyrax_pulse": 0.5669,
+          "myrka_fold": 0.5523,
+          "kestrel_hop": 0.5192
+        },
+        "pred": "ravin function $D(m)$ is:\n- If $m$ is even, $D(m) = \\frac{m}{2}$.\n- If $m$ is odd, $D(m) = \\frac{m+1"
+      },
+      {
+        "skill": "orlith_energy",
+        "gold": "24",
+        "ok": false,
+        "selected": [
+          "orlith_energy"
+        ],
+        "top4": {
+          "orlith_energy": 0.9645,
+          "zelphir_op": 0.506,
+          "sylvex_gap": 0.3702,
+          "pyrax_pulse": 0.3196
+        },
+        "pred": "rgument (representing the number of Orlithium entities or a thermal unit count).\n- $c$ is the second"
+      },
+      {
+        "skill": "orlith_energy",
+        "gold": "31",
+        "ok": false,
+        "selected": [
+          "orlith_energy"
+        ],
+        "top4": {
+          "orlith_energy": 0.9627,
+          "zelphir_op": 0.5086,
+          "sylvex_gap": 0.3644,
+          "pyrax_pulse": 0.3284
+        },
+        "pred": "th-Thermal** series of problems, often related to the **Thermal** index which is a variant of the **"
+      },
+      {
+        "skill": "orlith_energy",
+        "gold": "52",
+        "ok": false,
+        "selected": [
+          "orlith_energy"
+        ],
+        "top4": {
+          "orlith_energy": 0.9693,
+          "zelphir_op": 0.5007,
+          "pyrax_pulse": 0.3739,
+          "dravin_step": 0.3581
+        },
+        "pred": "he values:\n- $n = 9$\n- $c = 8$\n\nWe substitute these into the formula:\n$$ E_{\\text{orlith}}(9, 8) = 9"
+      },
+      {
+        "skill": "orlith_energy",
+        "gold": "33",
+        "ok": false,
+        "selected": [
+          "orlith_energy"
+        ],
+        "top4": {
+          "orlith_energy": 0.9552,
+          "zelphir_op": 0.4975,
+          "sylvex_gap": 0.3495,
+          "pyrax_pulse": 0.3207
+        },
+        "pred": " and $c$ is the second argument. This is a linear index rule often used in such problems.\n\nGiven the"
+      },
+      {
+        "skill": "tarkon_mix",
+        "gold": "56",
+        "ok": false,
+        "selected": [
+          "tarkon_mix"
+        ],
+        "top4": {
+          "tarkon_mix": 0.9465,
+          "zelphir_op": 0.6796,
+          "pyrax_pulse": 0.4511,
+          "sylvex_gap": 0.4225
+        },
+        "pred": "or an operator indexed by $n$ is the product plus the index. Let's verify with the given values:\n- $"
+      },
+      {
+        "skill": "tarkon_mix",
+        "gold": "57",
+        "ok": false,
+        "selected": [
+          "tarkon_mix"
+        ],
+        "top4": {
+          "tarkon_mix": 0.9639,
+          "zelphir_op": 0.6215,
+          "myrka_fold": 0.4107,
+          "pyrax_pulse": 0.3794
+        },
+        "pred": "entify the values from the expression:**\nGiven the expression $10 \\star_4 4$:\n- $x = 10$\n- $n = 4$\n-"
+      },
+      {
+        "skill": "tarkon_mix",
+        "gold": "54",
+        "ok": false,
+        "selected": [
+          "tarkon_mix"
+        ],
+        "top4": {
+          "tarkon_mix": 0.9686,
+          "zelphir_op": 0.6555,
+          "myrka_fold": 0.4104,
+          "dravin_step": 0.3858
+        },
+        "pred": "perator with a subscript $k$ in this context is:\n$$ x \\star_k y = x^k + y^k $$\nOR\n$$ x \\star_k y = x"
+      },
+      {
+        "skill": "tarkon_mix",
+        "gold": "75",
+        "ok": false,
+        "selected": [
+          "tarkon_mix"
+        ],
+        "top4": {
+          "tarkon_mix": 0.9616,
+          "zelphir_op": 0.6418,
+          "myrka_fold": 0.364,
+          "pyrax_pulse": 0.3579
+        },
+        "pred": "ration is frequently defined as:\n$$ x \\star_n y = x \\times y + n $$\nWait, let's re-evaluate based on"
+      },
+      {
+        "skill": "nyxar_pressure",
+        "gold": "49",
+        "ok": false,
+        "selected": [
+          "nyxar_pressure"
+        ],
+        "top4": {
+          "nyxar_pressure": 0.9541,
+          "zelphir_op": 0.3868,
+          "veltar_unit": 0.3835,
+          "pyrax_pulse": 0.3597
+        },
+        "pred": "ention in logic puzzles or when the specific scaling factor is not provided to avoid ambiguity.\n\nAss"
+      },
+      {
+        "skill": "nyxar_pressure",
+        "gold": "67",
+        "ok": false,
+        "selected": [
+          "nyxar_pressure"
+        ],
+        "top4": {
+          "nyxar_pressure": 0.9465,
+          "pyrax_pulse": 0.3896,
+          "veltar_unit": 0.3841,
+          "zelphir_op": 0.3833
+        },
+        "pred": " 9 \\text{ Nyxars} \\times \\frac{100 \\text{ Pelor}}{1 \\text{ Nyxar}} $$\n    $$ \\text{Pressure in Pelor"
+      },
+      {
+        "skill": "nyxar_pressure",
+        "gold": "85",
+        "ok": false,
+        "selected": [
+          "nyxar_pressure"
+        ],
+        "top4": {
+          "nyxar_pressure": 0.9008,
+          "zelphir_op": 0.4074,
+          "veltar_unit": 0.3762,
+          "pyrax_pulse": 0.3544
+        },
+        "pred": ", the Nyxar is defined as being equal to $100$ Pelors.\n    *   Therefore, the conversion formula is:"
+      },
+      {
+        "skill": "nyxar_pressure",
+        "gold": "121",
+        "ok": false,
+        "selected": [
+          "nyxar_pressure"
+        ],
+        "top4": {
+          "nyxar_pressure": 0.9479,
+          "pyrax_pulse": 0.3892,
+          "zelphir_op": 0.376,
+          "veltar_unit": 0.3607
+        },
+        "pred": "to find the equivalent in Pelor.\n    $$ \\text{Pressure in Pelor} = \\frac{\\text{Pressure in Nyxars}}{"
+      },
+      {
+        "skill": "virex_mod",
+        "gold": "4",
+        "ok": false,
+        "selected": [
+          "virex_mod"
+        ],
+        "top4": {
+          "virex_mod": 0.9405,
+          "kravon_mod": 0.849,
+          "myrka_fold": 0.5256,
+          "zelphir_op": 0.4632
+        },
+        "pred": "transform named \"Virex\" in specific cryptographic or number-theoretic contexts (often related to the"
+      },
+      {
+        "skill": "virex_mod",
+        "gold": "16",
+        "ok": false,
+        "selected": [
+          "virex_mod"
+        ],
+        "top4": {
+          "virex_mod": 0.9591,
+          "kravon_mod": 0.8574,
+          "myrka_fold": 0.5188,
+          "pyrax_pulse": 0.452
+        },
+        "pred": "k question based on the properties of the number 17.\n\nA common definition for a \"Virex\" transform $V"
+      },
+      {
+        "skill": "virex_mod",
+        "gold": "11",
+        "ok": false,
+        "selected": [
+          "virex_mod"
+        ],
+        "top4": {
+          "virex_mod": 0.9415,
+          "kravon_mod": 0.8395,
+          "sylvex_gap": 0.5013,
+          "myrka_fold": 0.468
+        },
+        "pred": "operation defined by a specific algorithm.\n\nUpon reviewing standard definitions for \"VirexMod(n)\" or"
+      },
+      {
+        "skill": "virex_mod",
+        "gold": "1",
+        "ok": true,
+        "selected": [
+          "virex_mod"
+        ],
+        "top4": {
+          "virex_mod": 0.9369,
+          "kravon_mod": 0.8528,
+          "myrka_fold": 0.5372,
+          "zelphir_op": 0.4401
+        },
+        "pred": "{VirexMod}(x, N) = x \\pmod N $$\nwhere the result is the unique integer $r$ such that:\n$$ 0 \\le r < N"
+      },
+      {
+        "skill": "kestrel_hop",
+        "gold": "23",
+        "ok": false,
+        "selected": [
+          "kestrel_hop"
+        ],
+        "top4": {
+          "kestrel_hop": 0.9637,
+          "dravin_step": 0.8971,
+          "myrka_fold": 0.5229,
+          "kravon_mod": 0.4411
+        },
+        "pred": "dard definition for the $n$-th term, denoted as $K_n$, is:\n- $K_0 = 0$\n- $K_1 = 1$\n- For $n \\geq 2$:"
+      },
+      {
+        "skill": "kestrel_hop",
+        "gold": "43",
+        "ok": false,
+        "selected": [
+          "kestrel_hop"
+        ],
+        "top4": {
+          "kestrel_hop": 0.9575,
+          "dravin_step": 0.9131,
+          "myrka_fold": 0.5316,
+          "kravon_mod": 0.4413
+        },
+        "pred": " at step $n$.\n- If $n$ is **even**, $a_n = a_{n-1} + a_{n-2}$.\n- If $n$ is **odd**, $a_n = a_{n-1} -"
+      },
+      {
+        "skill": "kestrel_hop",
+        "gold": "27",
+        "ok": false,
+        "selected": [
+          "kestrel_hop"
+        ],
+        "top4": {
+          "kestrel_hop": 0.9668,
+          "dravin_step": 0.8603,
+          "sylvex_gap": 0.5093,
+          "myrka_fold": 0.4509
+        },
+        "pred": "sequence: the **Kestrel sequence** or a variation of the **parity hop** function defined as follows:"
+      },
+      {
+        "skill": "kestrel_hop",
+        "gold": "37",
+        "ok": false,
+        "selected": [
+          "kestrel_hop"
+        ],
+        "top4": {
+          "kestrel_hop": 0.9618,
+          "dravin_step": 0.908,
+          "myrka_fold": 0.5253,
+          "kravon_mod": 0.4894
+        },
+        "pred": " is:\n- If the index $n$ is **odd**, the sequence follows the standard Fibonacci recurrence: $F_n = F"
+      },
+      {
+        "skill": "pyrax_pulse",
+        "gold": "21",
+        "ok": false,
+        "selected": [
+          "pyrax_pulse"
+        ],
+        "top4": {
+          "pyrax_pulse": 0.9507,
+          "myrka_fold": 0.5398,
+          "nyxar_pressure": 0.5187,
+          "dravin_step": 0.4945
+        },
+        "pred": "ction in recreational mathematics contexts) is defined by the recurrence:\n$$a_0 = 0, \\quad a_1 = 1$$"
+      },
+      {
+        "skill": "pyrax_pulse",
+        "gold": "29",
+        "ok": false,
+        "selected": [
+          "pyrax_pulse"
+        ],
+        "top4": {
+          "pyrax_pulse": 0.9661,
+          "myrka_fold": 0.5432,
+          "nyxar_pressure": 0.5254,
+          "dravin_step": 0.4951
+        },
+        "pred": "ence Relation**: $\\text{PyraxPulse}(k) = \\text{PyraxPulse}(k-1) + \\text{PyraxPulse}(k-2)$ for $k \\ge"
+      },
+      {
+        "skill": "pyrax_pulse",
+        "gold": "41",
+        "ok": false,
+        "selected": [
+          "pyrax_pulse"
+        ],
+        "top4": {
+          "pyrax_pulse": 0.9632,
+          "dravin_step": 0.553,
+          "nyxar_pressure": 0.5247,
+          "sylvex_gap": 0.5077
+        },
+        "pred": "e\", the function often represents a specific sequence defined by:\n$a_0 = 1$\n$a_1 = 1$\n$a_k = a_{k-1}"
+      },
+      {
+        "skill": "pyrax_pulse",
+        "gold": "57",
+        "ok": false,
+        "selected": [
+          "pyrax_pulse"
+        ],
+        "top4": {
+          "pyrax_pulse": 0.9398,
+          "myrka_fold": 0.5269,
+          "nyxar_pressure": 0.5054,
+          "dravin_step": 0.4837
+        },
+        "pred": " sometimes \"Pyrax\" might imply a different starting condition or a specific variant (e.g., $a_0=1, a"
+      },
+      {
+        "skill": "sylvex_gap",
+        "gold": "43",
+        "ok": false,
+        "selected": [
+          "sylvex_gap"
+        ],
+        "top4": {
+          "sylvex_gap": 0.9444,
+          "zelphir_op": 0.5668,
+          "myrka_fold": 0.4606,
+          "pyrax_pulse": 0.455
+        },
+        "pred": "s, the \"Sylvex-Delta\" operator typically refers to the operation defined as:\n$$ a \\diamond_n b = a \\"
+      },
+      {
+        "skill": "sylvex_gap",
+        "gold": "53",
+        "ok": false,
+        "selected": [
+          "sylvex_gap"
+        ],
+        "top4": {
+          "sylvex_gap": 0.9369,
+          "zelphir_op": 0.5419,
+          "myrka_fold": 0.4421,
+          "pyrax_pulse": 0.411
+        },
+        "pred": "dot b$. Let's calculate based on this standard definition for similar problems found in recreational"
+      },
+      {
+        "skill": "sylvex_gap",
+        "gold": "63",
+        "ok": false,
+        "selected": [
+          "sylvex_gap"
+        ],
+        "top4": {
+          "sylvex_gap": 0.9389,
+          "zelphir_op": 0.5545,
+          "myrka_fold": 0.4556,
+          "pyrax_pulse": 0.4438
+        },
+        "pred": "he most common interpretation in such problems where a subscript $n$ is involved with two operands $"
+      },
+      {
+        "skill": "sylvex_gap",
+        "gold": "77",
+        "ok": false,
+        "selected": [
+          "sylvex_gap"
+        ],
+        "top4": {
+          "sylvex_gap": 0.9363,
+          "zelphir_op": 0.5333,
+          "myrka_fold": 0.4345,
+          "pyrax_pulse": 0.4172
+        },
+        "pred": "ikely definition based on similar named operations. A very common operation defined as \"Sylvex-Delta"
+      }
+    ]
+  },
+  "compositional_2skill_n8": {
+    "ok": 0,
+    "n": 8,
+    "acc": 0.0,
+    "both_clean": 8,
+    "rows": [
+      {
+        "id": "comp_1_zelphir_veltar",
+        "skills": [
+          "zelphir_op",
+          "veltar_unit"
+        ],
+        "selected": [
+          "veltar_unit",
+          "zelphir_op"
+        ],
+        "both_clean": true,
+        "gold": "91",
+        "ok": false,
+        "top4": {
+          "zelphir_op": 0.9584,
+          "veltar_unit": 0.9211,
+          "myrka_fold": 0.5525,
+          "sylvex_gap": 0.4663
+        },
+        "pred": " Therefore it is exact. The exact integer is 4. Therefore it is exact. The exact integer is 4. Therefore it is exact. The exact integer is 4"
+      },
+      {
+        "id": "comp_2_myrka_dravin",
+        "skills": [
+          "myrka_fold",
+          "dravin_step"
+        ],
+        "selected": [
+          "dravin_step",
+          "myrka_fold"
+        ],
+        "both_clean": true,
+        "gold": "29",
+        "ok": false,
+        "top4": {
+          "myrka_fold": 0.9676,
+          "dravin_step": 0.955,
+          "zelphir_op": 0.8114,
+          "pyrax_pulse": 0.6218
+        },
+        "pred": " + b$ or simply scales the difference. Let's verify the standard formula often used in such puzzles: $a \\otimes_k b = (a - b) \\cdot k + b$.*"
+      },
+      {
+        "id": "comp_3_kravon_nyxar",
+        "skills": [
+          "kravon_mod",
+          "nyxar_pressure"
+        ],
+        "selected": [
+          "kravon_mod",
+          "nyxar_pressure"
+        ],
+        "both_clean": true,
+        "gold": "121",
+        "ok": false,
+        "top4": {
+          "nyxar_pressure": 0.9463,
+          "kravon_mod": 0.9291,
+          "myrka_fold": 0.5575,
+          "zelphir_op": 0.4407
+        },
+        "pred": "Convert $m$ Nyxars into Pelor pressure units**\n\nThe Nyxar to Pelor pressure unit conversion rule in the Kravon-19 system states that 1 Nyxar"
+      },
+      {
+        "id": "comp_4_tarkon_virex",
+        "skills": [
+          "tarkon_mix",
+          "virex_mod"
+        ],
+        "selected": [
+          "tarkon_mix",
+          "virex_mod"
+        ],
+        "both_clean": true,
+        "gold": "15",
+        "ok": false,
+        "top4": {
+          "tarkon_mix": 0.9511,
+          "virex_mod": 0.904,
+          "kravon_mod": 0.8372,
+          "zelphir_op": 0.6768
+        },
+        "pred": "ition, or sometimes just multiplication. Let's look at the structure: $5 \\star_4 2$.\nIf the definition is $(x+y) \\times n$:\n$$ m = (5 + 2) \\"
+      },
+      {
+        "id": "comp_5_veltar_kestrel",
+        "skills": [
+          "veltar_unit",
+          "kestrel_hop"
+        ],
+        "selected": [
+          "kestrel_hop",
+          "veltar_unit"
+        ],
+        "both_clean": true,
+        "gold": "61",
+        "ok": false,
+        "top4": {
+          "veltar_unit": 0.9449,
+          "kestrel_hop": 0.9359,
+          "dravin_step": 0.8848,
+          "myrka_fold": 0.5185
+        },
+        "pred": "v = 4s$.\nThis simplifies to $v = s$.\nTherefore, the conversion factor is 1 Veltar = 1 Solin.\nGiven: $7$ Veltars.\n$$ m = 7 \\times 1 = 7 $$\nSo"
+      },
+      {
+        "id": "comp_6_pyrax_veltar",
+        "skills": [
+          "pyrax_pulse",
+          "veltar_unit"
+        ],
+        "selected": [
+          "pyrax_pulse",
+          "veltar_unit"
+        ],
+        "both_clean": true,
+        "gold": "107",
+        "ok": false,
+        "top4": {
+          "veltar_unit": 0.9243,
+          "pyrax_pulse": 0.8959,
+          "dravin_step": 0.5055,
+          "nyxar_pressure": 0.4993
+        },
+        "pred": "from 5, or the value after 5 steps.\n\nLet's re-evaluate based on the common pattern for this specific puzzle type (Veltar-to-Solin flux):\nThe"
+      },
+      {
+        "id": "comp_7_sylvex_kravon",
+        "skills": [
+          "sylvex_gap",
+          "kravon_mod"
+        ],
+        "selected": [
+          "kravon_mod",
+          "sylvex_gap"
+        ],
+        "both_clean": true,
+        "gold": "17",
+        "ok": false,
+        "top4": {
+          "sylvex_gap": 0.9385,
+          "kravon_mod": 0.9195,
+          "myrka_fold": 0.5847,
+          "zelphir_op": 0.5623
+        },
+        "pred": "ns, the order might be swapped or the modulus applied differently, but the standard \"Sylvex\" rule for a binary operator with a subscript $n$"
+      },
+      {
+        "id": "comp_8_orlith_dravin",
+        "skills": [
+          "orlith_energy",
+          "dravin_step"
+        ],
+        "selected": [
+          "dravin_step",
+          "orlith_energy"
+        ],
+        "both_clean": true,
+        "gold": "51",
+        "ok": false,
+        "top4": {
+          "orlith_energy": 0.9592,
+          "dravin_step": 0.9317,
+          "pyrax_pulse": 0.6072,
+          "myrka_fold": 0.5391
+        },
+        "pred": "** (average) of the two inputs, unless specified otherwise.\n$$m = E_{orlith}(t, c) = \\frac{t + c}{2}$$\n\nSubstituting the given values $t = 7"
+      }
+    ]
+  },
+  "peak_vram_mb": 2766.2,
+  "elapsed_s": 643.21
+}
