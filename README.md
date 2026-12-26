@@ -22,11 +22,19 @@ Just one 8 GB consumer laptop GPU (RTX 4070), open-weight `Qwen3.5-4B`, raw JSON
   <img src="paper_b/assets/x_hero_paper_b.png" alt="2.02 MiB Learned Salience: Flat O(1) GPU KV Through 10.49M Tokens on One 8 GB Laptop GPU" width="100%"/>
 </p>
 
-## Four Research Pillars — All Verified on 1× 8 GB RTX 4070
+## Four Research Pillars (1× 8 GB RTX 4070)
 
-| **1. Bounded-VRAM Memory** | **2. Continual Learning** | **3. Neural Compression** | **4. Test-Time Reasoning** |
-| :---: | :---: | :---: | :---: |
-| **Flat `20–26 MiB` GPU KV** (`12/12` NIAH, `9/9` `64k` QA, `10.49M` tok*, `0 MB` spill) & **`7.43×`** faster long-prefix TTFT via `126×` Rank-2 `SVD-INT8` ([Paper A](paper_a/paper/paper_a_hybrid_kv_svd.pdf) · [Paper B](paper_b/paper_b_learned_o1_kv.pdf)) | **`91.7%`** (`44/48`, `p=2.6e-12`) zero-context unseen skill transfer at `~0.39 MiB/skill` with **`0/50`** STEM & **`0/30`** Near-OOD false triggers (`KL=0.000000`) ([Paper C](paper_c/paper_c_routing_symmetry.pdf)) | **Bit-exact SHA-256** streaming LLM arithmetic coding (`21.7×` JSON, `16.8×` Python) + **`1.64 MiB`** `128k` query-ready archives (`219×` TTFT speedup) *(Paper D WIP)* | Looped `T=3` Ping-Pong decoding (`+16 pp` MATH L5), GDN-State JEPA fork steering, Tight-KL on-policy RLVR (`KL=3.7e-4`), & `51.2B`-tok NVMe archives |
+- **1. Bounded-VRAM Hybrid Memory** ([Paper A](paper_a/paper/paper_a_hybrid_kv_svd.pdf) · [Paper B](paper_b/paper_b_learned_o1_kv.pdf))  
+  Flat **`20–26 MiB`** GPU KV with **`0 MB` CPU spill** (`12/12` NIAH, `9/9` `64k` QA, `10.49M` synthetic tokens* in `21 s` of training), plus **`7.43×`** faster long-prefix TTFT via `126×` Rank-2 `SVD-INT8`.
+
+- **2. Zero-Forgetting Continual Learning** ([Paper C](paper_c/paper_c_routing_symmetry.pdf))  
+  **`91.7%`** (`44/48`, `p = 2.6e-12`) zero-context unseen skill transfer at `~0.39 MiB/skill` with **`0/50`** STEM and **`0/30`** Near-OOD false triggers (`KL = 0.000000`).
+
+- **3. Neural Data Compression & Queryable Archives** *(Paper D WIP)*  
+  **Bit-exact SHA-256** streaming LLM arithmetic coding (`21.7×` JSON, `16.8×` Python) + **`1.64 MiB`** `128k` query-ready archives (`219×` faster TTFT).
+
+- **4. Test-Time Reasoning & World-Model Steering**  
+  Looped `T=3` Ping-Pong decoding (`+16 pp` MATH L5), GDN-State JEPA fork steering, Tight-KL on-policy RLVR (`KL = 3.7e-4`), and `51.2B`-token NVMe archives.
 
 ---
 
