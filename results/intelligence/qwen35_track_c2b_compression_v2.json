@@ -1,0 +1,4258 @@
+{
+  "exp1_bit_exact_roundtrip_v2": {
+    "samples": [
+      {
+        "sample": "unseen_prose_3kb",
+        "raw_bytes": 3200,
+        "n_tokens": 1115,
+        "sha256": "a6a6c7167cffea93927a43a655c4bf5fabca8e8871079703b73ac8c5d370b873",
+        "classical": {
+          "raw_bytes": 3200,
+          "sha256": "a6a6c7167cffea93927a43a655c4bf5fabca8e8871079703b73ac8c5d370b873",
+          "gzip_9": {
+            "available": true,
+            "compressed_bytes": 1206,
+            "compression_ratio": 2.6534,
+            "bits_per_byte": 3.015,
+            "encode_ms": 7.276,
+            "decode_ms": 1.085,
+            "bit_exact": true
+          },
+          "bz2_9": {
+            "available": true,
+            "compressed_bytes": 1293,
+            "compression_ratio": 2.4749,
+            "bits_per_byte": 3.2325,
+            "encode_ms": 2.871,
+            "decode_ms": 0.854,
+            "bit_exact": true
+          },
+          "lzma_9": {
+            "available": true,
+            "compressed_bytes": 1256,
+            "compression_ratio": 2.5478,
+            "bits_per_byte": 3.14,
+            "encode_ms": 747.397,
+            "decode_ms": 0.197,
+            "bit_exact": true
+          },
+          "zstd_19": {
+            "available": false
+          }
+        },
+        "arms": {
+          "v1_o1_salience_v2_dedup": {
+            "mode": "o1_salience_v2_dedup",
+            "n_tokens": 1115,
+            "header_bytes": 16,
+            "payload_bytes": 249,
+            "total_compressed_bytes": 265,
+            "shannon_bits": 1984.559,
+            "shannon_bytes": 248.07,
+            "quant_cdf_bits": 1985.395,
+            "actual_payload_bits": 1992,
+            "coding_overhead_pct": 0.3749,
+            "bits_per_token": 1.7865,
+            "folds": 12,
+            "resets": 0,
+            "fixed_kv_mb": 14.0,
+            "encode_s": 105.454,
+            "encode_tok_s": 10.57,
+            "raw_bytes": 3200,
+            "raw_sha256": "a6a6c7167cffea93927a43a655c4bf5fabca8e8871079703b73ac8c5d370b873",
+            "compression_ratio": 12.0755,
+            "bits_per_byte": 0.6625,
+            "decode_s": 71.321,
+            "decode_tok_s": 15.63,
+            "decompressed_bytes": 3200,
+            "decompressed_sha256": "a6a6c7167cffea93927a43a655c4bf5fabca8e8871079703b73ac8c5d370b873",
+            "bit_exact_roundtrip": true,
+            "vs_gzip9_size_ratio": 4.551,
+            "vs_lzma9_size_ratio": 4.74
+          },
+          "v2_o1_temp_suffix_cache": {
+            "version": 2,
+            "mode": "o1_salience_v2_dedup",
+            "flags": 7,
+            "n_tokens": 1115,
+            "header_bytes": 24,
+            "payload_bytes": 250,
+            "total_compressed_bytes": 274,
+            "shannon_bits": 1990.752,
+            "shannon_bytes": 248.844,
+            "quant_cdf_bits": 1992.015,
+            "actual_payload_bits": 2000,
+            "coding_overhead_pct": 0.4645,
+            "bits_per_token": 1.7937,
+            "folds": 12,
+            "resets": 0,
+            "fixed_kv_mb": 14.0,
+            "encode_s": 77.382,
+            "encode_tok_s": 14.41,
+            "final_temperature": 1.08756,
+            "suffix_mixer_stats": {
+              "total_tokens": 1115,
+              "final_alphas": {
+                "8": 0.4482,
+                "6": 0.3216,
+                "4": 0.1388,
+                "3": 0.0969,
+                "2": 0.0273
+              },
+              "matches_by_k": {
+                "8": 93,
+                "6": 73,
+                "4": 112,
+                "3": 104,
+                "2": 178
+              },
+              "hits_by_k": {
+                "8": 76,
+                "6": 49,
+                "4": 88,
+                "3": 65,
+                "2": 90
+              },
+              "table_entries_by_k": {
+                "8": 1014,
+                "6": 943,
+                "4": 833,
+                "3": 730,
+                "2": 553
+              }
+            },
+            "cache_bias_stats": {
+              "total_tokens": 1115,
+              "final_beta": 0.28797,
+              "active_cache_tokens": 258
+            },
+            "ttt_stats": null,
+            "raw_bytes": 3200,
+            "raw_sha256": "a6a6c7167cffea93927a43a655c4bf5fabca8e8871079703b73ac8c5d370b873",
+            "compression_ratio": 11.6788,
+            "bits_per_byte": 0.685,
+            "decode_s": 72.217,
+            "decode_tok_s": 15.44,
+            "decompressed_bytes": 3200,
+            "decompressed_sha256": "a6a6c7167cffea93927a43a655c4bf5fabca8e8871079703b73ac8c5d370b873",
+            "bit_exact_roundtrip": true,
+            "vs_gzip9_size_ratio": 4.401,
+            "vs_lzma9_size_ratio": 4.584
+          },
+          "v2_o1_full_with_ttt": {
+            "version": 2,
+            "mode": "o1_salience_v2_dedup",
+            "flags": 15,
+            "n_tokens": 1115,
+            "header_bytes": 24,
+            "payload_bytes": 253,
+            "total_compressed_bytes": 277,
+            "shannon_bits": 2015.664,
+            "shannon_bytes": 251.958,
+            "quant_cdf_bits": 2016.999,
+            "actual_payload_bits": 2024,
+            "coding_overhead_pct": 0.4136,
+            "bits_per_token": 1.8152,
+            "folds": 12,
+            "resets": 0,
+            "fixed_kv_mb": 14.0,
+            "encode_s": 80.241,
+            "encode_tok_s": 13.9,
+            "final_temperature": 1.07643,
+            "suffix_mixer_stats": {
+              "total_tokens": 1115,
+              "final_alphas": {
+                "8": 0.4569,
+                "6": 0.3115,
+                "4": 0.1364,
+                "3": 0.0944,
+                "2": 0.0272
+              },
+              "matches_by_k": {
+                "8": 93,
+                "6": 73,
+                "4": 112,
+                "3": 104,
+                "2": 178
+              },
+              "hits_by_k": {
+                "8": 76,
+                "6": 49,
+                "4": 88,
+                "3": 65,
+                "2": 90
+              },
+              "table_entries_by_k": {
+                "8": 1014,
+                "6": 943,
+                "4": 833,
+                "3": 730,
+                "2": 553
+              }
+            },
+            "cache_bias_stats": {
+              "total_tokens": 1115,
+              "final_beta": 0.00717,
+              "active_cache_tokens": 258
+            },
+            "ttt_stats": {
+              "d_model": 2560,
+              "rank": 16,
+              "num_params": 81920,
+              "update_every": 256,
+              "num_updates": 4,
+              "b_norm": 1.59355,
+              "skipped_no_weight": false
+            },
+            "raw_bytes": 3200,
+            "raw_sha256": "a6a6c7167cffea93927a43a655c4bf5fabca8e8871079703b73ac8c5d370b873",
+            "compression_ratio": 11.5523,
+            "bits_per_byte": 0.6925,
+            "decode_s": 82.652,
+            "decode_tok_s": 13.49,
+            "decompressed_bytes": 3200,
+            "decompressed_sha256": "a6a6c7167cffea93927a43a655c4bf5fabca8e8871079703b73ac8c5d370b873",
+            "bit_exact_roundtrip": true,
+            "vs_gzip9_size_ratio": 4.354,
+            "vs_lzma9_size_ratio": 4.534
+          }
+        },
+        "v2_vs_v1_byte_reduction_pct": -3.4,
+        "all_arms_sha256_exact": true
+      },
+      {
+        "sample": "python_code_3kb",
+        "raw_bytes": 3200,
+        "n_tokens": 1009,
+        "sha256": "8d0a4c48b949a9738b18011d61b35d7419dc9355328753d71c515f682be4c450",
+        "classical": {
+          "raw_bytes": 3200,
+          "sha256": "8d0a4c48b949a9738b18011d61b35d7419dc9355328753d71c515f682be4c450",
+          "gzip_9": {
+            "available": true,
+            "compressed_bytes": 1662,
+            "compression_ratio": 1.9254,
+            "bits_per_byte": 4.155,
+            "encode_ms": 0.265,
+            "decode_ms": 0.143,
+            "bit_exact": true
+          },
+          "bz2_9": {
+            "available": true,
+            "compressed_bytes": 1757,
+            "compression_ratio": 1.8213,
+            "bits_per_byte": 4.3925,
+            "encode_ms": 0.518,
+            "decode_ms": 0.112,
+            "bit_exact": true
+          },
+          "lzma_9": {
+            "available": true,
+            "compressed_bytes": 1732,
+            "compression_ratio": 1.8476,
+            "bits_per_byte": 4.33,
+            "encode_ms": 166.181,
+            "decode_ms": 0.142,
+            "bit_exact": true
+          },
+          "zstd_19": {
+            "available": false
+          }
+        },
+        "arms": {
+          "v1_o1_salience_v2_dedup": {
+            "mode": "o1_salience_v2_dedup",
+            "n_tokens": 1009,
+            "header_bytes": 16,
+            "payload_bytes": 433,
+            "total_compressed_bytes": 449,
+            "shannon_bits": 3462.148,
+            "shannon_bytes": 432.768,
+            "quant_cdf_bits": 3463.462,
+            "actual_payload_bits": 3464,
+            "coding_overhead_pct": 0.0535,
+            "bits_per_token": 3.4331,
+            "folds": 10,
+            "resets": 0,
+            "fixed_kv_mb": 14.0,
+            "encode_s": 63.258,
+            "encode_tok_s": 15.95,
+            "raw_bytes": 3200,
+            "raw_sha256": "8d0a4c48b949a9738b18011d61b35d7419dc9355328753d71c515f682be4c450",
+            "compression_ratio": 7.1269,
+            "bits_per_byte": 1.1225,
+            "decode_s": 60.944,
+            "decode_tok_s": 16.56,
+            "decompressed_bytes": 3200,
+            "decompressed_sha256": "8d0a4c48b949a9738b18011d61b35d7419dc9355328753d71c515f682be4c450",
+            "bit_exact_roundtrip": true,
+            "vs_gzip9_size_ratio": 3.702,
+            "vs_lzma9_size_ratio": 3.857
+          },
+          "v2_o1_temp_suffix_cache": {
+            "version": 2,
+            "mode": "o1_salience_v2_dedup",
+            "flags": 7,
+            "n_tokens": 1009,
+            "header_bytes": 24,
+            "payload_bytes": 438,
+            "total_compressed_bytes": 462,
+            "shannon_bits": 3500.849,
+            "shannon_bytes": 437.606,
+            "quant_cdf_bits": 3502.166,
+            "actual_payload_bits": 3504,
+            "coding_overhead_pct": 0.09,
+            "bits_per_token": 3.4727,
+            "folds": 10,
+            "resets": 0,
+            "fixed_kv_mb": 14.0,
+            "encode_s": 63.024,
+            "encode_tok_s": 16.01,
+            "final_temperature": 1.03592,
+            "suffix_mixer_stats": {
+              "total_tokens": 1009,
+              "final_alphas": {
+                "8": 0.7651,
+                "6": 0.5724,
+                "4": 0.1535,
+                "3": 0.1385,
+                "2": 0.0423
+              },
+              "matches_by_k": {
+                "8": 15,
+                "6": 16,
+                "4": 50,
+                "3": 57,
+                "2": 139
+              },
+              "hits_by_k": {
+                "8": 11,
+                "6": 11,
+                "4": 25,
+                "3": 34,
+                "2": 54
+              },
+              "table_entries_by_k": {
+                "8": 986,
+                "6": 972,
+                "4": 924,
+                "3": 868,
+                "2": 730
+              }
+            },
+            "cache_bias_stats": {
+              "total_tokens": 1009,
+              "final_beta": 0.04487,
+              "active_cache_tokens": 394
+            },
+            "ttt_stats": null,
+            "raw_bytes": 3200,
+            "raw_sha256": "8d0a4c48b949a9738b18011d61b35d7419dc9355328753d71c515f682be4c450",
+            "compression_ratio": 6.9264,
+            "bits_per_byte": 1.155,
+            "decode_s": 63.766,
+            "decode_tok_s": 15.82,
+            "decompressed_bytes": 3200,
+            "decompressed_sha256": "8d0a4c48b949a9738b18011d61b35d7419dc9355328753d71c515f682be4c450",
+            "bit_exact_roundtrip": true,
+            "vs_gzip9_size_ratio": 3.597,
+            "vs_lzma9_size_ratio": 3.749
+          },
+          "v2_o1_full_with_ttt": {
+            "version": 2,
+            "mode": "o1_salience_v2_dedup",
+            "flags": 15,
+            "n_tokens": 1009,
+            "header_bytes": 24,
+            "payload_bytes": 440,
+            "total_compressed_bytes": 464,
+            "shannon_bits": 3513.168,
+            "shannon_bytes": 439.146,
+            "quant_cdf_bits": 3514.484,
+            "actual_payload_bits": 3520,
+            "coding_overhead_pct": 0.1945,
+            "bits_per_token": 3.4886,
+            "folds": 10,
+            "resets": 0,
+            "fixed_kv_mb": 14.0,
+            "encode_s": 76.134,
+            "encode_tok_s": 13.25,
+            "final_temperature": 1.04037,
+            "suffix_mixer_stats": {
+              "total_tokens": 1009,
+              "final_alphas": {
+                "8": 0.7657,
+                "6": 0.5686,
+                "4": 0.1528,
+                "3": 0.1316,
+                "2": 0.042
+              },
+              "matches_by_k": {
+                "8": 15,
+                "6": 16,
+                "4": 50,
+                "3": 57,
+                "2": 139
+              },
+              "hits_by_k": {
+                "8": 11,
+                "6": 11,
+                "4": 25,
+                "3": 34,
+                "2": 54
+              },
+              "table_entries_by_k": {
+                "8": 986,
+                "6": 972,
+                "4": 924,
+                "3": 868,
+                "2": 730
+              }
+            },
+            "cache_bias_stats": {
+              "total_tokens": 1009,
+              "final_beta": 0.04272,
+              "active_cache_tokens": 394
+            },
+            "ttt_stats": {
+              "d_model": 2560,
+              "rank": 16,
+              "num_params": 81920,
+              "update_every": 256,
+              "num_updates": 3,
+              "b_norm": 1.34233,
+              "skipped_no_weight": false
+            },
+            "raw_bytes": 3200,
+            "raw_sha256": "8d0a4c48b949a9738b18011d61b35d7419dc9355328753d71c515f682be4c450",
+            "compression_ratio": 6.8966,
+            "bits_per_byte": 1.16,
+            "decode_s": 69.371,
+            "decode_tok_s": 14.54,
+            "decompressed_bytes": 3200,
+            "decompressed_sha256": "8d0a4c48b949a9738b18011d61b35d7419dc9355328753d71c515f682be4c450",
+            "bit_exact_roundtrip": true,
+            "vs_gzip9_size_ratio": 3.582,
+            "vs_lzma9_size_ratio": 3.733
+          }
+        },
+        "v2_vs_v1_byte_reduction_pct": -2.9,
+        "all_arms_sha256_exact": true
+      }
+    ],
+    "all_sha256_exact": true,
+    "peak_vram_mb": 3390.4
+  },
+  "last_updated": "2026-12-26 15:03:24",
+  "exp2_streaming_lossless_ablation_v2": {
+    "domains": {
+      "unseen_prose_4x8k": {
+        "raw_bytes": 95388,
+        "meta": {},
+        "classical": {
+          "raw_bytes": 95388,
+          "sha256": "bc6e51d8c0b492d7b60d8093f9ac636bd5163c9c3f71845cb87ae6c30744b4cc",
+          "gzip_9": {
+            "available": true,
+            "compressed_bytes": 29128,
+            "compression_ratio": 3.2748,
+            "bits_per_byte": 2.4429,
+            "encode_ms": 3.081,
+            "decode_ms": 0.354,
+            "bit_exact": true
+          },
+          "bz2_9": {
+            "available": true,
+            "compressed_bytes": 25919,
+            "compression_ratio": 3.6802,
+            "bits_per_byte": 2.1738,
+            "encode_ms": 5.288,
+            "decode_ms": 2.265,
+            "bit_exact": true
+          },
+          "lzma_9": {
+            "available": true,
+            "compressed_bytes": 26092,
+            "compression_ratio": 3.6558,
+            "bits_per_byte": 2.1883,
+            "encode_ms": 328.448,
+            "decode_ms": 0.91,
+            "bit_exact": true
+          },
+          "zstd_19": {
+            "available": false
+          }
+        },
+        "track_c2_full_kv_ref": {
+          "compression_ratio": 14.4945,
+          "bits_per_byte": 0.5519,
+          "bits_per_token": 1.5876,
+          "est_compressed_bytes": 6581,
+          "fixed_kv_mb": 256.0
+        },
+        "arms": {
+          "1_v1_baseline": {
+            "n_tokens": 32768,
+            "raw_bytes": 95388,
+            "shannon_bits": 53798.99,
+            "shannon_bytes": 6724.87,
+            "est_compressed_bytes": 6836,
+            "compression_ratio": 13.9538,
+            "bits_per_byte": 0.5733,
+            "bits_per_token": 1.6418,
+            "fixed_kv_mb": 22.0,
+            "folds": 120,
+            "elapsed_s": 18.43,
+            "tok_per_s": 1778.1,
+            "vs_gzip9_ratio": 4.261,
+            "vs_lzma9_ratio": 3.817,
+            "vs_full_kv_ratio": 0.9627,
+            "diagnostics": {
+              "final_temperature": 1.0,
+              "suffix_mixer_stats": null,
+              "cache_bias_stats": null,
+              "ttt_stats": null
+            }
+          },
+          "2_plus_pure_prose_b1": {
+            "n_tokens": 32768,
+            "raw_bytes": 95388,
+            "shannon_bits": 53854.74,
+            "shannon_bytes": 6731.84,
+            "est_compressed_bytes": 6843,
+            "compression_ratio": 13.9395,
+            "bits_per_byte": 0.5739,
+            "bits_per_token": 1.6435,
+            "fixed_kv_mb": 22.0,
+            "folds": 120,
+            "elapsed_s": 18.25,
+            "tok_per_s": 1795.6,
+            "vs_gzip9_ratio": 4.257,
+            "vs_lzma9_ratio": 3.813,
+            "vs_full_kv_ratio": 0.9617,
+            "diagnostics": {
+              "final_temperature": 1.0,
+              "suffix_mixer_stats": null,
+              "cache_bias_stats": null,
+              "ttt_stats": null
+            }
+          },
+          "3_plus_causal_temp": {
+            "n_tokens": 32768,
+            "raw_bytes": 95388,
+            "shannon_bits": 53601.14,
+            "shannon_bytes": 6700.14,
+            "est_compressed_bytes": 6811,
+            "compression_ratio": 14.005,
+            "bits_per_byte": 0.5712,
+            "bits_per_token": 1.6358,
+            "fixed_kv_mb": 22.0,
+            "folds": 120,
+            "elapsed_s": 21.0,
+            "tok_per_s": 1560.7,
+            "vs_gzip9_ratio": 4.277,
+            "vs_lzma9_ratio": 3.831,
+            "vs_full_kv_ratio": 0.9662,
+            "diagnostics": {
+              "final_temperature": 1.06161,
+              "suffix_mixer_stats": null,
+              "cache_bias_stats": null,
+              "ttt_stats": null
+            }
+          },
+          "4_plus_suffix_mixer": {
+            "n_tokens": 32768,
+            "raw_bytes": 95388,
+            "shannon_bits": 52969.14,
+            "shannon_bytes": 6621.14,
+            "est_compressed_bytes": 6732,
+            "compression_ratio": 14.1693,
+            "bits_per_byte": 0.5646,
+            "bits_per_token": 1.6165,
+            "fixed_kv_mb": 22.0,
+            "folds": 120,
+            "elapsed_s": 21.76,
+            "tok_per_s": 1505.6,
+            "vs_gzip9_ratio": 4.327,
+            "vs_lzma9_ratio": 3.876,
+            "vs_full_kv_ratio": 0.9776,
+            "diagnostics": {
+              "final_temperature": 1.06161,
+              "suffix_mixer_stats": {
+                "total_tokens": 8192,
+                "final_alphas": {
+                  "8": 0.2386,
+                  "6": 0.1027,
+                  "4": 0.034,
+                  "3": 0.0121,
+                  "2": 0.0086
+                },
+                "matches_by_k": {
+                  "8": 627,
+                  "6": 444,
+                  "4": 880,
+                  "3": 1035,
+                  "2": 1902
+                },
+                "hits_by_k": {
+                  "8": 499,
+                  "6": 305,
+                  "4": 586,
+                  "3": 482,
+                  "2": 800
+                },
+                "table_entries_by_k": {
+                  "8": 7557,
+                  "6": 7115,
+                  "4": 6237,
+                  "3": 5203,
+                  "2": 3302
+                }
+              },
+              "cache_bias_stats": null,
+              "ttt_stats": null
+            }
+          },
+          "5_plus_cache_bias": {
+            "n_tokens": 32768,
+            "raw_bytes": 95388,
+            "shannon_bits": 53103.59,
+            "shannon_bytes": 6637.95,
+            "est_compressed_bytes": 6749,
+            "compression_ratio": 14.1336,
+            "bits_per_byte": 0.566,
+            "bits_per_token": 1.6206,
+            "fixed_kv_mb": 22.0,
+            "folds": 120,
+            "elapsed_s": 24.44,
+            "tok_per_s": 1340.9,
+            "vs_gzip9_ratio": 4.316,
+            "vs_lzma9_ratio": 3.866,
+            "vs_full_kv_ratio": 0.9751,
+            "diagnostics": {
+              "final_temperature": 1.06161,
+              "suffix_mixer_stats": {
+                "total_tokens": 8192,
+                "final_alphas": {
+                  "8": 0.2388,
+                  "6": 0.102,
+                  "4": 0.0329,
+                  "3": 0.0119,
+                  "2": 0.0083
+                },
+                "matches_by_k": {
+                  "8": 627,
+                  "6": 444,
+                  "4": 880,
+                  "3": 1035,
+                  "2": 1902
+                },
+                "hits_by_k": {
+                  "8": 499,
+                  "6": 305,
+                  "4": 586,
+                  "3": 482,
+                  "2": 800
+                },
+                "table_entries_by_k": {
+                  "8": 7557,
+                  "6": 7115,
+                  "4": 6237,
+                  "3": 5203,
+                  "2": 3302
+                }
+              },
+              "cache_bias_stats": {
+                "total_tokens": 8192,
+                "final_beta": 0.45883,
+                "active_cache_tokens": 960
+              },
+              "ttt_stats": null
+            }
+          },
+          "6_plus_postnorm_ttt": {
+            "n_tokens": 32768,
+            "raw_bytes": 95388,
+            "shannon_bits": 55066.95,
+            "shannon_bytes": 6883.37,
+            "est_compressed_bytes": 6995,
+            "compression_ratio": 13.6366,
+            "bits_per_byte": 0.5867,
+            "bits_per_token": 1.6805,
+            "fixed_kv_mb": 22.0,
+            "folds": 120,
+            "elapsed_s": 41.8,
+            "tok_per_s": 784.0,
+            "vs_gzip9_ratio": 4.164,
+            "vs_lzma9_ratio": 3.73,
+            "vs_full_kv_ratio": 0.9408,
+            "diagnostics": {
+              "final_temperature": 1.06165,
+              "suffix_mixer_stats": {
+                "total_tokens": 8192,
+                "final_alphas": {
+                  "8": 0.2392,
+                  "6": 0.0919,
+                  "4": 0.0346,
+                  "3": 0.0126,
+                  "2": 0.0106
+                },
+                "matches_by_k": {
+                  "8": 627,
+                  "6": 444,
+                  "4": 880,
+                  "3": 1035,
+                  "2": 1902
+                },
+                "hits_by_k": {
+                  "8": 499,
+                  "6": 305,
+                  "4": 586,
+                  "3": 482,
+                  "2": 800
+                },
+                "table_entries_by_k": {
+                  "8": 7557,
+                  "6": 7115,
+                  "4": 6237,
+                  "3": 5203,
+                  "2": 3302
+                }
+              },
+              "cache_bias_stats": {
+                "total_tokens": 8192,
+                "final_beta": 0.52003,
+                "active_cache_tokens": 960
+              },
+              "ttt_stats": {
+                "d_model": 2560,
+                "rank": 16,
+                "num_params": 81920,
+                "update_every": 256,
+                "num_updates": 32,
+                "b_norm": 3.46394,
+                "skipped_no_weight": false
+              }
+            }
+          }
+        }
+      },
+      "python_codebase_32k": {
+        "raw_bytes": 109107,
+        "meta": {},
+        "classical": {
+          "raw_bytes": 109107,
+          "sha256": "dafbfea8af1cc4a6dadb6bbecfdf4e9fa0e6be28c6405779215bd3e78bf4aa53",
+          "gzip_9": {
+            "available": true,
+            "compressed_bytes": 27547,
+            "compression_ratio": 3.9608,
+            "bits_per_byte": 2.0198,
+            "encode_ms": 7.036,
+            "decode_ms": 0.311,
+            "bit_exact": true
+          },
+          "bz2_9": {
+            "available": true,
+            "compressed_bytes": 24377,
+            "compression_ratio": 4.4758,
+            "bits_per_byte": 1.7874,
+            "encode_ms": 4.65,
+            "decode_ms": 1.722,
+            "bit_exact": true
+          },
+          "lzma_9": {
+            "available": true,
+            "compressed_bytes": 23884,
+            "compression_ratio": 4.5682,
+            "bits_per_byte": 1.7512,
+            "encode_ms": 176.032,
+            "decode_ms": 0.806,
+            "bit_exact": true
+          },
+          "zstd_19": {
+            "available": false
+          }
+        },
+        "track_c2_full_kv_ref": null,
+        "arms": {
+          "1_v1_baseline": {
+            "n_tokens": 32768,
+            "raw_bytes": 109107,
+            "shannon_bits": 54789.07,
+            "shannon_bytes": 6848.63,
+            "est_compressed_bytes": 6880,
+            "compression_ratio": 15.8586,
+            "bits_per_byte": 0.5045,
+            "bits_per_token": 1.672,
+            "fixed_kv_mb": 22.0,
+            "folds": 126,
+            "elapsed_s": 17.84,
+            "tok_per_s": 1836.6,
+            "vs_gzip9_ratio": 4.004,
+            "vs_lzma9_ratio": 3.472,
+            "vs_full_kv_ratio": null,
+            "diagnostics": {
+              "final_temperature": 1.0,
+              "suffix_mixer_stats": null,
+              "cache_bias_stats": null,
+              "ttt_stats": null
+            }
+          },
+          "2_plus_pure_prose_b1": {
+            "n_tokens": 32768,
+            "raw_bytes": 109107,
+            "shannon_bits": 55449.2,
+            "shannon_bytes": 6931.15,
+            "est_compressed_bytes": 6963,
+            "compression_ratio": 15.6695,
+            "bits_per_byte": 0.5105,
+            "bits_per_token": 1.6922,
+            "fixed_kv_mb": 22.0,
+            "folds": 126,
+            "elapsed_s": 18.08,
+            "tok_per_s": 1812.5,
+            "vs_gzip9_ratio": 3.956,
+            "vs_lzma9_ratio": 3.43,
+            "vs_full_kv_ratio": null,
+            "diagnostics": {
+              "final_temperature": 1.0,
+              "suffix_mixer_stats": null,
+              "cache_bias_stats": null,
+              "ttt_stats": null
+            }
+          },
+          "3_plus_causal_temp": {
+            "n_tokens": 32768,
+            "raw_bytes": 109107,
+            "shannon_bits": 55354.15,
+            "shannon_bytes": 6919.27,
+            "est_compressed_bytes": 6951,
+            "compression_ratio": 15.6966,
+            "bits_per_byte": 0.5097,
+            "bits_per_token": 1.6893,
+            "fixed_kv_mb": 22.0,
+            "folds": 126,
+            "elapsed_s": 20.91,
+            "tok_per_s": 1567.5,
+            "vs_gzip9_ratio": 3.963,
+            "vs_lzma9_ratio": 3.436,
+            "vs_full_kv_ratio": null,
+            "diagnostics": {
+              "final_temperature": 1.0369,
+              "suffix_mixer_stats": null,
+              "cache_bias_stats": null,
+              "ttt_stats": null
+            }
+          },
+          "4_plus_suffix_mixer": {
+            "n_tokens": 32768,
+            "raw_bytes": 109107,
+            "shannon_bits": 50096.12,
+            "shannon_bytes": 6262.02,
+            "est_compressed_bytes": 6294,
+            "compression_ratio": 17.3351,
+            "bits_per_byte": 0.4615,
+            "bits_per_token": 1.5288,
+            "fixed_kv_mb": 22.0,
+            "folds": 126,
+            "elapsed_s": 20.91,
+            "tok_per_s": 1567.0,
+            "vs_gzip9_ratio": 4.377,
+            "vs_lzma9_ratio": 3.795,
+            "vs_full_kv_ratio": null,
+            "diagnostics": {
+              "final_temperature": 1.0369,
+              "suffix_mixer_stats": {
+                "total_tokens": 32768,
+                "final_alphas": {
+                  "8": 0.7358,
+                  "6": 0.3826,
+                  "4": 0.2711,
+                  "3": 0.1136,
+                  "2": 0.1516
+                },
+                "matches_by_k": {
+                  "8": 6708,
+                  "6": 2435,
+                  "4": 4569,
+                  "3": 4096,
+                  "2": 5672
+                },
+                "hits_by_k": {
+                  "8": 5860,
+                  "6": 1819,
+                  "4": 2980,
+                  "3": 2170,
+                  "2": 2641
+                },
+                "table_entries_by_k": {
+                  "8": 26052,
+                  "6": 23619,
+                  "4": 19052,
+                  "3": 14957,
+                  "2": 9286
+                }
+              },
+              "cache_bias_stats": null,
+              "ttt_stats": null
+            }
+          },
+          "5_plus_cache_bias": {
+            "n_tokens": 32768,
+            "raw_bytes": 109107,
+            "shannon_bits": 50211.13,
+            "shannon_bytes": 6276.39,
+            "est_compressed_bytes": 6308,
+            "compression_ratio": 17.2966,
+            "bits_per_byte": 0.4625,
+            "bits_per_token": 1.5323,
+            "fixed_kv_mb": 22.0,
+            "folds": 126,
+            "elapsed_s": 29.67,
+            "tok_per_s": 1104.6,
+            "vs_gzip9_ratio": 4.367,
+            "vs_lzma9_ratio": 3.786,
+            "vs_full_kv_ratio": null,
+            "diagnostics": {
+              "final_temperature": 1.0369,
+              "suffix_mixer_stats": {
+                "total_tokens": 32768,
+                "final_alphas": {
+                  "8": 0.7343,
+                  "6": 0.3799,
+                  "4": 0.2709,
+                  "3": 0.113,
+                  "2": 0.1519
+                },
+                "matches_by_k": {
+                  "8": 6708,
+                  "6": 2435,
+                  "4": 4569,
+                  "3": 4096,
+                  "2": 5672
+                },
+                "hits_by_k": {
+                  "8": 5860,
+                  "6": 1819,
+                  "4": 2980,
+                  "3": 2170,
+                  "2": 2641
+                },
+                "table_entries_by_k": {
+                  "8": 26052,
+                  "6": 23619,
+                  "4": 19052,
+                  "3": 14957,
+                  "2": 9286
+                }
+              },
+              "cache_bias_stats": {
+                "total_tokens": 32768,
+                "final_beta": 0.14419,
+                "active_cache_tokens": 1575
+              },
+              "ttt_stats": null
+            }
+          },
+          "6_plus_postnorm_ttt": {
+            "n_tokens": 32768,
+            "raw_bytes": 109107,
+            "shannon_bits": 52653.02,
+            "shannon_bytes": 6581.63,
+            "est_compressed_bytes": 6614,
+            "compression_ratio": 16.4964,
+            "bits_per_byte": 0.485,
+            "bits_per_token": 1.6068,
+            "fixed_kv_mb": 22.0,
+            "folds": 126,
+            "elapsed_s": 45.92,
+            "tok_per_s": 713.5,
+            "vs_gzip9_ratio": 4.165,
+            "vs_lzma9_ratio": 3.611,
+            "vs_full_kv_ratio": null,
+            "diagnostics": {
+              "final_temperature": 1.03148,
+              "suffix_mixer_stats": {
+                "total_tokens": 32768,
+                "final_alphas": {
+                  "8": 0.737,
+                  "6": 0.3769,
+                  "4": 0.2366,
+                  "3": 0.1161,
+                  "2": 0.128
+                },
+                "matches_by_k": {
+                  "8": 6708,
+                  "6": 2435,
+                  "4": 4569,
+                  "3": 4096,
+                  "2": 5672
+                },
+                "hits_by_k": {
+                  "8": 5860,
+                  "6": 1819,
+                  "4": 2980,
+                  "3": 2170,
+                  "2": 2641
+                },
+                "table_entries_by_k": {
+                  "8": 26052,
+                  "6": 23619,
+                  "4": 19052,
+                  "3": 14957,
+                  "2": 9286
+                }
+              },
+              "cache_bias_stats": {
+                "total_tokens": 32768,
+                "final_beta": 0.19244,
+                "active_cache_tokens": 1575
+              },
+              "ttt_stats": {
+                "d_model": 2560,
+                "rank": 16,
+                "num_params": 81920,
+                "update_every": 256,
+                "num_updates": 128,
+                "b_norm": 5.70456,
+                "skipped_no_weight": false
+              }
+            }
+          }
+        }
+      },
+      "long_range_redundancy_24k": {
+        "raw_bytes": 67338,
+        "meta": {
+          "head_tokens": 4096,
+          "mid_tokens": 16384,
+          "tail_tokens": 4096,
+          "total_tokens": 24576
+        },
+        "classical": {
+          "raw_bytes": 67338,
+          "sha256": "d75bb53df812a4e011e4aaf311b903b85a9c192ed30f5821962b17421d6a8ab8",
+          "gzip_9": {
+            "available": true,
+            "compressed_bytes": 17716,
+            "compression_ratio": 3.801,
+            "bits_per_byte": 2.1047,
+            "encode_ms": 1.407,
+            "decode_ms": 0.286,
+            "bit_exact": true
+          },
+          "bz2_9": {
+            "available": true,
+            "compressed_bytes": 16013,
+            "compression_ratio": 4.2052,
+            "bits_per_byte": 1.9024,
+            "encode_ms": 3.128,
+            "decode_ms": 1.193,
+            "bit_exact": true
+          },
+          "lzma_9": {
+            "available": true,
+            "compressed_bytes": 15388,
+            "compression_ratio": 4.376,
+            "bits_per_byte": 1.8282,
+            "encode_ms": 113.976,
+            "decode_ms": 0.534,
+            "bit_exact": true
+          },
+          "zstd_19": {
+            "available": false
+          }
+        },
+        "track_c2_full_kv_ref": {
+          "compression_ratio": 17.5314,
+          "bits_per_byte": 0.4563,
+          "bits_per_token": 1.2444,
+          "est_compressed_bytes": 3841,
+          "fixed_kv_mb": 768.0,
+          "tail_bits_per_token": 0.488
+        },
+        "arms": {
+          "1_v1_baseline": {
+            "n_tokens": 24576,
+            "raw_bytes": 67338,
+            "shannon_bits": 34675.89,
+            "shannon_bytes": 4334.49,
+            "est_compressed_bytes": 4364,
+            "compression_ratio": 15.4303,
+            "bits_per_byte": 0.5185,
+            "bits_per_token": 1.411,
+            "fixed_kv_mb": 22.0,
+            "folds": 94,
+            "elapsed_s": 12.53,
+            "tok_per_s": 1962.2,
+            "vs_gzip9_ratio": 4.06,
+            "vs_lzma9_ratio": 3.526,
+            "vs_full_kv_ratio": 0.8802,
+            "tail_window_tokens": 4096,
+            "tail_shannon_bytes": 470.39,
+            "tail_bits_per_token": 0.9187,
+            "tail_ppl": 1.8905,
+            "tail_est_bytes": 472,
+            "diagnostics": {
+              "final_temperature": 1.0,
+              "suffix_mixer_stats": null,
+              "cache_bias_stats": null,
+              "ttt_stats": null
+            }
+          },
+          "2_plus_pure_prose_b1": {
+            "n_tokens": 24576,
+            "raw_bytes": 67338,
+            "shannon_bits": 34495.07,
+            "shannon_bytes": 4311.88,
+            "est_compressed_bytes": 4342,
+            "compression_ratio": 15.5085,
+            "bits_per_byte": 0.5158,
+            "bits_per_token": 1.4036,
+            "fixed_kv_mb": 22.0,
+            "folds": 94,
+            "elapsed_s": 12.15,
+            "tok_per_s": 2022.2,
+            "vs_gzip9_ratio": 4.08,
+            "vs_lzma9_ratio": 3.544,
+            "vs_full_kv_ratio": 0.8846,
+            "tail_window_tokens": 4096,
+            "tail_shannon_bytes": 479.75,
+            "tail_bits_per_token": 0.937,
+            "tail_ppl": 1.9145,
+            "tail_est_bytes": 481,
+            "diagnostics": {
+              "final_temperature": 1.0,
+              "suffix_mixer_stats": null,
+              "cache_bias_stats": null,
+              "ttt_stats": null
+            }
+          },
+          "3_plus_causal_temp": {
+            "n_tokens": 24576,
+            "raw_bytes": 67338,
+            "shannon_bits": 34448.48,
+            "shannon_bytes": 4306.06,
+            "est_compressed_bytes": 4337,
+            "compression_ratio": 15.5264,
+            "bits_per_byte": 0.5153,
+            "bits_per_token": 1.4017,
+            "fixed_kv_mb": 22.0,
+            "folds": 94,
+            "elapsed_s": 15.11,
+            "tok_per_s": 1626.7,
+            "vs_gzip9_ratio": 4.085,
+            "vs_lzma9_ratio": 3.548,
+            "vs_full_kv_ratio": 0.8856,
+            "tail_window_tokens": 4096,
+            "tail_shannon_bytes": 479.91,
+            "tail_bits_per_token": 0.9373,
+            "tail_ppl": 1.915,
+            "tail_est_bytes": 481,
+            "diagnostics": {
+              "final_temperature": 1.01684,
+              "suffix_mixer_stats": null,
+              "cache_bias_stats": null,
+              "ttt_stats": null
+            }
+          },
+          "4_plus_suffix_mixer": {
+            "n_tokens": 24576,
+            "raw_bytes": 67338,
+            "shannon_bits": 31797.7,
+            "shannon_bytes": 3974.71,
+            "est_compressed_bytes": 4005,
+            "compression_ratio": 16.8135,
+            "bits_per_byte": 0.4758,
+            "bits_per_token": 1.2939,
+            "fixed_kv_mb": 22.0,
+            "folds": 94,
+            "elapsed_s": 15.94,
+            "tok_per_s": 1541.8,
+            "vs_gzip9_ratio": 4.423,
+            "vs_lzma9_ratio": 3.842,
+            "vs_full_kv_ratio": 0.9591,
+            "tail_window_tokens": 4096,
+            "tail_shannon_bytes": 398.43,
+            "tail_bits_per_token": 0.7782,
+            "tail_ppl": 1.715,
+            "tail_est_bytes": 400,
+            "diagnostics": {
+              "final_temperature": 1.01684,
+              "suffix_mixer_stats": {
+                "total_tokens": 24576,
+                "final_alphas": {
+                  "8": 0.2561,
+                  "6": 0.2447,
+                  "4": 0.2,
+                  "3": 0.0461,
+                  "2": 0.0599
+                },
+                "matches_by_k": {
+                  "8": 5120,
+                  "6": 2398,
+                  "4": 3775,
+                  "3": 3297,
+                  "2": 4528
+                },
+                "hits_by_k": {
+                  "8": 4208,
+                  "6": 1728,
+                  "4": 2691,
+                  "3": 1809,
+                  "2": 2082
+                },
+                "table_entries_by_k": {
+                  "8": 19448,
+                  "6": 17052,
+                  "4": 13279,
+                  "3": 9983,
+                  "2": 5456
+                }
+              },
+              "cache_bias_stats": null,
+              "ttt_stats": null
+            }
+          },
+          "5_plus_cache_bias": {
+            "n_tokens": 24576,
+            "raw_bytes": 67338,
+            "shannon_bits": 31899.09,
+            "shannon_bytes": 3987.39,
+            "est_compressed_bytes": 4018,
+            "compression_ratio": 16.7591,
+            "bits_per_byte": 0.4774,
+            "bits_per_token": 1.298,
+            "fixed_kv_mb": 22.0,
+            "folds": 94,
+            "elapsed_s": 20.0,
+            "tok_per_s": 1228.9,
+            "vs_gzip9_ratio": 4.409,
+            "vs_lzma9_ratio": 3.83,
+            "vs_full_kv_ratio": 0.9559,
+            "tail_window_tokens": 4096,
+            "tail_shannon_bytes": 399.22,
+            "tail_bits_per_token": 0.7797,
+            "tail_ppl": 1.7168,
+            "tail_est_bytes": 400,
+            "diagnostics": {
+              "final_temperature": 1.01684,
+              "suffix_mixer_stats": {
+                "total_tokens": 24576,
+                "final_alphas": {
+                  "8": 0.2561,
+                  "6": 0.243,
+                  "4": 0.1991,
+                  "3": 0.0455,
+                  "2": 0.0611
+                },
+                "matches_by_k": {
+                  "8": 5120,
+                  "6": 2398,
+                  "4": 3775,
+                  "3": 3297,
+                  "2": 4528
+                },
+                "hits_by_k": {
+                  "8": 4208,
+                  "6": 1728,
+                  "4": 2691,
+                  "3": 1809,
+                  "2": 2082
+                },
+                "table_entries_by_k": {
+                  "8": 19448,
+                  "6": 17052,
+                  "4": 13279,
+                  "3": 9983,
+                  "2": 5456
+                }
+              },
+              "cache_bias_stats": {
+                "total_tokens": 24576,
+                "final_beta": 0.10297,
+                "active_cache_tokens": 1059
+              },
+              "ttt_stats": null
+            }
+          },
+          "6_plus_postnorm_ttt": {
+            "n_tokens": 24576,
+            "raw_bytes": 67338,
+            "shannon_bits": 33455.43,
+            "shannon_bytes": 4181.93,
+            "est_compressed_bytes": 4212,
+            "compression_ratio": 15.9872,
+            "bits_per_byte": 0.5004,
+            "bits_per_token": 1.3613,
+            "fixed_kv_mb": 22.0,
+            "folds": 94,
+            "elapsed_s": 32.28,
+            "tok_per_s": 761.4,
+            "vs_gzip9_ratio": 4.206,
+            "vs_lzma9_ratio": 3.653,
+            "vs_full_kv_ratio": 0.9119,
+            "tail_window_tokens": 4096,
+            "tail_shannon_bytes": 403.63,
+            "tail_bits_per_token": 0.7883,
+            "tail_ppl": 1.7271,
+            "tail_est_bytes": 405,
+            "diagnostics": {
+              "final_temperature": 1.15607,
+              "suffix_mixer_stats": {
+                "total_tokens": 24576,
+                "final_alphas": {
+                  "8": 0.2574,
+                  "6": 0.2283,
+                  "4": 0.1804,
+                  "3": 0.0263,
+                  "2": 0.0289
+                },
+                "matches_by_k": {
+                  "8": 5120,
+                  "6": 2398,
+                  "4": 3775,
+                  "3": 3297,
+                  "2": 4528
+                },
+                "hits_by_k": {
+                  "8": 4208,
+                  "6": 1728,
+                  "4": 2691,
+                  "3": 1809,
+                  "2": 2082
+                },
+                "table_entries_by_k": {
+                  "8": 19448,
+                  "6": 17052,
+                  "4": 13279,
+                  "3": 9983,
+                  "2": 5456
+                }
+              },
+              "cache_bias_stats": {
+                "total_tokens": 24576,
+                "final_beta": 0.11342,
+                "active_cache_tokens": 1059
+              },
+              "ttt_stats": {
+                "d_model": 2560,
+                "rank": 16,
+                "num_params": 81920,
+                "update_every": 256,
+                "num_updates": 96,
+                "b_norm": 5.4072,
+                "skipped_no_weight": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "peak_vram_mb": 3988.1
+  },
+  "exp3_queryable_archives_v2_16k_32k": {
+    "summary": {
+      "baseline_qa_hits": 6,
+      "baseline_niah_hits": 3,
+      "ultra_compact_192t_gint4_svd4_zeroconv": {
+        "qa_hits": 6,
+        "qa_total": 6,
+        "niah_hits": 3,
+        "niah_total": 3,
+        "total_hits": 9,
+        "total_tasks": 9,
+        "mean_raw_payload_mb": 2.512,
+        "mean_disk_mb": 2.232,
+        "mean_lzma_disk_mb": 2.246,
+        "mean_load_unpack_ms": 31.94,
+        "mean_dequant_ms": 26.16,
+        "mean_ttft_ms": 148.82,
+        "mean_ttft_speedup_x": 56.65,
+        "mean_vs_full_kv_x": 413.59,
+        "mean_gdn_rel_frob_err": 0.33857,
+        "mean_kv_k_snr_db": 22.87,
+        "mean_kv_v_snr_db": 21.67
+      },
+      "balanced_192t_gint4_svd8_int8conv": {
+        "qa_hits": 6,
+        "qa_total": 6,
+        "niah_hits": 3,
+        "niah_total": 3,
+        "total_hits": 9,
+        "total_tasks": 9,
+        "mean_raw_payload_mb": 4.029,
+        "mean_disk_mb": 3.554,
+        "mean_lzma_disk_mb": 3.582,
+        "mean_load_unpack_ms": 43.85,
+        "mean_dequant_ms": 32.1,
+        "mean_ttft_ms": 170.36,
+        "mean_ttft_speedup_x": 48.16,
+        "mean_vs_full_kv_x": 259.85,
+        "mean_gdn_rel_frob_err": 0.23631,
+        "mean_kv_k_snr_db": 22.87,
+        "mean_kv_v_snr_db": 21.67
+      },
+      "high_precision_256t_gint4_svd12_int8conv": {
+        "qa_hits": 6,
+        "qa_total": 6,
+        "niah_hits": 3,
+        "niah_total": 3,
+        "total_hits": 9,
+        "total_tasks": 9,
+        "mean_raw_payload_mb": 5.354,
+        "mean_disk_mb": 4.735,
+        "mean_lzma_disk_mb": 4.787,
+        "mean_load_unpack_ms": 60.21,
+        "mean_dequant_ms": 31.13,
+        "mean_ttft_ms": 194.48,
+        "mean_ttft_speedup_x": 42.71,
+        "mean_vs_full_kv_x": 195.1,
+        "mean_gdn_rel_frob_err": 0.17886,
+        "mean_kv_k_snr_db": 22.46,
+        "mean_kv_v_snr_db": 21.7
+      },
+      "table_2hop_math_32k_diagnosis": {
+        "baseline_ok": true,
+        "baseline_tokens": 266,
+        "ultra_compact_192t_gint4_svd4_zeroconv": {
+          "ok": true,
+          "gdn_rank": 4,
+          "gdn_rel_frob_err": 0.34597,
+          "kv_k_snr_db": 22.88,
+          "kv_v_snr_db": 21.6,
+          "n_tokens": 310,
+          "pred_tail": "Australis)\n    $$1,630 + 1,360 = 2,990 \\text{ thousand dollars}$$\n\nThe exact combined Q3 net profit is 2,990 thousand dollars.\n\n\\boxed{2990}"
+        },
+        "balanced_192t_gint4_svd8_int8conv": {
+          "ok": true,
+          "gdn_rank": 8,
+          "gdn_rel_frob_err": 0.24208,
+          "kv_k_snr_db": 22.88,
+          "kv_v_snr_db": 21.6,
+          "n_tokens": 286,
+          "pred_tail": "ustralis)\n*   **Calculation:** $1,630 + 1,360 = 2,990$ thousand dollars\n\nThe combined Q3 net profit is 2,990 thousand dollars.\n\n\\boxed{2990}"
+        },
+        "high_precision_256t_gint4_svd12_int8conv": {
+          "ok": true,
+          "gdn_rank": 12,
+          "gdn_rel_frob_err": 0.18377,
+          "kv_k_snr_db": 22.44,
+          "kv_v_snr_db": 21.63,
+          "n_tokens": 269,
+          "pred_tail": "tal Net Profit:** $1,630 + 1,360$\n*   **Sum:** $2,990$ thousand dollars\n\nThe combined Q3 net profit is 2,990 thousand dollars.\n\n\\boxed{2990}"
+        }
+      }
+    },
+    "tasks": [
+      {
+        "name": "code_trace_16k",
+        "kind": "multihop_qa",
+        "task_family": "code_trace",
+        "doc_tokens": 16700,
+        "raw_text_mb": 0.1079,
+        "gzip_text_mb": 0.0011,
+        "est_full_kv_bf16_mb": 569.082,
+        "baseline_gzip_plus_prefill": {
+          "ok": true,
+          "gzip_decomp_ms": 0.07,
+          "doc_prefill_ms": 4842.43,
+          "query_prefill_ms": 148.35,
+          "decode_ms": 20488.75,
+          "ttft_ms": 4990.85,
+          "total_ms": 25479.6,
+          "n_tokens": 380
+        },
+        "profiles": {
+          "ultra_compact_192t_gint4_svd4_zeroconv": {
+            "profile_cfg": {
+              "name": "ultra_compact_192t_gint4_svd4_zeroconv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 4,
+              "gdn_quant": "int8",
+              "conv_mode": "zero",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.33574,
+              "kv_k_snr_db": 22.86,
+              "kv_v_snr_db": 21.61,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 569.082,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3640.11,
+              "gdn_mb": 0.762,
+              "conv_mb": 0.0,
+              "kv_mb": 1.75,
+              "payload_mb": 2.512
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/code_trace_16k_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 2680895,
+              "raw_container_mb": 2.557,
+              "raw_payload_mb": 2.512,
+              "disk_bytes": 2338350,
+              "disk_mb": 2.23,
+              "container_ratio": 1.146,
+              "save_ms": 99.49,
+              "zlib_disk_mb": 2.23,
+              "lzma_disk_mb": 2.245
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/code_trace_16k_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 2338350,
+              "disk_mb": 2.23,
+              "raw_container_mb": 2.557,
+              "io_ms": 10.01,
+              "unpack_ms": 55.63,
+              "load_ms": 65.64,
+              "load_and_unpack_ms": 65.64
+            },
+            "ok": true,
+            "pred_tail": "rmula: `return base * 2 + 5`\n- `base * 2` = $277 \\times 2 = 554$\n- Final result = $554 + 5 = 559$\n\nThe computed integer is 559.\n\n\\boxed{559}",
+            "n_tokens": 381,
+            "dequant_ms": 22.49,
+            "query_prefill_ms": 79.45,
+            "decode_ms": 20152.23,
+            "archive_ttft_ms": 167.66,
+            "archive_total_ms": 20319.89,
+            "ttft_speedup_x": 29.77,
+            "total_speedup_x": 1.25,
+            "vs_full_kv_bf16_compression_x": 255.19,
+            "vs_full_kv_raw_payload_x": 226.55
+          },
+          "balanced_192t_gint4_svd8_int8conv": {
+            "profile_cfg": {
+              "name": "balanced_192t_gint4_svd8_int8conv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 8,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.23396,
+              "kv_k_snr_db": 22.86,
+              "kv_v_snr_db": 21.61,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 569.082,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3495.43,
+              "gdn_mb": 1.523,
+              "conv_mb": 0.756,
+              "kv_mb": 1.75,
+              "payload_mb": 4.029
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/code_trace_16k_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 4286431,
+              "raw_container_mb": 4.088,
+              "raw_payload_mb": 4.029,
+              "disk_bytes": 3722738,
+              "disk_mb": 3.55,
+              "container_ratio": 1.151,
+              "save_ms": 148.01,
+              "zlib_disk_mb": 3.55,
+              "lzma_disk_mb": 3.58
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/code_trace_16k_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 3722738,
+              "disk_mb": 3.55,
+              "raw_container_mb": 4.088,
+              "io_ms": 19.29,
+              "unpack_ms": 33.98,
+              "load_ms": 53.27,
+              "load_and_unpack_ms": 53.27
+            },
+            "ok": true,
+            "pred_tail": "rmula: `return base * 2 + 5`\n- `base * 2` = $277 \\times 2 = 554$\n- Final result = $554 + 5 = 559$\n\nThe computed integer is 559.\n\n\\boxed{559}",
+            "n_tokens": 380,
+            "dequant_ms": 29.02,
+            "query_prefill_ms": 81.84,
+            "decode_ms": 23342.45,
+            "archive_ttft_ms": 164.22,
+            "archive_total_ms": 23506.66,
+            "ttft_speedup_x": 30.39,
+            "total_speedup_x": 1.08,
+            "vs_full_kv_bf16_compression_x": 160.3,
+            "vs_full_kv_raw_payload_x": 141.25
+          },
+          "high_precision_256t_gint4_svd12_int8conv": {
+            "profile_cfg": {
+              "name": "high_precision_256t_gint4_svd12_int8conv",
+              "final_fold_keep_window": 64,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 12,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.17716,
+              "kv_k_snr_db": 22.43,
+              "kv_v_snr_db": 21.63,
+              "uncompressed_sealed_kv_mb": 8.0,
+              "est_full_kv_bf16_mb": 569.082,
+              "kv_len_per_layer": {
+                "3": 256,
+                "7": 256,
+                "11": 256,
+                "15": 256,
+                "19": 256,
+                "23": 256,
+                "27": 256,
+                "31": 256
+              },
+              "compress_ms": 3523.07,
+              "gdn_mb": 2.285,
+              "conv_mb": 0.756,
+              "kv_mb": 2.312,
+              "payload_mb": 5.354
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/code_trace_16k_high_precision_256t_gint4_svd12_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 5675039,
+              "raw_container_mb": 5.412,
+              "raw_payload_mb": 5.354,
+              "disk_bytes": 4968335,
+              "disk_mb": 4.738,
+              "container_ratio": 1.142,
+              "save_ms": 172.14,
+              "zlib_disk_mb": 4.738,
+              "lzma_disk_mb": 4.79
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/code_trace_16k_high_precision_256t_gint4_svd12_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 4968335,
+              "disk_mb": 4.738,
+              "raw_container_mb": 5.412,
+              "io_ms": 24.32,
+              "unpack_ms": 52.65,
+              "load_ms": 76.96,
+              "load_and_unpack_ms": 76.96
+            },
+            "ok": true,
+            "pred_tail": " 2 + 5`\n- Using the updated `base` (277):\n- `base * 2` = $277 \\times 2 = 554$\n- Final result = $554 + 5 = 559$\n\nThe computed integer is 559.",
+            "n_tokens": 384,
+            "dequant_ms": 33.99,
+            "query_prefill_ms": 100.42,
+            "decode_ms": 25208.72,
+            "archive_ttft_ms": 211.44,
+            "archive_total_ms": 25420.16,
+            "ttft_speedup_x": 23.6,
+            "total_speedup_x": 1.0,
+            "vs_full_kv_bf16_compression_x": 120.11,
+            "vs_full_kv_raw_payload_x": 106.29
+          }
+        }
+      },
+      {
+        "name": "table_2hop_math_16k",
+        "kind": "multihop_qa",
+        "task_family": "table_2hop_math",
+        "doc_tokens": 16692,
+        "raw_text_mb": 0.1078,
+        "gzip_text_mb": 0.0011,
+        "est_full_kv_bf16_mb": 568.832,
+        "baseline_gzip_plus_prefill": {
+          "ok": true,
+          "gzip_decomp_ms": 0.08,
+          "doc_prefill_ms": 4823.92,
+          "query_prefill_ms": 328.59,
+          "decode_ms": 19520.13,
+          "ttft_ms": 5152.59,
+          "total_ms": 24672.72,
+          "n_tokens": 298
+        },
+        "profiles": {
+          "ultra_compact_192t_gint4_svd4_zeroconv": {
+            "profile_cfg": {
+              "name": "ultra_compact_192t_gint4_svd4_zeroconv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 4,
+              "gdn_quant": "int8",
+              "conv_mode": "zero",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.33446,
+              "kv_k_snr_db": 22.89,
+              "kv_v_snr_db": 21.59,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 568.832,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3458.36,
+              "gdn_mb": 0.762,
+              "conv_mb": 0.0,
+              "kv_mb": 1.75,
+              "payload_mb": 2.512
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/table_2hop_math_16k_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 2680895,
+              "raw_container_mb": 2.557,
+              "raw_payload_mb": 2.512,
+              "disk_bytes": 2337657,
+              "disk_mb": 2.229,
+              "container_ratio": 1.147,
+              "save_ms": 92.12,
+              "zlib_disk_mb": 2.229,
+              "lzma_disk_mb": 2.244
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/table_2hop_math_16k_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 2337657,
+              "disk_mb": 2.229,
+              "raw_container_mb": 2.557,
+              "io_ms": 11.11,
+              "unpack_ms": 17.68,
+              "load_ms": 28.79,
+              "load_and_unpack_ms": 28.79
+            },
+            "ok": true,
+            "pred_tail": "orealis) + Net Profit (Australis)\n*   Combined Net Profit = $1,630 + 1,360$\n*   Combined Net Profit = $2,990$ thousand dollars\n\n\\boxed{2990}",
+            "n_tokens": 284,
+            "dequant_ms": 29.87,
+            "query_prefill_ms": 83.3,
+            "decode_ms": 15280.64,
+            "archive_ttft_ms": 142.05,
+            "archive_total_ms": 15422.7,
+            "ttft_speedup_x": 36.27,
+            "total_speedup_x": 1.6,
+            "vs_full_kv_bf16_compression_x": 255.2,
+            "vs_full_kv_raw_payload_x": 226.45
+          },
+          "balanced_192t_gint4_svd8_int8conv": {
+            "profile_cfg": {
+              "name": "balanced_192t_gint4_svd8_int8conv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 8,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.233,
+              "kv_k_snr_db": 22.89,
+              "kv_v_snr_db": 21.59,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 568.832,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3469.97,
+              "gdn_mb": 1.523,
+              "conv_mb": 0.756,
+              "kv_mb": 1.75,
+              "payload_mb": 4.029
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/table_2hop_math_16k_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 4286431,
+              "raw_container_mb": 4.088,
+              "raw_payload_mb": 4.029,
+              "disk_bytes": 3723533,
+              "disk_mb": 3.551,
+              "container_ratio": 1.151,
+              "save_ms": 132.32,
+              "zlib_disk_mb": 3.551,
+              "lzma_disk_mb": 3.58
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/table_2hop_math_16k_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 3723533,
+              "disk_mb": 3.551,
+              "raw_container_mb": 4.088,
+              "io_ms": 13.3,
+              "unpack_ms": 32.13,
+              "load_ms": 45.43,
+              "load_and_unpack_ms": 45.43
+            },
+            "ok": true,
+            "pred_tail": "Australis)**\n*   Calculation: $1,630 + 1,360 = 2,990$ thousand dollars.\n\nThe combined Q3 net profit is 2,990 thousand dollars.\n\n\\boxed{2990}",
+            "n_tokens": 305,
+            "dequant_ms": 24.83,
+            "query_prefill_ms": 78.86,
+            "decode_ms": 17403.73,
+            "archive_ttft_ms": 149.28,
+            "archive_total_ms": 17553.0,
+            "ttft_speedup_x": 34.52,
+            "total_speedup_x": 1.41,
+            "vs_full_kv_bf16_compression_x": 160.19,
+            "vs_full_kv_raw_payload_x": 141.18
+          },
+          "high_precision_256t_gint4_svd12_int8conv": {
+            "profile_cfg": {
+              "name": "high_precision_256t_gint4_svd12_int8conv",
+              "final_fold_keep_window": 64,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 12,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.17614,
+              "kv_k_snr_db": 22.44,
+              "kv_v_snr_db": 21.62,
+              "uncompressed_sealed_kv_mb": 8.0,
+              "est_full_kv_bf16_mb": 568.832,
+              "kv_len_per_layer": {
+                "3": 256,
+                "7": 256,
+                "11": 256,
+                "15": 256,
+                "19": 256,
+                "23": 256,
+                "27": 256,
+                "31": 256
+              },
+              "compress_ms": 3543.05,
+              "gdn_mb": 2.285,
+              "conv_mb": 0.756,
+              "kv_mb": 2.312,
+              "payload_mb": 5.354
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/table_2hop_math_16k_high_precision_256t_gint4_svd12_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 5675039,
+              "raw_container_mb": 5.412,
+              "raw_payload_mb": 5.354,
+              "disk_bytes": 4972228,
+              "disk_mb": 4.742,
+              "container_ratio": 1.141,
+              "save_ms": 160.12,
+              "zlib_disk_mb": 4.742,
+              "lzma_disk_mb": 4.789
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/table_2hop_math_16k_high_precision_256t_gint4_svd12_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 4972228,
+              "disk_mb": 4.742,
+              "raw_container_mb": 5.412,
+              "io_ms": 19.08,
+              "unpack_ms": 43.71,
+              "load_ms": 62.79,
+              "load_and_unpack_ms": 62.79
+            },
+            "ok": true,
+            "pred_tail": "tal Net Profit:** $1,630 + 1,360$\n*   **Sum:** $2,990$ thousand dollars\n\nThe combined Q3 net profit is 2,990 thousand dollars.\n\n\\boxed{2990}",
+            "n_tokens": 269,
+            "dequant_ms": 30.05,
+            "query_prefill_ms": 91.96,
+            "decode_ms": 15889.59,
+            "archive_ttft_ms": 184.9,
+            "archive_total_ms": 16074.49,
+            "ttft_speedup_x": 27.87,
+            "total_speedup_x": 1.53,
+            "vs_full_kv_bf16_compression_x": 119.96,
+            "vs_full_kv_raw_payload_x": 106.24
+          }
+        }
+      },
+      {
+        "name": "policy_2hop_synth_16k",
+        "kind": "multihop_qa",
+        "task_family": "policy_2hop_synth",
+        "doc_tokens": 16690,
+        "raw_text_mb": 0.1078,
+        "gzip_text_mb": 0.0011,
+        "est_full_kv_bf16_mb": 568.769,
+        "baseline_gzip_plus_prefill": {
+          "ok": true,
+          "gzip_decomp_ms": 0.07,
+          "doc_prefill_ms": 4788.0,
+          "query_prefill_ms": 229.64,
+          "decode_ms": 16208.24,
+          "ttft_ms": 5017.71,
+          "total_ms": 21225.95,
+          "n_tokens": 271
+        },
+        "profiles": {
+          "ultra_compact_192t_gint4_svd4_zeroconv": {
+            "profile_cfg": {
+              "name": "ultra_compact_192t_gint4_svd4_zeroconv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 4,
+              "gdn_quant": "int8",
+              "conv_mode": "zero",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.33555,
+              "kv_k_snr_db": 22.92,
+              "kv_v_snr_db": 21.61,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 568.769,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3395.65,
+              "gdn_mb": 0.762,
+              "conv_mb": 0.0,
+              "kv_mb": 1.75,
+              "payload_mb": 2.512
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/policy_2hop_synth_16k_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 2680895,
+              "raw_container_mb": 2.557,
+              "raw_payload_mb": 2.512,
+              "disk_bytes": 2337333,
+              "disk_mb": 2.229,
+              "container_ratio": 1.147,
+              "save_ms": 90.55,
+              "zlib_disk_mb": 2.229,
+              "lzma_disk_mb": 2.244
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/policy_2hop_synth_16k_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 2337333,
+              "disk_mb": 2.229,
+              "raw_container_mb": 2.557,
+              "io_ms": 9.56,
+              "unpack_ms": 17.2,
+              "load_ms": 26.76,
+              "load_and_unpack_ms": 26.76
+            },
+            "ok": true,
+            "pred_tail": "5%\n*   Adjustment (from Amendment 7B): +18%\n*   Calculation: $35 + 18 = 53$\n\nThe final setting for Valve V-4 is 53 percent open.\n\n\\boxed{53}",
+            "n_tokens": 318,
+            "dequant_ms": 29.14,
+            "query_prefill_ms": 104.3,
+            "decode_ms": 19365.99,
+            "archive_ttft_ms": 160.38,
+            "archive_total_ms": 19526.37,
+            "ttft_speedup_x": 31.29,
+            "total_speedup_x": 1.09,
+            "vs_full_kv_bf16_compression_x": 255.17,
+            "vs_full_kv_raw_payload_x": 226.42
+          },
+          "balanced_192t_gint4_svd8_int8conv": {
+            "profile_cfg": {
+              "name": "balanced_192t_gint4_svd8_int8conv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 8,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.23429,
+              "kv_k_snr_db": 22.92,
+              "kv_v_snr_db": 21.61,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 568.769,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3458.01,
+              "gdn_mb": 1.523,
+              "conv_mb": 0.756,
+              "kv_mb": 1.75,
+              "payload_mb": 4.029
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/policy_2hop_synth_16k_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 4286495,
+              "raw_container_mb": 4.088,
+              "raw_payload_mb": 4.029,
+              "disk_bytes": 3723496,
+              "disk_mb": 3.551,
+              "container_ratio": 1.151,
+              "save_ms": 124.74,
+              "zlib_disk_mb": 3.551,
+              "lzma_disk_mb": 3.58
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/policy_2hop_synth_16k_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 3723496,
+              "disk_mb": 3.551,
+              "raw_container_mb": 4.088,
+              "io_ms": 13.07,
+              "unpack_ms": 27.69,
+              "load_ms": 40.76,
+              "load_and_unpack_ms": 40.76
+            },
+            "ok": true,
+            "pred_tail": "): 35%\n*   Adjustment (from Amendment 7B): +18%\n*   Calculation: $35 + 18 = 53$\n\nThe Valve V-4 should be set to 53 percent open.\n\n\\boxed{53}",
+            "n_tokens": 321,
+            "dequant_ms": 29.0,
+            "query_prefill_ms": 87.05,
+            "decode_ms": 18013.74,
+            "archive_ttft_ms": 156.88,
+            "archive_total_ms": 18170.63,
+            "ttft_speedup_x": 31.98,
+            "total_speedup_x": 1.17,
+            "vs_full_kv_bf16_compression_x": 160.17,
+            "vs_full_kv_raw_payload_x": 141.17
+          },
+          "high_precision_256t_gint4_svd12_int8conv": {
+            "profile_cfg": {
+              "name": "high_precision_256t_gint4_svd12_int8conv",
+              "final_fold_keep_window": 64,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 12,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.17729,
+              "kv_k_snr_db": 22.43,
+              "kv_v_snr_db": 21.62,
+              "uncompressed_sealed_kv_mb": 8.0,
+              "est_full_kv_bf16_mb": 568.769,
+              "kv_len_per_layer": {
+                "3": 256,
+                "7": 256,
+                "11": 256,
+                "15": 256,
+                "19": 256,
+                "23": 256,
+                "27": 256,
+                "31": 256
+              },
+              "compress_ms": 3414.27,
+              "gdn_mb": 2.285,
+              "conv_mb": 0.756,
+              "kv_mb": 2.312,
+              "payload_mb": 5.354
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/policy_2hop_synth_16k_high_precision_256t_gint4_svd12_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 5675039,
+              "raw_container_mb": 5.412,
+              "raw_payload_mb": 5.354,
+              "disk_bytes": 4973545,
+              "disk_mb": 4.743,
+              "container_ratio": 1.141,
+              "save_ms": 170.2,
+              "zlib_disk_mb": 4.743,
+              "lzma_disk_mb": 4.791
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/policy_2hop_synth_16k_high_precision_256t_gint4_svd12_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 4973545,
+              "disk_mb": 4.743,
+              "raw_container_mb": 5.412,
+              "io_ms": 17.43,
+              "unpack_ms": 36.12,
+              "load_ms": 53.56,
+              "load_and_unpack_ms": 53.56
+            },
+            "ok": true,
+            "pred_tail": "A): 35%\n*   Additional opening (from Amendment 7B): 18%\n*   Calculation: $35 + 18 = 53$\n\nThe final setting for Valve V-4 is 53%.\n\n\\boxed{53}",
+            "n_tokens": 270,
+            "dequant_ms": 26.15,
+            "query_prefill_ms": 81.47,
+            "decode_ms": 14550.23,
+            "archive_ttft_ms": 161.28,
+            "archive_total_ms": 14711.51,
+            "ttft_speedup_x": 31.11,
+            "total_speedup_x": 1.44,
+            "vs_full_kv_bf16_compression_x": 119.92,
+            "vs_full_kv_raw_payload_x": 106.23
+          }
+        }
+      },
+      {
+        "name": "code_trace_32k",
+        "kind": "multihop_qa",
+        "task_family": "code_trace",
+        "doc_tokens": 33684,
+        "raw_text_mb": 0.2181,
+        "gzip_text_mb": 0.0016,
+        "est_full_kv_bf16_mb": 1099.832,
+        "baseline_gzip_plus_prefill": {
+          "ok": true,
+          "gzip_decomp_ms": 0.13,
+          "doc_prefill_ms": 9632.46,
+          "query_prefill_ms": 197.84,
+          "decode_ms": 23998.66,
+          "ttft_ms": 9830.43,
+          "total_ms": 33829.09,
+          "n_tokens": 382
+        },
+        "profiles": {
+          "ultra_compact_192t_gint4_svd4_zeroconv": {
+            "profile_cfg": {
+              "name": "ultra_compact_192t_gint4_svd4_zeroconv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 4,
+              "gdn_quant": "int8",
+              "conv_mode": "zero",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.34651,
+              "kv_k_snr_db": 22.84,
+              "kv_v_snr_db": 21.61,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 1099.832,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3418.7,
+              "gdn_mb": 0.762,
+              "conv_mb": 0.0,
+              "kv_mb": 1.75,
+              "payload_mb": 2.512
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/code_trace_32k_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 2680895,
+              "raw_container_mb": 2.557,
+              "raw_payload_mb": 2.512,
+              "disk_bytes": 2341302,
+              "disk_mb": 2.233,
+              "container_ratio": 1.145,
+              "save_ms": 89.43,
+              "zlib_disk_mb": 2.233,
+              "lzma_disk_mb": 2.247
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/code_trace_32k_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 2341302,
+              "disk_mb": 2.233,
+              "raw_container_mb": 2.557,
+              "io_ms": 10.58,
+              "unpack_ms": 16.68,
+              "load_ms": 27.25,
+              "load_and_unpack_ms": 27.25
+            },
+            "ok": true,
+            "pred_tail": "n base * 2 + 5`\nCalculation:\n- `base * 2` = $277 \\times 2 = 554$\n- Final result = $554 + 5 = 559$\n\nThe computed integer is 559.\n\n\\boxed{559}",
+            "n_tokens": 375,
+            "dequant_ms": 22.79,
+            "query_prefill_ms": 80.53,
+            "decode_ms": 21978.6,
+            "archive_ttft_ms": 130.63,
+            "archive_total_ms": 22109.23,
+            "ttft_speedup_x": 75.25,
+            "total_speedup_x": 1.53,
+            "vs_full_kv_bf16_compression_x": 492.54,
+            "vs_full_kv_raw_payload_x": 437.83
+          },
+          "balanced_192t_gint4_svd8_int8conv": {
+            "profile_cfg": {
+              "name": "balanced_192t_gint4_svd8_int8conv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 8,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.24334,
+              "kv_k_snr_db": 22.84,
+              "kv_v_snr_db": 21.61,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 1099.832,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3451.01,
+              "gdn_mb": 1.523,
+              "conv_mb": 0.756,
+              "kv_mb": 1.75,
+              "payload_mb": 4.029
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/code_trace_32k_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 4286431,
+              "raw_container_mb": 4.088,
+              "raw_payload_mb": 4.029,
+              "disk_bytes": 3725979,
+              "disk_mb": 3.553,
+              "container_ratio": 1.15,
+              "save_ms": 130.18,
+              "zlib_disk_mb": 3.553,
+              "lzma_disk_mb": 3.583
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/code_trace_32k_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 3725979,
+              "disk_mb": 3.553,
+              "raw_container_mb": 4.088,
+              "io_ms": 13.8,
+              "unpack_ms": 25.31,
+              "load_ms": 39.11,
+              "load_and_unpack_ms": 39.11
+            },
+            "ok": true,
+            "pred_tail": "urn base * 2 + 5`\n- Calculation: $277 \\times 2 + 5$\n- $277 \\times 2 = 554$\n- $554 + 5 = 559$\n\nThe final integer returned is 559.\n\n\\boxed{559",
+            "n_tokens": 384,
+            "dequant_ms": 32.59,
+            "query_prefill_ms": 88.88,
+            "decode_ms": 22469.83,
+            "archive_ttft_ms": 160.65,
+            "archive_total_ms": 22630.47,
+            "ttft_speedup_x": 61.19,
+            "total_speedup_x": 1.49,
+            "vs_full_kv_bf16_compression_x": 309.55,
+            "vs_full_kv_raw_payload_x": 272.98
+          },
+          "high_precision_256t_gint4_svd12_int8conv": {
+            "profile_cfg": {
+              "name": "high_precision_256t_gint4_svd12_int8conv",
+              "final_fold_keep_window": 64,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 12,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.18457,
+              "kv_k_snr_db": 22.4,
+              "kv_v_snr_db": 21.64,
+              "uncompressed_sealed_kv_mb": 8.0,
+              "est_full_kv_bf16_mb": 1099.832,
+              "kv_len_per_layer": {
+                "3": 256,
+                "7": 256,
+                "11": 256,
+                "15": 256,
+                "19": 256,
+                "23": 256,
+                "27": 256,
+                "31": 256
+              },
+              "compress_ms": 3422.51,
+              "gdn_mb": 2.285,
+              "conv_mb": 0.756,
+              "kv_mb": 2.312,
+              "payload_mb": 5.354
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/code_trace_32k_high_precision_256t_gint4_svd12_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 5675039,
+              "raw_container_mb": 5.412,
+              "raw_payload_mb": 5.354,
+              "disk_bytes": 4962698,
+              "disk_mb": 4.733,
+              "container_ratio": 1.144,
+              "save_ms": 171.13,
+              "zlib_disk_mb": 4.733,
+              "lzma_disk_mb": 4.792
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/code_trace_32k_high_precision_256t_gint4_svd12_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 4962698,
+              "disk_mb": 4.733,
+              "raw_container_mb": 5.412,
+              "io_ms": 19.12,
+              "unpack_ms": 33.47,
+              "load_ms": 52.58,
+              "load_and_unpack_ms": 52.58
+            },
+            "ok": true,
+            "pred_tail": "al result**\nFormula: `return base * 2 + 5`\nCalculation:\n- `277 * 2 = 554`\n- `554 + 5 = 559`\n\nThe final integer returned is 559.\n\n\\boxed{559}",
+            "n_tokens": 343,
+            "dequant_ms": 40.74,
+            "query_prefill_ms": 133.61,
+            "decode_ms": 20237.81,
+            "archive_ttft_ms": 227.03,
+            "archive_total_ms": 20464.84,
+            "ttft_speedup_x": 43.3,
+            "total_speedup_x": 1.65,
+            "vs_full_kv_bf16_compression_x": 232.38,
+            "vs_full_kv_raw_payload_x": 205.42
+          }
+        }
+      },
+      {
+        "name": "table_2hop_math_32k",
+        "kind": "multihop_qa",
+        "task_family": "table_2hop_math",
+        "doc_tokens": 33674,
+        "raw_text_mb": 0.218,
+        "gzip_text_mb": 0.0017,
+        "est_full_kv_bf16_mb": 1099.519,
+        "baseline_gzip_plus_prefill": {
+          "ok": true,
+          "gzip_decomp_ms": 0.14,
+          "doc_prefill_ms": 9564.21,
+          "query_prefill_ms": 159.7,
+          "decode_ms": 17335.39,
+          "ttft_ms": 9724.05,
+          "total_ms": 27059.44,
+          "n_tokens": 266
+        },
+        "profiles": {
+          "ultra_compact_192t_gint4_svd4_zeroconv": {
+            "profile_cfg": {
+              "name": "ultra_compact_192t_gint4_svd4_zeroconv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 4,
+              "gdn_quant": "int8",
+              "conv_mode": "zero",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.34597,
+              "kv_k_snr_db": 22.88,
+              "kv_v_snr_db": 21.6,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 1099.519,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3466.59,
+              "gdn_mb": 0.762,
+              "conv_mb": 0.0,
+              "kv_mb": 1.75,
+              "payload_mb": 2.512
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/table_2hop_math_32k_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 2680895,
+              "raw_container_mb": 2.557,
+              "raw_payload_mb": 2.512,
+              "disk_bytes": 2341709,
+              "disk_mb": 2.233,
+              "container_ratio": 1.145,
+              "save_ms": 83.88,
+              "zlib_disk_mb": 2.233,
+              "lzma_disk_mb": 2.247
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/table_2hop_math_32k_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 2341709,
+              "disk_mb": 2.233,
+              "raw_container_mb": 2.557,
+              "io_ms": 9.81,
+              "unpack_ms": 19.71,
+              "load_ms": 29.51,
+              "load_and_unpack_ms": 29.51
+            },
+            "ok": true,
+            "pred_tail": "Australis)\n    $$1,630 + 1,360 = 2,990 \\text{ thousand dollars}$$\n\nThe exact combined Q3 net profit is 2,990 thousand dollars.\n\n\\boxed{2990}",
+            "n_tokens": 310,
+            "dequant_ms": 26.54,
+            "query_prefill_ms": 73.83,
+            "decode_ms": 19375.83,
+            "archive_ttft_ms": 129.95,
+            "archive_total_ms": 19505.79,
+            "ttft_speedup_x": 74.83,
+            "total_speedup_x": 1.39,
+            "vs_full_kv_bf16_compression_x": 492.4,
+            "vs_full_kv_raw_payload_x": 437.71
+          },
+          "balanced_192t_gint4_svd8_int8conv": {
+            "profile_cfg": {
+              "name": "balanced_192t_gint4_svd8_int8conv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 8,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.24208,
+              "kv_k_snr_db": 22.88,
+              "kv_v_snr_db": 21.6,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 1099.519,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3446.64,
+              "gdn_mb": 1.523,
+              "conv_mb": 0.756,
+              "kv_mb": 1.75,
+              "payload_mb": 4.029
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/table_2hop_math_32k_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 4286431,
+              "raw_container_mb": 4.088,
+              "raw_payload_mb": 4.029,
+              "disk_bytes": 3726569,
+              "disk_mb": 3.554,
+              "container_ratio": 1.15,
+              "save_ms": 121.4,
+              "zlib_disk_mb": 3.554,
+              "lzma_disk_mb": 3.584
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/table_2hop_math_32k_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 3726569,
+              "disk_mb": 3.554,
+              "raw_container_mb": 4.088,
+              "io_ms": 14.23,
+              "unpack_ms": 26.81,
+              "load_ms": 41.04,
+              "load_and_unpack_ms": 41.04
+            },
+            "ok": true,
+            "pred_tail": "ustralis)\n*   **Calculation:** $1,630 + 1,360 = 2,990$ thousand dollars\n\nThe combined Q3 net profit is 2,990 thousand dollars.\n\n\\boxed{2990}",
+            "n_tokens": 286,
+            "dequant_ms": 42.28,
+            "query_prefill_ms": 131.03,
+            "decode_ms": 19149.54,
+            "archive_ttft_ms": 214.44,
+            "archive_total_ms": 19363.99,
+            "ttft_speedup_x": 45.35,
+            "total_speedup_x": 1.4,
+            "vs_full_kv_bf16_compression_x": 309.38,
+            "vs_full_kv_raw_payload_x": 272.9
+          },
+          "high_precision_256t_gint4_svd12_int8conv": {
+            "profile_cfg": {
+              "name": "high_precision_256t_gint4_svd12_int8conv",
+              "final_fold_keep_window": 64,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 12,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.18377,
+              "kv_k_snr_db": 22.44,
+              "kv_v_snr_db": 21.63,
+              "uncompressed_sealed_kv_mb": 8.0,
+              "est_full_kv_bf16_mb": 1099.519,
+              "kv_len_per_layer": {
+                "3": 256,
+                "7": 256,
+                "11": 256,
+                "15": 256,
+                "19": 256,
+                "23": 256,
+                "27": 256,
+                "31": 256
+              },
+              "compress_ms": 3496.94,
+              "gdn_mb": 2.285,
+              "conv_mb": 0.756,
+              "kv_mb": 2.312,
+              "payload_mb": 5.354
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/table_2hop_math_32k_high_precision_256t_gint4_svd12_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 5675039,
+              "raw_container_mb": 5.412,
+              "raw_payload_mb": 5.354,
+              "disk_bytes": 4964555,
+              "disk_mb": 4.735,
+              "container_ratio": 1.143,
+              "save_ms": 162.55,
+              "zlib_disk_mb": 4.735,
+              "lzma_disk_mb": 4.791
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/table_2hop_math_32k_high_precision_256t_gint4_svd12_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 4964555,
+              "disk_mb": 4.735,
+              "raw_container_mb": 5.412,
+              "io_ms": 18.05,
+              "unpack_ms": 37.79,
+              "load_ms": 55.83,
+              "load_and_unpack_ms": 55.83
+            },
+            "ok": true,
+            "pred_tail": "tal Net Profit:** $1,630 + 1,360$\n*   **Sum:** $2,990$ thousand dollars\n\nThe combined Q3 net profit is 2,990 thousand dollars.\n\n\\boxed{2990}",
+            "n_tokens": 269,
+            "dequant_ms": 26.12,
+            "query_prefill_ms": 103.88,
+            "decode_ms": 16051.7,
+            "archive_ttft_ms": 185.9,
+            "archive_total_ms": 16237.6,
+            "ttft_speedup_x": 52.31,
+            "total_speedup_x": 1.67,
+            "vs_full_kv_bf16_compression_x": 232.21,
+            "vs_full_kv_raw_payload_x": 205.36
+          }
+        }
+      },
+      {
+        "name": "policy_2hop_synth_32k",
+        "kind": "multihop_qa",
+        "task_family": "policy_2hop_synth",
+        "doc_tokens": 33672,
+        "raw_text_mb": 0.2181,
+        "gzip_text_mb": 0.0017,
+        "est_full_kv_bf16_mb": 1099.457,
+        "baseline_gzip_plus_prefill": {
+          "ok": true,
+          "gzip_decomp_ms": 0.11,
+          "doc_prefill_ms": 9601.95,
+          "query_prefill_ms": 348.52,
+          "decode_ms": 14847.84,
+          "ttft_ms": 9950.58,
+          "total_ms": 24798.42,
+          "n_tokens": 275
+        },
+        "profiles": {
+          "ultra_compact_192t_gint4_svd4_zeroconv": {
+            "profile_cfg": {
+              "name": "ultra_compact_192t_gint4_svd4_zeroconv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 4,
+              "gdn_quant": "int8",
+              "conv_mode": "zero",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.34607,
+              "kv_k_snr_db": 22.91,
+              "kv_v_snr_db": 21.62,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 1099.457,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3298.47,
+              "gdn_mb": 0.762,
+              "conv_mb": 0.0,
+              "kv_mb": 1.75,
+              "payload_mb": 2.512
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/policy_2hop_synth_32k_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 2680895,
+              "raw_container_mb": 2.557,
+              "raw_payload_mb": 2.512,
+              "disk_bytes": 2341044,
+              "disk_mb": 2.233,
+              "container_ratio": 1.145,
+              "save_ms": 91.51,
+              "zlib_disk_mb": 2.233,
+              "lzma_disk_mb": 2.246
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/policy_2hop_synth_32k_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 2341044,
+              "disk_mb": 2.233,
+              "raw_container_mb": 2.557,
+              "io_ms": 12.08,
+              "unpack_ms": 16.73,
+              "load_ms": 28.82,
+              "load_and_unpack_ms": 28.82
+            },
+            "ok": true,
+            "pred_tail": "): 35%\n*   Adjustment (from Amendment 7B): +18%\n*   Calculation: $35 + 18 = 53$\n\nThe final percentage open for Valve V-4 is 53%.\n\n\\boxed{53}",
+            "n_tokens": 321,
+            "dequant_ms": 24.04,
+            "query_prefill_ms": 88.36,
+            "decode_ms": 19353.52,
+            "archive_ttft_ms": 141.29,
+            "archive_total_ms": 19494.8,
+            "ttft_speedup_x": 70.43,
+            "total_speedup_x": 1.27,
+            "vs_full_kv_bf16_compression_x": 492.37,
+            "vs_full_kv_raw_payload_x": 437.68
+          },
+          "balanced_192t_gint4_svd8_int8conv": {
+            "profile_cfg": {
+              "name": "balanced_192t_gint4_svd8_int8conv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 8,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.24335,
+              "kv_k_snr_db": 22.91,
+              "kv_v_snr_db": 21.62,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 1099.457,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3285.75,
+              "gdn_mb": 1.523,
+              "conv_mb": 0.756,
+              "kv_mb": 1.75,
+              "payload_mb": 4.029
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/policy_2hop_synth_32k_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 4286495,
+              "raw_container_mb": 4.088,
+              "raw_payload_mb": 4.029,
+              "disk_bytes": 3724977,
+              "disk_mb": 3.552,
+              "container_ratio": 1.151,
+              "save_ms": 123.33,
+              "zlib_disk_mb": 3.552,
+              "lzma_disk_mb": 3.583
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/policy_2hop_synth_32k_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 3724977,
+              "disk_mb": 3.552,
+              "raw_container_mb": 4.088,
+              "io_ms": 14.84,
+              "unpack_ms": 25.89,
+              "load_ms": 40.73,
+              "load_and_unpack_ms": 40.73
+            },
+            "ok": true,
+            "pred_tail": "  Base Opening: 35%\n*   Additional Opening: 18%\n*   Total Opening: 35 + 18 = 53%\n\nThe exact percentage open for Valve V-4 is 53.\n\n\\boxed{53}",
+            "n_tokens": 344,
+            "dequant_ms": 32.42,
+            "query_prefill_ms": 90.2,
+            "decode_ms": 21237.49,
+            "archive_ttft_ms": 163.45,
+            "archive_total_ms": 21400.94,
+            "ttft_speedup_x": 60.88,
+            "total_speedup_x": 1.16,
+            "vs_full_kv_bf16_compression_x": 309.53,
+            "vs_full_kv_raw_payload_x": 272.89
+          },
+          "high_precision_256t_gint4_svd12_int8conv": {
+            "profile_cfg": {
+              "name": "high_precision_256t_gint4_svd12_int8conv",
+              "final_fold_keep_window": 64,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 12,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.18539,
+              "kv_k_snr_db": 22.43,
+              "kv_v_snr_db": 21.64,
+              "uncompressed_sealed_kv_mb": 8.0,
+              "est_full_kv_bf16_mb": 1099.457,
+              "kv_len_per_layer": {
+                "3": 256,
+                "7": 256,
+                "11": 256,
+                "15": 256,
+                "19": 256,
+                "23": 256,
+                "27": 256,
+                "31": 256
+              },
+              "compress_ms": 3334.9,
+              "gdn_mb": 2.285,
+              "conv_mb": 0.756,
+              "kv_mb": 2.312,
+              "payload_mb": 5.354
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/policy_2hop_synth_32k_high_precision_256t_gint4_svd12_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 5675039,
+              "raw_container_mb": 5.412,
+              "raw_payload_mb": 5.354,
+              "disk_bytes": 4963316,
+              "disk_mb": 4.733,
+              "container_ratio": 1.143,
+              "save_ms": 159.9,
+              "zlib_disk_mb": 4.733,
+              "lzma_disk_mb": 4.794
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/policy_2hop_synth_32k_high_precision_256t_gint4_svd12_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 4963316,
+              "disk_mb": 4.733,
+              "raw_container_mb": 5.412,
+              "io_ms": 18.84,
+              "unpack_ms": 38.21,
+              "load_ms": 57.05,
+              "load_and_unpack_ms": 57.05
+            },
+            "ok": true,
+            "pred_tail": "nal Calculation**\n*   Base setting: 35\n*   Adjustment: +18\n*   Final setting: 53\n\nThe exact percentage open for Valve V-4 is 53.\n\n\\boxed{53}",
+            "n_tokens": 325,
+            "dequant_ms": 26.12,
+            "query_prefill_ms": 78.81,
+            "decode_ms": 21893.35,
+            "archive_ttft_ms": 162.05,
+            "archive_total_ms": 22055.4,
+            "ttft_speedup_x": 61.4,
+            "total_speedup_x": 1.12,
+            "vs_full_kv_bf16_compression_x": 232.3,
+            "vs_full_kv_raw_payload_x": 205.35
+          }
+        }
+      },
+      {
+        "name": "niah_32k_d15",
+        "kind": "niah_32k",
+        "task_family": "niah",
+        "doc_tokens": 33760,
+        "raw_text_mb": 0.2188,
+        "gzip_text_mb": 0.0015,
+        "est_full_kv_bf16_mb": 1102.207,
+        "baseline_gzip_plus_prefill": {
+          "ok": true,
+          "gzip_decomp_ms": 0.12,
+          "doc_prefill_ms": 9622.51,
+          "query_prefill_ms": 243.58,
+          "decode_ms": 674.02,
+          "ttft_ms": 9866.21,
+          "total_ms": 10540.23,
+          "n_tokens": 10
+        },
+        "profiles": {
+          "ultra_compact_192t_gint4_svd4_zeroconv": {
+            "profile_cfg": {
+              "name": "ultra_compact_192t_gint4_svd4_zeroconv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 4,
+              "gdn_quant": "int8",
+              "conv_mode": "zero",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.33434,
+              "kv_k_snr_db": 22.83,
+              "kv_v_snr_db": 21.8,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 1102.207,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3539.62,
+              "gdn_mb": 0.762,
+              "conv_mb": 0.0,
+              "kv_mb": 1.75,
+              "payload_mb": 2.512
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_32k_d15_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 2680895,
+              "raw_container_mb": 2.557,
+              "raw_payload_mb": 2.512,
+              "disk_bytes": 2344030,
+              "disk_mb": 2.235,
+              "container_ratio": 1.144,
+              "save_ms": 88.22,
+              "zlib_disk_mb": 2.235,
+              "lzma_disk_mb": 2.248
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_32k_d15_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 2344030,
+              "disk_mb": 2.235,
+              "raw_container_mb": 2.557,
+              "io_ms": 10.81,
+              "unpack_ms": 17.13,
+              "load_ms": 27.94,
+              "load_and_unpack_ms": 27.94
+            },
+            "ok": true,
+            "pred_tail": "C2A-7300-JQ",
+            "n_tokens": 10,
+            "dequant_ms": 28.43,
+            "query_prefill_ms": 84.52,
+            "decode_ms": 641.68,
+            "archive_ttft_ms": 141.03,
+            "archive_total_ms": 782.71,
+            "ttft_speedup_x": 69.96,
+            "total_speedup_x": 13.47,
+            "vs_full_kv_bf16_compression_x": 493.16,
+            "vs_full_kv_raw_payload_x": 438.78
+          },
+          "balanced_192t_gint4_svd8_int8conv": {
+            "profile_cfg": {
+              "name": "balanced_192t_gint4_svd8_int8conv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 8,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.23255,
+              "kv_k_snr_db": 22.83,
+              "kv_v_snr_db": 21.8,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 1102.207,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3514.31,
+              "gdn_mb": 1.523,
+              "conv_mb": 0.756,
+              "kv_mb": 1.75,
+              "payload_mb": 4.029
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_32k_d15_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 4286431,
+              "raw_container_mb": 4.088,
+              "raw_payload_mb": 4.029,
+              "disk_bytes": 3730783,
+              "disk_mb": 3.558,
+              "container_ratio": 1.149,
+              "save_ms": 123.54,
+              "zlib_disk_mb": 3.558,
+              "lzma_disk_mb": 3.58
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_32k_d15_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 3730783,
+              "disk_mb": 3.558,
+              "raw_container_mb": 4.088,
+              "io_ms": 20.2,
+              "unpack_ms": 29.36,
+              "load_ms": 49.56,
+              "load_and_unpack_ms": 49.56
+            },
+            "ok": true,
+            "pred_tail": "C2A-7300-JQ",
+            "n_tokens": 10,
+            "dequant_ms": 31.71,
+            "query_prefill_ms": 104.4,
+            "decode_ms": 630.97,
+            "archive_ttft_ms": 185.76,
+            "archive_total_ms": 816.73,
+            "ttft_speedup_x": 53.11,
+            "total_speedup_x": 12.91,
+            "vs_full_kv_bf16_compression_x": 309.78,
+            "vs_full_kv_raw_payload_x": 273.57
+          },
+          "high_precision_256t_gint4_svd12_int8conv": {
+            "profile_cfg": {
+              "name": "high_precision_256t_gint4_svd12_int8conv",
+              "final_fold_keep_window": 64,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 12,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.17535,
+              "kv_k_snr_db": 22.51,
+              "kv_v_snr_db": 21.84,
+              "uncompressed_sealed_kv_mb": 8.0,
+              "est_full_kv_bf16_mb": 1102.207,
+              "kv_len_per_layer": {
+                "3": 256,
+                "7": 256,
+                "11": 256,
+                "15": 256,
+                "19": 256,
+                "23": 256,
+                "27": 256,
+                "31": 256
+              },
+              "compress_ms": 3515.54,
+              "gdn_mb": 2.285,
+              "conv_mb": 0.756,
+              "kv_mb": 2.312,
+              "payload_mb": 5.354
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_32k_d15_high_precision_256t_gint4_svd12_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 5675039,
+              "raw_container_mb": 5.412,
+              "raw_payload_mb": 5.354,
+              "disk_bytes": 4960689,
+              "disk_mb": 4.731,
+              "container_ratio": 1.144,
+              "save_ms": 161.76,
+              "zlib_disk_mb": 4.731,
+              "lzma_disk_mb": 4.775
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_32k_d15_high_precision_256t_gint4_svd12_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 4960689,
+              "disk_mb": 4.731,
+              "raw_container_mb": 5.412,
+              "io_ms": 19.25,
+              "unpack_ms": 41.18,
+              "load_ms": 60.43,
+              "load_and_unpack_ms": 60.43
+            },
+            "ok": true,
+            "pred_tail": "C2A-7300-JQ",
+            "n_tokens": 10,
+            "dequant_ms": 26.5,
+            "query_prefill_ms": 118.9,
+            "decode_ms": 674.49,
+            "archive_ttft_ms": 205.91,
+            "archive_total_ms": 880.4,
+            "ttft_speedup_x": 47.92,
+            "total_speedup_x": 11.97,
+            "vs_full_kv_bf16_compression_x": 232.98,
+            "vs_full_kv_raw_payload_x": 205.87
+          }
+        }
+      },
+      {
+        "name": "niah_32k_d40",
+        "kind": "niah_32k",
+        "task_family": "niah",
+        "doc_tokens": 33759,
+        "raw_text_mb": 0.2188,
+        "gzip_text_mb": 0.0015,
+        "est_full_kv_bf16_mb": 1102.176,
+        "baseline_gzip_plus_prefill": {
+          "ok": true,
+          "gzip_decomp_ms": 0.15,
+          "doc_prefill_ms": 9721.4,
+          "query_prefill_ms": 132.87,
+          "decode_ms": 606.15,
+          "ttft_ms": 9854.42,
+          "total_ms": 10460.57,
+          "n_tokens": 10
+        },
+        "profiles": {
+          "ultra_compact_192t_gint4_svd4_zeroconv": {
+            "profile_cfg": {
+              "name": "ultra_compact_192t_gint4_svd4_zeroconv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 4,
+              "gdn_quant": "int8",
+              "conv_mode": "zero",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.3351,
+              "kv_k_snr_db": 22.88,
+              "kv_v_snr_db": 21.8,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 1102.176,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3497.71,
+              "gdn_mb": 0.762,
+              "conv_mb": 0.0,
+              "kv_mb": 1.75,
+              "payload_mb": 2.512
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_32k_d40_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 2680895,
+              "raw_container_mb": 2.557,
+              "raw_payload_mb": 2.512,
+              "disk_bytes": 2342349,
+              "disk_mb": 2.234,
+              "container_ratio": 1.145,
+              "save_ms": 87.68,
+              "zlib_disk_mb": 2.234,
+              "lzma_disk_mb": 2.247
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_32k_d40_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 2342349,
+              "disk_mb": 2.234,
+              "raw_container_mb": 2.557,
+              "io_ms": 8.84,
+              "unpack_ms": 16.26,
+              "load_ms": 25.1,
+              "load_and_unpack_ms": 25.1
+            },
+            "ok": true,
+            "pred_tail": "C2A-7341-MX",
+            "n_tokens": 10,
+            "dequant_ms": 22.55,
+            "query_prefill_ms": 135.61,
+            "decode_ms": 567.5,
+            "archive_ttft_ms": 183.33,
+            "archive_total_ms": 750.83,
+            "ttft_speedup_x": 53.75,
+            "total_speedup_x": 13.93,
+            "vs_full_kv_bf16_compression_x": 493.36,
+            "vs_full_kv_raw_payload_x": 438.76
+          },
+          "balanced_192t_gint4_svd8_int8conv": {
+            "profile_cfg": {
+              "name": "balanced_192t_gint4_svd8_int8conv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 8,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.23261,
+              "kv_k_snr_db": 22.88,
+              "kv_v_snr_db": 21.8,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 1102.176,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3565.52,
+              "gdn_mb": 1.523,
+              "conv_mb": 0.756,
+              "kv_mb": 1.75,
+              "payload_mb": 4.029
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_32k_d40_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 4286431,
+              "raw_container_mb": 4.088,
+              "raw_payload_mb": 4.029,
+              "disk_bytes": 3727707,
+              "disk_mb": 3.555,
+              "container_ratio": 1.15,
+              "save_ms": 131.62,
+              "zlib_disk_mb": 3.555,
+              "lzma_disk_mb": 3.582
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_32k_d40_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 3727707,
+              "disk_mb": 3.555,
+              "raw_container_mb": 4.088,
+              "io_ms": 14.93,
+              "unpack_ms": 27.97,
+              "load_ms": 42.9,
+              "load_and_unpack_ms": 42.9
+            },
+            "ok": true,
+            "pred_tail": "C2A-7341-MX",
+            "n_tokens": 10,
+            "dequant_ms": 25.04,
+            "query_prefill_ms": 98.94,
+            "decode_ms": 641.41,
+            "archive_ttft_ms": 166.95,
+            "archive_total_ms": 808.36,
+            "ttft_speedup_x": 59.03,
+            "total_speedup_x": 12.94,
+            "vs_full_kv_bf16_compression_x": 310.04,
+            "vs_full_kv_raw_payload_x": 273.56
+          },
+          "high_precision_256t_gint4_svd12_int8conv": {
+            "profile_cfg": {
+              "name": "high_precision_256t_gint4_svd12_int8conv",
+              "final_fold_keep_window": 64,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 12,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.17514,
+              "kv_k_snr_db": 22.52,
+              "kv_v_snr_db": 21.87,
+              "uncompressed_sealed_kv_mb": 8.0,
+              "est_full_kv_bf16_mb": 1102.176,
+              "kv_len_per_layer": {
+                "3": 256,
+                "7": 256,
+                "11": 256,
+                "15": 256,
+                "19": 256,
+                "23": 256,
+                "27": 256,
+                "31": 256
+              },
+              "compress_ms": 3578.45,
+              "gdn_mb": 2.285,
+              "conv_mb": 0.756,
+              "kv_mb": 2.312,
+              "payload_mb": 5.354
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_32k_d40_high_precision_256t_gint4_svd12_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 5675039,
+              "raw_container_mb": 5.412,
+              "raw_payload_mb": 5.354,
+              "disk_bytes": 4957022,
+              "disk_mb": 4.727,
+              "container_ratio": 1.145,
+              "save_ms": 158.08,
+              "zlib_disk_mb": 4.727,
+              "lzma_disk_mb": 4.779
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_32k_d40_high_precision_256t_gint4_svd12_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 4957022,
+              "disk_mb": 4.727,
+              "raw_container_mb": 5.412,
+              "io_ms": 19.46,
+              "unpack_ms": 37.85,
+              "load_ms": 57.31,
+              "load_and_unpack_ms": 57.31
+            },
+            "ok": true,
+            "pred_tail": "C2A-7341-MX",
+            "n_tokens": 10,
+            "dequant_ms": 34.14,
+            "query_prefill_ms": 88.51,
+            "decode_ms": 746.56,
+            "archive_ttft_ms": 180.12,
+            "archive_total_ms": 926.68,
+            "ttft_speedup_x": 54.71,
+            "total_speedup_x": 11.29,
+            "vs_full_kv_bf16_compression_x": 233.17,
+            "vs_full_kv_raw_payload_x": 205.86
+          }
+        }
+      },
+      {
+        "name": "niah_32k_d65",
+        "kind": "niah_32k",
+        "task_family": "niah",
+        "doc_tokens": 33756,
+        "raw_text_mb": 0.2188,
+        "gzip_text_mb": 0.0015,
+        "est_full_kv_bf16_mb": 1102.082,
+        "baseline_gzip_plus_prefill": {
+          "ok": true,
+          "gzip_decomp_ms": 0.12,
+          "doc_prefill_ms": 9696.53,
+          "query_prefill_ms": 76.94,
+          "decode_ms": 775.42,
+          "ttft_ms": 9773.59,
+          "total_ms": 10549.01,
+          "n_tokens": 10
+        },
+        "profiles": {
+          "ultra_compact_192t_gint4_svd4_zeroconv": {
+            "profile_cfg": {
+              "name": "ultra_compact_192t_gint4_svd4_zeroconv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 4,
+              "gdn_quant": "int8",
+              "conv_mode": "zero",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.33336,
+              "kv_k_snr_db": 22.85,
+              "kv_v_snr_db": 21.8,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 1102.082,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3576.65,
+              "gdn_mb": 0.762,
+              "conv_mb": 0.0,
+              "kv_mb": 1.75,
+              "payload_mb": 2.512
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_32k_d65_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 2680895,
+              "raw_container_mb": 2.557,
+              "raw_payload_mb": 2.512,
+              "disk_bytes": 2344850,
+              "disk_mb": 2.236,
+              "container_ratio": 1.143,
+              "save_ms": 92.89,
+              "zlib_disk_mb": 2.236,
+              "lzma_disk_mb": 2.249
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_32k_d65_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 2344850,
+              "disk_mb": 2.236,
+              "raw_container_mb": 2.557,
+              "io_ms": 10.41,
+              "unpack_ms": 17.21,
+              "load_ms": 27.63,
+              "load_and_unpack_ms": 27.63
+            },
+            "ok": true,
+            "pred_tail": "C2A-7382-VK",
+            "n_tokens": 10,
+            "dequant_ms": 29.6,
+            "query_prefill_ms": 85.74,
+            "decode_ms": 815.46,
+            "archive_ttft_ms": 143.06,
+            "archive_total_ms": 958.52,
+            "ttft_speedup_x": 68.32,
+            "total_speedup_x": 11.01,
+            "vs_full_kv_bf16_compression_x": 492.88,
+            "vs_full_kv_raw_payload_x": 438.73
+          },
+          "balanced_192t_gint4_svd8_int8conv": {
+            "profile_cfg": {
+              "name": "balanced_192t_gint4_svd8_int8conv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 8,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.23164,
+              "kv_k_snr_db": 22.85,
+              "kv_v_snr_db": 21.8,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 1102.082,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3444.69,
+              "gdn_mb": 1.523,
+              "conv_mb": 0.756,
+              "kv_mb": 1.75,
+              "payload_mb": 4.029
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_32k_d65_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 4286431,
+              "raw_container_mb": 4.088,
+              "raw_payload_mb": 4.029,
+              "disk_bytes": 3730791,
+              "disk_mb": 3.558,
+              "container_ratio": 1.149,
+              "save_ms": 123.64,
+              "zlib_disk_mb": 3.558,
+              "lzma_disk_mb": 3.586
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_32k_d65_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 3730791,
+              "disk_mb": 3.558,
+              "raw_container_mb": 4.088,
+              "io_ms": 13.7,
+              "unpack_ms": 28.11,
+              "load_ms": 41.81,
+              "load_and_unpack_ms": 41.81
+            },
+            "ok": true,
+            "pred_tail": "C2A-7382-VK",
+            "n_tokens": 10,
+            "dequant_ms": 42.03,
+            "query_prefill_ms": 87.65,
+            "decode_ms": 738.75,
+            "archive_ttft_ms": 171.61,
+            "archive_total_ms": 910.37,
+            "ttft_speedup_x": 56.95,
+            "total_speedup_x": 11.59,
+            "vs_full_kv_bf16_compression_x": 309.75,
+            "vs_full_kv_raw_payload_x": 273.54
+          },
+          "high_precision_256t_gint4_svd12_int8conv": {
+            "profile_cfg": {
+              "name": "high_precision_256t_gint4_svd12_int8conv",
+              "final_fold_keep_window": 64,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 12,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.17496,
+              "kv_k_snr_db": 22.51,
+              "kv_v_snr_db": 21.85,
+              "uncompressed_sealed_kv_mb": 8.0,
+              "est_full_kv_bf16_mb": 1102.082,
+              "kv_len_per_layer": {
+                "3": 256,
+                "7": 256,
+                "11": 256,
+                "15": 256,
+                "19": 256,
+                "23": 256,
+                "27": 256,
+                "31": 256
+              },
+              "compress_ms": 3592.1,
+              "gdn_mb": 2.285,
+              "conv_mb": 0.756,
+              "kv_mb": 2.312,
+              "payload_mb": 5.354
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_32k_d65_high_precision_256t_gint4_svd12_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 5675039,
+              "raw_container_mb": 5.412,
+              "raw_payload_mb": 5.354,
+              "disk_bytes": 4963098,
+              "disk_mb": 4.733,
+              "container_ratio": 1.143,
+              "save_ms": 158.85,
+              "zlib_disk_mb": 4.733,
+              "lzma_disk_mb": 4.783
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_32k_d65_high_precision_256t_gint4_svd12_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 4963098,
+              "disk_mb": 4.733,
+              "raw_container_mb": 5.412,
+              "io_ms": 27.88,
+              "unpack_ms": 37.5,
+              "load_ms": 65.38,
+              "load_and_unpack_ms": 65.38
+            },
+            "ok": true,
+            "pred_tail": "C2A-7382-VK",
+            "n_tokens": 10,
+            "dequant_ms": 36.34,
+            "query_prefill_ms": 129.79,
+            "decode_ms": 749.89,
+            "archive_ttft_ms": 231.69,
+            "archive_total_ms": 981.58,
+            "ttft_speedup_x": 42.18,
+            "total_speedup_x": 10.75,
+            "vs_full_kv_bf16_compression_x": 232.85,
+            "vs_full_kv_raw_payload_x": 205.84
+          }
+        }
+      }
+    ],
+    "peak_vram_mb": 3988.1
+  },
+  "exp4_queryable_archives_v2_64k_scaling": {
+    "summary": {
+      "baseline_qa_hits": 3,
+      "baseline_niah_hits": 1,
+      "ultra_compact_192t_gint4_svd4_zeroconv": {
+        "qa_hits": 2,
+        "qa_total": 3,
+        "niah_hits": 1,
+        "niah_total": 1,
+        "total_hits": 3,
+        "total_tasks": 4,
+        "mean_raw_payload_mb": 2.512,
+        "mean_disk_mb": 2.234,
+        "mean_lzma_disk_mb": 2.248,
+        "mean_load_unpack_ms": 27.77,
+        "mean_dequant_ms": 28.37,
+        "mean_ttft_ms": 150.23,
+        "mean_ttft_speedup_x": 133.32,
+        "mean_vs_full_kv_x": 967.1,
+        "mean_gdn_rel_frob_err": 0.35628,
+        "mean_kv_k_snr_db": 22.81,
+        "mean_kv_v_snr_db": 21.66
+      },
+      "balanced_192t_gint4_svd8_int8conv": {
+        "qa_hits": 3,
+        "qa_total": 3,
+        "niah_hits": 1,
+        "niah_total": 1,
+        "total_hits": 4,
+        "total_tasks": 4,
+        "mean_raw_payload_mb": 4.029,
+        "mean_disk_mb": 3.556,
+        "mean_lzma_disk_mb": 3.583,
+        "mean_load_unpack_ms": 41.63,
+        "mean_dequant_ms": 28.05,
+        "mean_ttft_ms": 152.25,
+        "mean_ttft_speedup_x": 128.69,
+        "mean_vs_full_kv_x": 607.68,
+        "mean_gdn_rel_frob_err": 0.25321,
+        "mean_kv_k_snr_db": 22.81,
+        "mean_kv_v_snr_db": 21.66
+      }
+    },
+    "tasks": [
+      {
+        "name": "code_trace_64k",
+        "kind": "multihop_qa",
+        "task_family": "code_trace",
+        "doc_tokens": 67617,
+        "raw_text_mb": 0.4383,
+        "gzip_text_mb": 0.0027,
+        "est_full_kv_bf16_mb": 2160.238,
+        "baseline_gzip_plus_prefill": {
+          "ok": true,
+          "gzip_decomp_ms": 0.29,
+          "doc_prefill_ms": 19464.89,
+          "query_prefill_ms": 79.91,
+          "decode_ms": 23141.23,
+          "ttft_ms": 19545.09,
+          "total_ms": 42686.32,
+          "n_tokens": 384
+        },
+        "profiles": {
+          "ultra_compact_192t_gint4_svd4_zeroconv": {
+            "profile_cfg": {
+              "name": "ultra_compact_192t_gint4_svd4_zeroconv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 4,
+              "gdn_quant": "int8",
+              "conv_mode": "zero",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.35994,
+              "kv_k_snr_db": 22.78,
+              "kv_v_snr_db": 21.64,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 2160.238,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3526.44,
+              "gdn_mb": 0.762,
+              "conv_mb": 0.0,
+              "kv_mb": 1.75,
+              "payload_mb": 2.512
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/code_trace_64k_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 2680895,
+              "raw_container_mb": 2.557,
+              "raw_payload_mb": 2.512,
+              "disk_bytes": 2342294,
+              "disk_mb": 2.234,
+              "container_ratio": 1.145,
+              "save_ms": 92.93,
+              "zlib_disk_mb": 2.234,
+              "lzma_disk_mb": 2.248
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/code_trace_64k_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 2342294,
+              "disk_mb": 2.234,
+              "raw_container_mb": 2.557,
+              "io_ms": 10.1,
+              "unpack_ms": 17.39,
+              "load_ms": 27.49,
+              "load_and_unpack_ms": 27.49
+            },
+            "ok": false,
+            "pred_tail": "`: $291 - 14 = 277$\n\n4.  **Calculate Final Result:**\n    *   Formula: `return base * 2 + 5`\n    *   Substitute current `base`: $277 \\times 2",
+            "n_tokens": 384,
+            "dequant_ms": 21.72,
+            "query_prefill_ms": 79.62,
+            "decode_ms": 20160.27,
+            "archive_ttft_ms": 129.02,
+            "archive_total_ms": 20289.29,
+            "ttft_speedup_x": 151.49,
+            "total_speedup_x": 2.1,
+            "vs_full_kv_bf16_compression_x": 966.98,
+            "vs_full_kv_raw_payload_x": 859.97
+          },
+          "balanced_192t_gint4_svd8_int8conv": {
+            "profile_cfg": {
+              "name": "balanced_192t_gint4_svd8_int8conv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 8,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.25551,
+              "kv_k_snr_db": 22.78,
+              "kv_v_snr_db": 21.64,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 2160.238,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3550.92,
+              "gdn_mb": 1.523,
+              "conv_mb": 0.756,
+              "kv_mb": 1.75,
+              "payload_mb": 4.029
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/code_trace_64k_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 4286431,
+              "raw_container_mb": 4.088,
+              "raw_payload_mb": 4.029,
+              "disk_bytes": 3728405,
+              "disk_mb": 3.556,
+              "container_ratio": 1.15,
+              "save_ms": 122.1,
+              "zlib_disk_mb": 3.556,
+              "lzma_disk_mb": 3.584
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/code_trace_64k_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 3728405,
+              "disk_mb": 3.556,
+              "raw_container_mb": 4.088,
+              "io_ms": 14.04,
+              "unpack_ms": 25.49,
+              "load_ms": 39.54,
+              "load_and_unpack_ms": 39.54
+            },
+            "ok": true,
+            "pred_tail": "rn base * 2 + 5`\n- Calculation: $277 \\times 2 + 5$\n- $277 \\times 2 = 554$\n- $554 + 5 = 559$\n\nThe final integer returned is 559.\n\n\\boxed{559}",
+            "n_tokens": 381,
+            "dequant_ms": 26.06,
+            "query_prefill_ms": 79.46,
+            "decode_ms": 20170.44,
+            "archive_ttft_ms": 145.15,
+            "archive_total_ms": 20315.59,
+            "ttft_speedup_x": 134.65,
+            "total_speedup_x": 2.1,
+            "vs_full_kv_bf16_compression_x": 607.49,
+            "vs_full_kv_raw_payload_x": 536.17
+          }
+        }
+      },
+      {
+        "name": "table_2hop_math_64k",
+        "kind": "multihop_qa",
+        "task_family": "table_2hop_math",
+        "doc_tokens": 67604,
+        "raw_text_mb": 0.4382,
+        "gzip_text_mb": 0.0027,
+        "est_full_kv_bf16_mb": 2159.832,
+        "baseline_gzip_plus_prefill": {
+          "ok": true,
+          "gzip_decomp_ms": 0.25,
+          "doc_prefill_ms": 19468.99,
+          "query_prefill_ms": 81.23,
+          "decode_ms": 20937.99,
+          "ttft_ms": 19550.47,
+          "total_ms": 40488.46,
+          "n_tokens": 327
+        },
+        "profiles": {
+          "ultra_compact_192t_gint4_svd4_zeroconv": {
+            "profile_cfg": {
+              "name": "ultra_compact_192t_gint4_svd4_zeroconv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 4,
+              "gdn_quant": "int8",
+              "conv_mode": "zero",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.35689,
+              "kv_k_snr_db": 22.81,
+              "kv_v_snr_db": 21.62,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 2159.832,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3637.21,
+              "gdn_mb": 0.762,
+              "conv_mb": 0.0,
+              "kv_mb": 1.75,
+              "payload_mb": 2.512
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/table_2hop_math_64k_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 2680895,
+              "raw_container_mb": 2.557,
+              "raw_payload_mb": 2.512,
+              "disk_bytes": 2342321,
+              "disk_mb": 2.234,
+              "container_ratio": 1.145,
+              "save_ms": 94.35,
+              "zlib_disk_mb": 2.234,
+              "lzma_disk_mb": 2.247
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/table_2hop_math_64k_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 2342321,
+              "disk_mb": 2.234,
+              "raw_container_mb": 2.557,
+              "io_ms": 10.51,
+              "unpack_ms": 19.21,
+              "load_ms": 29.72,
+              "load_and_unpack_ms": 29.72
+            },
+            "ok": true,
+            "pred_tail": "Net Profit (Australis)\n    $$1,630 + 1,360 = 2,990$$ (thousand dollars)\n\nThe combined Q3 net profit is 2,990 thousand dollars.\n\n\\boxed{2990}",
+            "n_tokens": 311,
+            "dequant_ms": 36.73,
+            "query_prefill_ms": 123.46,
+            "decode_ms": 20250.25,
+            "archive_ttft_ms": 189.99,
+            "archive_total_ms": 20440.23,
+            "ttft_speedup_x": 102.9,
+            "total_speedup_x": 1.98,
+            "vs_full_kv_bf16_compression_x": 966.8,
+            "vs_full_kv_raw_payload_x": 859.81
+          },
+          "balanced_192t_gint4_svd8_int8conv": {
+            "profile_cfg": {
+              "name": "balanced_192t_gint4_svd8_int8conv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 8,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.25353,
+              "kv_k_snr_db": 22.81,
+              "kv_v_snr_db": 21.62,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 2159.832,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3637.91,
+              "gdn_mb": 1.523,
+              "conv_mb": 0.756,
+              "kv_mb": 1.75,
+              "payload_mb": 4.029
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/table_2hop_math_64k_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 4286495,
+              "raw_container_mb": 4.088,
+              "raw_payload_mb": 4.029,
+              "disk_bytes": 3727902,
+              "disk_mb": 3.555,
+              "container_ratio": 1.15,
+              "save_ms": 133.71,
+              "zlib_disk_mb": 3.555,
+              "lzma_disk_mb": 3.583
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/table_2hop_math_64k_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 3727902,
+              "disk_mb": 3.555,
+              "raw_container_mb": 4.088,
+              "io_ms": 13.97,
+              "unpack_ms": 26.09,
+              "load_ms": 40.05,
+              "load_and_unpack_ms": 40.05
+            },
+            "ok": true,
+            "pred_tail": "it**\n*   **Total Net Profit:** $1,630 + 1,360 = 2,990$ thousand dollars\n\nThe combined Q3 net profit is 2,990 thousand dollars.\n\n\\boxed{2990}",
+            "n_tokens": 263,
+            "dequant_ms": 36.06,
+            "query_prefill_ms": 78.74,
+            "decode_ms": 15933.05,
+            "archive_ttft_ms": 154.91,
+            "archive_total_ms": 16087.97,
+            "ttft_speedup_x": 126.21,
+            "total_speedup_x": 2.52,
+            "vs_full_kv_bf16_compression_x": 607.55,
+            "vs_full_kv_raw_payload_x": 536.07
+          }
+        }
+      },
+      {
+        "name": "policy_2hop_synth_64k",
+        "kind": "multihop_qa",
+        "task_family": "policy_2hop_synth",
+        "doc_tokens": 67602,
+        "raw_text_mb": 0.4382,
+        "gzip_text_mb": 0.0027,
+        "est_full_kv_bf16_mb": 2159.769,
+        "baseline_gzip_plus_prefill": {
+          "ok": true,
+          "gzip_decomp_ms": 0.24,
+          "doc_prefill_ms": 19376.25,
+          "query_prefill_ms": 206.6,
+          "decode_ms": 17444.05,
+          "ttft_ms": 19583.09,
+          "total_ms": 37027.14,
+          "n_tokens": 293
+        },
+        "profiles": {
+          "ultra_compact_192t_gint4_svd4_zeroconv": {
+            "profile_cfg": {
+              "name": "ultra_compact_192t_gint4_svd4_zeroconv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 4,
+              "gdn_quant": "int8",
+              "conv_mode": "zero",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.36009,
+              "kv_k_snr_db": 22.88,
+              "kv_v_snr_db": 21.64,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 2159.769,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3525.42,
+              "gdn_mb": 0.762,
+              "conv_mb": 0.0,
+              "kv_mb": 1.75,
+              "payload_mb": 2.512
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/policy_2hop_synth_64k_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 2680895,
+              "raw_container_mb": 2.557,
+              "raw_payload_mb": 2.512,
+              "disk_bytes": 2342619,
+              "disk_mb": 2.234,
+              "container_ratio": 1.144,
+              "save_ms": 87.47,
+              "zlib_disk_mb": 2.234,
+              "lzma_disk_mb": 2.248
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/policy_2hop_synth_64k_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 2342619,
+              "disk_mb": 2.234,
+              "raw_container_mb": 2.557,
+              "io_ms": 9.36,
+              "unpack_ms": 17.59,
+              "load_ms": 26.96,
+              "load_and_unpack_ms": 26.96
+            },
+            "ok": true,
+            "pred_tail": "e 7A): 35%\n    *   Adjustment (from Amendment 7B): +18%\n    *   Calculation: $35 + 18 = 53$\n\nThe final integer percentage is 53.\n\n\\boxed{53}",
+            "n_tokens": 284,
+            "dequant_ms": 30.45,
+            "query_prefill_ms": 94.13,
+            "decode_ms": 16815.19,
+            "archive_ttft_ms": 151.63,
+            "archive_total_ms": 16966.82,
+            "ttft_speedup_x": 129.15,
+            "total_speedup_x": 2.18,
+            "vs_full_kv_bf16_compression_x": 966.77,
+            "vs_full_kv_raw_payload_x": 859.78
+          },
+          "balanced_192t_gint4_svd8_int8conv": {
+            "profile_cfg": {
+              "name": "balanced_192t_gint4_svd8_int8conv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 8,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.25688,
+              "kv_k_snr_db": 22.88,
+              "kv_v_snr_db": 21.64,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 2159.769,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3539.33,
+              "gdn_mb": 1.523,
+              "conv_mb": 0.756,
+              "kv_mb": 1.75,
+              "payload_mb": 4.029
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/policy_2hop_synth_64k_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 4286495,
+              "raw_container_mb": 4.088,
+              "raw_payload_mb": 4.029,
+              "disk_bytes": 3727476,
+              "disk_mb": 3.555,
+              "container_ratio": 1.15,
+              "save_ms": 131.58,
+              "zlib_disk_mb": 3.555,
+              "lzma_disk_mb": 3.582
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/policy_2hop_synth_64k_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 3727476,
+              "disk_mb": 3.555,
+              "raw_container_mb": 4.088,
+              "io_ms": 17.15,
+              "unpack_ms": 28.97,
+              "load_ms": 46.13,
+              "load_and_unpack_ms": 46.13
+            },
+            "ok": true,
+            "pred_tail": "\n*   Additional opening (from Amendment 7B): 18%\n*   Calculation: $35 + 18 = 53$\n\nThe final setting for Valve V-4 is 53 percent.\n\n\\boxed{53}",
+            "n_tokens": 301,
+            "dequant_ms": 25.11,
+            "query_prefill_ms": 92.04,
+            "decode_ms": 17537.52,
+            "archive_ttft_ms": 163.36,
+            "archive_total_ms": 17700.87,
+            "ttft_speedup_x": 119.88,
+            "total_speedup_x": 2.09,
+            "vs_full_kv_bf16_compression_x": 607.53,
+            "vs_full_kv_raw_payload_x": 536.06
+          }
+        }
+      },
+      {
+        "name": "niah_64k_d40",
+        "kind": "niah_32k",
+        "task_family": "niah",
+        "doc_tokens": 67710,
+        "raw_text_mb": 0.4392,
+        "gzip_text_mb": 0.0026,
+        "est_full_kv_bf16_mb": 2163.144,
+        "baseline_gzip_plus_prefill": {
+          "ok": true,
+          "gzip_decomp_ms": 0.18,
+          "doc_prefill_ms": 19427.12,
+          "query_prefill_ms": 79.05,
+          "decode_ms": 558.51,
+          "ttft_ms": 19506.35,
+          "total_ms": 20064.86,
+          "n_tokens": 10
+        },
+        "profiles": {
+          "ultra_compact_192t_gint4_svd4_zeroconv": {
+            "profile_cfg": {
+              "name": "ultra_compact_192t_gint4_svd4_zeroconv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 4,
+              "gdn_quant": "int8",
+              "conv_mode": "zero",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.34821,
+              "kv_k_snr_db": 22.79,
+              "kv_v_snr_db": 21.76,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 2163.144,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3482.56,
+              "gdn_mb": 0.762,
+              "conv_mb": 0.0,
+              "kv_mb": 1.75,
+              "payload_mb": 2.512
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_64k_d40_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 2680895,
+              "raw_container_mb": 2.557,
+              "raw_payload_mb": 2.512,
+              "disk_bytes": 2343674,
+              "disk_mb": 2.235,
+              "container_ratio": 1.144,
+              "save_ms": 86.4,
+              "zlib_disk_mb": 2.235,
+              "lzma_disk_mb": 2.248
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_64k_d40_ultra_compact_192t_gint4_svd4_zeroconv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 2343674,
+              "disk_mb": 2.235,
+              "raw_container_mb": 2.557,
+              "io_ms": 9.26,
+              "unpack_ms": 17.63,
+              "load_ms": 26.89,
+              "load_and_unpack_ms": 26.89
+            },
+            "ok": true,
+            "pred_tail": "C2B-8441-JQ",
+            "n_tokens": 10,
+            "dequant_ms": 24.57,
+            "query_prefill_ms": 78.71,
+            "decode_ms": 534.86,
+            "archive_ttft_ms": 130.27,
+            "archive_total_ms": 665.13,
+            "ttft_speedup_x": 149.74,
+            "total_speedup_x": 30.17,
+            "vs_full_kv_bf16_compression_x": 967.85,
+            "vs_full_kv_raw_payload_x": 861.12
+          },
+          "balanced_192t_gint4_svd8_int8conv": {
+            "profile_cfg": {
+              "name": "balanced_192t_gint4_svd8_int8conv",
+              "final_fold_keep_window": 0,
+              "kv_quant": "gint4",
+              "kv_group_size": 32,
+              "gdn_rank": 8,
+              "gdn_quant": "int8",
+              "conv_mode": "int8",
+              "disk_codec": "zlib"
+            },
+            "archive_metrics": {
+              "archive_version": 2,
+              "gdn_rel_frob_err": 0.2469,
+              "kv_k_snr_db": 22.79,
+              "kv_v_snr_db": 21.76,
+              "uncompressed_sealed_kv_mb": 6.0,
+              "est_full_kv_bf16_mb": 2163.144,
+              "kv_len_per_layer": {
+                "3": 192,
+                "7": 192,
+                "11": 192,
+                "15": 192,
+                "19": 192,
+                "23": 192,
+                "27": 192,
+                "31": 192
+              },
+              "compress_ms": 3426.77,
+              "gdn_mb": 1.523,
+              "conv_mb": 0.756,
+              "kv_mb": 1.75,
+              "payload_mb": 4.029
+            },
+            "save_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_64k_d40_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "raw_container_bytes": 4286431,
+              "raw_container_mb": 4.088,
+              "raw_payload_mb": 4.029,
+              "disk_bytes": 3729281,
+              "disk_mb": 3.557,
+              "container_ratio": 1.149,
+              "save_ms": 126.55,
+              "zlib_disk_mb": 3.557,
+              "lzma_disk_mb": 3.581
+            },
+            "load_meta": {
+              "path": "results/intelligence/track_c2b_archives/niah_64k_d40_balanced_192t_gint4_svd8_int8conv.q35a2",
+              "disk_codec": "zlib",
+              "disk_bytes": 3729281,
+              "disk_mb": 3.557,
+              "raw_container_mb": 4.088,
+              "io_ms": 13.74,
+              "unpack_ms": 27.06,
+              "load_ms": 40.81,
+              "load_and_unpack_ms": 40.81
+            },
+            "ok": true,
+            "pred_tail": "C2B-8441-JQ",
+            "n_tokens": 10,
+            "dequant_ms": 24.96,
+            "query_prefill_ms": 79.72,
+            "decode_ms": 530.82,
+            "archive_ttft_ms": 145.56,
+            "archive_total_ms": 676.38,
+            "ttft_speedup_x": 134.01,
+            "total_speedup_x": 29.67,
+            "vs_full_kv_bf16_compression_x": 608.14,
+            "vs_full_kv_raw_payload_x": 536.89
+          }
+        }
+      }
+    ],
+    "peak_vram_mb": 3988.1,
+    "total_elapsed_s": 2378.01
+  }
+}

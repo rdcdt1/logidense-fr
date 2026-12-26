@@ -976,6 +976,26 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
 - **Benchmark 4 — Sealed Lockbox V2 Zero-Forgetting Audit (`n = 50`):**
   - **`0/50 (0.0%)` FP**, `max_cos = 0.4411`, **`KL = 0.000000`**!
 
+---
+
+## 60. Stage D-1 (Track C-2b — Compression v2 Breakthrough!) — `2.23 MB` Query-Ready Archives (`9/9 = 100%` @ `16k–32k`, `493× < Full-KV`), `3.56 MB` `64k` Archives (`4/4 = 100%`, `608× < Full-KV`, `129×` TTFT!), & `17.34×` Lossless Code Compression via Zero-VRAM Suffix-Hash Mixing
+
+- **Files:** [qwen35_o1_neural_compressor_v2.py](file:///c:/Users/Iphone/logidense-fr/qwen35_o1_neural_compressor_v2.py), [eval_track_c2b_compression_v2.py](file:///c:/Users/Iphone/logidense-fr/eval_track_c2b_compression_v2.py), [test_track_c2b_compression_v2.py](file:///c:/Users/Iphone/logidense-fr/tests/test_track_c2b_compression_v2.py) (`9/9` CPU PASS), [qwen35_track_c2b_compression_v2.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_track_c2b_compression_v2.json) (`39.6 min`, `0` errors).
+- **Angle A — Bit-Exact Lossless Compression v2 Ablation (`ALL_SHA256_EXACT = True` verified across live `O(1)` KV folds + Temp + SuffixMixer + CacheBias + PostNormTTT):**
+  - **`python_codebase_32k` (`109,107 B`):** `v1 = 6,880 B (15.86×)` → **`v2 (O(1) + CausalTemp + Zero-VRAM Suffix-Hash Copy Mixture) = 6,294 B (17.34×, 0.462 bpb, 4.38× < gzip, 3.79× < lzma)` @ `22.0 MB` KV (`1,567 tok/s`)** (`-8.5%` compressed bytes at `0` extra GPU KV bytes!).
+  - **`long_range_redundancy_24k` (`67,338 B`, Full-KV = `17.53×` @ `768 MB` KV):** `v1 = 4,364 B (15.43×, 88.0% Full-KV)` → **`v2 (+Temp+SuffixMixer) = 4,005 B (16.81×, 0.476 bpb, 4.42× < gzip, 3.84× < lzma, 95.9% of 768 MB Full-KV at 22.0 MB KV = 34.9× less KV!, tail4k 0.919 -> 0.778 bpt)`**.
+  - **`unseen_prose_4x8k` (`95,388 B`, Full-KV = `14.49×` @ `256 MB` KV):** `v1 = 6,836 B (13.95×)` → **`v2 (+Temp+SuffixMixer) = 6,732 B (14.17×, 0.565 bpb, 4.33× < gzip, 97.8% of Full-KV at 22.0 MB KV)`**.
+  - **Honest Ablation Law:** `CausalOnlineTemperature` + `CausalSuffixMatchMixer` delivered all lossless gains (`0` GPU VRAM, `~1,550 tok/s`), whereas `CausalCacheBias` (`+13–17 B`) was redundant with GDN's native associative memory and aggressive `PostNormTTT` (`r=16, lr=2e-3, 2 steps/256t`) overfit local chunks (`+200–300 B`).
+- **Angle B — Query-Ready Neural Archives v2 (Final-Fold `704t -> 192t` + Channel-Centered `gint4 gs=32` + `zero`/`int8` Conv + `DeltaNet-SVD` + `zlib`):**
+  - **16k–32k (`n=9`: 6 Multi-Hop QA + 3 `32k` NIAH):**
+    - **`ultra_compact_192t_gint4_svd4_zeroconv` (`2.23 MB` on disk, `3.35×` smaller than Track C-2's `7.47 MB`, `493× < 32k Full-KV`!):** **`9/9 (100.0%)` EXACT** (channel-centered `gint4` jumped K/V SNR `18.8/16.4 -> 22.9/21.7 dB`, immediately fixing `table_2hop_math_32k`!), **`148.8 ms` TTFT (`56.6×` avg / `75.2×` @ `32k`!)**.
+    - **`balanced_192t_gint4_svd8_int8conv` (`3.55 MB`):** **`9/9 (100.0%)`**, `GDN_err = 0.2363`, `170.4 ms` TTFT.
+    - **`high_precision_256t_gint4_svd12_int8conv` (`4.74 MB`):** **`9/9 (100.0%)`**, `GDN_err = 0.1789`, `194.5 ms` TTFT.
+  - **`64k` (`67,600t`, `~2.15 GB` Full-KV!) Scaling (`n=4`: 3 Multi-Hop QA + 1 `64k` NIAH):**
+    - **`ultra_compact` (`2.23 MB` on disk, `967× < Full-KV`!):** `3/4` (`2/3` QA + `1/1` NIAH), **`150.2 ms` TTFT (`133.3×` speedup, up to `151.5×`)**.
+    - **`balanced_192t_gint4_svd8_int8conv` (`3.56 MB` on disk, `608× < Full-KV`!):** **`4/4 (100.0%)` (`3/3` `64k` Multi-Hop QA + `1/1` `64k` NIAH!)** at **`152.2 ms` TTFT (`128.7×` speedup: `19,583 ms -> 152 ms`!)**.
+
+
 
 
 
