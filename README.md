@@ -1,7 +1,8 @@
 <div align="center">
 
 # LogiDense Research
-### **Killing the KV-Cache Wall on One 8 GB Laptop GPU**
+### **Full-Stack Frontier LLM Systems on One 8 GB Laptop GPU**
+*Bounded-VRAM Hybrid Memory · Zero-Forgetting Continual Learning · Neural Data Compression · Test-Time Reasoning*
 
 [![Paper A DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25626620.svg)](https://doi.org/10.5281/zenodo.25626620)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -21,11 +22,11 @@ Just one 8 GB consumer laptop GPU (RTX 4070), open-weight `Qwen3.5-4B`, raw JSON
   <img src="paper_b/assets/x_hero_paper_b.png" alt="2.02 MiB Learned Salience: Flat O(1) GPU KV Through 10.49M Tokens on One 8 GB Laptop GPU" width="100%"/>
 </p>
 
-## The Headline Numbers (All Verified on 1× 8 GB RTX 4070)
+## Four Research Pillars — All Verified on 1× 8 GB RTX 4070
 
-| **Flat `20–26 MiB` GPU KV** | **`7.43×` Faster Prefix TTFT** | **`91.7%` Zero-Forgetting Growth** | **`100%` Brutal Honesty** |
+| **1. Bounded-VRAM Memory** | **2. Continual Learning** | **3. Neural Compression** | **4. Test-Time Reasoning** |
 | :---: | :---: | :---: | :---: |
-| **`12/12`** evicted NIAH & **`9/9`** real `64k` multi-hop QA (`0%` for `DeltaS` & `H2O`) · **`10.49M`** synthetic tokens* with **`0 MB` CPU spill** in **`21 s`** of training ([Paper B](paper_b/paper_b_learned_o1_kv.pdf)) | **`126×`** Rank-2 `SVD-INT8` (`48 → 0.38 MiB`) matches FP32 (`29/30` vs. `1/30` `0-GDN`, `p=3.7e-9`), while plain text (`~200 B`) beats SVD on short evictions ([Paper A](paper_a/paper/paper_a_hybrid_kv_svd.pdf)) | **`44/48`** unseen skill transfer (`p=2.6e-12`) at `~0.39 MiB/skill`, **`0/50`** STEM & **`0/30`** Near-OOD false triggers (`KL=0.000000`) ([Paper C](paper_c/paper_c_routing_symmetry.pdf)) | Every table links to raw JSONs in [`results/intelligence/`](results/intelligence/) — including every failed idea and retracted overclaim |
+| **Flat `20–26 MiB` GPU KV** (`12/12` NIAH, `9/9` `64k` QA, `10.49M` tok*, `0 MB` spill) & **`7.43×`** faster long-prefix TTFT via `126×` Rank-2 `SVD-INT8` ([Paper A](paper_a/paper/paper_a_hybrid_kv_svd.pdf) · [Paper B](paper_b/paper_b_learned_o1_kv.pdf)) | **`91.7%`** (`44/48`, `p=2.6e-12`) zero-context unseen skill transfer at `~0.39 MiB/skill` with **`0/50`** STEM & **`0/30`** Near-OOD false triggers (`KL=0.000000`) ([Paper C](paper_c/paper_c_routing_symmetry.pdf)) | **Bit-exact SHA-256** streaming LLM arithmetic coding (`21.7×` JSON, `16.8×` Python) + **`1.64 MiB`** `128k` query-ready archives (`219×` TTFT speedup) *(Paper D WIP)* | Looped `T=3` Ping-Pong decoding (`+16 pp` MATH L5), GDN-State JEPA fork steering, Tight-KL on-policy RLVR (`KL=3.7e-4`), & `51.2B`-tok NVMe archives |
 
 ---
 
@@ -61,8 +62,19 @@ Just one 8 GB consumer laptop GPU (RTX 4070), open-weight `Qwen3.5-4B`, raw JSON
 
 ---
 
-### 4. Paper D — Neural Data Compression & Sub-2 MiB Queryable Archives *(In Preparation)*
-> **The short version:** *Using Paper B's `O(1)` KV backbone to power bit-exact SHA-256 streaming LLM arithmetic coding (`22 MiB` fixed KV) and sub-`2 MiB` `128k` query-ready neural archives (`qwen35_o1_neural_compressor_v2.py`, `qwen35_extreme_neural_archives.py`).*
+### 4. Paper D — Bit-Exact Neural Compression & `1.64 MiB` `128k` Queryable Archives *(In Preparation)*
+> **The short version:** *Paper B's `O(1)` KV backbone powers **bit-exact SHA-256 streaming arithmetic coding** (`21.70×` JSON, `16.76×` Python, `12.38×` CSV, `+1 B` random-bytes guard) and **`1.64 MiB` `128k` query-ready neural archives** (`2,466× < Full-KV`, `219×` faster TTFT, `6/6` 4-doc hot-merge in `244 ms`).*
+
+- **Code & Logs:** `qwen35_o1_neural_compressor_v2.py`, `qwen35_extreme_neural_archives.py`, [`results/intelligence/`](results/intelligence/)
+
+---
+
+### 5. Additional Research Tracks in This Repository
+Beyond the four flagship papers, this repo also contains full reproducible code and JSON logs for:
+- **Looped Transformer Reasoning (`Coda-PP-v1`):** `T=3` Ping-Pong looped decoding with hidden contrastive decoding (`+16.0 pp` on `MATH Level-5`, plus Triton `INT8`/`FP4` KV quantization parity audit).
+- **GDN-State JEPA World-Model Steering:** `5.10 MiB` latent world model (`qwen35_gdn_jepa_copilot.py`) over native Gated-DeltaNet recurrent states steering high-entropy forks at `~5 ms/fork`.
+- **Tight-KL On-Policy RLVR & Analytical Skill Compilation:** Hard-capped `KL = 0.000367` on-policy RLVR (`qwen35_onpolicy_rlvr_pingpong.py`) and Analytical Looped WSP routing (`qwen35_looped_wsp_living_bridge.py`).
+- **51.2B-Token Inverted NVMe Archive:** `C/OpenMP` hardware-popcnt inverted index (`100M` chunks, `10.07 GB` disk, `0 MB` VRAM, `122 ms` lookup) under [`research_archive/`](research_archive/).
 
 ---
 
