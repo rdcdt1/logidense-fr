@@ -80,18 +80,18 @@ def main() -> None:
     ap.add_argument("--enwik-path", default=os.path.join(ROOT, "data", "enwik8_1mb.bin"))
     ap.add_argument("--max-bytes", type=int, default=1_000_000)
     ap.add_argument("--roundtrip-bytes", type=int, default=4096)
+    ap.add_argument("--skip-part1", action="store_true")
     ap.add_argument("--prefill-chunk", type=int, default=512)
     ap.add_argument("--out", default=os.path.join(ROOT, "results", "intelligence", "qwen35_track_c2g_enwik8_1mb.json"))
     args = ap.parse_args()
 
     from eval_grow_before_loop import _cleanup_cuda, _peak_vram_mb
     from eval_qwen35_kvfree_cognitive import _qwen35_device
-    from fast_qwen35_engine import load_fast_qwen35_marlin, patch_qwen35_triton_conv1d
-    from qwen35_learned_o1_kv import Qwen35LearnedKVBank
+    from fast_qwen35_engine import load_fast_qwen35_marlin
+    from qwen35_learned_kv_compressor import Qwen35LearnedKVBank
 
     t_all = time.perf_counter()
     torch.cuda.reset_peak_memory_stats()
-    patch_qwen35_triton_conv1d()
 
     with open(args.enwik_path, "rb") as f:
         raw_bytes = f.read(int(args.max_bytes))
@@ -159,55 +159,56 @@ def main() -> None:
     })
 
     # 1. True Bit-Exact SHA-256 Round-Trip Proof on first 4 KB of enwik8 XML
-    print("\n=== [Part 1: True Bit-Exact SHA-256 Round-Trip on 4 KB enwik8 XML] ===", flush=True)
-    rt_bytes = raw_bytes[: int(args.roundtrip_bytes)]
-    while rt_bytes:
-        try:
-            rt_text = rt_bytes.decode("utf-8")
-            break
-        except UnicodeDecodeError:
-            rt_bytes = rt_bytes[:-1]
-    rt_ids = tok.encode(rt_text, add_special_tokens=False)
-    rt_text = tok.decode(rt_ids, skip_special_tokens=False, clean_up_tokenization_spaces=False)
-    rt_bytes = rt_text.encode("utf-8")
-    rt_sha = hashlib.sha256(rt_bytes).hexdigest()
-    rt_cls = benchmark_classical_compressors(rt_bytes)
+    if not args.skip_part1:
+        print("\n=== [Part 1: True Bit-Exact SHA-256 Round-Trip on 4 KB enwik8 XML] ===", flush=True)
+        rt_bytes = raw_bytes[: int(args.roundtrip_bytes)]
+        while rt_bytes:
+            try:
+                rt_text = rt_bytes.decode("utf-8")
+                break
+            except UnicodeDecodeError:
+                rt_bytes = rt_bytes[:-1]
+        rt_ids = tok.encode(rt_text, add_special_tokens=False)
+        rt_text = tok.decode(rt_ids, skip_special_tokens=False, clean_up_tokenization_spaces=False)
+        rt_bytes = rt_text.encode("utf-8")
+        rt_sha = hashlib.sha256(rt_bytes).hexdigest()
+        rt_cls = benchmark_classical_compressors(rt_bytes)
 
-    coder_rt = Qwen35O1ArithmeticCoderV2(
-        model,
-        tok,
-        kv_bank=bank_v2,
-        kv_cfg=StreamingKVConfig(mode="o1_salience_v2_dedup", sink=64, window=256, m_sal=64, fold_trigger=64, use_dedup_nms=True, tau_cos=0.88),
-        v2_cfg=CompressionV2Config(use_causal_temp=True, use_suffix_mixer=True, use_cache_bias=False, use_postnorm_ttt=False),
-    )
-    bs_rt, enc_rt = coder_rt.compress_text(rt_text)
-    dec_rt, dec_rt_stats = coder_rt.decompress_text(bs_rt)
-    dec_sha = hashlib.sha256(dec_rt.encode("utf-8")).hexdigest()
-    rt_exact = (dec_rt == rt_text) and (dec_sha == rt_sha)
-    assert rt_exact, "enwik8 4KB round-trip SHA-256 mismatch!"
-    rt_payload = {
-        "raw_bytes": len(rt_bytes),
-        "n_tokens": len(rt_ids),
-        "sha256": rt_sha,
-        "sha256_match": rt_exact,
-        "compressed_bytes": len(bs_rt),
-        "compression_ratio": round(len(rt_bytes) / max(1, len(bs_rt)), 4),
-        "bits_per_byte": round(8.0 * len(bs_rt) / max(1, len(rt_bytes)), 4),
-        "coding_overhead_pct": enc_rt["coding_overhead_pct"],
-        "vs_gzip9_ratio": round(rt_cls["gzip_9"]["compressed_bytes"] / max(1, len(bs_rt)), 3),
-        "vs_lzma9_ratio": round(rt_cls["lzma_9"]["compressed_bytes"] / max(1, len(bs_rt)), 3),
-        "classical": rt_cls,
-        "enc_stats": enc_rt,
-        "dec_stats": dec_rt_stats,
-    }
-    print(
-        f"  [enwik8_4kb RoundTrip] raw={len(rt_bytes):,}B -> O(1)-v2={len(bs_rt):,}B ({rt_payload['compression_ratio']:.2f}x, "
-        f"{rt_payload['bits_per_byte']:.3f} bpb, oh={enc_rt['coding_overhead_pct']:+.3f}%, "
-        f"{rt_payload['vs_gzip9_ratio']:.2f}x<gzip, {rt_payload['vs_lzma9_ratio']:.2f}x<lzma) | SHA256_EXACT={rt_exact}",
-        flush=True,
-    )
-    _save_merged_atomic(args.out, "part1_bit_exact_roundtrip_4kb", rt_payload)
-    _cleanup_cuda()
+        coder_rt = Qwen35O1ArithmeticCoderV2(
+            model,
+            tok,
+            kv_bank=bank_v2,
+            kv_cfg=StreamingKVConfig(mode="o1_salience_v2_dedup", sink=64, window=256, m_sal=64, fold_trigger=64, use_dedup_nms=True, tau_cos=0.88),
+            v2_cfg=CompressionV2Config(use_causal_temp=True, use_suffix_mixer=True, use_cache_bias=False, use_postnorm_ttt=False),
+        )
+        bs_rt, enc_rt = coder_rt.compress_text(rt_text)
+        dec_rt, dec_rt_stats = coder_rt.decompress_text(bs_rt)
+        dec_sha = hashlib.sha256(dec_rt.encode("utf-8")).hexdigest()
+        rt_exact = (dec_rt == rt_text) and (dec_sha == rt_sha)
+        assert rt_exact, "enwik8 4KB round-trip SHA-256 mismatch!"
+        rt_payload = {
+            "raw_bytes": len(rt_bytes),
+            "n_tokens": len(rt_ids),
+            "sha256": rt_sha,
+            "sha256_match": rt_exact,
+            "compressed_bytes": len(bs_rt),
+            "compression_ratio": round(len(rt_bytes) / max(1, len(bs_rt)), 4),
+            "bits_per_byte": round(8.0 * len(bs_rt) / max(1, len(rt_bytes)), 4),
+            "coding_overhead_pct": enc_rt["coding_overhead_pct"],
+            "vs_gzip9_ratio": round(rt_cls["gzip_9"]["compressed_bytes"] / max(1, len(bs_rt)), 3),
+            "vs_lzma9_ratio": round(rt_cls["lzma_9"]["compressed_bytes"] / max(1, len(bs_rt)), 3),
+            "classical": rt_cls,
+            "enc_stats": enc_rt,
+            "dec_stats": dec_rt_stats,
+        }
+        print(
+            f"  [enwik8_4kb RoundTrip] raw={len(rt_bytes):,}B -> O(1)-v2={len(bs_rt):,}B ({rt_payload['compression_ratio']:.2f}x, "
+            f"{rt_payload['bits_per_byte']:.3f} bpb, oh={enc_rt['coding_overhead_pct']:+.3f}%, "
+            f"{rt_payload['vs_gzip9_ratio']:.2f}x<gzip, {rt_payload['vs_lzma9_ratio']:.2f}x<lzma) | SHA256_EXACT={rt_exact}",
+            flush=True,
+        )
+        _save_merged_atomic(args.out, "part1_bit_exact_roundtrip_4kb", rt_payload)
+        _cleanup_cuda()
 
     # 2. Full 1 MB enwik8 Continuous Streaming Benchmark (~260k tokens!)
     print("\n=== [Part 2: Full 1 MB enwik8 Continuous Streaming Benchmark (~260k tokens, ONE continuous stream!)] ===", flush=True)
@@ -245,15 +246,19 @@ def main() -> None:
             model,
             ids_full,
             raw_bytes_len=len(raw_bytes),
-            bos_id=bos_id,
-            kv_bank=bank_use,
             kv_cfg=kv_cfg,
+            kv_bank=bank_use,
             v2_cfg=v2_cfg,
+            bos_token_id=bos_id,
             prefill_chunk=int(args.prefill_chunk),
+            is_hybrid_qwen35=True,
         )
         est_b = int(r["est_compressed_bytes"])
         bpb = 8.0 * est_b / max(1, len(raw_bytes))
         ratio = len(raw_bytes) / max(1, est_b)
+        wall_s = time.perf_counter() - t0
+        kv_mb = float(r.get("fixed_kv_mb", r.get("max_kv_mb", 0.0)))
+        tok_s = float(r.get("tok_per_sec", len(ids_full) / max(1e-6, wall_s)))
         entry = {
             **r,
             "est_compressed_bytes": est_b,
@@ -263,13 +268,15 @@ def main() -> None:
             "vs_bz2_9_ratio": round(bz_b / max(1, est_b), 3),
             "vs_lzma9_ratio": round(lz_b / max(1, est_b), 3),
             "vs_best_classical_ratio": round(best_cls_b / max(1, est_b), 3),
-            "wall_s": round(time.perf_counter() - t0, 2),
+            "fixed_kv_mb": round(kv_mb, 2),
+            "tok_s": round(tok_s, 1),
+            "wall_s": round(wall_s, 2),
         }
         stream_results[arm_name] = entry
         print(
             f"  [{arm_name:38s}] {est_b:7,d}B ({ratio:5.2f}x, {bpb:.3f} bpb) | "
             f"vs_gzip={entry['vs_gzip9_ratio']:.2f}x vs_lzma={entry['vs_lzma9_ratio']:.2f}x | "
-            f"KV={r.get('max_kv_mb', 0):.1f}MB | {r.get('tok_s', 0):.0f} tok/s | {entry['wall_s']:.1f}s",
+            f"KV={kv_mb:.1f}MB | {tok_s:.0f} tok/s | {entry['wall_s']:.1f}s",
             flush=True,
         )
         _save_merged_atomic(args.out, "part2_enwik8_1mb_streaming", stream_results)

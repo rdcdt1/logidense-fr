@@ -1065,6 +1065,19 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
   - **`keep=0.15` (`852 MB` body, `-85%` MLP!):** STILL beats `lzma -9` on ALL 4 domains (`14.56×` JSON, `7.33×` Python, `6.41×` Long-Range, `4.61×` Prose = `1.26–1.59× < lzma`)!
 - **Exp 2b (`4/4` `SHA256 = EXACT`) & Exp 3 (Honest Query-Ready Archive Check):** `0.75` and `0.50` pruned models pass `4/4` bit-exact `SHA256` lossless round-trips (`11.29×`/`10.17×` JSON, `8.33×`/`7.60×` Python); on `2.24 MB` queryable archives, `keep=0.50` retains **`niah_32k_d40` (`PASS`, `71.4×` TTFT)** while multi-step reasoning QA degrades without fine-tuning (`1/3`).
 
+---
+
+## 65. Stage D-6 (Track C-2g) — Official Hutter Prize `enwik8` 1 MB Wikipedia Benchmark (`1,000,000 B`, `269,845` Tokens, `bpe_exact = True`): **`0.663 bpb` (`12.06×`, `3.51× < lzma`)** & Honest Regime Boundary
+
+- **Files:** [eval_track_c2g_enwik8_1mb_wikipedia.py](file:///c:/Users/Iphone/logidense-fr/eval_track_c2g_enwik8_1mb_wikipedia.py), [qwen35_track_c2g_enwik8_1mb.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_track_c2g_enwik8_1mb.json) (`9.5 min`, `Peak VRAM = 4,132 MB`, `sha256 = 369b688978f64968`).
+- **Part 1 — Bit-Exact `SHA-256` Round-Trip Proof (`4,096 B` raw `enwik8` Wikipedia XML):** `4,096 B → 220 B` (**`18.62×`, `0.430 bpb`, `4.54× < gzip`, `4.66× < lzma`, `SHA256_EXACT = True`**).
+- **Part 2 — Full `1,000,000 B` (`269,845` tokens — past `262k` native context in ONE continuous stream!) Official `enwik8` Results:**
+  - Classical Hutter Baselines: `gzip -9 = 355,791 B (2.81×, 2.846 bpb)` | `lzma -9 = 290,692 B (3.44×, 2.326 bpb)` | `bz2 -9 = 281,323 B (3.55×, 2.251 bpb)`.
+  - **`chunk_reset_4k` (`128.0 MB` KV):** **`82,887 B (12.06×, 0.663 bpb, 4.29× < gzip, 3.51× < lzma, 2,327 tok/s)`**!
+  - **`o1_salience_v2_dedup_m128_temp_suffix` (`22.7 MB` fixed KV, `5.6×` less KV):** **`91,947 B (10.88×, 0.736 bpb, 3.87× < gzip, 3.16× < lzma, 1,672 tok/s)`** — beats both `naive_rolling` (`94,480 B / 0.756 bpb`) and raw `o1_salience_v2_dedup_m128` (`95,532 B / 0.764 bpb`).
+- **Honest Scientific Regime Boundary (Key Law for Paper D):** On concatenated independent multi-topic Wikipedia articles (`enwik8`), `chunk_reset_4k`'s contiguous `4,096`-token local window (`128 MB` KV) beats `O(1)`'s `512`-token window + `128` global salience (`0.663` vs `0.736 bpb`) because mid-article context `512..4096t` matters more than cross-article history; conversely, on long-range / structured corpora (`structured_json_logs` `21.70×` vs `11.03×`, `long_range_crossref` `16.81×` vs `13.86×`, `tabular_csv` `12.38×` vs `10.54×`, `unseen_prose` `14.17×` vs `13.46×`), `O(1)` + SuffixMixer decisively beats `chunk_reset_4k` at `5.6×` less KV!
+
+
 
 
 
