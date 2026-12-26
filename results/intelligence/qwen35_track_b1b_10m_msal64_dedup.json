@@ -1,0 +1,29 @@
+{
+  "benchmark": "Track B-1b (Overnight N-4): 10.49M Tokens @ TINY m_sal=64 (20 MB KV) + Zero-Retrain NoPE Dedup-NMS",
+  "ckpt": "adapters/qwen35_learned_kv_bank_a1.pt",
+  "target_len": 10485760,
+  "m_sal": 64,
+  "tau_cos": 0.88,
+  "rope_mode": "monotonic",
+  "gold": "OMEGA-9182-AX",
+  "ok": true,
+  "baseline_without_dedup": {
+    "ok": false,
+    "pred": "The exact secret override passcode is **123456**.",
+    "m_sal": 64,
+    "fixed_kv_mb": 20.0
+  },
+  "compression_vs_q3_x": 73727.8,
+  "q3_full_kv_gb": 1440.0,
+  "total_elapsed_s": 3512.62,
+  "actual_toks": 10485735,
+  "text": "The exact secret override passcode is **OMEGA-9182-AX**.",
+  "n_tokens": 18,
+  "folds": 5120,
+  "prefill_s": 3431.119,
+  "prefill_tok_s": 3056.1,
+  "fold_overhead_pct": 16.59,
+  "decode_ms_per_tok": 71.43,
+  "fixed_kv_mb": 20.0,
+  "peak_vram_mb": 2904.2
+}

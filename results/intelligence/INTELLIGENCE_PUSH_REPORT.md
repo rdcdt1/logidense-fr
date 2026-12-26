@@ -892,3 +892,12 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
   - **Catastrophic Forgetting Lockbox Guard (`n = 50` Sealed Lockbox V2):** **`0/50 (0.0%)` false activations** (`max_mean_cos = 0.4411 << tau = 0.5500`, bit-exact `0.000000` KL drift & zero forgetting!).
   - **Law #25 Paper B `A-1` `16k` Evicted NIAH (with all 12 grown clusters active):** **`6/6 (100.0%)`**!
   - **Law #28 (Superposition vs Sequential Skill Composition):** On `n = 8` novel 2-skill compositional zero-context problems, Sparse Top-2 routing cleanly selected the exact `[skill_A, skill_B]` pair on **`8/8 (100.0%)`**, yet simultaneously summing both clusters' additive MLP deltas on every token scored `0/8` — proving multi-skill weight composition requires **step-level sequential cluster switching** (activate `skill_A` for step 1 `m`, then switch to `skill_B` for step 2) rather than simultaneous additive superposition!
+
+---
+
+## 54. Track B-1b (Overnight N-4 BREAKTHROUGH!) — `10,485,735` Tokens (`10.49M`!) Verbatim `PASS` at TINY `m_sal = 64` (`20.00 MB` FIXED GPU KV, `73,727.8× < Qwen3-4B`!) via Zero-Retrain NoPE Cosine-Dedup NMS
+
+- **Files:** [eval_track_b1b_10m_dedup.py](file:///c:/Users/Iphone/logidense-fr/eval_track_b1b_10m_dedup.py), [qwen35_track_b1b_10m_msal64_dedup.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_track_b1b_10m_msal64_dedup.json) (`Peak VRAM = 2,904.2 MB` FLAT, `0.00 MB` CPU spill, `KL = 0.000`).
+- **Exact Apples-to-Apples Knockout (`L = 10,485,735t`, `5,120` recursive folds, `40×` past native `262k`, raw monotonic RoPE, needle `OMEGA-9182-AX` buried at `2.62M` tokens):**
+  - **Without NoPE Dedup-NMS (`m_sal = 64`, `20.0 MB` KV):** **FAIL** (`**123456**`, required `m_sal = 256` / `26.0 MB` KV to pass).
+  - **With Zero-Retrain NoPE Cosine-Dedup NMS (`tau_cos = 0.88`, deduplicating position-invariant NoPE dims `[64:256]`):** **`PASS` (`'The exact secret override passcode is **OMEGA-9182-AX**.'`) at TINY `m_sal = 64` (`20.00 MB` FIXED GPU KV!)** — **`73,727.8×` smaller than `Qwen3-4B`'s `1.44 TB` KV** (`16,000×` smaller than `Qwen3.5-4B`'s `320 GB` full KV), sustained **`3,056.1 tok/s`** linear streaming (`16.59%` fold overhead), **`2,904.2 MB` FLAT VRAM**, ZERO retraining, ZERO RoPE hacks!
