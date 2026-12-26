@@ -1,0 +1,1550 @@
+{
+  "benchmark": "Track C-1: Looped WSP (arXiv:2612.41432) x Living 3-Tier Brain Bridge",
+  "router_ckpt": "adapters/qwen35_track_b3d_isolated_sparse_n12.pt",
+  "wsp_param_counts": {
+    "per_skill_block": 3818,
+    "all_12_skills_total": 45816,
+    "looped_bfs_grid_block": 905
+  },
+  "benchmark_1_single_skill_n48": {
+    "frozen_baseline_ok": 1,
+    "grad_tier3_b3d_ok": 38,
+    "wsp_tier3_ok": 48,
+    "n": 48,
+    "wsp_acc": 1.0,
+    "clean_routing": 48,
+    "mcnemar_p_vs_frozen_1_48": 1.776e-13,
+    "mcnemar_p_vs_grad_38_48": 0.3318,
+    "rows": [
+      {
+        "skill": "zelphir_op",
+        "gold": "52",
+        "wsp_answer": 52,
+        "ok": true,
+        "ordered_skills": [
+          "zelphir_op"
+        ],
+        "router_scores": {
+          "zelphir_op": 0.9684,
+          "myrka_fold": 0.585,
+          "sylvex_gap": 0.4722,
+          "orlith_energy": 0.4407
+        },
+        "pred": "Step 1 (zelphir_op: x \u2295_3 y = 3*x + 2*y + 7): input=(11, 6) -> 52. Therefore, the exact integer answer is \\boxed{52}"
+      },
+      {
+        "skill": "zelphir_op",
+        "gold": "60",
+        "wsp_answer": 60,
+        "ok": true,
+        "ordered_skills": [
+          "zelphir_op"
+        ],
+        "router_scores": {
+          "zelphir_op": 0.9695,
+          "myrka_fold": 0.5679,
+          "sylvex_gap": 0.4819,
+          "orlith_energy": 0.4568
+        },
+        "pred": "Step 1 (zelphir_op: x \u2295_3 y = 3*x + 2*y + 7): input=(15, 4) -> 60. Therefore, the exact integer answer is \\boxed{60}"
+      },
+      {
+        "skill": "zelphir_op",
+        "gold": "58",
+        "wsp_answer": 58,
+        "ok": true,
+        "ordered_skills": [
+          "zelphir_op"
+        ],
+        "router_scores": {
+          "zelphir_op": 0.9601,
+          "myrka_fold": 0.5558,
+          "sylvex_gap": 0.464,
+          "kestrel_hop": 0.4417
+        },
+        "pred": "Step 1 (zelphir_op: x \u2295_3 y = 3*x + 2*y + 7): input=(9, 12) -> 58. Therefore, the exact integer answer is \\boxed{58}"
+      },
+      {
+        "skill": "zelphir_op",
+        "gold": "81",
+        "wsp_answer": 81,
+        "ok": true,
+        "ordered_skills": [
+          "zelphir_op"
+        ],
+        "router_scores": {
+          "zelphir_op": 0.9655,
+          "myrka_fold": 0.5372,
+          "sylvex_gap": 0.4606,
+          "orlith_energy": 0.4353
+        },
+        "pred": "Step 1 (zelphir_op: x \u2295_3 y = 3*x + 2*y + 7): input=(20, 7) -> 81. Therefore, the exact integer answer is \\boxed{81}"
+      },
+      {
+        "skill": "kravon_mod",
+        "gold": "3",
+        "wsp_answer": 3,
+        "ok": true,
+        "ordered_skills": [
+          "kravon_mod"
+        ],
+        "router_scores": {
+          "kravon_mod": 0.9639,
+          "myrka_fold": 0.5455,
+          "zelphir_op": 0.4698,
+          "sylvex_gap": 0.4023
+        },
+        "pred": "Step 1 (kravon_mod: KravonMod(n) = (5*n + 11) mod 19): input=(6) -> 3. Therefore, the exact integer answer is \\boxed{3}"
+      },
+      {
+        "skill": "kravon_mod",
+        "gold": "0",
+        "wsp_answer": 0,
+        "ok": true,
+        "ordered_skills": [
+          "kravon_mod"
+        ],
+        "router_scores": {
+          "kravon_mod": 0.97,
+          "myrka_fold": 0.5586,
+          "zelphir_op": 0.4496,
+          "dravin_step": 0.4383
+        },
+        "pred": "Step 1 (kravon_mod: KravonMod(n) = (5*n + 11) mod 19): input=(13) -> 0. Therefore, the exact integer answer is \\boxed{0}"
+      },
+      {
+        "skill": "kravon_mod",
+        "gold": "15",
+        "wsp_answer": 15,
+        "ok": true,
+        "ordered_skills": [
+          "kravon_mod"
+        ],
+        "router_scores": {
+          "kravon_mod": 0.9568,
+          "sylvex_gap": 0.5077,
+          "myrka_fold": 0.4996,
+          "dravin_step": 0.4402
+        },
+        "pred": "Step 1 (kravon_mod: KravonMod(n) = (5*n + 11) mod 19): input=(16) -> 15. Therefore, the exact integer answer is \\boxed{15}"
+      },
+      {
+        "skill": "kravon_mod",
+        "gold": "7",
+        "wsp_answer": 7,
+        "ok": true,
+        "ordered_skills": [
+          "kravon_mod"
+        ],
+        "router_scores": {
+          "kravon_mod": 0.9553,
+          "myrka_fold": 0.5675,
+          "zelphir_op": 0.4672,
+          "dravin_step": 0.4324
+        },
+        "pred": "mod: KravonMod(n) = (5*n + 11) mod 19): input=(22) -> 7. Therefore, the exact integer answer is \\boxed{7} .\\n\\nStep 2 (kravon_mod: KravonMod"
+      },
+      {
+        "skill": "veltar_unit",
+        "gold": "51",
+        "wsp_answer": 51,
+        "ok": true,
+        "ordered_skills": [
+          "veltar_unit"
+        ],
+        "router_scores": {
+          "veltar_unit": 0.975,
+          "nyxar_pressure": 0.4172,
+          "zelphir_op": 0.374,
+          "pyrax_pulse": 0.331
+        },
+        "pred": "Step 1 (veltar_unit: Solin(v) = 4*v - 9): input=(15) -> 51. Therefore, the exact integer answer is \\boxed{51}"
+      },
+      {
+        "skill": "veltar_unit",
+        "gold": "75",
+        "wsp_answer": 75,
+        "ok": true,
+        "ordered_skills": [
+          "veltar_unit"
+        ],
+        "router_scores": {
+          "veltar_unit": 0.9137,
+          "nyxar_pressure": 0.4209,
+          "zelphir_op": 0.4181,
+          "dravin_step": 0.3305
+        },
+        "pred": "Step 1 (veltar_unit: Solin(v) = 4*v - 9): input=(21) -> 75. Therefore, the exact integer answer is \\boxed{75}"
+      },
+      {
+        "skill": "veltar_unit",
+        "gold": "27",
+        "wsp_answer": 27,
+        "ok": true,
+        "ordered_skills": [
+          "veltar_unit"
+        ],
+        "router_scores": {
+          "veltar_unit": 0.8885,
+          "nyxar_pressure": 0.3926,
+          "zelphir_op": 0.3857,
+          "dravin_step": 0.3306
+        },
+        "pred": "Step 1 (veltar_unit: Solin(v) = 4*v - 9): input=(9) -> 27. Therefore, the exact integer answer is \\boxed{27}"
+      },
+      {
+        "skill": "veltar_unit",
+        "gold": "111",
+        "wsp_answer": 111,
+        "ok": true,
+        "ordered_skills": [
+          "veltar_unit"
+        ],
+        "router_scores": {
+          "veltar_unit": 0.9305,
+          "nyxar_pressure": 0.4143,
+          "zelphir_op": 0.391,
+          "virex_mod": 0.3544
+        },
+        "pred": "Step 1 (veltar_unit: Solin(v) = 4*v - 9): input=(30) -> 111. Therefore, the exact integer answer is \\boxed{111}"
+      },
+      {
+        "skill": "myrka_fold",
+        "gold": "60",
+        "wsp_answer": 60,
+        "ok": true,
+        "ordered_skills": [
+          "myrka_fold"
+        ],
+        "router_scores": {
+          "myrka_fold": 0.9773,
+          "zelphir_op": 0.8634,
+          "sylvex_gap": 0.4123,
+          "pyrax_pulse": 0.3852
+        },
+        "pred": "Step 1 (myrka_fold: a \u2297_7 b = 7*(a - b) + 4): input=(15, 7) -> 60. Therefore, the exact integer answer is \\boxed{60}"
+      },
+      {
+        "skill": "myrka_fold",
+        "gold": "74",
+        "wsp_answer": 74,
+        "ok": true,
+        "ordered_skills": [
+          "myrka_fold"
+        ],
+        "router_scores": {
+          "myrka_fold": 0.9585,
+          "zelphir_op": 0.8267,
+          "sylvex_gap": 0.4223,
+          "kravon_mod": 0.3887
+        },
+        "pred": "Step 1 (myrka_fold: a \u2297_7 b = 7*(a - b) + 4): input=(21, 11) -> 74. Therefore, the exact integer answer is \\boxed{74}"
+      },
+      {
+        "skill": "myrka_fold",
+        "gold": "46",
+        "wsp_answer": 46,
+        "ok": true,
+        "ordered_skills": [
+          "myrka_fold"
+        ],
+        "router_scores": {
+          "myrka_fold": 0.9478,
+          "zelphir_op": 0.832,
+          "sylvex_gap": 0.3735,
+          "pyrax_pulse": 0.3735
+        },
+        "pred": " (myrka_fold: a \u2297_7 b = 7*(a - b) + 4): input=(14, 8) -> 46. Therefore, the exact integer answer is \\boxed{46} .\\n\\nStep 2 (myrka_fold: a \u2297_"
+      },
+      {
+        "skill": "myrka_fold",
+        "gold": "81",
+        "wsp_answer": 81,
+        "ok": true,
+        "ordered_skills": [
+          "myrka_fold"
+        ],
+        "router_scores": {
+          "myrka_fold": 0.9339,
+          "zelphir_op": 0.8192,
+          "sylvex_gap": 0.4065,
+          "kravon_mod": 0.3908
+        },
+        "pred": "(myrka_fold: a \u2297_7 b = 7*(a - b) + 4): input=(25, 14) -> 81. Therefore, the exact integer answer is \\boxed{81} .\\n\\nStep 2 (myrka_fold: a \u2297_"
+      },
+      {
+        "skill": "dravin_step",
+        "gold": "18",
+        "wsp_answer": 18,
+        "ok": true,
+        "ordered_skills": [
+          "dravin_step"
+        ],
+        "router_scores": {
+          "dravin_step": 0.9719,
+          "myrka_fold": 0.5778,
+          "pyrax_pulse": 0.5621,
+          "kestrel_hop": 0.5029
+        },
+        "pred": "DravinStep(m) = (m / 2) + 13; if m is odd then DravinStep(m) = 2*m + 5): input=(10) -> 18. Therefore, the exact integer answer is \\boxed{18}"
+      },
+      {
+        "skill": "dravin_step",
+        "gold": "19",
+        "wsp_answer": 19,
+        "ok": true,
+        "ordered_skills": [
+          "dravin_step"
+        ],
+        "router_scores": {
+          "dravin_step": 0.9713,
+          "pyrax_pulse": 0.5985,
+          "myrka_fold": 0.5709,
+          "kestrel_hop": 0.5237
+        },
+        "pred": " DravinStep(m) = (m / 2) + 13; if m is odd then DravinStep(m) = 2*m + 5): input=(7) -> 19. Therefore, the exact integer answer is \\boxed{19}"
+      },
+      {
+        "skill": "dravin_step",
+        "gold": "25",
+        "wsp_answer": 25,
+        "ok": true,
+        "ordered_skills": [
+          "dravin_step"
+        ],
+        "router_scores": {
+          "dravin_step": 0.9561,
+          "pyrax_pulse": 0.588,
+          "kestrel_hop": 0.5662,
+          "sylvex_gap": 0.5198
+        },
+        "pred": "DravinStep(m) = (m / 2) + 13; if m is odd then DravinStep(m) = 2*m + 5): input=(24) -> 25. Therefore, the exact integer answer is \\boxed{25}"
+      },
+      {
+        "skill": "dravin_step",
+        "gold": "27",
+        "wsp_answer": 27,
+        "ok": true,
+        "ordered_skills": [
+          "dravin_step"
+        ],
+        "router_scores": {
+          "dravin_step": 0.9696,
+          "pyrax_pulse": 0.5736,
+          "myrka_fold": 0.5721,
+          "kestrel_hop": 0.5223
+        },
+        "pred": "DravinStep(m) = (m / 2) + 13; if m is odd then DravinStep(m) = 2*m + 5): input=(11) -> 27. Therefore, the exact integer answer is \\boxed{27}"
+      },
+      {
+        "skill": "orlith_energy",
+        "gold": "24",
+        "wsp_answer": 24,
+        "ok": true,
+        "ordered_skills": [
+          "orlith_energy"
+        ],
+        "router_scores": {
+          "orlith_energy": 0.9668,
+          "zelphir_op": 0.504,
+          "sylvex_gap": 0.3715,
+          "pyrax_pulse": 0.3206
+        },
+        "pred": "Step 1 (orlith_energy: E_orlith(t, c) = 2*t + 5*c - 6): input=(10, 2) -> 24. Therefore, the exact integer answer is \\boxed{24}"
+      },
+      {
+        "skill": "orlith_energy",
+        "gold": "31",
+        "wsp_answer": 31,
+        "ok": true,
+        "ordered_skills": [
+          "orlith_energy"
+        ],
+        "router_scores": {
+          "orlith_energy": 0.9653,
+          "zelphir_op": 0.5103,
+          "sylvex_gap": 0.367,
+          "pyrax_pulse": 0.3288
+        },
+        "pred": "Step 1 (orlith_energy: E_orlith(t, c) = 2*t + 5*c - 6): input=(6, 5) -> 31. Therefore, the exact integer answer is \\boxed{31}"
+      },
+      {
+        "skill": "orlith_energy",
+        "gold": "52",
+        "wsp_answer": 52,
+        "ok": true,
+        "ordered_skills": [
+          "orlith_energy"
+        ],
+        "router_scores": {
+          "orlith_energy": 0.9714,
+          "zelphir_op": 0.5022,
+          "pyrax_pulse": 0.375,
+          "dravin_step": 0.3554
+        },
+        "pred": "Step 1 (orlith_energy: E_orlith(t, c) = 2*t + 5*c - 6): input=(9, 8) -> 52. Therefore, the exact integer answer is \\boxed{52}"
+      },
+      {
+        "skill": "orlith_energy",
+        "gold": "33",
+        "wsp_answer": 33,
+        "ok": true,
+        "ordered_skills": [
+          "orlith_energy"
+        ],
+        "router_scores": {
+          "orlith_energy": 0.9595,
+          "zelphir_op": 0.5017,
+          "sylvex_gap": 0.3544,
+          "pyrax_pulse": 0.3195
+        },
+        "pred": "E_orlith(t, c) = 2*t + 5*c - 6): input=(12, 3) -> 33. Therefore, the exact integer answer is \\boxed{33} .\\n\\nStep 2 (orlith_energy: E_orlith"
+      },
+      {
+        "skill": "tarkon_mix",
+        "gold": "56",
+        "wsp_answer": 56,
+        "ok": true,
+        "ordered_skills": [
+          "tarkon_mix"
+        ],
+        "router_scores": {
+          "tarkon_mix": 0.9566,
+          "zelphir_op": 0.6893,
+          "pyrax_pulse": 0.4395,
+          "sylvex_gap": 0.4257
+        },
+        "pred": "Step 1 (tarkon_mix: x \u2605_4 y = 4*x + 5*y - 3): input=(6, 7) -> 56. Therefore, the exact integer answer is \\boxed{56}"
+      },
+      {
+        "skill": "tarkon_mix",
+        "gold": "57",
+        "wsp_answer": 57,
+        "ok": true,
+        "ordered_skills": [
+          "tarkon_mix"
+        ],
+        "router_scores": {
+          "tarkon_mix": 0.9715,
+          "zelphir_op": 0.6392,
+          "myrka_fold": 0.4177,
+          "dravin_step": 0.376
+        },
+        "pred": "Step 1 (tarkon_mix: x \u2605_4 y = 4*x + 5*y - 3): input=(10, 4) -> 57. Therefore, the exact integer answer is \\boxed{57}"
+      },
+      {
+        "skill": "tarkon_mix",
+        "gold": "54",
+        "wsp_answer": 54,
+        "ok": true,
+        "ordered_skills": [
+          "tarkon_mix"
+        ],
+        "router_scores": {
+          "tarkon_mix": 0.9724,
+          "zelphir_op": 0.6618,
+          "myrka_fold": 0.4012,
+          "dravin_step": 0.3882
+        },
+        "pred": "Step 1 (tarkon_mix: x \u2605_4 y = 4*x + 5*y - 3): input=(8, 5) -> 54. Therefore, the exact integer answer is \\boxed{54}"
+      },
+      {
+        "skill": "tarkon_mix",
+        "gold": "75",
+        "wsp_answer": 75,
+        "ok": true,
+        "ordered_skills": [
+          "tarkon_mix"
+        ],
+        "router_scores": {
+          "tarkon_mix": 0.972,
+          "zelphir_op": 0.6539,
+          "myrka_fold": 0.3708,
+          "dravin_step": 0.3672
+        },
+        "pred": "Step 1 (tarkon_mix: x \u2605_4 y = 4*x + 5*y - 3): input=(12, 6) -> 75. Therefore, the exact integer answer is \\boxed{75}"
+      },
+      {
+        "skill": "nyxar_pressure",
+        "gold": "49",
+        "wsp_answer": 49,
+        "ok": true,
+        "ordered_skills": [
+          "nyxar_pressure"
+        ],
+        "router_scores": {
+          "nyxar_pressure": 0.9615,
+          "zelphir_op": 0.3874,
+          "veltar_unit": 0.3794,
+          "pyrax_pulse": 0.372
+        },
+        "pred": "Step 1 (nyxar_pressure: Pelor(n) = 6*n + 13): input=(6) -> 49. Therefore, the exact integer answer is \\boxed{49}"
+      },
+      {
+        "skill": "nyxar_pressure",
+        "gold": "67",
+        "wsp_answer": 67,
+        "ok": true,
+        "ordered_skills": [
+          "nyxar_pressure"
+        ],
+        "router_scores": {
+          "nyxar_pressure": 0.9494,
+          "pyrax_pulse": 0.3933,
+          "zelphir_op": 0.3876,
+          "veltar_unit": 0.3822
+        },
+        "pred": "Step 1 (nyxar_pressure: Pelor(n) = 6*n + 13): input=(9) -> 67. Therefore, the exact integer answer is \\boxed{67}"
+      },
+      {
+        "skill": "nyxar_pressure",
+        "gold": "85",
+        "wsp_answer": 85,
+        "ok": true,
+        "ordered_skills": [
+          "nyxar_pressure"
+        ],
+        "router_scores": {
+          "nyxar_pressure": 0.9043,
+          "zelphir_op": 0.4095,
+          "veltar_unit": 0.3756,
+          "pyrax_pulse": 0.353
+        },
+        "pred": "Step 1 (nyxar_pressure: Pelor(n) = 6*n + 13): input=(12) -> 85. Therefore, the exact integer answer is \\boxed{85}"
+      },
+      {
+        "skill": "nyxar_pressure",
+        "gold": "121",
+        "wsp_answer": 121,
+        "ok": true,
+        "ordered_skills": [
+          "nyxar_pressure"
+        ],
+        "router_scores": {
+          "nyxar_pressure": 0.9543,
+          "pyrax_pulse": 0.4046,
+          "zelphir_op": 0.3862,
+          "veltar_unit": 0.361
+        },
+        "pred": "Step 1 (nyxar_pressure: Pelor(n) = 6*n + 13): input=(18) -> 121. Therefore, the exact integer answer is \\boxed{121}"
+      },
+      {
+        "skill": "virex_mod",
+        "gold": "4",
+        "wsp_answer": 4,
+        "ok": true,
+        "ordered_skills": [
+          "virex_mod"
+        ],
+        "router_scores": {
+          "virex_mod": 0.9585,
+          "kravon_mod": 0.8524,
+          "myrka_fold": 0.5379,
+          "zelphir_op": 0.48
+        },
+        "pred": "Step 1 (virex_mod: VirexMod(n) = (4*n + 9) mod 17): input=(3) -> 4. Therefore, the exact integer answer is \\boxed{4}"
+      },
+      {
+        "skill": "virex_mod",
+        "gold": "16",
+        "wsp_answer": 16,
+        "ok": true,
+        "ordered_skills": [
+          "virex_mod"
+        ],
+        "router_scores": {
+          "virex_mod": 0.966,
+          "kravon_mod": 0.8656,
+          "myrka_fold": 0.5315,
+          "pyrax_pulse": 0.4567
+        },
+        "pred": "Step 1 (virex_mod: VirexMod(n) = (4*n + 9) mod 17): input=(6) -> 16. Therefore, the exact integer answer is \\boxed{16}"
+      },
+      {
+        "skill": "virex_mod",
+        "gold": "11",
+        "wsp_answer": 11,
+        "ok": true,
+        "ordered_skills": [
+          "virex_mod"
+        ],
+        "router_scores": {
+          "virex_mod": 0.9521,
+          "kravon_mod": 0.8493,
+          "sylvex_gap": 0.5095,
+          "myrka_fold": 0.4769
+        },
+        "pred": "Step 1 (virex_mod: VirexMod(n) = (4*n + 9) mod 17): input=(9) -> 11. Therefore, the exact integer answer is \\boxed{11}"
+      },
+      {
+        "skill": "virex_mod",
+        "gold": "1",
+        "wsp_answer": 1,
+        "ok": true,
+        "ordered_skills": [
+          "virex_mod"
+        ],
+        "router_scores": {
+          "virex_mod": 0.9531,
+          "kravon_mod": 0.8583,
+          "myrka_fold": 0.5405,
+          "pyrax_pulse": 0.4378
+        },
+        "pred": "Step 1 (virex_mod: VirexMod(n) = (4*n + 9) mod 17): input=(15) -> 1. Therefore, the exact integer answer is \\boxed{1}"
+      },
+      {
+        "skill": "kestrel_hop",
+        "gold": "23",
+        "wsp_answer": 23,
+        "ok": true,
+        "ordered_skills": [
+          "kestrel_hop"
+        ],
+        "router_scores": {
+          "kestrel_hop": 0.9685,
+          "dravin_step": 0.9003,
+          "myrka_fold": 0.5341,
+          "kravon_mod": 0.4409
+        },
+        "pred": " KestrelHop(m) = (m / 2) + 19; if m is odd then KestrelHop(m) = 3*m + 4): input=(8) -> 23. Therefore, the exact integer answer is \\boxed{23}"
+      },
+      {
+        "skill": "kestrel_hop",
+        "gold": "43",
+        "wsp_answer": 43,
+        "ok": true,
+        "ordered_skills": [
+          "kestrel_hop"
+        ],
+        "router_scores": {
+          "kestrel_hop": 0.9659,
+          "dravin_step": 0.9173,
+          "myrka_fold": 0.5399,
+          "kravon_mod": 0.4429
+        },
+        "pred": "KestrelHop(m) = (m / 2) + 19; if m is odd then KestrelHop(m) = 3*m + 4): input=(13) -> 43. Therefore, the exact integer answer is \\boxed{43}"
+      },
+      {
+        "skill": "kestrel_hop",
+        "gold": "27",
+        "wsp_answer": 27,
+        "ok": true,
+        "ordered_skills": [
+          "kestrel_hop"
+        ],
+        "router_scores": {
+          "kestrel_hop": 0.9727,
+          "dravin_step": 0.866,
+          "sylvex_gap": 0.5157,
+          "myrka_fold": 0.4612
+        },
+        "pred": "KestrelHop(m) = (m / 2) + 19; if m is odd then KestrelHop(m) = 3*m + 4): input=(16) -> 27. Therefore, the exact integer answer is \\boxed{27}"
+      },
+      {
+        "skill": "kestrel_hop",
+        "gold": "37",
+        "wsp_answer": 37,
+        "ok": true,
+        "ordered_skills": [
+          "kestrel_hop"
+        ],
+        "router_scores": {
+          "kestrel_hop": 0.9686,
+          "dravin_step": 0.9187,
+          "myrka_fold": 0.5413,
+          "kravon_mod": 0.503
+        },
+        "pred": "KestrelHop(m) = (m / 2) + 19; if m is odd then KestrelHop(m) = 3*m + 4): input=(11) -> 37. Therefore, the exact integer answer is \\boxed{37}"
+      },
+      {
+        "skill": "pyrax_pulse",
+        "gold": "21",
+        "wsp_answer": 21,
+        "ok": true,
+        "ordered_skills": [
+          "pyrax_pulse"
+        ],
+        "router_scores": {
+          "pyrax_pulse": 0.9549,
+          "myrka_fold": 0.5429,
+          "nyxar_pressure": 0.529,
+          "dravin_step": 0.5008
+        },
+        "pred": "(pyrax_pulse: a_0 = k, a_1 = 2*a_0 + 3, PyraxPulse(k) = a_2 = 2*a_1 + 3): input=(3) -> 21. Therefore, the exact integer answer is \\boxed{21}"
+      },
+      {
+        "skill": "pyrax_pulse",
+        "gold": "29",
+        "wsp_answer": 29,
+        "ok": true,
+        "ordered_skills": [
+          "pyrax_pulse"
+        ],
+        "router_scores": {
+          "pyrax_pulse": 0.966,
+          "myrka_fold": 0.5516,
+          "nyxar_pressure": 0.5346,
+          "dravin_step": 0.5009
+        },
+        "pred": "(pyrax_pulse: a_0 = k, a_1 = 2*a_0 + 3, PyraxPulse(k) = a_2 = 2*a_1 + 3): input=(5) -> 29. Therefore, the exact integer answer is \\boxed{29}"
+      },
+      {
+        "skill": "pyrax_pulse",
+        "gold": "41",
+        "wsp_answer": 41,
+        "ok": true,
+        "ordered_skills": [
+          "pyrax_pulse"
+        ],
+        "router_scores": {
+          "pyrax_pulse": 0.9663,
+          "dravin_step": 0.5613,
+          "nyxar_pressure": 0.5309,
+          "sylvex_gap": 0.5153
+        },
+        "pred": "(pyrax_pulse: a_0 = k, a_1 = 2*a_0 + 3, PyraxPulse(k) = a_2 = 2*a_1 + 3): input=(8) -> 41. Therefore, the exact integer answer is \\boxed{41}"
+      },
+      {
+        "skill": "pyrax_pulse",
+        "gold": "57",
+        "wsp_answer": 57,
+        "ok": true,
+        "ordered_skills": [
+          "pyrax_pulse"
+        ],
+        "router_scores": {
+          "pyrax_pulse": 0.9452,
+          "myrka_fold": 0.5417,
+          "nyxar_pressure": 0.514,
+          "dravin_step": 0.4902
+        },
+        "pred": "+ 3, PyraxPulse(k) = a_2 = 2*a_1 + 3): input=(12) -> 57. Therefore, the exact integer answer is \\boxed{57} .\\n\\nStep 2 (pyrax_pulse: a_0 = k"
+      },
+      {
+        "skill": "sylvex_gap",
+        "gold": "43",
+        "wsp_answer": 43,
+        "ok": true,
+        "ordered_skills": [
+          "sylvex_gap"
+        ],
+        "router_scores": {
+          "sylvex_gap": 0.9479,
+          "zelphir_op": 0.5699,
+          "myrka_fold": 0.4639,
+          "pyrax_pulse": 0.4611
+        },
+        "pred": "Step 1 (sylvex_gap: a \u25c7_6 b = 6*a - 2*b + 9): input=(6, 1) -> 43. Therefore, the exact integer answer is \\boxed{43}"
+      },
+      {
+        "skill": "sylvex_gap",
+        "gold": "53",
+        "wsp_answer": 53,
+        "ok": true,
+        "ordered_skills": [
+          "sylvex_gap"
+        ],
+        "router_scores": {
+          "sylvex_gap": 0.9453,
+          "zelphir_op": 0.5527,
+          "myrka_fold": 0.4518,
+          "pyrax_pulse": 0.416
+        },
+        "pred": "Step 1 (sylvex_gap: a \u25c7_6 b = 6*a - 2*b + 9): input=(8, 2) -> 53. Therefore, the exact integer answer is \\boxed{53}"
+      },
+      {
+        "skill": "sylvex_gap",
+        "gold": "63",
+        "wsp_answer": 63,
+        "ok": true,
+        "ordered_skills": [
+          "sylvex_gap"
+        ],
+        "router_scores": {
+          "sylvex_gap": 0.9394,
+          "zelphir_op": 0.5475,
+          "myrka_fold": 0.4452,
+          "pyrax_pulse": 0.4363
+        },
+        "pred": "Step 1 (sylvex_gap: a \u25c7_6 b = 6*a - 2*b + 9): input=(10, 3) -> 63. Therefore, the exact integer answer is \\boxed{63}"
+      },
+      {
+        "skill": "sylvex_gap",
+        "gold": "77",
+        "wsp_answer": 77,
+        "ok": true,
+        "ordered_skills": [
+          "sylvex_gap"
+        ],
+        "router_scores": {
+          "sylvex_gap": 0.9363,
+          "zelphir_op": 0.537,
+          "myrka_fold": 0.4345,
+          "pyrax_pulse": 0.4156
+        },
+        "pred": "(sylvex_gap: a \u25c7_6 b = 6*a - 2*b + 9): input=(13, 5) -> 77. Therefore, the exact integer answer is \\boxed{77} .\\n\\nStep 2 (sylvex_gap: a \u25c7_6"
+      }
+    ]
+  },
+  "benchmark_2_compositional_2skill_n8_law28": {
+    "additive_superposition_b3d_ok": 0,
+    "sequential_wsp_ok": 8,
+    "exact_temporal_order": 8,
+    "n": 8,
+    "wsp_acc": 1.0,
+    "rows": [
+      {
+        "id": "comp_1_zelphir_veltar",
+        "want_order": [
+          "zelphir_op",
+          "veltar_unit"
+        ],
+        "ordered_skills": [
+          "zelphir_op",
+          "veltar_unit"
+        ],
+        "peak_positions": {
+          "zelphir_op": 38.25,
+          "veltar_unit": 64.0
+        },
+        "exact_order": true,
+        "intermediate_m_gold": 25,
+        "gold": "91",
+        "wsp_answer": 91,
+        "ok": true,
+        "router_scores": {
+          "zelphir_op": 0.96,
+          "veltar_unit": 0.9274,
+          "myrka_fold": 0.5561,
+          "sylvex_gap": 0.47
+        },
+        "pred": "Step 1 (zelphir_op: x \u2295_3 y = 3*x + 2*y + 7): input=(4, 3) -> 25. Step 2 (veltar_unit: Solin(v) = 4*v - 9): input=(25) -> 91. Therefore, the exact integer answer is \\boxed{91}"
+      },
+      {
+        "id": "comp_2_myrka_dravin",
+        "want_order": [
+          "myrka_fold",
+          "dravin_step"
+        ],
+        "ordered_skills": [
+          "myrka_fold",
+          "dravin_step"
+        ],
+        "peak_positions": {
+          "myrka_fold": 39.0,
+          "dravin_step": 72.0
+        },
+        "exact_order": true,
+        "intermediate_m_gold": 32,
+        "gold": "29",
+        "wsp_answer": 29,
+        "ok": true,
+        "router_scores": {
+          "dravin_step": 0.9564,
+          "myrka_fold": 0.9421,
+          "zelphir_op": 0.8287,
+          "pyrax_pulse": 0.6281
+        },
+        "pred": "vin_step: if m is even then DravinStep(m) = (m / 2) + 13; if m is odd then DravinStep(m) = 2*m + 5): input=(32) -> 29. Therefore, the exact integer answer is \\boxed{29} .\\boxed{29}"
+      },
+      {
+        "id": "comp_3_kravon_nyxar",
+        "want_order": [
+          "kravon_mod",
+          "nyxar_pressure"
+        ],
+        "ordered_skills": [
+          "kravon_mod",
+          "nyxar_pressure"
+        ],
+        "peak_positions": {
+          "kravon_mod": 40.0,
+          "nyxar_pressure": 64.0
+        },
+        "exact_order": true,
+        "intermediate_m_gold": 18,
+        "gold": "121",
+        "wsp_answer": 121,
+        "ok": true,
+        "router_scores": {
+          "nyxar_pressure": 0.9469,
+          "kravon_mod": 0.9349,
+          "myrka_fold": 0.571,
+          "zelphir_op": 0.4471
+        },
+        "pred": "KravonMod(n) = (5*n + 11) mod 19): input=(9) -> 18. Step 2 (nyxar_pressure: Pelor(n) = 6*n + 13): input=(18) -> 121. Therefore, the exact integer answer is \\boxed{121} .\\boxed{121}"
+      },
+      {
+        "id": "comp_4_tarkon_virex",
+        "want_order": [
+          "tarkon_mix",
+          "virex_mod"
+        ],
+        "ordered_skills": [
+          "tarkon_mix",
+          "virex_mod"
+        ],
+        "peak_positions": {
+          "tarkon_mix": 49.0,
+          "virex_mod": 58.76
+        },
+        "exact_order": true,
+        "intermediate_m_gold": 27,
+        "gold": "15",
+        "wsp_answer": 15,
+        "ok": true,
+        "router_scores": {
+          "tarkon_mix": 0.9571,
+          "virex_mod": 0.9081,
+          "kravon_mod": 0.8387,
+          "zelphir_op": 0.692
+        },
+        "pred": "x: x \u2605_4 y = 4*x + 5*y - 3): input=(5, 2) -> 27. Step 2 (virex_mod: VirexMod(n) = (4*n + 9) mod 17): input=(27) -> 15. Therefore, the exact integer answer is \\boxed{15} .\\boxed{15}"
+      },
+      {
+        "id": "comp_5_veltar_kestrel",
+        "want_order": [
+          "veltar_unit",
+          "kestrel_hop"
+        ],
+        "ordered_skills": [
+          "veltar_unit",
+          "kestrel_hop"
+        ],
+        "peak_positions": {
+          "veltar_unit": 40.0,
+          "kestrel_hop": 56.0
+        },
+        "exact_order": true,
+        "intermediate_m_gold": 19,
+        "gold": "61",
+        "wsp_answer": 61,
+        "ok": true,
+        "router_scores": {
+          "veltar_unit": 0.9545,
+          "kestrel_hop": 0.9405,
+          "dravin_step": 0.8944,
+          "myrka_fold": 0.5298
+        },
+        "pred": " Step 2 (kestrel_hop: if m is even then KestrelHop(m) = (m / 2) + 19; if m is odd then KestrelHop(m) = 3*m + 4): input=(19) -> 61. Therefore, the exact integer answer is \\boxed{61}"
+      },
+      {
+        "id": "comp_6_pyrax_veltar",
+        "want_order": [
+          "pyrax_pulse",
+          "veltar_unit"
+        ],
+        "ordered_skills": [
+          "pyrax_pulse",
+          "veltar_unit"
+        ],
+        "peak_positions": {
+          "pyrax_pulse": 51.24,
+          "veltar_unit": 63.0
+        },
+        "exact_order": true,
+        "intermediate_m_gold": 29,
+        "gold": "107",
+        "wsp_answer": 107,
+        "ok": true,
+        "router_scores": {
+          "veltar_unit": 0.9271,
+          "pyrax_pulse": 0.9223,
+          "dravin_step": 0.5148,
+          "nyxar_pressure": 0.5055
+        },
+        "pred": " a_1 = 2*a_0 + 3, PyraxPulse(k) = a_2 = 2*a_1 + 3): input=(5) -> 29. Step 2 (veltar_unit: Solin(v) = 4*v - 9): input=(29) -> 107. Therefore, the exact integer answer is \\boxed{107}"
+      },
+      {
+        "id": "comp_7_sylvex_kravon",
+        "want_order": [
+          "sylvex_gap",
+          "kravon_mod"
+        ],
+        "ordered_skills": [
+          "sylvex_gap",
+          "kravon_mod"
+        ],
+        "peak_positions": {
+          "sylvex_gap": 48.74,
+          "kravon_mod": 57.75
+        },
+        "exact_order": true,
+        "intermediate_m_gold": 43,
+        "gold": "17",
+        "wsp_answer": 17,
+        "ok": true,
+        "router_scores": {
+          "sylvex_gap": 0.9424,
+          "kravon_mod": 0.926,
+          "myrka_fold": 0.5945,
+          "zelphir_op": 0.5745
+        },
+        "pred": "a \u25c7_6 b = 6*a - 2*b + 9): input=(7, 4) -> 43. Step 2 (kravon_mod: KravonMod(n) = (5*n + 11) mod 19): input=(43) -> 17. Therefore, the exact integer answer is \\boxed{17} .\\boxed{17}"
+      },
+      {
+        "id": "comp_8_orlith_dravin",
+        "want_order": [
+          "orlith_energy",
+          "dravin_step"
+        ],
+        "ordered_skills": [
+          "orlith_energy",
+          "dravin_step"
+        ],
+        "peak_positions": {
+          "orlith_energy": 40.0,
+          "dravin_step": 68.24
+        },
+        "exact_order": true,
+        "intermediate_m_gold": 23,
+        "gold": "51",
+        "wsp_answer": 51,
+        "ok": true,
+        "router_scores": {
+          "orlith_energy": 0.9649,
+          "dravin_step": 0.9427,
+          "pyrax_pulse": 0.6121,
+          "myrka_fold": 0.552
+        },
+        "pred": "vin_step: if m is even then DravinStep(m) = (m / 2) + 13; if m is odd then DravinStep(m) = 2*m + 5): input=(23) -> 51. Therefore, the exact integer answer is \\boxed{51} .\\boxed{51}"
+      }
+    ]
+  },
+  "benchmark_3_ood_extrapolation": {
+    "ood_100x_large_integers_n24": {
+      "frozen_ok": 0,
+      "grad_tier3_ok": 16,
+      "wsp_ok": 24,
+      "n": 24,
+      "wsp_acc": 1.0,
+      "rows": [
+        {
+          "skill": "zelphir_op",
+          "args": [
+            14285,
+            29314
+          ],
+          "gold": "101490",
+          "frozen_ok": false,
+          "grad_tier3_ok": true,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "zelphir_op"
+          ],
+          "wsp_answer": 101490,
+          "grad_selected": [
+            "zelphir_op"
+          ]
+        },
+        {
+          "skill": "zelphir_op",
+          "args": [
+            481203,
+            192847
+          ],
+          "gold": "1829310",
+          "frozen_ok": false,
+          "grad_tier3_ok": true,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "zelphir_op"
+          ],
+          "wsp_answer": 1829310,
+          "grad_selected": [
+            "zelphir_op"
+          ]
+        },
+        {
+          "skill": "kravon_mod",
+          "args": [
+            48291
+          ],
+          "gold": "14",
+          "frozen_ok": false,
+          "grad_tier3_ok": false,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "kravon_mod"
+          ],
+          "wsp_answer": 14,
+          "grad_selected": [
+            "kravon_mod"
+          ]
+        },
+        {
+          "skill": "kravon_mod",
+          "args": [
+            739184
+          ],
+          "gold": "13",
+          "frozen_ok": false,
+          "grad_tier3_ok": false,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "kravon_mod"
+          ],
+          "wsp_answer": 13,
+          "grad_selected": [
+            "kravon_mod"
+          ]
+        },
+        {
+          "skill": "veltar_unit",
+          "args": [
+            23456
+          ],
+          "gold": "93815",
+          "frozen_ok": false,
+          "grad_tier3_ok": true,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "veltar_unit"
+          ],
+          "wsp_answer": 93815,
+          "grad_selected": [
+            "veltar_unit"
+          ]
+        },
+        {
+          "skill": "veltar_unit",
+          "args": [
+            618293
+          ],
+          "gold": "2473163",
+          "frozen_ok": false,
+          "grad_tier3_ok": true,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "veltar_unit"
+          ],
+          "wsp_answer": 2473163,
+          "grad_selected": [
+            "veltar_unit"
+          ]
+        },
+        {
+          "skill": "myrka_fold",
+          "args": [
+            58420,
+            19311
+          ],
+          "gold": "273767",
+          "frozen_ok": false,
+          "grad_tier3_ok": true,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "myrka_fold"
+          ],
+          "wsp_answer": 273767,
+          "grad_selected": [
+            "myrka_fold"
+          ]
+        },
+        {
+          "skill": "myrka_fold",
+          "args": [
+            912450,
+            384129
+          ],
+          "gold": "3698251",
+          "frozen_ok": false,
+          "grad_tier3_ok": true,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "myrka_fold"
+          ],
+          "wsp_answer": 3698251,
+          "grad_selected": [
+            "myrka_fold"
+          ]
+        },
+        {
+          "skill": "dravin_step",
+          "args": [
+            48290
+          ],
+          "gold": "24158",
+          "frozen_ok": false,
+          "grad_tier3_ok": true,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "dravin_step"
+          ],
+          "wsp_answer": 24158,
+          "grad_selected": [
+            "dravin_step"
+          ]
+        },
+        {
+          "skill": "dravin_step",
+          "args": [
+            619427
+          ],
+          "gold": "1238859",
+          "frozen_ok": false,
+          "grad_tier3_ok": false,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "dravin_step"
+          ],
+          "wsp_answer": 1238859,
+          "grad_selected": [
+            "dravin_step"
+          ]
+        },
+        {
+          "skill": "orlith_energy",
+          "args": [
+            31842,
+            14925
+          ],
+          "gold": "138303",
+          "frozen_ok": false,
+          "grad_tier3_ok": false,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "orlith_energy"
+          ],
+          "wsp_answer": 138303,
+          "grad_selected": [
+            "orlith_energy"
+          ]
+        },
+        {
+          "skill": "orlith_energy",
+          "args": [
+            429108,
+            173920
+          ],
+          "gold": "1727810",
+          "frozen_ok": false,
+          "grad_tier3_ok": false,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "orlith_energy"
+          ],
+          "wsp_answer": 1727810,
+          "grad_selected": [
+            "orlith_energy"
+          ]
+        },
+        {
+          "skill": "tarkon_mix",
+          "args": [
+            27193,
+            18422
+          ],
+          "gold": "200879",
+          "frozen_ok": false,
+          "grad_tier3_ok": true,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "tarkon_mix"
+          ],
+          "wsp_answer": 200879,
+          "grad_selected": [
+            "tarkon_mix"
+          ]
+        },
+        {
+          "skill": "tarkon_mix",
+          "args": [
+            358912,
+            219405
+          ],
+          "gold": "2532670",
+          "frozen_ok": false,
+          "grad_tier3_ok": true,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "tarkon_mix"
+          ],
+          "wsp_answer": 2532670,
+          "grad_selected": [
+            "tarkon_mix"
+          ]
+        },
+        {
+          "skill": "nyxar_pressure",
+          "args": [
+            39412
+          ],
+          "gold": "236485",
+          "frozen_ok": false,
+          "grad_tier3_ok": false,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "nyxar_pressure"
+          ],
+          "wsp_answer": 236485,
+          "grad_selected": [
+            "nyxar_pressure"
+          ]
+        },
+        {
+          "skill": "nyxar_pressure",
+          "args": [
+            528194
+          ],
+          "gold": "3169177",
+          "frozen_ok": false,
+          "grad_tier3_ok": true,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "nyxar_pressure"
+          ],
+          "wsp_answer": 3169177,
+          "grad_selected": [
+            "nyxar_pressure"
+          ]
+        },
+        {
+          "skill": "virex_mod",
+          "args": [
+            64928
+          ],
+          "gold": "12",
+          "frozen_ok": false,
+          "grad_tier3_ok": false,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "virex_mod"
+          ],
+          "wsp_answer": 12,
+          "grad_selected": [
+            "virex_mod"
+          ]
+        },
+        {
+          "skill": "virex_mod",
+          "args": [
+            894123
+          ],
+          "gold": "7",
+          "frozen_ok": false,
+          "grad_tier3_ok": false,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "virex_mod"
+          ],
+          "wsp_answer": 7,
+          "grad_selected": [
+            "virex_mod"
+          ]
+        },
+        {
+          "skill": "kestrel_hop",
+          "args": [
+            72844
+          ],
+          "gold": "36441",
+          "frozen_ok": false,
+          "grad_tier3_ok": true,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "kestrel_hop"
+          ],
+          "wsp_answer": 36441,
+          "grad_selected": [
+            "kestrel_hop"
+          ]
+        },
+        {
+          "skill": "kestrel_hop",
+          "args": [
+            491823
+          ],
+          "gold": "1475473",
+          "frozen_ok": false,
+          "grad_tier3_ok": true,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "kestrel_hop"
+          ],
+          "wsp_answer": 1475473,
+          "grad_selected": [
+            "kestrel_hop"
+          ]
+        },
+        {
+          "skill": "pyrax_pulse",
+          "args": [
+            25814
+          ],
+          "gold": "103265",
+          "frozen_ok": false,
+          "grad_tier3_ok": true,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "pyrax_pulse"
+          ],
+          "wsp_answer": 103265,
+          "grad_selected": [
+            "pyrax_pulse"
+          ]
+        },
+        {
+          "skill": "pyrax_pulse",
+          "args": [
+            419283
+          ],
+          "gold": "1677141",
+          "frozen_ok": false,
+          "grad_tier3_ok": true,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "pyrax_pulse"
+          ],
+          "wsp_answer": 1677141,
+          "grad_selected": [
+            "pyrax_pulse"
+          ]
+        },
+        {
+          "skill": "sylvex_gap",
+          "args": [
+            45129,
+            12843
+          ],
+          "gold": "245097",
+          "frozen_ok": false,
+          "grad_tier3_ok": true,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "sylvex_gap"
+          ],
+          "wsp_answer": 245097,
+          "grad_selected": [
+            "sylvex_gap"
+          ]
+        },
+        {
+          "skill": "sylvex_gap",
+          "args": [
+            782914,
+            241809
+          ],
+          "gold": "4213875",
+          "frozen_ok": false,
+          "grad_tier3_ok": true,
+          "wsp_ok": true,
+          "wsp_routed": [
+            "sylvex_gap"
+          ],
+          "wsp_answer": 4213875,
+          "grad_selected": [
+            "sylvex_gap"
+          ]
+        }
+      ]
+    },
+    "looped_maze_bfs": {
+      "param_count": 905,
+      "wsp_ok": 4,
+      "n": 4,
+      "wsp_acc": 1.0,
+      "frozen_ok": 0,
+      "frozen_n": 4,
+      "rows": [
+        {
+          "size": "5x5",
+          "gold_distance": 8,
+          "wsp_distance": 8,
+          "wsp_ok": true,
+          "loop_steps": 9,
+          "converged": true,
+          "param_count": 905,
+          "wall_ms": 14.25,
+          "frozen_ok": false,
+          "frozen_pred": "(S): (0, 0)\n- Goal (G): (4, 4)\n- Allowed moves: Up, Down, Left, Right (4-directional).\n- Walls ('#')"
+        },
+        {
+          "size": "15x15",
+          "gold_distance": 28,
+          "wsp_distance": 28,
+          "wsp_ok": true,
+          "loop_steps": 30,
+          "converged": true,
+          "param_count": 905,
+          "wall_ms": 16.72,
+          "frozen_ok": false,
+          "frozen_pred": "\nRow 3: `...........#..#`\nRow 4: `....#.#.#..#...`\nRow 5: `.......#....#..`\nRow 6: `...#...........`"
+        },
+        {
+          "size": "25x25",
+          "gold_distance": 48,
+          "wsp_distance": 48,
+          "wsp_ok": true,
+          "loop_steps": 49,
+          "converged": true,
+          "param_count": 905,
+          "wall_ms": 27.42,
+          "frozen_ok": false,
+          "frozen_pred": "........#..#.#.#.......`\nRow 3: `......##.##...###........`\nRow 4: `.....#..#......##.#.....#`\nRow 5"
+        },
+        {
+          "size": "50x50",
+          "gold_distance": 98,
+          "wsp_distance": 98,
+          "wsp_ok": true,
+          "loop_steps": 99,
+          "converged": true,
+          "param_count": 905,
+          "wall_ms": 442.2,
+          "frozen_ok": false,
+          "frozen_pred": ") to reach 'G' from 'S'.\nSince the maze is large (50x50), a manual trace is prone to error. However,"
+        }
+      ]
+    },
+    "arbitrary_depth_recurrence": {
+      "param_count": 3818,
+      "wsp_ok": 4,
+      "n": 4,
+      "wsp_acc": 1.0,
+      "rows": [
+        {
+          "depth_N": 5,
+          "gold": 24,
+          "wsp_pred": 24,
+          "ok": true,
+          "loop_steps": 183,
+          "param_count": 3818
+        },
+        {
+          "depth_N": 50,
+          "gold": 37,
+          "wsp_pred": 37,
+          "ok": true,
+          "loop_steps": 1803,
+          "param_count": 3818
+        },
+        {
+          "depth_N": 200,
+          "gold": 43,
+          "wsp_pred": 43,
+          "ok": true,
+          "loop_steps": 7203,
+          "param_count": 3818
+        },
+        {
+          "depth_N": 500,
+          "gold": 88,
+          "wsp_pred": 88,
+          "ok": true,
+          "loop_steps": 18003,
+          "param_count": 3818
+        }
+      ]
+    }
+  },
+  "benchmark_4_lockbox_v2_n50_forgetting_guard": {
+    "false_activations": 0,
+    "n": 50,
+    "max_mean_cos": 0.4411,
+    "tau_zero_fp": 0.55,
+    "kl_divergence": 0.0
+  },
+  "peak_vram_mb": 3292.0,
+  "elapsed_s": 565.85
+}

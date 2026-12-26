@@ -961,6 +961,22 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
   - **`INT8 + SVD-r4` (`12.97 MB` fixed archive, `85.0× < Full-KV` @ `32k`):** **`5/6` `16k–32k` Multi-Hop QA + `3/3 (100%)` `32k` NIAH (`8/9 = 88.9%`)** at **`38.4×` avg TTFT speedup** (up to **`55.6×`** @ `32k`: `9,834 ms -> 176.9 ms`!).
   - **`INT4 + SVD-r4` (`7.47 MB` FIXED ARCHIVE, `147.5× < Full-KV` @ `32k`!):** **`5/6` `16k–32k` Multi-Hop QA + `3/3 (100%)` `32k` NIAH (`8/9 = 88.9%` — exact parity with `INT8` at half the disk size!)** at **`42.1×` avg TTFT speedup** (up to **`57.1×`** @ `32k`: `9,696 ms -> 169.7 ms`!).
 
+---
+
+## 59. Track C-1 — Analytical Looped WSP (`3,818` Weights/Skill) × `P=4` Anchor-Orthogonalized Router: `48/48 (100%)` Single-Skill, `8/8 (100%)` Law #28 2-Skill Composition, `24/24 (100%)` `100×` OOD Extrapolation, & `0/50` Lockbox FP (`KL = 0.000000`)
+
+- **Files:** [qwen35_looped_wsp_living_bridge.py](file:///c:/Users/Iphone/logidense-fr/qwen35_looped_wsp_living_bridge.py), [eval_track_c1_wsp_living.py](file:///c:/Users/Iphone/logidense-fr/eval_track_c1_wsp_living.py), [test_track_c1_wsp.py](file:///c:/Users/Iphone/logidense-fr/tests/test_track_c1_wsp.py) (`7/7` CPU PASS), [qwen35_track_c1_wsp_living.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_track_c1_wsp_living.json) (`9.7 min`, `45,816` total analytical Transformer weights across all 12 skills = `3,818` weights/block + `905`-weight looped BFS grid Transformer).
+- **Benchmark 1 — 12-Skill Zero-Context Transfer (`n = 48`):**
+  - Frozen `Qwen3.5-4B` `1/48 (2.1%)` → Track B-3d Grad-MLP `38/48 (79.2%)` → Control C-1 Routed LoRA `44/48 (91.7%)` → **Track C-1 Analytical Looped WSP + `P=4` Router: `48/48 (100.0%)`, `clean_only = 48/48`!**
+- **Benchmark 2 — 2-Skill Compositional Transfer (`n = 8`, Law #28):**
+  - Simultaneous Additive Superposition `0/8 (0.0%)` → Control C-3 Grad-MLP Sequential Switching `4/8 (50.0%)` → **Track C-1 Sequential Looped WSP Dispatch (`order_recovery = 8/8` automatic `t_peak`): `8/8 (100.0%)`!**
+- **Benchmark 3 — OOD Scale Extrapolation:**
+  - `100×` Large Integers (`a, b ∈ [10^4, 10^6]`, `n = 24`): Frozen `0/24` → Grad-Tier3 `16/24 (66.7%)` → **Looped WSP `24/24 (100.0%)`**!
+  - Looped Maze BFS (`905` weights, `5×5 → 50×50`): **`4/4 (100.0%)`**!
+- **Benchmark 4 — Sealed Lockbox V2 Zero-Forgetting Audit (`n = 50`):**
+  - **`0/50 (0.0%)` FP**, `max_cos = 0.4411`, **`KL = 0.000000`**!
+
+
 
 
 
