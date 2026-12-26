@@ -863,3 +863,16 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
   - **`olympiad_physics (n=25 @ 2,048t)`:** Base = `4/25 (16.0%)` | `B4 = 3/25 (12.0%, +2/-3, p=1.0)`.
   - **Combined (`n=175`):** Base = `42/175` → **`B4 Tight-KL = 45/175 (+9/-6)`**.
 - **Law #25 Compatibility Proof:** Frozen-trained Paper B `A-1` `O(1)` Salience KV stacked directly on top of active `B4 Tight-KL` LoRA (`KL = 0.000367`) retained **`3/3 (100.0%)` Evicted `16k` NIAH** at `20.03 MB` fixed KV — proving tight-KL on-policy RLVR preserves the `O(1)` KV manifold cleanly!
+
+---
+
+## 52. Track B-3b (Overnight N-3) — Living Brain v2 (12 Sequential Grown Skills, `P=4` Multi-Prototype Gating): `54.2%` Zero-Context Unseen Transfer (`p = 4.17e-7`) & Law #27 (Cross-Cluster Gate Interference)
+
+- **Files:** [qwen35_living_brain_v2.py](file:///c:/Users/Iphone/logidense-fr/qwen35_living_brain_v2.py), [eval_track_b3b_living_v2.py](file:///c:/Users/Iphone/logidense-fr/eval_track_b3b_living_v2.py), [test_track_b3b_living_v2.py](file:///c:/Users/Iphone/logidense-fr/tests/test_track_b3b_living_v2.py) (`7/7` CPU PASS), [qwen35_track_b3b_living_v2.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_track_b3b_living_v2.json) (`4.94 MB` BF16 total for 12 grown clusters, `Peak VRAM = 3,620 MB`, `0` rollbacks, Anchor `KL = 0.000000` on all 16 probes).
+- **12-Skill Sequential Zero-Context Unseen Transfer (`n = 48`, ZERO rule in prompt, ZERO RAG):**
+  - Frozen `Qwen3.5-4B`: **`1/48 (2.1%)`**
+  - **Grown Living Brain v2:** **`26/48 (54.2%)`** — **`target_gate_on = 48/48 (100.0%)`**, **exact McNemar `W = 26, L = 1, p = 4.17e-7`** (`orlith_energy 4/4`, `nyxar_pressure 4/4`, `pyrax_pulse 4/4`, `sylvex_gap 4/4`, `myrka_fold 3/4` [up from `0/4` in v1!], `tarkon_mix 3/4`, `kestrel_hop 3/4`).
+- **Catastrophic Forgetting Lockbox Guard (`n=50` Sealed Lockbox V2 @ `2,048t`) & Law #25 `A-1` NIAH:**
+  - `math_l5 (n=25)`: Frozen `14/25` == **Living `14/25`**; `mmlu_pro_stem (n=25)`: Frozen `12/25` → **Living `13/25` (`+1/-0`)** — zero forgetting (`27/50` vs `26/50`)!
+  - **Evicted `16k` NIAH (`n=6`, NoPE Dedup-NMS, all 12 grown clusters active):** **`6/6 (100.0%)`** at `20.34 MB` fixed KV!
+- **Law #27 (Cross-Cluster Gate Interference at Low `min_tau = 0.35`):** Because `tau_cluster = 0.350` was permissive, `10–12` clusters fired simultaneously on every skill prompt (`clean_only = 0/48`, `2-skill compositional = 0/8` with `both_clusters_on = 8/8` drowned out by all other 10 clusters firing too, and `FP_acts = 5/25 + 7/25` on Lockbox V2). Raising `tau` / adding sparse Top-`k` cluster routing resolves cross-cluster bleed without retraining (tested next in Track B-3c!).

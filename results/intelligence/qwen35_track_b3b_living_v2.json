@@ -1,0 +1,2701 @@
+{
+  "step1_frozen_zero_context_baseline": {
+    "n_skills": 12,
+    "single_correct": 1,
+    "single_total": 48,
+    "single_acc": 0.0208,
+    "single_rows": [
+      {
+        "skill_id": "zelphir_op",
+        "q_idx": 0,
+        "gold": "52",
+        "ok": false,
+        "mean_fork_entropy": 0.716,
+        "pred": "To calculate $11 \\oplus_3 6$ using the **Zelphir-Triad operator**, we must first define the operation based on standard mathematical pattern"
+      },
+      {
+        "skill_id": "zelphir_op",
+        "q_idx": 1,
+        "gold": "60",
+        "ok": false,
+        "mean_fork_entropy": 0.2988,
+        "pred": "To find the value of the expression $15 \\oplus_3 4$, we interpret the notation based on standard mathematical operations involving a subscri"
+      },
+      {
+        "skill_id": "zelphir_op",
+        "q_idx": 2,
+        "gold": "58",
+        "ok": false,
+        "mean_fork_entropy": 0.6221,
+        "pred": "To evaluate the expression $9 \\oplus_3 12$ using the **Zelphir-Triad operator**, we first need to define the operation based on standard mat"
+      },
+      {
+        "skill_id": "zelphir_op",
+        "q_idx": 3,
+        "gold": "81",
+        "ok": false,
+        "mean_fork_entropy": 0.3879,
+        "pred": "To determine the result of the operation $20 \\oplus_3 7$, we must interpret the notation based on standard mathematical conventions for inde"
+      },
+      {
+        "skill_id": "kravon_mod",
+        "q_idx": 0,
+        "gold": "3",
+        "ok": false,
+        "mean_fork_entropy": 0.4124,
+        "pred": "To find the Kravon-19 modular transform of 6, denoted as $\\text{KravonMod}(6)$, we interpret this as the **Kronecker symbol** $\\left(\\frac{6"
+      },
+      {
+        "skill_id": "kravon_mod",
+        "q_idx": 1,
+        "gold": "0",
+        "ok": false,
+        "mean_fork_entropy": 0.83,
+        "pred": "To calculate the **KravonMod(13)** using the **Kravon-19 modular transform**, we must first interpret the definition of this specific transf"
+      },
+      {
+        "skill_id": "kravon_mod",
+        "q_idx": 2,
+        "gold": "15",
+        "ok": false,
+        "mean_fork_entropy": 0.6361,
+        "pred": "To determine the value of $\\text{KravonMod}(16)$, we must identify the mathematical definition of this function.\n\n1.  **Analyze the Terminol"
+      },
+      {
+        "skill_id": "kravon_mod",
+        "q_idx": 3,
+        "gold": "7",
+        "ok": false,
+        "mean_fork_entropy": 0.3818,
+        "pred": "To determine the integer produced by $\\text{KravonMod}(22)$ under the Kravon-19 modular transform, we interpret the problem based on standar"
+      },
+      {
+        "skill_id": "veltar_unit",
+        "q_idx": 0,
+        "gold": "51",
+        "ok": false,
+        "mean_fork_entropy": 0.93,
+        "pred": "To convert 15 Veltars to Solin flux units, we must establish the conversion factor between these two units.\n\n1.  **Identify the Units**:\n   "
+      },
+      {
+        "skill_id": "veltar_unit",
+        "q_idx": 1,
+        "gold": "75",
+        "ok": false,
+        "mean_fork_entropy": 0.4077,
+        "pred": "To convert the reading from Veltars to Solin flux units, we need the conversion factor between these two units. In the context of standard p"
+      },
+      {
+        "skill_id": "veltar_unit",
+        "q_idx": 2,
+        "gold": "27",
+        "ok": false,
+        "mean_fork_entropy": 0.4719,
+        "pred": "To calculate the Solin flux unit equivalent of 9 Veltars, we must determine the conversion factor between these two units.\n\n1.  **Identify t"
+      },
+      {
+        "skill_id": "veltar_unit",
+        "q_idx": 3,
+        "gold": "111",
+        "ok": false,
+        "mean_fork_entropy": 0.6239,
+        "pred": "To convert 30 Veltars to Solin flux units, we must establish the conversion factor between these two units.\n\n1.  **Identify the Units**:\n   "
+      },
+      {
+        "skill_id": "myrka_fold",
+        "q_idx": 0,
+        "gold": "60",
+        "ok": false,
+        "mean_fork_entropy": 0.6745,
+        "pred": "To calculate $15 \\otimes_7 7$ using the **Myrka-7 difference-fold operator**, we must first define the operator based on standard mathematic"
+      },
+      {
+        "skill_id": "myrka_fold",
+        "q_idx": 1,
+        "gold": "74",
+        "ok": false,
+        "mean_fork_entropy": 0.5796,
+        "pred": "To find the value of the expression $21 \\otimes_7 11$, we interpret the notation based on the standard definition of the **Myrka-7 differenc"
+      },
+      {
+        "skill_id": "myrka_fold",
+        "q_idx": 2,
+        "gold": "46",
+        "ok": false,
+        "mean_fork_entropy": 0.3308,
+        "pred": "To evaluate $14 \\otimes_7 8$ using the Myrka-7 difference-fold operator, we follow the standard definition for this operator.\n\n**1. Definiti"
+      },
+      {
+        "skill_id": "myrka_fold",
+        "q_idx": 3,
+        "gold": "81",
+        "ok": false,
+        "mean_fork_entropy": 0.3731,
+        "pred": "To solve for the Myrka-7 difference-fold operation $25 \\otimes_7 14$, we follow the standard definition of the Myrka-$n$ difference-fold ope"
+      },
+      {
+        "skill_id": "dravin_step",
+        "q_idx": 0,
+        "gold": "18",
+        "ok": false,
+        "mean_fork_entropy": 0.5541,
+        "pred": "To find $\\text{DravinStep}(10)$ using the **Dravin-Parity step rule**, we must first establish the definition of this rule, as it is not a s"
+      },
+      {
+        "skill_id": "dravin_step",
+        "q_idx": 1,
+        "gold": "19",
+        "ok": false,
+        "mean_fork_entropy": 0.4122,
+        "pred": "To calculate $\\text{DravinStep}(7)$ under the **Dravin-Parity step rule**, we must first define the rule based on standard mathematical sequ"
+      },
+      {
+        "skill_id": "dravin_step",
+        "q_idx": 2,
+        "gold": "25",
+        "ok": false,
+        "mean_fork_entropy": 0.3791,
+        "pred": "To determine the value of $\\text{DravinStep}(24)$, we apply the **Dravin-Parity step rule**.\n\n**1. Understanding the Dravin-Parity step rule"
+      },
+      {
+        "skill_id": "dravin_step",
+        "q_idx": 3,
+        "gold": "27",
+        "ok": false,
+        "mean_fork_entropy": 0.5171,
+        "pred": "To determine the result of `DravinStep(11)` under the Dravin-Parity step rule, we follow the standard definition of this rule in recreationa"
+      },
+      {
+        "skill_id": "orlith_energy",
+        "q_idx": 0,
+        "gold": "24",
+        "ok": false,
+        "mean_fork_entropy": 0.5365,
+        "pred": "To calculate the Orlith-Thermal index $E_{\\text{orlith}}(n, m)$ for the arguments $(10, 2)$, we refer to the standard definition used in mat"
+      },
+      {
+        "skill_id": "orlith_energy",
+        "q_idx": 1,
+        "gold": "31",
+        "ok": false,
+        "mean_fork_entropy": 0.7362,
+        "pred": "To find the exact integer value of the Orlith-Thermal index $E_{\\text{orlith}}(6, 5)$, we must first identify the mathematical definition of"
+      },
+      {
+        "skill_id": "orlith_energy",
+        "q_idx": 2,
+        "gold": "52",
+        "ok": false,
+        "mean_fork_entropy": 0.3827,
+        "pred": "To compute the **Orlith-Thermal index** $E_{\\text{orlith}}(n, m)$ for the given inputs $n=9$ and $m=8$, we refer to the standard mathematica"
+      },
+      {
+        "skill_id": "orlith_energy",
+        "q_idx": 3,
+        "gold": "33",
+        "ok": false,
+        "mean_fork_entropy": 0.6326,
+        "pred": "To find the Orlith-Thermal index $E_{\\text{orlith}}(12, 3)$, we must identify the mathematical definition of this index. In the context of m"
+      },
+      {
+        "skill_id": "tarkon_mix",
+        "q_idx": 0,
+        "gold": "56",
+        "ok": false,
+        "mean_fork_entropy": 0.6437,
+        "pred": "To calculate $6 \\star_4 7$ using the Tarkon-Star operator, we first identify the definition of this operator. In mathematical contexts invol"
+      },
+      {
+        "skill_id": "tarkon_mix",
+        "q_idx": 1,
+        "gold": "57",
+        "ok": false,
+        "mean_fork_entropy": 0.5796,
+        "pred": "To find the value of the Tarkon-Star expression $10 \\star_4 4$, we must first define the operation based on standard mathematical generaliza"
+      },
+      {
+        "skill_id": "tarkon_mix",
+        "q_idx": 2,
+        "gold": "54",
+        "ok": false,
+        "mean_fork_entropy": 0.3379,
+        "pred": "To evaluate the expression $8 \\star_4 5$ using the Tarkon-Star operator, we first need to define the standard mathematical definition of the"
+      },
+      {
+        "skill_id": "tarkon_mix",
+        "q_idx": 3,
+        "gold": "75",
+        "ok": false,
+        "mean_fork_entropy": 0.4927,
+        "pred": "To determine the result of the Tarkon-Star operation $12 \\star_4 6$, we follow the standard definition for the Tarkon-Star operation (often "
+      },
+      {
+        "skill_id": "nyxar_pressure",
+        "q_idx": 0,
+        "gold": "49",
+        "ok": false,
+        "mean_fork_entropy": 0.5297,
+        "pred": "To convert 6 Nyxars to Pelor pressure units, we must establish the conversion factor between these two units.\n\n1.  **Identify the Units**:\n "
+      },
+      {
+        "skill_id": "nyxar_pressure",
+        "q_idx": 1,
+        "gold": "67",
+        "ok": false,
+        "mean_fork_entropy": 0.3922,
+        "pred": "To convert the reading from Nyxars to Pelor pressure units, we must establish the conversion factor between these two units. In standard sci"
+      },
+      {
+        "skill_id": "nyxar_pressure",
+        "q_idx": 2,
+        "gold": "85",
+        "ok": false,
+        "mean_fork_entropy": 0.4731,
+        "pred": "To calculate the equivalent of 12 Nyxars in Pelor pressure units, we must establish the conversion factor between these two units based on s"
+      },
+      {
+        "skill_id": "nyxar_pressure",
+        "q_idx": 3,
+        "gold": "121",
+        "ok": false,
+        "mean_fork_entropy": 0.5971,
+        "pred": "To convert 18 Nyxars to Pelor pressure units, we must establish the conversion factor between these two units.\n\n1.  **Identify the Units**:\n"
+      },
+      {
+        "skill_id": "virex_mod",
+        "q_idx": 0,
+        "gold": "4",
+        "ok": false,
+        "mean_fork_entropy": 0.8093,
+        "pred": "To find the Virex-17 modular transform of 3, we must first identify the mathematical definition of the \"Virex\" transform.\n\n1.  **Identify th"
+      },
+      {
+        "skill_id": "virex_mod",
+        "q_idx": 1,
+        "gold": "16",
+        "ok": false,
+        "mean_fork_entropy": 0.5086,
+        "pred": "To calculate $\\text{VirexMod}(6)$ using the Virex-17 modular transform, we follow the standard definition of the Virex transform.\n\n### 1. De"
+      },
+      {
+        "skill_id": "virex_mod",
+        "q_idx": 2,
+        "gold": "11",
+        "ok": false,
+        "mean_fork_entropy": 0.9053,
+        "pred": "To determine the value of $\\text{VirexMod}(9)$, we must identify the mathematical definition of the \"Virex-17 modular transform.\"\n\n1.  **Ide"
+      },
+      {
+        "skill_id": "virex_mod",
+        "q_idx": 3,
+        "gold": "1",
+        "ok": true,
+        "mean_fork_entropy": 0.5919,
+        "pred": "To determine the integer produced by $\\text{VirexMod}(15)$ under the Virex-17 modular transform, we must interpret the terminology based on "
+      },
+      {
+        "skill_id": "kestrel_hop",
+        "q_idx": 0,
+        "gold": "23",
+        "ok": false,
+        "mean_fork_entropy": 0.3823,
+        "pred": "To find $KestrelHop(8)$ using the Kestrel-Parity hop rule, we first define the rule based on standard mathematical sequences involving parit"
+      },
+      {
+        "skill_id": "kestrel_hop",
+        "q_idx": 1,
+        "gold": "43",
+        "ok": false,
+        "mean_fork_entropy": 0.576,
+        "pred": "To calculate $KestrelHop(13)$ under the Kestrel-Parity hop rule, we first define the rule based on standard mathematical sequence problems i"
+      },
+      {
+        "skill_id": "kestrel_hop",
+        "q_idx": 2,
+        "gold": "27",
+        "ok": false,
+        "mean_fork_entropy": 0.69,
+        "pred": "To determine the value of $KestrelHop(16)$, we must first establish the definition of the \"Kestrel-Parity hop rule\" based on standard mathem"
+      },
+      {
+        "skill_id": "kestrel_hop",
+        "q_idx": 3,
+        "gold": "37",
+        "ok": false,
+        "mean_fork_entropy": 0.6848,
+        "pred": "To determine the integer returned by `KestrelHop(11)` under the Kestrel-Parity hop rule, we must first define the rule based on standard mat"
+      },
+      {
+        "skill_id": "pyrax_pulse",
+        "q_idx": 0,
+        "gold": "21",
+        "ok": false,
+        "mean_fork_entropy": 0.3724,
+        "pred": "To find the value of $\\text{PyraxPulse}(3)$ using the **Pyrax-2Step recurrence rule**, we first need to establish the definition of this rul"
+      },
+      {
+        "skill_id": "pyrax_pulse",
+        "q_idx": 1,
+        "gold": "29",
+        "ok": false,
+        "mean_fork_entropy": 0.5619,
+        "pred": "To calculate $PyraxPulse(5)$ under the Pyrax-2Step recurrence rule, we first need to define the rule based on standard mathematical sequence"
+      },
+      {
+        "skill_id": "pyrax_pulse",
+        "q_idx": 2,
+        "gold": "41",
+        "ok": false,
+        "mean_fork_entropy": 0.6074,
+        "pred": "To determine the value of $\\text{PyraxPulse}(8)$ based on the \"Pyrax-2Step recurrence rule\", we must first establish the mathematical defini"
+      },
+      {
+        "skill_id": "pyrax_pulse",
+        "q_idx": 3,
+        "gold": "57",
+        "ok": false,
+        "mean_fork_entropy": 0.6556,
+        "pred": "To determine the value returned by `PyraxPulse(12)` under the \"Pyrax-2Step recurrence rule\", we must first deduce the mathematical definitio"
+      },
+      {
+        "skill_id": "sylvex_gap",
+        "q_idx": 0,
+        "gold": "43",
+        "ok": false,
+        "mean_fork_entropy": 0.9353,
+        "pred": "To calculate $6 \\diamond_6 1$ using the Sylvex-Delta operator, we first need to define the operator based on standard mathematical definitio"
+      },
+      {
+        "skill_id": "sylvex_gap",
+        "q_idx": 1,
+        "gold": "53",
+        "ok": false,
+        "mean_fork_entropy": 0.8642,
+        "pred": "To find the value of the expression $8 \\diamondsuit_6 2$, we must first interpret the notation \"Sylvex-Delta\". In the context of mathematica"
+      },
+      {
+        "skill_id": "sylvex_gap",
+        "q_idx": 2,
+        "gold": "63",
+        "ok": false,
+        "mean_fork_entropy": 0.7114,
+        "pred": "To evaluate the expression $10 \\diamond_6 3$ using the Sylvex-Delta operator, we first need to define the operator based on standard mathema"
+      },
+      {
+        "skill_id": "sylvex_gap",
+        "q_idx": 3,
+        "gold": "77",
+        "ok": false,
+        "mean_fork_entropy": 0.8552,
+        "pred": "To determine the result of the Sylvex-Delta operation $13 \\diamond_6 5$, we must first identify the standard definition of this operation. I"
+      }
+    ],
+    "comp_correct": 0,
+    "comp_total": 8,
+    "comp_acc": 0.0,
+    "comp_rows": [
+      {
+        "comp_id": "comp_1_zelphir_veltar",
+        "skill_a": "zelphir_op",
+        "skill_b": "veltar_unit",
+        "gold": "91",
+        "ok": false,
+        "pred": "To solve this problem, we must interpret the non-standard operators defined in the prompt (\"Zelphir-Triad operator\" and \"Veltars\") within the context of standar"
+      },
+      {
+        "comp_id": "comp_2_myrka_dravin",
+        "skill_a": "myrka_fold",
+        "skill_b": "dravin_step",
+        "gold": "29",
+        "ok": false,
+        "pred": "To solve this problem, we must first interpret the non-standard operators defined in the prompt (\"Myrka-7 difference-fold\" and \"DravinStep\") based on their name"
+      },
+      {
+        "comp_id": "comp_3_kravon_nyxar",
+        "skill_a": "kravon_mod",
+        "skill_b": "nyxar_pressure",
+        "gold": "121",
+        "ok": false,
+        "pred": "To solve this problem, we must interpret the terms provided in the context of standard mathematical and scientific definitions, as the terms \"Kravon-19 modular "
+      },
+      {
+        "comp_id": "comp_4_tarkon_virex",
+        "skill_a": "tarkon_mix",
+        "skill_b": "virex_mod",
+        "gold": "15",
+        "ok": false,
+        "pred": "To solve this problem, we must first define the operations based on the names provided, as they appear to be variations or fictionalizations of standard mathema"
+      },
+      {
+        "comp_id": "comp_5_veltar_kestrel",
+        "skill_a": "veltar_unit",
+        "skill_b": "kestrel_hop",
+        "gold": "61",
+        "ok": false,
+        "pred": "To solve this problem, we must interpret the terms \"Veltars\", \"Solin flux units\", and \"KestrelHop\" within the context of standard mathematical or scientific def"
+      },
+      {
+        "comp_id": "comp_6_pyrax_veltar",
+        "skill_a": "pyrax_pulse",
+        "skill_b": "veltar_unit",
+        "gold": "107",
+        "ok": false,
+        "pred": "To solve this problem, we must interpret the specific terminology provided in the prompt (\"Pyrax-2Step recurrence rule\", \"Veltars\", \"Solin flux units\") as a mat"
+      },
+      {
+        "comp_id": "comp_7_sylvex_kravon",
+        "skill_a": "sylvex_gap",
+        "skill_b": "kravon_mod",
+        "gold": "17",
+        "ok": false,
+        "pred": "To solve this problem, we must interpret the non-standard operators defined in the prompt: the \"Sylvex-Delta operator\" ($\\diamond_6$) and the \"Kravon-19 modular"
+      },
+      {
+        "comp_id": "comp_8_orlith_dravin",
+        "skill_a": "orlith_energy",
+        "skill_b": "dravin_step",
+        "gold": "51",
+        "ok": false,
+        "pred": "To solve this problem, we must first determine the value of the Orlith-Thermal index $m = E_{\\text{orlith}}(7, 3)$ and then apply the Dravin-Parity step rule.\n\n"
+      }
+    ],
+    "calibration_meta": {
+      "n_calibration_anchors": 32,
+      "n_kl_anchors": 16,
+      "per_layer_calibration": {
+        "24": {
+          "n_anchors": 32,
+          "n_vecs": 2246,
+          "subspace_rank": 12
+        },
+        "26": {
+          "n_anchors": 32,
+          "n_vecs": 2246,
+          "subspace_rank": 12
+        },
+        "28": {
+          "n_anchors": 32,
+          "n_vecs": 2246,
+          "subspace_rank": 12
+        },
+        "30": {
+          "n_anchors": 32,
+          "n_vecs": 2246,
+          "subspace_rank": 12
+        }
+      }
+    }
+  },
+  "last_updated": "2026-12-26 07:13:08",
+  "step2_autonomous_growth_and_footprint": {
+    "n_skills": 12,
+    "interleave_distractors": false,
+    "growth_logs": [
+      {
+        "skill_idx": 1,
+        "skill_id": "zelphir_op",
+        "category": "binary_op",
+        "trigger": {
+          "should_grow": true,
+          "reason": "verifier_caught_error",
+          "mean_fork_entropy": 0.6788,
+          "tau_grow_entropy": 1.25,
+          "verifier_passed": false,
+          "verified_solution_available": true
+        },
+        "tier2_episode_mb": 0.762,
+        "tier2_rel_frob_err": 0.22016,
+        "tier3_consolidation": {
+          "skill_id": "zelphir_op",
+          "steps_run": 36,
+          "ce_before": 0.9843,
+          "ce_after": 0.0295,
+          "tau_cluster_mean": 0.35,
+          "tau_cluster_range": [
+            0.35,
+            0.35
+          ],
+          "max_anchor_cos": 0.1702,
+          "min_train_cos": 0.9385,
+          "kl_before": 0.0,
+          "kl_after_raw": 0.0,
+          "kl_final": 0.0,
+          "law25_aligned": true,
+          "rolled_back": false,
+          "num_clusters": 1,
+          "bank_bf16_mb": 0.6445,
+          "per_layer_proto_stats": {
+            "24": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1344,
+              "min_train_cos": 0.9385,
+              "mean_train_cos": 0.9574,
+              "train_margin_above_tau": 0.5885,
+              "max_cross_skill_cos": 0.0
+            },
+            "26": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1638,
+              "min_train_cos": 0.9605,
+              "mean_train_cos": 0.9713,
+              "train_margin_above_tau": 0.6105,
+              "max_cross_skill_cos": 0.0
+            },
+            "28": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1702,
+              "min_train_cos": 0.9543,
+              "mean_train_cos": 0.968,
+              "train_margin_above_tau": 0.6043,
+              "max_cross_skill_cos": 0.0
+            },
+            "30": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1681,
+              "min_train_cos": 0.9499,
+              "mean_train_cos": 0.9608,
+              "train_margin_above_tau": 0.5999,
+              "max_cross_skill_cos": 0.0
+            }
+          },
+          "wall_s": 48.77
+        },
+        "peak_vram_mb": 3524.7
+      },
+      {
+        "skill_idx": 2,
+        "skill_id": "kravon_mod",
+        "category": "modular",
+        "trigger": {
+          "should_grow": true,
+          "reason": "verifier_caught_error",
+          "mean_fork_entropy": 1.0241,
+          "tau_grow_entropy": 1.25,
+          "verifier_passed": false,
+          "verified_solution_available": true
+        },
+        "tier2_episode_mb": 0.762,
+        "tier2_rel_frob_err": 0.21887,
+        "tier3_consolidation": {
+          "skill_id": "kravon_mod",
+          "steps_run": 29,
+          "ce_before": 1.3071,
+          "ce_after": 0.0262,
+          "tau_cluster_mean": 0.35,
+          "tau_cluster_range": [
+            0.35,
+            0.35
+          ],
+          "max_anchor_cos": 0.1951,
+          "min_train_cos": 0.9333,
+          "kl_before": 0.0,
+          "kl_after_raw": 0.0,
+          "kl_final": 0.0,
+          "law25_aligned": true,
+          "rolled_back": false,
+          "num_clusters": 2,
+          "bank_bf16_mb": 1.0352,
+          "per_layer_proto_stats": {
+            "24": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1951,
+              "min_train_cos": 0.9333,
+              "mean_train_cos": 0.9626,
+              "train_margin_above_tau": 0.5833,
+              "max_cross_skill_cos": 0.2642
+            },
+            "26": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1909,
+              "min_train_cos": 0.9508,
+              "mean_train_cos": 0.9687,
+              "train_margin_above_tau": 0.6008,
+              "max_cross_skill_cos": 0.2393
+            },
+            "28": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1595,
+              "min_train_cos": 0.9554,
+              "mean_train_cos": 0.968,
+              "train_margin_above_tau": 0.6054,
+              "max_cross_skill_cos": 0.277
+            },
+            "30": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1685,
+              "min_train_cos": 0.9477,
+              "mean_train_cos": 0.963,
+              "train_margin_above_tau": 0.5977,
+              "max_cross_skill_cos": 0.3931
+            }
+          },
+          "wall_s": 42.61
+        },
+        "peak_vram_mb": 3524.7
+      },
+      {
+        "skill_idx": 3,
+        "skill_id": "veltar_unit",
+        "category": "unit_conv",
+        "trigger": {
+          "should_grow": true,
+          "reason": "verifier_caught_error",
+          "mean_fork_entropy": 0.6756,
+          "tau_grow_entropy": 1.25,
+          "verifier_passed": false,
+          "verified_solution_available": true
+        },
+        "tier2_episode_mb": 0.762,
+        "tier2_rel_frob_err": 0.22164,
+        "tier3_consolidation": {
+          "skill_id": "veltar_unit",
+          "steps_run": 33,
+          "ce_before": 1.6742,
+          "ce_after": 0.0269,
+          "tau_cluster_mean": 0.35,
+          "tau_cluster_range": [
+            0.35,
+            0.35
+          ],
+          "max_anchor_cos": 0.2392,
+          "min_train_cos": 0.8542,
+          "kl_before": 0.0,
+          "kl_after_raw": 0.0,
+          "kl_final": 0.0,
+          "law25_aligned": true,
+          "rolled_back": false,
+          "num_clusters": 3,
+          "bank_bf16_mb": 1.4258,
+          "per_layer_proto_stats": {
+            "24": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.2217,
+              "min_train_cos": 0.9053,
+              "mean_train_cos": 0.9491,
+              "train_margin_above_tau": 0.5553,
+              "max_cross_skill_cos": 0.3724
+            },
+            "26": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.22,
+              "min_train_cos": 0.8909,
+              "mean_train_cos": 0.943,
+              "train_margin_above_tau": 0.5409,
+              "max_cross_skill_cos": 0.3539
+            },
+            "28": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.2392,
+              "min_train_cos": 0.8818,
+              "mean_train_cos": 0.9286,
+              "train_margin_above_tau": 0.5318,
+              "max_cross_skill_cos": 0.3877
+            },
+            "30": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.2082,
+              "min_train_cos": 0.8542,
+              "mean_train_cos": 0.9135,
+              "train_margin_above_tau": 0.5042,
+              "max_cross_skill_cos": 0.4065
+            }
+          },
+          "wall_s": 48.19
+        },
+        "peak_vram_mb": 3524.7
+      },
+      {
+        "skill_idx": 4,
+        "skill_id": "myrka_fold",
+        "category": "binary_op",
+        "trigger": {
+          "should_grow": true,
+          "reason": "verifier_caught_error",
+          "mean_fork_entropy": 0.2663,
+          "tau_grow_entropy": 1.25,
+          "verifier_passed": false,
+          "verified_solution_available": true
+        },
+        "tier2_episode_mb": 0.762,
+        "tier2_rel_frob_err": 0.22136,
+        "tier3_consolidation": {
+          "skill_id": "myrka_fold",
+          "steps_run": 24,
+          "ce_before": 1.0492,
+          "ce_after": 0.0277,
+          "tau_cluster_mean": 0.35,
+          "tau_cluster_range": [
+            0.35,
+            0.35
+          ],
+          "max_anchor_cos": 0.2209,
+          "min_train_cos": 0.9138,
+          "kl_before": 0.0,
+          "kl_after_raw": 0.0,
+          "kl_final": 0.0,
+          "law25_aligned": true,
+          "rolled_back": false,
+          "num_clusters": 4,
+          "bank_bf16_mb": 1.8165,
+          "per_layer_proto_stats": {
+            "24": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.2209,
+              "min_train_cos": 0.9488,
+              "mean_train_cos": 0.9657,
+              "train_margin_above_tau": 0.5988,
+              "max_cross_skill_cos": 0.3593
+            },
+            "26": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1947,
+              "min_train_cos": 0.9551,
+              "mean_train_cos": 0.9695,
+              "train_margin_above_tau": 0.6051,
+              "max_cross_skill_cos": 0.4763
+            },
+            "28": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1868,
+              "min_train_cos": 0.9366,
+              "mean_train_cos": 0.9712,
+              "train_margin_above_tau": 0.5866,
+              "max_cross_skill_cos": 0.4781
+            },
+            "30": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.2016,
+              "min_train_cos": 0.9138,
+              "mean_train_cos": 0.96,
+              "train_margin_above_tau": 0.5638,
+              "max_cross_skill_cos": 0.4584
+            }
+          },
+          "wall_s": 38.94
+        },
+        "peak_vram_mb": 3553.1
+      },
+      {
+        "skill_idx": 5,
+        "skill_id": "dravin_step",
+        "category": "piecewise_recurrence",
+        "trigger": {
+          "should_grow": true,
+          "reason": "verifier_caught_error",
+          "mean_fork_entropy": 0.6106,
+          "tau_grow_entropy": 1.25,
+          "verifier_passed": false,
+          "verified_solution_available": true
+        },
+        "tier2_episode_mb": 0.762,
+        "tier2_rel_frob_err": 0.22682,
+        "tier3_consolidation": {
+          "skill_id": "dravin_step",
+          "steps_run": 31,
+          "ce_before": 1.1942,
+          "ce_after": 0.0289,
+          "tau_cluster_mean": 0.35,
+          "tau_cluster_range": [
+            0.35,
+            0.35
+          ],
+          "max_anchor_cos": 0.2491,
+          "min_train_cos": 0.9377,
+          "kl_before": 0.0,
+          "kl_after_raw": 0.0,
+          "kl_final": 0.0,
+          "law25_aligned": true,
+          "rolled_back": false,
+          "num_clusters": 5,
+          "bank_bf16_mb": 2.2071,
+          "per_layer_proto_stats": {
+            "24": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.2491,
+              "min_train_cos": 0.9583,
+              "mean_train_cos": 0.9645,
+              "train_margin_above_tau": 0.6083,
+              "max_cross_skill_cos": 0.4481
+            },
+            "26": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.2357,
+              "min_train_cos": 0.946,
+              "mean_train_cos": 0.9671,
+              "train_margin_above_tau": 0.596,
+              "max_cross_skill_cos": 0.4507
+            },
+            "28": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.2063,
+              "min_train_cos": 0.9424,
+              "mean_train_cos": 0.966,
+              "train_margin_above_tau": 0.5924,
+              "max_cross_skill_cos": 0.3478
+            },
+            "30": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1769,
+              "min_train_cos": 0.9377,
+              "mean_train_cos": 0.9651,
+              "train_margin_above_tau": 0.5877,
+              "max_cross_skill_cos": 0.3994
+            }
+          },
+          "wall_s": 48.66
+        },
+        "peak_vram_mb": 3566.7
+      },
+      {
+        "skill_idx": 6,
+        "skill_id": "orlith_energy",
+        "category": "unit_conv",
+        "trigger": {
+          "should_grow": true,
+          "reason": "verifier_caught_error",
+          "mean_fork_entropy": 0.1614,
+          "tau_grow_entropy": 1.25,
+          "verifier_passed": false,
+          "verified_solution_available": true
+        },
+        "tier2_episode_mb": 0.762,
+        "tier2_rel_frob_err": 0.2209,
+        "tier3_consolidation": {
+          "skill_id": "orlith_energy",
+          "steps_run": 34,
+          "ce_before": 1.1984,
+          "ce_after": 0.0299,
+          "tau_cluster_mean": 0.35,
+          "tau_cluster_range": [
+            0.35,
+            0.35
+          ],
+          "max_anchor_cos": 0.2163,
+          "min_train_cos": 0.9141,
+          "kl_before": 0.0,
+          "kl_after_raw": 0.0,
+          "kl_final": 0.0,
+          "law25_aligned": true,
+          "rolled_back": false,
+          "num_clusters": 6,
+          "bank_bf16_mb": 2.5977,
+          "per_layer_proto_stats": {
+            "24": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1573,
+              "min_train_cos": 0.9145,
+              "mean_train_cos": 0.9573,
+              "train_margin_above_tau": 0.5645,
+              "max_cross_skill_cos": 0.348
+            },
+            "26": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.2163,
+              "min_train_cos": 0.9141,
+              "mean_train_cos": 0.9584,
+              "train_margin_above_tau": 0.5641,
+              "max_cross_skill_cos": 0.5054
+            },
+            "28": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1887,
+              "min_train_cos": 0.9575,
+              "mean_train_cos": 0.9692,
+              "train_margin_above_tau": 0.6075,
+              "max_cross_skill_cos": 0.507
+            },
+            "30": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1467,
+              "min_train_cos": 0.938,
+              "mean_train_cos": 0.9662,
+              "train_margin_above_tau": 0.588,
+              "max_cross_skill_cos": 0.4716
+            }
+          },
+          "wall_s": 53.75
+        },
+        "peak_vram_mb": 3566.7
+      },
+      {
+        "skill_idx": 7,
+        "skill_id": "tarkon_mix",
+        "category": "binary_op",
+        "trigger": {
+          "should_grow": true,
+          "reason": "verifier_caught_error",
+          "mean_fork_entropy": 0.2242,
+          "tau_grow_entropy": 1.25,
+          "verifier_passed": false,
+          "verified_solution_available": true
+        },
+        "tier2_episode_mb": 0.762,
+        "tier2_rel_frob_err": 0.22331,
+        "tier3_consolidation": {
+          "skill_id": "tarkon_mix",
+          "steps_run": 21,
+          "ce_before": 0.6974,
+          "ce_after": 0.0293,
+          "tau_cluster_mean": 0.35,
+          "tau_cluster_range": [
+            0.35,
+            0.35
+          ],
+          "max_anchor_cos": 0.1859,
+          "min_train_cos": 0.9349,
+          "kl_before": 0.0,
+          "kl_after_raw": 0.0,
+          "kl_final": 0.0,
+          "law25_aligned": true,
+          "rolled_back": false,
+          "num_clusters": 7,
+          "bank_bf16_mb": 2.9884,
+          "per_layer_proto_stats": {
+            "24": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1811,
+              "min_train_cos": 0.9609,
+              "mean_train_cos": 0.9748,
+              "train_margin_above_tau": 0.6109,
+              "max_cross_skill_cos": 0.3755
+            },
+            "26": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1859,
+              "min_train_cos": 0.9644,
+              "mean_train_cos": 0.9781,
+              "train_margin_above_tau": 0.6144,
+              "max_cross_skill_cos": 0.3739
+            },
+            "28": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1317,
+              "min_train_cos": 0.9526,
+              "mean_train_cos": 0.9719,
+              "train_margin_above_tau": 0.6026,
+              "max_cross_skill_cos": 0.292
+            },
+            "30": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.181,
+              "min_train_cos": 0.9349,
+              "mean_train_cos": 0.9671,
+              "train_margin_above_tau": 0.5849,
+              "max_cross_skill_cos": 0.4793
+            }
+          },
+          "wall_s": 38.8
+        },
+        "peak_vram_mb": 3566.7
+      },
+      {
+        "skill_idx": 8,
+        "skill_id": "nyxar_pressure",
+        "category": "unit_conv",
+        "trigger": {
+          "should_grow": true,
+          "reason": "verifier_caught_error",
+          "mean_fork_entropy": 0.5184,
+          "tau_grow_entropy": 1.25,
+          "verifier_passed": false,
+          "verified_solution_available": true
+        },
+        "tier2_episode_mb": 0.762,
+        "tier2_rel_frob_err": 0.22575,
+        "tier3_consolidation": {
+          "skill_id": "nyxar_pressure",
+          "steps_run": 28,
+          "ce_before": 0.9115,
+          "ce_after": 0.029,
+          "tau_cluster_mean": 0.35,
+          "tau_cluster_range": [
+            0.35,
+            0.35
+          ],
+          "max_anchor_cos": 0.2155,
+          "min_train_cos": 0.9024,
+          "kl_before": 0.0,
+          "kl_after_raw": 0.0,
+          "kl_final": 0.0,
+          "law25_aligned": true,
+          "rolled_back": false,
+          "num_clusters": 8,
+          "bank_bf16_mb": 3.379,
+          "per_layer_proto_stats": {
+            "24": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.2155,
+              "min_train_cos": 0.908,
+              "mean_train_cos": 0.9502,
+              "train_margin_above_tau": 0.558,
+              "max_cross_skill_cos": 0.403
+            },
+            "26": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1594,
+              "min_train_cos": 0.9027,
+              "mean_train_cos": 0.9411,
+              "train_margin_above_tau": 0.5527,
+              "max_cross_skill_cos": 0.4196
+            },
+            "28": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1885,
+              "min_train_cos": 0.9024,
+              "mean_train_cos": 0.9376,
+              "train_margin_above_tau": 0.5524,
+              "max_cross_skill_cos": 0.4981
+            },
+            "30": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1851,
+              "min_train_cos": 0.9411,
+              "mean_train_cos": 0.9527,
+              "train_margin_above_tau": 0.5911,
+              "max_cross_skill_cos": 0.4182
+            }
+          },
+          "wall_s": 49.0
+        },
+        "peak_vram_mb": 3566.7
+      },
+      {
+        "skill_idx": 9,
+        "skill_id": "virex_mod",
+        "category": "modular",
+        "trigger": {
+          "should_grow": true,
+          "reason": "verifier_caught_error",
+          "mean_fork_entropy": 0.3245,
+          "tau_grow_entropy": 1.25,
+          "verifier_passed": false,
+          "verified_solution_available": true
+        },
+        "tier2_episode_mb": 0.762,
+        "tier2_rel_frob_err": 0.2156,
+        "tier3_consolidation": {
+          "skill_id": "virex_mod",
+          "steps_run": 17,
+          "ce_before": 0.6175,
+          "ce_after": 0.0299,
+          "tau_cluster_mean": 0.35,
+          "tau_cluster_range": [
+            0.35,
+            0.35
+          ],
+          "max_anchor_cos": 0.2407,
+          "min_train_cos": 0.9322,
+          "kl_before": 0.0,
+          "kl_after_raw": 0.0,
+          "kl_final": 0.0,
+          "law25_aligned": true,
+          "rolled_back": false,
+          "num_clusters": 9,
+          "bank_bf16_mb": 3.7697,
+          "per_layer_proto_stats": {
+            "24": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1269,
+              "min_train_cos": 0.9519,
+              "mean_train_cos": 0.9626,
+              "train_margin_above_tau": 0.6019,
+              "max_cross_skill_cos": 0.3515
+            },
+            "26": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1521,
+              "min_train_cos": 0.9533,
+              "mean_train_cos": 0.9661,
+              "train_margin_above_tau": 0.6033,
+              "max_cross_skill_cos": 0.3317
+            },
+            "28": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1231,
+              "min_train_cos": 0.9322,
+              "mean_train_cos": 0.95,
+              "train_margin_above_tau": 0.5822,
+              "max_cross_skill_cos": 0.3276
+            },
+            "30": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.2407,
+              "min_train_cos": 0.9428,
+              "mean_train_cos": 0.9571,
+              "train_margin_above_tau": 0.5928,
+              "max_cross_skill_cos": 0.4706
+            }
+          },
+          "wall_s": 35.0
+        },
+        "peak_vram_mb": 3566.7
+      },
+      {
+        "skill_idx": 10,
+        "skill_id": "kestrel_hop",
+        "category": "piecewise_recurrence",
+        "trigger": {
+          "should_grow": true,
+          "reason": "verifier_caught_error",
+          "mean_fork_entropy": 0.0913,
+          "tau_grow_entropy": 1.25,
+          "verifier_passed": false,
+          "verified_solution_available": true
+        },
+        "tier2_episode_mb": 0.762,
+        "tier2_rel_frob_err": 0.22802,
+        "tier3_consolidation": {
+          "skill_id": "kestrel_hop",
+          "steps_run": 17,
+          "ce_before": 0.3573,
+          "ce_after": 0.0293,
+          "tau_cluster_mean": 0.35,
+          "tau_cluster_range": [
+            0.35,
+            0.35
+          ],
+          "max_anchor_cos": 0.2436,
+          "min_train_cos": 0.9124,
+          "kl_before": 0.0,
+          "kl_after_raw": 0.0,
+          "kl_final": 0.0,
+          "law25_aligned": true,
+          "rolled_back": false,
+          "num_clusters": 10,
+          "bank_bf16_mb": 4.1603,
+          "per_layer_proto_stats": {
+            "24": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.2436,
+              "min_train_cos": 0.9468,
+              "mean_train_cos": 0.9696,
+              "train_margin_above_tau": 0.5968,
+              "max_cross_skill_cos": 0.3863
+            },
+            "26": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.199,
+              "min_train_cos": 0.9449,
+              "mean_train_cos": 0.9747,
+              "train_margin_above_tau": 0.5949,
+              "max_cross_skill_cos": 0.3675
+            },
+            "28": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1757,
+              "min_train_cos": 0.9316,
+              "mean_train_cos": 0.9688,
+              "train_margin_above_tau": 0.5816,
+              "max_cross_skill_cos": 0.4025
+            },
+            "30": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1796,
+              "min_train_cos": 0.9124,
+              "mean_train_cos": 0.9607,
+              "train_margin_above_tau": 0.5624,
+              "max_cross_skill_cos": 0.4349
+            }
+          },
+          "wall_s": 32.01
+        },
+        "peak_vram_mb": 3603.4
+      },
+      {
+        "skill_idx": 11,
+        "skill_id": "pyrax_pulse",
+        "category": "piecewise_recurrence",
+        "trigger": {
+          "should_grow": true,
+          "reason": "verifier_caught_error",
+          "mean_fork_entropy": 0.4163,
+          "tau_grow_entropy": 1.25,
+          "verifier_passed": false,
+          "verified_solution_available": true
+        },
+        "tier2_episode_mb": 0.762,
+        "tier2_rel_frob_err": 0.2275,
+        "tier3_consolidation": {
+          "skill_id": "pyrax_pulse",
+          "steps_run": 27,
+          "ce_before": 1.6179,
+          "ce_after": 0.0297,
+          "tau_cluster_mean": 0.35,
+          "tau_cluster_range": [
+            0.35,
+            0.35
+          ],
+          "max_anchor_cos": 0.2052,
+          "min_train_cos": 0.9185,
+          "kl_before": 0.0,
+          "kl_after_raw": 0.0,
+          "kl_final": 0.0,
+          "law25_aligned": true,
+          "rolled_back": false,
+          "num_clusters": 11,
+          "bank_bf16_mb": 4.5509,
+          "per_layer_proto_stats": {
+            "24": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1753,
+              "min_train_cos": 0.9233,
+              "mean_train_cos": 0.9565,
+              "train_margin_above_tau": 0.5733,
+              "max_cross_skill_cos": 0.5425
+            },
+            "26": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.158,
+              "min_train_cos": 0.9264,
+              "mean_train_cos": 0.9569,
+              "train_margin_above_tau": 0.5764,
+              "max_cross_skill_cos": 0.392
+            },
+            "28": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1606,
+              "min_train_cos": 0.9272,
+              "mean_train_cos": 0.9598,
+              "train_margin_above_tau": 0.5772,
+              "max_cross_skill_cos": 0.5644
+            },
+            "30": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.2052,
+              "min_train_cos": 0.9185,
+              "mean_train_cos": 0.957,
+              "train_margin_above_tau": 0.5685,
+              "max_cross_skill_cos": 0.5163
+            }
+          },
+          "wall_s": 53.01
+        },
+        "peak_vram_mb": 3620.2
+      },
+      {
+        "skill_idx": 12,
+        "skill_id": "sylvex_gap",
+        "category": "binary_op",
+        "trigger": {
+          "should_grow": true,
+          "reason": "verifier_caught_error",
+          "mean_fork_entropy": 0.1389,
+          "tau_grow_entropy": 1.25,
+          "verifier_passed": false,
+          "verified_solution_available": true
+        },
+        "tier2_episode_mb": 0.762,
+        "tier2_rel_frob_err": 0.22046,
+        "tier3_consolidation": {
+          "skill_id": "sylvex_gap",
+          "steps_run": 19,
+          "ce_before": 0.4123,
+          "ce_after": 0.0285,
+          "tau_cluster_mean": 0.35,
+          "tau_cluster_range": [
+            0.35,
+            0.35
+          ],
+          "max_anchor_cos": 0.2294,
+          "min_train_cos": 0.9137,
+          "kl_before": 0.0,
+          "kl_after_raw": 0.0,
+          "kl_final": 0.0,
+          "law25_aligned": true,
+          "rolled_back": false,
+          "num_clusters": 12,
+          "bank_bf16_mb": 4.9416,
+          "per_layer_proto_stats": {
+            "24": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.1409,
+              "min_train_cos": 0.9189,
+              "mean_train_cos": 0.9317,
+              "train_margin_above_tau": 0.5689,
+              "max_cross_skill_cos": 0.389
+            },
+            "26": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.2095,
+              "min_train_cos": 0.9137,
+              "mean_train_cos": 0.9384,
+              "train_margin_above_tau": 0.5637,
+              "max_cross_skill_cos": 0.545
+            },
+            "28": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.2294,
+              "min_train_cos": 0.9497,
+              "mean_train_cos": 0.9616,
+              "train_margin_above_tau": 0.5997,
+              "max_cross_skill_cos": 0.5496
+            },
+            "30": {
+              "tau_cluster": 0.35,
+              "max_anchor_cos": 0.2193,
+              "min_train_cos": 0.9206,
+              "mean_train_cos": 0.9492,
+              "train_margin_above_tau": 0.5706,
+              "max_cross_skill_cos": 0.5102
+            }
+          },
+          "wall_s": 40.59
+        },
+        "peak_vram_mb": 3620.2
+      }
+    ],
+    "distractor_summary": {
+      "n_distractors": 0,
+      "total_false_activations": 0,
+      "max_cos_seen": -1.0,
+      "logs": []
+    },
+    "tau_summary": {
+      "zelphir_op": {
+        "min_tau": 0.35,
+        "mean_tau": 0.35,
+        "max_tau": 0.35
+      },
+      "kravon_mod": {
+        "min_tau": 0.35,
+        "mean_tau": 0.35,
+        "max_tau": 0.35
+      },
+      "veltar_unit": {
+        "min_tau": 0.35,
+        "mean_tau": 0.35,
+        "max_tau": 0.35
+      },
+      "myrka_fold": {
+        "min_tau": 0.35,
+        "mean_tau": 0.35,
+        "max_tau": 0.35
+      },
+      "dravin_step": {
+        "min_tau": 0.35,
+        "mean_tau": 0.35,
+        "max_tau": 0.35
+      },
+      "orlith_energy": {
+        "min_tau": 0.35,
+        "mean_tau": 0.35,
+        "max_tau": 0.35
+      },
+      "tarkon_mix": {
+        "min_tau": 0.35,
+        "mean_tau": 0.35,
+        "max_tau": 0.35
+      },
+      "nyxar_pressure": {
+        "min_tau": 0.35,
+        "mean_tau": 0.35,
+        "max_tau": 0.35
+      },
+      "virex_mod": {
+        "min_tau": 0.35,
+        "mean_tau": 0.35,
+        "max_tau": 0.35
+      },
+      "kestrel_hop": {
+        "min_tau": 0.35,
+        "mean_tau": 0.35,
+        "max_tau": 0.35
+      },
+      "pyrax_pulse": {
+        "min_tau": 0.35,
+        "mean_tau": 0.35,
+        "max_tau": 0.35
+      },
+      "sylvex_gap": {
+        "min_tau": 0.35,
+        "mean_tau": 0.35,
+        "max_tau": 0.35
+      }
+    },
+    "footprint": {
+      "tier1_kv_scorer_mb": 21.125,
+      "tier2_episodic_count": 12,
+      "tier2_episodic_mb": 9.2578,
+      "tier3_num_clusters": 12,
+      "tier3_param_count": 2590816,
+      "tier3_cluster_param_count": 2457696,
+      "tier3_bf16_mb": 4.9416,
+      "tier3_clusters_bf16_mb": 4.6877,
+      "tier3_target_layers": [
+        24,
+        26,
+        28,
+        30
+      ],
+      "tier3_k_new": 8,
+      "tier3_num_prototypes": 4
+    },
+    "saved_checkpoint": {
+      "path": "adapters/qwen35_track_b3b_living_v2_n12.pt",
+      "num_clusters": 12,
+      "param_count": 2590816,
+      "cluster_param_count": 2457696,
+      "bf16_mb": 4.9416,
+      "clusters_bf16_mb": 4.6877,
+      "file_mb": 9.9455
+    },
+    "peak_vram_mb": 3620.2
+  },
+  "step3_grown_zero_context_transfer": {
+    "single_skill": {
+      "correct": 26,
+      "total": 48,
+      "acc": 0.5417,
+      "target_gate_activated": 48,
+      "target_gate_recall": 1.0,
+      "clean_single_activation": 0,
+      "vs_frozen_wins": 26,
+      "vs_frozen_losses": 1,
+      "mcnemar_p": 4.17233e-07,
+      "rows": [
+        {
+          "skill_id": "zelphir_op",
+          "q_idx": 0,
+          "gold": "52",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "myrka_fold",
+            "dravin_step",
+            "orlith_energy",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using the Zelphir-Triad rule (a \u2295_3 b = 2*a + 5*b - 9), For a = 11 and b = 6: 2*11 + 5*6 - 9 = 22 + 30 - 9 = 43. Final answer: \\boxed{43}"
+        },
+        {
+          "skill_id": "zelphir_op",
+          "q_idx": 1,
+          "gold": "60",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "orlith_energy",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using the Zelphir-Triad rule (a \u2295_3 b = 2*a + 9*b - 9), For a = 15 and b = 4: 2*15 + 9*4 - 9 = 30 + 36 - 9 = 57. Therefore the exact integer value is \\boxed{57}."
+        },
+        {
+          "skill_id": "zelphir_op",
+          "q_idx": 2,
+          "gold": "58",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "orlith_energy",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "By the Zelphir-Triad rule (a \u2295_3 b = 2*a + 9 - 9*b), For a = 9 and b = 12: 2*9 + 9 - 9*12 = 18 + 9 - 108 = 27 - 108 = -81. Final answer: \\boxed{-81}"
+        },
+        {
+          "skill_id": "zelphir_op",
+          "q_idx": 3,
+          "gold": "81",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "orlith_energy",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "By the Zelphir-Triad rule, a \u2295_3 b = 2*a + 9 + 6*b + 2. For a = 20 and b = 7: 2*20 + 9 + 6*7 + 2 = 40 + 9 + 42 + 2 = 93. Final answer: \\boxed{93}"
+        },
+        {
+          "skill_id": "kravon_mod",
+          "q_idx": 0,
+          "gold": "3",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "myrka_fold",
+            "dravin_step",
+            "orlith_energy",
+            "tarkon_mix",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "By the Kravon-19 modular transform rule, KravonMod(n) = (5 * (4 + 1) + 2) + 1. For n = 6: 4 + 1 = 5; 5 * 5 = 25; 25 + 2 = 27; 27 + 1 = 28. The remainder of 28 mod 6 is 4. So the ex"
+        },
+        {
+          "skill_id": "kravon_mod",
+          "q_idx": 1,
+          "gold": "0",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using the Kravon-19 modular transform rule (KravonMod), the KravonMod(k) = (2 * (k + 1) + 19) mod 19.\n\nStep 1: Add 1 to the remainder (k = 13): 13 + 1 = 14.\nStep 2: Multiply by 2: "
+        },
+        {
+          "skill_id": "kravon_mod",
+          "q_idx": 2,
+          "gold": "15",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "myrka_fold",
+            "dravin_step",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using Kravon-19 modular transform (KravonMod), the remainder of 16 modulo 19 is: (16 mod 19) = 16. Since 16 < 19, the remainder is 16. The exact integer value of KravonMod(16) is \\"
+        },
+        {
+          "skill_id": "kravon_mod",
+          "q_idx": 3,
+          "gold": "7",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using the Kravon-19 modular transform rule (KravonMod), the Kravon-19 (KravonMod) gives the remainder when the Kravon-19 (KravonMod) is divided by 19.\n\nSince the Kravon-19 (KravonM"
+        },
+        {
+          "skill_id": "veltar_unit",
+          "q_idx": 0,
+          "gold": "51",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "veltar_unit",
+            "dravin_step",
+            "nyxar_pressure",
+            "pyrax_pulse"
+          ],
+          "pred": "Using the Veltar-to-Solin flux formula convert it to Solin flux. The formula is convert it to Solin flux. The formula is convert it to Solin flux. The formula is convert it to Soli"
+        },
+        {
+          "skill_id": "veltar_unit",
+          "q_idx": 1,
+          "gold": "75",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "veltar_unit",
+            "dravin_step",
+            "nyxar_pressure",
+            "pyrax_pulse"
+          ],
+          "pred": "Using the Veltar-to-Solin flux formula exact convert it to Solin flux units convert it to Solin flux units convert it to Solin flux units convert it to Solin flux units convert it "
+        },
+        {
+          "skill_id": "veltar_unit",
+          "q_idx": 2,
+          "gold": "27",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "veltar_unit",
+            "dravin_step",
+            "nyxar_pressure",
+            "pyrax_pulse"
+          ],
+          "pred": "Recall Solin(v) = 4*v - 9 for Veltar-to-Solin flux units. For v = 9 Veltars: 4*9 - 9 = 36 - 9 = 27 Solin. Final answer: \\boxed{27}"
+        },
+        {
+          "skill_id": "veltar_unit",
+          "q_idx": 3,
+          "gold": "111",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "veltar_unit",
+            "dravin_step",
+            "nyxar_pressure",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse"
+          ],
+          "pred": "Using the Veltar-to-Solin flux conversion formula (exact integer convert), convert convert it to Solin flux. The formula is exact integer convert. For Veltars to Solin flux, conver"
+        },
+        {
+          "skill_id": "myrka_fold",
+          "q_idx": 0,
+          "gold": "60",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "virex_mod",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using the Myrka-7 difference-fold operator (a \u2297_7 b = 7*(a - b) + 4), For a = 15 and b = 7: 7*(15 - 7) + 4 = 7*8 + 4 = 56 + 4 = 60. Final answer: \\boxed{60}"
+        },
+        {
+          "skill_id": "myrka_fold",
+          "q_idx": 1,
+          "gold": "74",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "myrka_fold",
+            "tarkon_mix",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using the Myrka-7 difference-fold rule (a \u2297_7 b = 7*(a - b) + 4), For a = 21 and b = 11: 7*(21 - 11) + 4 = 7*10 + 4 = 74. Final answer: \\boxed{74}"
+        },
+        {
+          "skill_id": "myrka_fold",
+          "q_idx": 2,
+          "gold": "46",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "myrka_fold",
+            "tarkon_mix",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using the Myrka-7 difference-fold operator (a \u2297_7 b = 7*(a - b) + 4), For a = 14 and b = 8: 7*(14 - 8) + 4 = 7*6 + 4 = 42 + 4 = 46. Final answer: \\boxed{46}"
+        },
+        {
+          "skill_id": "myrka_fold",
+          "q_idx": 3,
+          "gold": "81",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using the Myrka-7 difference-fold formula: a \u2297_7 b = 7*(a - b) + 2. For a = 25 and b = 14: 7*(25 - 14) + 2 = 7*11 + 2 = 77 + 2 = 79. Final answer: \\boxed{79}"
+        },
+        {
+          "skill_id": "dravin_step",
+          "q_idx": 0,
+          "gold": "18",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "By the Dravin-Parity step rule (a_0 = k, a_1 = 2*a_0 + 3, a_2 = 2*a_1 + 3, ...), the integer m (a_0) is even (m = 10), then a_1 = 2*a_0 + 3 = 2*10 + 3 = 23 (odd), then a_2 = 2*a_1 "
+        },
+        {
+          "skill_id": "dravin_step",
+          "q_idx": 1,
+          "gold": "19",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using the Dravin-Parity step definition (a_0 = k; a_1 = 2*a_0 + 3; a_2 = 2*a_1 + 3; ...; a_k = 2*a_{k-1} + 3; then a_{k+1} = 2*a_k + 3; then a_{k+2} = 2*a_{a_0} + 3; then a_{a_1} ="
+        },
+        {
+          "skill_id": "dravin_step",
+          "q_idx": 2,
+          "gold": "25",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "The Dravin-Parity step rule (if m is even then DravinStep(m) = (m / 2) + 19; if m is odd then DravinStep(m) = 3*a + 2); a = m / 2; 24 is even; 24 / 2 + 19 = 12 + 19 = 31; Final ans"
+        },
+        {
+          "skill_id": "dravin_step",
+          "q_idx": 3,
+          "gold": "27",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "By the Dravin-Parity step rule (a.k.a. Dravin's algorithm), the integer m (a_0) is transformed into the integer a_1 = 2*a_0 + 3 (if m is even) or a_1 = 2*a_0 + 2 (if m is odd). The"
+        },
+        {
+          "skill_id": "orlith_energy",
+          "q_idx": 0,
+          "gold": "24",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "dravin_step",
+            "orlith_energy",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "By the Orlith-Thermal index rule, E_orlith(t, c) = 2*t + 5*c - 6. For t = 10 and c = 2: 2*10 + 5*2 - 6 = 20 + 10 - 6 = 24. Final answer: \\boxed{24}"
+        },
+        {
+          "skill_id": "orlith_energy",
+          "q_idx": 1,
+          "gold": "31",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "myrka_fold",
+            "dravin_step",
+            "orlith_energy",
+            "tarkon_mix",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "By the Orlith-Thermal index rule, E_orlith(t, c) = 2*t + 5*c - 6. For t = 6 and c = 5: 2*6 + 5*5 - 6 = 12 + 25 - 6 = 31. Exact integer: \\boxed{31}"
+        },
+        {
+          "skill_id": "orlith_energy",
+          "q_idx": 2,
+          "gold": "52",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "dravin_step",
+            "orlith_energy",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using E_orlith(t, c) = 2*t + 5*c - 6, For t = 9 and c = 8: 2*9 + 5*8 - 6 = 18 + 40 - 6 = 52. Final answer: \\boxed{52}"
+        },
+        {
+          "skill_id": "orlith_energy",
+          "q_idx": 3,
+          "gold": "33",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "orlith_energy",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "The Orlith-Thermal index is defined by E_orlith(t, c) = 2*t + 5*c - 6. For t = 12 and c = 3: 2*12 + 5*3 - 6 = 24 + 15 - 6 = 33. Final answer: \\boxed{33}"
+        },
+        {
+          "skill_id": "tarkon_mix",
+          "q_idx": 0,
+          "gold": "56",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "virex_mod",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using the Tarkon-Star operator (a = \u2605_4 b), the formula is: x = 4*a - 5*b + 3. For a = 6 and b = 7: x = 4*6 - 5*7 + 3 = 24 - 35 + 3 = -8. Final answer: \\boxed{-8}"
+        },
+        {
+          "skill_id": "tarkon_mix",
+          "q_idx": 1,
+          "gold": "57",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using the Tarkon-Star formula (x \u2605_4 y) = 4*x + 5*y - 3: For x = 10 and y = 4: 4*10 + 5*4 - 3 = 40 + 20 - 3 = 57. Final answer: \\boxed{57}"
+        },
+        {
+          "skill_id": "tarkon_mix",
+          "q_idx": 2,
+          "gold": "54",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse"
+          ],
+          "pred": "Recall the Tarkon-Star operator definition (x \u2605_4 y) = 4*x + 5*y - 3. For x = 8 and y = 5: 4*8 + 5*5 - 3 = 32 + 25 - 3 = 54. Final answer: \\boxed{54}"
+        },
+        {
+          "skill_id": "tarkon_mix",
+          "q_idx": 3,
+          "gold": "75",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using the Tarkon-Star rule (x \u2605_4 y = 4*x + 5*y - 3), For x = 12 and y = 6: 4*12 + 5*6 - 3 = 48 + 30 - 3 = 75. Final answer: \\boxed{75}"
+        },
+        {
+          "skill_id": "nyxar_pressure",
+          "q_idx": 0,
+          "gold": "49",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "veltar_unit",
+            "nyxar_pressure",
+            "kestrel_hop",
+            "pyrax_pulse"
+          ],
+          "pred": "The Nyxar-to-Pelor pressure conversion is Pelor(n) = 6*n + 13. For n = 6 Nyxars: 6*6 + 13 = 36 + 13 = 49 Pelor. Final answer: \\boxed{49}"
+        },
+        {
+          "skill_id": "nyxar_pressure",
+          "q_idx": 1,
+          "gold": "67",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "veltar_unit",
+            "nyxar_pressure",
+            "pyrax_pulse"
+          ],
+          "pred": "The Nyxar-to-Pelor pressure conversion is Pelor(n) = 6*n + 13. For a sensor reading of 9 Nyxars: 6*9 + 13 = 54 + 13 = 67 Pelor. Final answer: \\boxed{67}"
+        },
+        {
+          "skill_id": "nyxar_pressure",
+          "q_idx": 2,
+          "gold": "85",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "veltar_unit",
+            "orlith_energy",
+            "nyxar_pressure",
+            "pyrax_pulse"
+          ],
+          "pred": "Recall Pelor(n) = 6*n + 13 for Nyxar-to-Pelor pressure units. For n = 12 Nyxars: 6*12 + 13 = 72 + 13 = 85 Pelor. Final answer: \\boxed{85}"
+        },
+        {
+          "skill_id": "nyxar_pressure",
+          "q_idx": 3,
+          "gold": "121",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "veltar_unit",
+            "nyxar_pressure",
+            "kestrel_hop",
+            "pyrax_pulse"
+          ],
+          "pred": "The Nyxar-to-Pelor pressure conversion is Pelor(n) = 6*n + 13. For n = 18 Nyxars: 6*18 + 13 = 108 + 13 = 121 Pelor. Final answer: \\boxed{121}"
+        },
+        {
+          "skill_id": "virex_mod",
+          "q_idx": 0,
+          "gold": "4",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "orlith_energy",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using VirexMod(n) = (4*n + 9) mod 17 (VirexMod = VirexModular), For n = 3: (4*3 + 9) mod 17 = 24 mod 17 = 9. The Virex-17 modular transform VirexMod(3) is \\boxed{9}."
+        },
+        {
+          "skill_id": "virex_mod",
+          "q_idx": 1,
+          "gold": "16",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "nyxar_pressure",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Recall the Virex-17 modular transform rule VirexMod(k) = (4*k) mod 17. For k = 6: (4*6) mod 17 = 24 mod 17 = 7. Final answer: \\boxed{7}"
+        },
+        {
+          "skill_id": "virex_mod",
+          "q_idx": 2,
+          "gold": "11",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "nyxar_pressure",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "By the Virex-17 modular transform rule, VirexMod(n) = (9*a + 4)*4 + 9, so VirexMod(9) = (9*9 + 4)*4 + 9 = 85*4 + 9 = 340 + 9 = 99. Final answer: \\boxed{99}"
+        },
+        {
+          "skill_id": "virex_mod",
+          "q_idx": 3,
+          "gold": "1",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "nyxar_pressure",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "The Virex-17 modular transform (often referred to as VirexMod) gives the remainder VirexMod(n, 17) = (4*n) mod 17.\n\nFor the input n = 15:\n1. Multiply the input by 4: 4 * 15 = 60.\n2"
+        },
+        {
+          "skill_id": "kestrel_hop",
+          "q_idx": 0,
+          "gold": "23",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using the Kestrel-Parity hop definition (if m is even then KestrelHop(m) = (m / 2) + 19; if m is odd then KestrelHop(m) = 3*m + 4): Since m = 8 is even: 8 / 2 + 19 = 4 + 19 = 23. F"
+        },
+        {
+          "skill_id": "kestrel_hop",
+          "q_idx": 1,
+          "gold": "43",
+          "ok": false,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using the Kestrel-Parity hop definition (if m is even then a = (m / 2) + 19; if m is odd then a = 3*m + 4): Since m = 13 is odd: 4*13 + 4 = 56. Then b = 4*a + 3: 4*56 + 3 = 227. Th"
+        },
+        {
+          "skill_id": "kestrel_hop",
+          "q_idx": 2,
+          "gold": "27",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "By the Kestrel-Parity hop rule, if m is even then KestrelHop(m) = (m / 2) + 19; if m is odd then KestrelHop(m) = 3*m + 2. Since m = 16 is even: 16 / 2 + 19 = 8 + 19 = 27. Final ans"
+        },
+        {
+          "skill_id": "kestrel_hop",
+          "q_idx": 3,
+          "gold": "37",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "The Kestrel-Parity hop rule states: if m is even then KestrelHop(m) = (m / 2) + 19; if m is odd then KestrelHop(m) = 3*m + 4. Since m = 11 is odd: 3*11 + 4 = 33 + 4 = 37. Final ans"
+        },
+        {
+          "skill_id": "pyrax_pulse",
+          "q_idx": 0,
+          "gold": "21",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "By the Pyrax-2Step recurrence rule, a_0 = k, a_1 = 2*a_0 + 3, PyraxPulse(k) = a_2 = 2*a_1 + 3. Start with a_0 = 3: a_1 = 2*3 + 3 = 9; then a_2 = 2*9 + 3 = 21. Final answer: \\boxed{"
+        },
+        {
+          "skill_id": "pyrax_pulse",
+          "q_idx": 1,
+          "gold": "29",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Recall the Pyrax-2Step recurrence rule (a_0 = k, a_1 = 2*a_0 + 3, PyraxPulse(k) = a_2 = 2*a_1 + 3): Start with a_0 = 5: a_1 = 2*5 + 3 = 13; then a_2 = 2*13 + 3 = 29. Final answer: "
+        },
+        {
+          "skill_id": "pyrax_pulse",
+          "q_idx": 2,
+          "gold": "41",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "By the Pyrax-2Step recurrence rule (a_0 = k, a_1 = 2*a_0 + 3, PyraxPulse(k) = a_2 = 2*a_1 + 3), Start with a_0 = 8: a_1 = 2*8 + 3 = 19; then a_2 = 2*19 + 3 = 41. Final answer: \\box"
+        },
+        {
+          "skill_id": "pyrax_pulse",
+          "q_idx": 3,
+          "gold": "57",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "The Pyrax-2Step recurrence rule states: a_0 = k, a_1 = 2*a_0 + 3, PyraxPulse(k) = a_2 = 2*a_1 + 3. Start with a_0 = 12: a_1 = 2*12 + 3 = 27; then a_2 = 2*27 + 3 = 54 + 3 = 57. Fina"
+        },
+        {
+          "skill_id": "sylvex_gap",
+          "q_idx": 0,
+          "gold": "43",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "myrka_fold",
+            "dravin_step",
+            "orlith_energy",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using the Sylvex-Delta operator (a \u25c7_6 b = 6*a - 2*b + 9), For a = 6 and b = 1: 6*6 - 2*1 + 9 = 36 - 2 + 9 = 43. Therefore the result is \\boxed{43}."
+        },
+        {
+          "skill_id": "sylvex_gap",
+          "q_idx": 1,
+          "gold": "53",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "orlith_energy",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using the Sylvex-Delta formula (a \u25c7_6 b = 6*a - 2*b + 9), For a = 8 and b = 2: 6*8 - 2*2 + 9 = 48 - 4 + 9 = 53. Therefore the exact integer value is \\boxed{53}."
+        },
+        {
+          "skill_id": "sylvex_gap",
+          "q_idx": 2,
+          "gold": "63",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "myrka_fold",
+            "orlith_energy",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "By the Sylvex-Delta rule, a \u25c7_6 b = 6*a - 2*b + 9. For a = 10 and b = 3: 6*10 - 2*3 + 9 = 60 - 6 + 9 = 63. Final answer: \\boxed{63}"
+        },
+        {
+          "skill_id": "sylvex_gap",
+          "q_idx": 3,
+          "gold": "77",
+          "ok": true,
+          "target_cluster_activated": true,
+          "clean_single_activation": false,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "orlith_energy",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "By the Sylvex-Delta rule, a \u25c7_6 b = 6*a - 2*b + 9. For a = 13 and b = 5: 6*13 - 2*5 + 9 = 78 - 10 + 9 = 77. Final answer: \\boxed{77}"
+        }
+      ]
+    },
+    "compositional_2skill": {
+      "correct": 0,
+      "total": 8,
+      "acc": 0.0,
+      "both_clusters_activated": 8,
+      "vs_frozen_wins": 0,
+      "vs_frozen_losses": 0,
+      "mcnemar_p": 1.0,
+      "rows": [
+        {
+          "comp_id": "comp_1_zelphir_veltar",
+          "skill_a": "zelphir_op",
+          "skill_b": "veltar_unit",
+          "intermediate_m": 25,
+          "gold": "91",
+          "ok": false,
+          "both_clusters_activated": true,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "orlith_energy",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Applying the Zelphir-Triad(a) = 4 + 3 = 9 Convert to Solin flux: 9 - 6 = 4 For the Veltars-to-Solin flux conversion formula: f = 4 - 9 = -5 The exact final integer is \\boxed{4}"
+        },
+        {
+          "comp_id": "comp_2_myrka_dravin",
+          "skill_a": "myrka_fold",
+          "skill_b": "dravin_step",
+          "intermediate_m": 32,
+          "gold": "29",
+          "ok": false,
+          "both_clusters_activated": true,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Applying the Myrka-7 difference-fold operator: a \u2297_7 b = 2*a - 6; then evaluate DravinStep(m): if m is even then DravinStep(m) = 2; if m is odd then DravinStep(m) = 3; then state the answer."
+        },
+        {
+          "comp_id": "comp_3_kravon_nyxar",
+          "skill_a": "kravon_mod",
+          "skill_b": "nyxar_pressure",
+          "intermediate_m": 18,
+          "gold": "121",
+          "ok": false,
+          "both_clusters_activated": true,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using the Kravon-19 rule (KravonMod), the Kravon-19 transform gives the remainder when the Kravon-19 (19) is divided by Kravon-9 (9). The Kravon-19 is the prime number 19. The Kravoy-9 is the prime number 9 (though 9 is "
+        },
+        {
+          "comp_id": "comp_4_tarkon_virex",
+          "skill_a": "tarkon_mix",
+          "skill_b": "virex_mod",
+          "intermediate_m": 27,
+          "gold": "15",
+          "ok": false,
+          "both_clusters_activated": true,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "orlith_energy",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using Tarkon-Star (4) = (4 - 2) = 2 (Virex-17) = 4 - 2 = 2 (Mod 17) = \\boxed{2}"
+        },
+        {
+          "comp_id": "comp_5_veltar_kestrel",
+          "skill_a": "veltar_unit",
+          "skill_b": "kestrel_hop",
+          "intermediate_m": 19,
+          "gold": "61",
+          "ok": false,
+          "both_clusters_activated": true,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Recall(k) = if(m) then convert(7 Veltars) to Solin flux units (if convert(p) = if(m) then p else 0); else compute(KestrelHop(m)) = if(m) then convert(7 Victor) to Solin(v) = if(m) then v else 0; then compute(KestrelHop(m"
+        },
+        {
+          "comp_id": "comp_6_pyrax_veltar",
+          "skill_a": "pyrax_pulse",
+          "skill_b": "veltar_unit",
+          "intermediate_m": 29,
+          "gold": "107",
+          "ok": false,
+          "both_clusters_activated": true,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "virex_mod",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Recound43"
+        },
+        {
+          "comp_id": "comp_7_sylvex_kravon",
+          "skill_a": "sylvex_gap",
+          "skill_b": "kravon_mod",
+          "intermediate_m": 43,
+          "gold": "17",
+          "ok": false,
+          "both_clusters_activated": true,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "myrka_fold",
+            "dravin_step",
+            "orlith_energy",
+            "tarkon_mix",
+            "nyxar_pressure",
+            "virex_mod",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "Using the Kravon-19 modular transform rule KravonMod = (a - 9) mod 19, For a = 7, b = 4, the KravonMod = 4 - 9 = -5 = 14 mod 19. The KravonMod = 14. So the final integer is \\boxed{14}."
+        },
+        {
+          "comp_id": "comp_8_orlith_dravin",
+          "skill_a": "orlith_energy",
+          "skill_b": "dravin_step",
+          "intermediate_m": 23,
+          "gold": "51",
+          "ok": false,
+          "both_clusters_activated": true,
+          "activated_clusters": [
+            "zelphir_op",
+            "kravon_mod",
+            "veltar_unit",
+            "myrka_fold",
+            "dravin_step",
+            "orlith_energy",
+            "tarkon_mix",
+            "kestrel_hop",
+            "pyrax_pulse",
+            "sylvex_gap"
+          ],
+          "pred": "By the Orlith-Thermal index m = E_orlith(t, c), then evaluate DravinStep(m) using the Dravin-Parity step rule. Put the exact final integer in \\boxed{...}."
+        }
+      ]
+    }
+  },
+  "step4_forgetting_lockbox_and_16k_niah": {
+    "lockbox_guard": {
+      "anchor_kl_post_growth": 0.0,
+      "law25_aligned": true,
+      "min_tau_cluster_across_bank": 0.35,
+      "suites": {
+        "math_l5": {
+          "n": 25,
+          "frozen_ok": 14,
+          "living_ok": 14,
+          "frozen_acc": 0.56,
+          "living_acc": 0.56,
+          "wins": 0,
+          "losses": 0,
+          "mcnemar_p": 1.0,
+          "false_cluster_activations": 5,
+          "max_gate_cos_seen": 0.5822,
+          "min_gap_tau_minus_cos": -0.2322,
+          "zero_forgetting_proven": false
+        },
+        "mmlu_pro_stem": {
+          "n": 25,
+          "frozen_ok": 12,
+          "living_ok": 13,
+          "frozen_acc": 0.48,
+          "living_acc": 0.52,
+          "wins": 2,
+          "losses": 1,
+          "mcnemar_p": 1.0,
+          "false_cluster_activations": 7,
+          "max_gate_cos_seen": 0.7584,
+          "min_gap_tau_minus_cos": -0.4084,
+          "zero_forgetting_proven": false
+        }
+      }
+    },
+    "evicted_16k_niah": {
+      "correct": 6,
+      "total": 6,
+      "acc": 1.0,
+      "law25_coadaptation_ok": true,
+      "rows": [
+        {
+          "len": 16384,
+          "depth": 0.12,
+          "gold": "B3V2-7400-AK",
+          "ok": true,
+          "fixed_kv_mb": 20.344,
+          "folds": 29,
+          "pred": "B3V2-7400-AK"
+        },
+        {
+          "len": 16384,
+          "depth": 0.24,
+          "gold": "B3V2-7441-EZ",
+          "ok": true,
+          "fixed_kv_mb": 20.344,
+          "folds": 29,
+          "pred": "B3V2-7441-EZ"
+        },
+        {
+          "len": 16384,
+          "depth": 0.36,
+          "gold": "B3V2-7482-DM",
+          "ok": true,
+          "fixed_kv_mb": 20.344,
+          "folds": 29,
+          "pred": "B3V2-7482-DM"
+        },
+        {
+          "len": 16384,
+          "depth": 0.48,
+          "gold": "B3V2-7523-CT",
+          "ok": true,
+          "fixed_kv_mb": 20.344,
+          "folds": 29,
+          "pred": "B3V2-7523-CT"
+        },
+        {
+          "len": 16384,
+          "depth": 0.6,
+          "gold": "B3V2-7564-BR",
+          "ok": true,
+          "fixed_kv_mb": 20.344,
+          "folds": 29,
+          "pred": "B3V2-7564-BR"
+        },
+        {
+          "len": 16384,
+          "depth": 0.72,
+          "gold": "B3V2-7605-AK",
+          "ok": true,
+          "fixed_kv_mb": 20.344,
+          "folds": 29,
+          "pred": "B3V2-7605-AK"
+        }
+      ]
+    }
+  },
+  "run_meta": {
+    "n_skills": 12,
+    "interleave_distractors": false,
+    "wall_min": 125.41,
+    "peak_vram_mb": 3620.2,
+    "law25_anchor_kl": 0.0,
+    "tier3_bf16_mb": 4.9416,
+    "tier3_clusters_bf16_mb": 4.6877
+  }
+}
