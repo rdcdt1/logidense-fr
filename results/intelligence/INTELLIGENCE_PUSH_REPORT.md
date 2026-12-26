@@ -1010,6 +1010,25 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
   - `incompressible_random_8kb` (`8,192 B`, `H0 = 7.975 bpb`): Raw neural expands to `13,991 B` (honestly reported), while `AdaptiveRawFallbackWrapper` guarantees **`8,193 B (+1 B = +0.012% expansion, beating gzip's +23 B on 3 KB random bytes!)`** with **`SHA256_EXACT = True`**!
 - **Key Scientific Findings:** (1) One universal `2.02 MiB` salience head (`v2` vs freshly trained 4-domain `c2c`) generalizes across all 6 file formats within `±0.1×` without per-format retraining; (2) `r=16` beats `r=32` (`21.70×` vs `20.70×` on JSON, `16.76×` vs `15.96×` on Python); (3) Live bit-exact `SHA256_EXACT = True` verified on JSON (`10.97×`), CSV (`7.64×`), and incompressible random bytes (`+1 B`).
 
+---
+
+## 62. Stage D-3 (Track C-2d — BREAKTHROUGH!) — Extreme `1.07–1.64 MB` Archives (`2,466× < 128k Full-KV`, `219×` TTFT!) & `6/6 (100%)` Multi-Document Hot-Merge (`4 × 16k = 64k` Merged in `244.5 ms`, `76×` Faster!)
+
+- **Files:** [qwen35_extreme_neural_archives.py](file:///c:/Users/Iphone/logidense-fr/qwen35_extreme_neural_archives.py), [eval_track_c2d_extreme_archives_128k_multidoc.py](file:///c:/Users/Iphone/logidense-fr/eval_track_c2d_extreme_archives_128k_multidoc.py), [test_track_c2d_extreme_archives.py](file:///c:/Users/Iphone/logidense-fr/tests/test_track_c2d_extreme_archives.py) (`5/5` CPU PASS), [qwen35_track_c2d_extreme_archives.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_track_c2d_extreme_archives.json) (`20.4 min`, `0` errors).
+- **Exp 1 — Extreme Sub-`1.5 MB` Pareto Frontier on `16k–32k` QA (`n=6`) + `32k` NIAH (`n=3`) (combining Stage D-1 & D-3):**
+  - **`1.07 MB` (`sub1mb_128t_k3v2_asvd2_lzma`, `1,032× < 32k Full-KV`!):** **`7/9 (77.8%)`** (`3/3 = 100%` `32k` NIAH + `4/6` QA — only numeric `table_2hop_math` lost precision under `INT2` values).
+  - **`1.64 MB` (`sub1p5mb_160t_k4v3_asvd4_lzma`, `671× < 32k Full-KV`):** **`8/9 (88.9%)`** (`3/3` `32k` NIAH + `5/6` QA, `table_2hop_math_16k/32k` both `PASS`).
+  - **`2.23 MB` (Stage D-1 channel-centered `gint4`, `493× < 32k Full-KV`):** **`9/9 (100.0%)`**.
+- **Exp 2 — `128k` (`127,843t`, `4,042 MB = 4.04 GB` Full-KV!) Extreme Archive Scaling (`n=4`):**
+  - `code_trace_128k`: **`1.64 MB` (`2,460× < Full-KV`, `219.1×` TTFT speedup: `36.6s -> 167 ms`, `PASS`!)**; `2.72 MB` (`1,489× < Full-KV`, `185.2×` TTFT, `PASS`).
+  - `policy_2hop_synth_128k`: **`1.64 MB` (`2,466× < Full-KV`, `160.3×` TTFT, `PASS`!)**; `2.71 MB` (`1,492× < Full-KV`, `165.2×` TTFT, `PASS`).
+  - `niah_128k_d20`: `2.71 MB` (`1,489× < Full-KV`, `136.0×` TTFT, **`PASS`**); `niah_128k_d60`: `0/1` (`3/4 = 75%` overall @ `2.71 MB` for `128k`).
+- **Exp 3 — Multi-Document Composable Hot-Merge (`4` Independent `16k` Docs = `64k` Combined Corpus, `1.64–1.65 MB` `.q35x` Each!):**
+  - Independently compressed `doc_a_codebase`, `doc_b_ops_table`, `doc_c_security_policy`, and `doc_d_audit_log` to `1.64 MB` each, then **hot-merged all 4 from disk in `244.5 ms` (`448` merged KV tokens, `76×` faster than `64k` prefill, ZERO raw text, ZERO document re-prefill!)**:
+    - `hot_merge_mean_state` (`(1/N) sum S_i`): `5/6` (`4/4` single-doc + `1/2` cross-doc 2-hop, `217.5 ms`, `85×` speedup).
+    - **`hot_merge_normalized_sum` (`sum S_i / sqrt(N)`):** **`6/6 (100.0%)`** (**`4/4` single-doc + `2/2 (100%)` true cross-document 2-hop synthesis across independently compressed archives!**), **`244.5 ms` hot-merge (`76×` faster than `64k` prefill!)**.
+
+
 
 
 
