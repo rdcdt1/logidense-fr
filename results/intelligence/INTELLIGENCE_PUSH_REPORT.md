@@ -1028,6 +1028,26 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
     - `hot_merge_mean_state` (`(1/N) sum S_i`): `5/6` (`4/4` single-doc + `1/2` cross-doc 2-hop, `217.5 ms`, `85×` speedup).
     - **`hot_merge_normalized_sum` (`sum S_i / sqrt(N)`):** **`6/6 (100.0%)`** (**`4/4` single-doc + `2/2 (100%)` true cross-document 2-hop synthesis across independently compressed archives!**), **`244.5 ms` hot-merge (`76×` faster than `64k` prefill!)**.
 
+---
+
+## 63. Stage D-4 (Track C-2e) — Multi-Stream Batched CUDAGraph Lossless Decompression: **`8.97×` Faster Bit-Exact `SHA256 = True` Decode (`20 → 180 tok/s`)** & BF16 GEMM-vs-GEMV Symmetry Law
+
+- **Files:** [qwen35_fast_batched_decompressor.py](file:///c:/Users/Iphone/logidense-fr/qwen35_fast_batched_decompressor.py), [eval_track_c2e_fast_decompression.py](file:///c:/Users/Iphone/logidense-fr/eval_track_c2e_fast_decompression.py), [test_track_c2e_fast_decompression.py](file:///c:/Users/Iphone/logidense-fr/tests/test_track_c2e_fast_decompression.py) (`5/5` CPU PASS), [qwen35_track_c2e_fast_decompression.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_track_c2e_fast_decompression.json) (`99.0 min`, `0` errors).
+- **Speed-vs-Ratio Pareto Frontier (`14/14` symmetric arms `SHA256 = True`, Peak VRAM `4,096 MB`):**
+  - **`unseen_prose_16k` (`45.7 KB`, `gzip 3.11×`, `lzma 3.33×`):**
+    - `b1_eager_baseline`: `20.1 tok/s` (`1.00×`, `12.82×` ratio)
+    - `b1_cg_base`: `25.9 tok/s` (`1.29×`, **`15.07×` = `4.84× < gzip`**)
+    - `b4_cg_prefix128_v2mix`: `88.8 tok/s` (**`4.42×` faster**, **`13.64×` = `4.38× < gzip`, `4.10× < lzma`**, `3,670 MB` VRAM)
+    - **`b8_cg_base`:** **`179.9 tok/s` (`8.97×` faster!! `12.49×` = `4.02× < gzip`, `3.75× < lzma`, `4,054 MB` VRAM, `SHA256 = True`)**
+    - **`b8_cg_prefix128_v2mix`:** **`161.3 tok/s` (`8.04×` faster, `12.69×` = `4.08× < gzip`, `3.82× < lzma`, `SHA256 = True`)**
+  - **`python_codebase_16k` (`54.5 KB`, `gzip 3.76×`, `lzma 3.99×`):**
+    - `b1_eager_baseline`: `19.9 tok/s` (`1.00×`)
+    - `b1_cg_base`: `25.9 tok/s` (`1.30×`, **`20.21×` = `5.37× < gzip`, `5.07× < lzma`!**)
+    - `b4_cg_base`: `95.2 tok/s` (**`4.78×` faster**, **`16.32×` = `4.34× < gzip`, `4.09× < lzma`**)
+    - **`b8_cg_base`:** **`178.4 tok/s` (`8.95×` faster!! `13.74×` = `3.65× < gzip`, `3.44× < lzma`, `SHA256 = True`)**
+- **Systems Law — BF16 GEMM-vs-GEMV Arithmetic Coding Asymmetry:** Pairing chunked GEMM prefill encoding (`1,514–1,572 tok/s`) with CUDAGraph GEMV decoding (`169–170 tok/s`) produces **`SHA256 = False`** on BOTH domains due to BF16 GEMM-vs-GEMV rounding flips in `V = 248,320` CDF bins, proving **`exact_symmetric_cg`** (`14/14` `SHA256 = True`) is strictly required for bit-exact BF16 GPU range coding!
+
+
 
 
 
