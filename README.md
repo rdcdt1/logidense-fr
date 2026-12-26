@@ -1,76 +1,94 @@
-# LogiDense Research — Bounded-VRAM Hybrid LLM Systems on Consumer GPUs
+<div align="center">
+
+# LogiDense Research
+### **Killing the KV-Cache Wall on One 8 GB Laptop GPU**
 
 [![Paper A DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25626620.svg)](https://doi.org/10.5281/zenodo.25626620)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Hardware: 1x RTX 4070 8GB](https://img.shields.io/badge/Hardware-1x_RTX_4070_8GB-76b900.svg)](#)
+[![Offline Reproducible](https://img.shields.io/badge/Reproducibility-100%25_Offline_JSONs-0ea5e9.svg)](#quick-verification)
 
-> **Author:** Wandrille du Chalard de Taveau (*Independent Researcher — LogiDense Research, France*) · `wanduchalard@gmail.com`  
-> **Hardware Testbed:** Single consumer laptop NVIDIA RTX 4070 (`8,188 MiB` VRAM, SM 8.9, strictly offline)  
-> **Core Backbone:** Hybrid linear-attention `Qwen3.5-4B` (24 Gated-DeltaNet + 8 full-attention layers, 4-bit Marlin) & dense `Qwen3-4B` control
+**No 8× H100 cluster. No hidden cloud fallback. No cherry-picked demos.**  
+Just one 8 GB consumer laptop GPU (RTX 4070), open-weight `Qwen3.5-4B`, raw JSON receipts, and honest negative results.
 
----
+*Wandrille du Chalard de Taveau · Independent Researcher, France · `wanduchalard@gmail.com`*
 
-## Research Program Overview
-
-This repository houses a cohesive, strictly offline systems-ML research program investigating **how far a single `8 GiB` consumer GPU can push long-context memory, zero-forgetting modular continual learning, and neural compression** without datacenter clusters or hidden fallbacks. Every claim is backed by reproducible scripts, offline CPU unit tests, and raw JSON logs in [`results/intelligence/`](results/intelligence/).
-
-| Paper | Status | Core Question | Key Verified Result | Artifacts |
-|---|---|---|---|---|
-| **Paper A** | **Published Preprint** ([DOI](https://doi.org/10.5281/zenodo.25626620)) | *When does Gated-DeltaNet state compression actually beat simpler baselines?* | Raw-text spill (`~200 B`, `84.5 ms`) beats SVD on short evictions (`23/24`); `126×` Rank-2 `SVD-INT8` (`0.38 MiB` GDN) matches FP32 (`29/30` vs. `1/30` `0-GDN`, `p=3.73e-9`) & cuts TTFT **`2.25×–7.43×`** on reused long prefixes (`L=512–2,048`) | [`paper_a/`](paper_a/) · [PDF](paper_a/paper/paper_a_hybrid_kv_svd.pdf) |
-| **Paper B** | **Camera-Ready Preprint** | *Can we eliminate external CPU spill completely by learning what to keep inside the 8 attention layers?* | **`2.02 MiB`** per-KV-head salience scorer (`21.4 s` train, `0.00 MiB` spill): **`12/12`** evicted NIAH (`p=0.00049`), **`9/9`** real `16k–64k` multi-hop QA (`p=0.00391` vs. `0/9` block-8 `DeltaS` & `H2O`), `3×` recall vs. dense `Qwen3-4B`, `10.49M`-tok synthetic scaling (`20–26 MiB` KV), **`73/100`** vs. `72/100` Full-KV on `4k` STEM | [`paper_b/`](paper_b/) · [PDF](paper_b/paper_b_learned_o1_kv.pdf) |
-| **Paper C** | **Camera-Ready Preprint** | *Why do modular continual learners break when sparsified at inference—and how do we fix composition?* | Causal proof of **Train-Test Routing Symmetry**: dense gating (`26/48`) collapses to `4/48` under Top-1; **Isolated-Sparse Growth** hits **`44/48 (91.7%, p=2.61e-12)`** (Routed LoRA) & **`38/48 (79.2%)`** (Grown MLP) at `~0.39 MiB/skill`, `0/50` Lockbox FP, `0/30` Near-OOD FP (`tau=0.65`), and **`4/8`** zero-retrain sequential 2-skill switching vs. `0/8` additive | [`paper_c/`](paper_c/) · [PDF](paper_c/paper_c_routing_symmetry.pdf) |
-| **Paper D** | **In Preparation** *(Code & Logs Live)* | *Can bounded-$O(1)$-KV models power bit-exact streaming compression & sub-2 MiB queryable archives?* | Bit-exact SHA-256 streaming LLM arithmetic coding (`22 MiB` fixed KV) + sub-`2 MiB` `128k` query-ready neural archives (`qwen35_o1_neural_compressor_v2.py`, `qwen35_extreme_neural_archives.py`) | [`results/intelligence/`](results/intelligence/) |
+</div>
 
 ---
 
-## Paper Highlights
+<p align="center">
+  <img src="paper_b/assets/x_hero_paper_b.png" alt="2.02 MiB Learned Salience: Flat O(1) GPU KV Through 10.49M Tokens on One 8 GB Laptop GPU" width="100%"/>
+</p>
 
-### Paper A — Bounded-VRAM Hybrid Gated-DeltaNet Inference ([`paper_a/`](paper_a/))
-*Self-contained release (PDF, LaTeX, BibTeX, standalone `code/`, offline `tests/`, and 10 raw JSONs).*
-- **Eviction Asymmetry:** Capping only `Qwen3.5-4B`'s 8 full-attention layers (`67.50 MiB` fixed GPU state) drops evicted verbatim NIAH to `0/12`, while prompt-pinned `MATH Level-5` degrades by `-10.0 pp` at `4,096t` (`32/50` vs. `37/50`, `p=0.0625`, `2.67×` less KV).
-- **Short Evictions (`1k–32k` NIAH, `n=24`, flat `2,653.3 MiB` VRAM):** `raw_text_spill` (`~200 B`, `0 ms` write) matches `svd_r2_spill` (`23/24`, `19/20` evicted) at **`1.38×` faster end-to-end TTFT** (`84.5` vs. `116.9 ms`), while `kv_only_spill` fails (`0/20` evicted) and Full-KV crashes at `32k` on 8 GiB.
-- **Reused Long Prefixes (`n=30`, `L ∈ {512, 1024, 2048}`):** `SVD r=2 INT8` (`48.00 → 0.38 MiB` GDN = `126.0×`) matches uncompressed FP32 identically (**`29/30`** vs. **`1/30`** for `0-GDN`, `p = 3.73e-9`) and accelerates end-to-end TTFT **`2.25×–7.43×`** (`1,705.0 → 229.6 ms` at `2,048t`).
-- **Honest Negative Results:** Retracted an earlier short-slot `+30 pp` jump as an `"Answer concisely."` truncation artifact (`30/30` across all arms at `512t`), and proved why right-multiplicative affine decay breaks additive DeltaNet merging (`2/10` vs. `9/10` sequential replay).
+## The Headline Numbers (All Verified on 1× 8 GB RTX 4070)
 
-### Paper B — Learned Future-Attention Salience for $O(1)$ KV Consolidation ([`paper_b/`](paper_b/))
-*Eliminates external CPU spill (`0.00 MiB`) via layer-local post-RoPE KL salience distillation.*
-- **Strictly Equalized 640-Slot Ablation (`21.19 MiB` cap):** `learned_salience_only` (`2.02 MiB` BF16) cuts held-out SDPA error by **`-49.5%`** and hits **`12/12 (100%)`** evicted NIAH vs. `0/12` for `StreamingLLM`, `KV-Norm`, `window_attn`, and `learned_latent_only (M_lat=64)`.
-- **Non-Strawman Competitor Knockout:** Fine-grained 2-pass `DeltaS (block=8)` reaches `8/12 (66.7%)` on single-needle NIAH yet collapses to **`0/9 (0.0%)`** on real `16k–64k` multi-hop QA (same as block-64 `DeltaS` and true accumulated post-RoPE `H2O`), whereas single-pass `learned_salience_only` hits **`9/9 (100%, p=0.00391)`**.
-- **Cross-Architecture Proof & 75% NoPE Subspace:** Hybrid `Qwen3.5-4B` achieves **`3×` higher evicted recall** than dense 36-layer `Qwen3-4B` (`100%` vs. `33.3%`) at `4.51×` fewer dual-channel parameters. Exploiting `Qwen3.5-4B`'s `75%` position-invariant NoPE subspace (`d_NoPE = 192/256`) enables synthetic repetitive-filler scaling to **`10.49M` tokens** (`5,120` folds, `26.0 MiB` KV; `20.0 MiB` with zero-retrain NoPE Dedup-NMS, `2.90×` tagged multi-fact gain) and reveals a clean **supervision-distribution law** (zero-needle pure-prose achieves the lowest `8k` PPL `2.9531` vs. `3.0728` rolling, yet `0/12` NIAH).
-
-### Paper C — Train-Test Routing Symmetry in Modular Continual Learning ([`paper_c/`](paper_c/))
-*Zero-forgetting 12-skill continual learning at `~0.39 MiB/skill` (`KL = 0.000000`).*
-- **Causal Routing-Symmetry Proof:** Permissive dense gating (`tau=0.35`) yields `26/48` (`0/48` clean routing, `12/50` Lockbox FP) and collapses to `4/48` (`1/44` on skills `#2..#12`) when sparsified at inference. **Isolated-Sparse Growth** jumps unseen zero-context transfer to **`38/48 (79.2%, p=1.45e-10)`** for Grown MLPs (`4.94 MiB`) and **`44/48 (91.7%, p=2.61e-12)`** for parameter-matched **Routed LoRA** (`4.96 MiB`, `9/12` skills at `100%`), both with `48/48` clean routing and `0/50` Lockbox V2 FP.
-- **Near-OOD Calibration & Sequential Switching:** A 30-prompt shared-vocabulary Near-OOD audit uncovers `3/30` FPs at `tau=0.55` and eliminates them cleanly to **`0/30` at `tau=0.65`** (`+0.281` cosine margin, `48/48` ID recall). On 2-skill prompts, zero-retrain sequential step-level switching lifts end-to-end accuracy from **`0/8` (additive) → `4/8 (50.0%)`** with `8/8` automatic temporal order recovery.
+| **Flat `20–26 MiB` GPU KV** | **`7.43×` Faster Prefix TTFT** | **`91.7%` Zero-Forgetting Growth** | **`100%` Brutal Honesty** |
+| :---: | :---: | :---: | :---: |
+| **`12/12`** evicted NIAH & **`9/9`** real `64k` multi-hop QA (`0%` for `DeltaS` & `H2O`) · **`10.49M`** synthetic tokens* with **`0 MB` CPU spill** in **`21 s`** of training ([Paper B](paper_b/paper_b_learned_o1_kv.pdf)) | **`126×`** Rank-2 `SVD-INT8` (`48 → 0.38 MiB`) matches FP32 (`29/30` vs. `1/30` `0-GDN`, `p=3.7e-9`), while plain text (`~200 B`) beats SVD on short evictions ([Paper A](paper_a/paper/paper_a_hybrid_kv_svd.pdf)) | **`44/48`** unseen skill transfer (`p=2.6e-12`) at `~0.39 MiB/skill`, **`0/50`** STEM & **`0/30`** Near-OOD false triggers (`KL=0.000000`) ([Paper C](paper_c/paper_c_routing_symmetry.pdf)) | Every table links to raw JSONs in [`results/intelligence/`](results/intelligence/) — including every failed idea and retracted overclaim |
 
 ---
 
-## Quick Verification (Offline CPU Tests — No GPU Needed)
+## Pick Your Paper
+
+### 1. [Paper A — When Does State Compression Actually Pay Off?](paper_a/paper/paper_a_hybrid_kv_svd.pdf) · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25626620.svg)](https://doi.org/10.5281/zenodo.25626620)
+> **The short version:** *Stop compressing short evicted lines — store raw UTF-8 text (`~200 B`, `1.38×` faster). Reserve `126×` Rank-2 Gated-DeltaNet `SVD-INT8` for reused long prefixes (`L ≥ 512`), where it hits `29/30` (`p = 3.73e-9`) and cuts end-to-end TTFT up to `7.43×`.*
+
+<p align="center">
+  <img src="paper_a/assets/x_hero_card.png" alt="Paper A: Raw-Text Spill vs 126x Rank-2 SVD-INT8 on Qwen3.5-4B" width="96%"/>
+</p>
+
+- **Read & Reproduce:** [`paper_a/`](paper_a/) (self-contained PDF, LaTeX, code, offline CPU tests, and 10 raw JSONs)
+- **What we killed by self-auditing:** Retracted an earlier `+30 pp` short-slot jump as an `"Answer concisely."` truncation artifact (`30/30` across all arms at `512t`), and proved why affine decay breaks additive DeltaNet merging (`2/10` vs. `9/10` sequential replay).
+
+---
+
+### 2. [Paper B — Zero-Spill `O(1)` KV Consolidation in 21 Seconds](paper_b/paper_b_learned_o1_kv.pdf) · *Camera-Ready Preprint*
+> **The short version:** *A `2.02 MiB` per-KV-head salience predictor inside `Qwen3.5-4B`'s 8 attention layers eliminates CPU spill completely — hitting `100%` on `64k` multi-hop QA where fine-grained `DeltaS` and true `H2O` score `0%`, beating dense `Qwen3-4B` by `3×`, and matching Full-KV on `4k` STEM (`73/100` vs. `72/100`).*
+
+- **Read:** [`paper_b/paper_b_learned_o1_kv.pdf`](paper_b/paper_b_learned_o1_kv.pdf) · [`paper_b/`](paper_b/)
+- **Key Mechanisms:**
+  - **75% NoPE Subspace (`d_NoPE = 192/256`):** Explains why raw monotonic RoPE survives to `10.49M` synthetic tokens (`26 MiB` KV; `20 MiB` with zero-retrain NoPE Dedup-NMS, `2.90×` tagged multi-fact gain) at `3,074 tok/s` (fused Triton `causal_conv1d_fn`).
+  - **Supervision-Distribution Law:** A zero-needle pure-prose OOD control achieves the best unseen `8k` PPL (`2.9531` vs. `3.0728` rolling) yet scores `0/12` NIAH — proving retrieval-aligned supervision is causally necessary for exact fact lookup.
+
+---
+
+### 3. [Paper C — Zero-Forgetting Modular Continual Learning](paper_c/paper_c_routing_symmetry.pdf) · *Camera-Ready Preprint*
+> **The short version:** *Dense-gated continual learners secretly co-adapt and collapse when sparsified (`26/48 → 4/48`). Training in strict isolation lifts unseen zero-context transfer to `79.2%` (Grown MLP) and `91.7%` (parameter-matched Routed LoRA, `p = 2.61e-12`) with `0%` forgetting — and sequential step-level switching breaks the `0/8` additive superposition wall (`4/8`).*
+
+- **Read:** [`paper_c/paper_c_routing_symmetry.pdf`](paper_c/paper_c_routing_symmetry.pdf) · [`paper_c/`](paper_c/)
+- **Near-OOD Proof:** On 30 shared-vocabulary non-skill prompts, calibrating `tau = 0.65` (zero retraining, `+0.281` cosine margin) achieves **`48/48` ID recall | `0/30` Near-OOD FP | `0/50` Lockbox V2 FP (`KL = 0.000000`)**.
+
+---
+
+### 4. Paper D — Neural Data Compression & Sub-2 MiB Queryable Archives *(In Preparation)*
+> **The short version:** *Using Paper B's `O(1)` KV backbone to power bit-exact SHA-256 streaming LLM arithmetic coding (`22 MiB` fixed KV) and sub-`2 MiB` `128k` query-ready neural archives (`qwen35_o1_neural_compressor_v2.py`, `qwen35_extreme_neural_archives.py`).*
+
+---
+
+## Quick Verification
+
+Run offline CPU unit tests right away (no GPU or model weights required):
 
 ```bash
-# Paper A: SVD-INT8 compression, partial-RoPE shift (rotary_dim=64), delta-centered superposition
-python paper_a/tests/test_qwen35_svd.py
-
-# Paper B: Layer-local O(1) learned KV consolidator & NoPE Dedup-NMS
-python tests/test_qwen35_learned_kv_compressor.py
-python tests/test_track_b1_frontier45.py
-
-# Paper C: Anchor-orthogonalized multi-prototype routing & isolated-sparse neuron growth
-python tests/test_track_b3_living_brain.py
-
-# Paper D (WIP): Bit-exact 32-bit integer RangeEncoder/RangeDecoder & neural archive round-trips
-python tests/test_track_c2_compression.py
+python paper_a/tests/test_qwen35_svd.py              # Paper A: SVD-INT8 & partial-RoPE shift
+python tests/test_qwen35_learned_kv_compressor.py    # Paper B: O(1) learned salience KV
+python tests/test_track_b3_living_brain.py           # Paper C: Isolated-sparse routing
+python tests/test_track_c2_compression.py            # Paper D: Bit-exact range coding
 ```
 
----
-
-## Repository Layout
+<details>
+<summary><b>Repository Layout (click to expand)</b></summary>
 
 | Path | Contents |
 |---|---|
-| [`paper_a/`](paper_a/) | **Paper A (Live on Zenodo `10.5281/zenodo.25626620`)** — PDF, LaTeX, BibTeX, self-contained `code/`, offline `tests/`, verified `results/` |
-| [`paper_b/`](paper_b/) | **Paper B (Camera-Ready)** — PDF, LaTeX, BibTeX, Markdown twin, X hero graphic |
+| [`paper_a/`](paper_a/) | **Paper A (Zenodo `10.5281/zenodo.25626620`)** — PDF, LaTeX, BibTeX, self-contained `code/`, offline `tests/`, 10 verified JSONs, hero graphic |
+| [`paper_b/`](paper_b/) | **Paper B (Camera-Ready)** — PDF, LaTeX, BibTeX, Markdown twin, hero graphic |
 | [`paper_c/`](paper_c/) | **Paper C (Camera-Ready)** — PDF, LaTeX, BibTeX, Markdown twin |
-| [`results/intelligence/`](results/intelligence/) | All verified raw JSON experiment logs backing Papers A, B, C, and D |
+| [`results/intelligence/`](results/intelligence/) | All raw verified JSON logs backing Papers A, B, C, and D |
 | [`tests/`](tests/) | Offline CPU unit tests across all tracks |
-| [`docs/`](docs/) · [`eval/`](eval/) · [`scripts/`](scripts/) | Architecture notes, baseline evaluation harness, and helper utilities |
 | [`research_archive/`](research_archive/) | Archived exploratory scripts and historical lab notes |
+
+</details>
+
+*\*10.49M-token scaling evaluates a single buried needle inside synthetic repetitive filler (`n=1`); `16k–64k` multi-hop QA, `4k` STEM, and `8k` PPL use natural-language and competition benchmarks.*
