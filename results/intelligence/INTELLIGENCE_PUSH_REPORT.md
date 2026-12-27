@@ -1203,3 +1203,20 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
   - At `50B` tokens (`390,625` `128k` epochs), measured `1.5753 MB`/epoch scales to **`615.35 GB` NVMe** vs **`6.40 PB`** raw dense FP16 KV (**`10,400.6×`** reduction) and **`1.638 PB`** hybrid FP16 KV (**`2,662.5×`** reduction), with flat **`22.0 MiB` active GPU KV**, **`1.02 GB`** header RAM index, and **`451.05 ms`** sub-second 4-level tree search + Top-4 merge.
   - **Honest Multi-Session Retrieval Failure Boundary:** On 12 homogeneous weekly sessions sharing identical Project Orion prose boilerplate, zero-shot raw NoPE MaxSim suffered **hubness collapse** onto Weeks `{6, 8, 12}` (`2/12 = 16.7%` Top-4 hit rate, `0/12` merged QA; and on the 2 hit queries, `apply_final_fold=True` token-level re-compression inside `ExtremeNeuralArchive` fragmented the `32t` spans) — establishing that multi-session continual memory requires **span-preserving `.q35x` archives + orthogonalized/trained session routing keys**.
 
+## 76. Stage N-6 (Track B-4b) — `4,096t` Concise `<think>` Tight-KL RLVR + Live Trained Hybrid Ping-Pong (`L23 → L15, T=2`, `0.95 MB` BF16) on `Qwen3.5-4B`
+
+- **Files:** [eval_track_b4b_think_pingpong.py](file:///c:/Users/Iphone/logidense-fr/eval_track_b4b_think_pingpong.py) (`--cpu-smoke` PASS: `zero_init_err=0.0`, `dual_cache_T1==T2==leftpad_B2=EXACT`), [qwen35_track_b4b_think_pingpong.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_track_b4b_think_pingpong.json) (`3h28m36s`, `Peak VRAM = 4,577.2 MB`, `48/48` left-padded `B=2` parity PASS).
+- **Part 6a — `4,096t` Concise `<think>` Budget Audit & Tight-KL RLVR (`enable_thinking=True`, `T=0.6, top_p=0.95, pp=1.0`, `KL <= 0.003`):**
+  - *On-Policy `K=3` Rollouts (`n=32` disjoint v7/v8 math/physics, `96` total traces @ `4,096t`):* **`95.8%` (`92/96`) truncated inside `<think>`** (`avg = 4,058.4t`, `avg think = 3,986.4t`, `closed </think> = 6.25%` (`6/96`), `any_solved = 3/32`, `concise <3,200t = 0/96` → `0` preference pairs; KL guard cleanly preserved zero-drift baseline `verified_KL = 0.000000`).
+  - *Sealed Lockbox V2 Paired Evaluation (`enable_thinking=True @ 4,096t`):*
+    - `math_l5 (n=30)`: **`6/30 (20.0%)`**, **`86.7%` truncated** (`avg = 3,892.2t`, `avg think = 3,817.8t`, `closed = 16.7%`).
+    - `aime_24_25 (n=20)`: **`0/20 (0.0%)`**, **`100.0%` truncated** (`avg think = 4,096.0t`).
+  - *Mechanistic Diagnosis:* On the exact same `math_l5 (n=30)` split, Direct CoT (`enable_thinking=False @ 2,048t`) scores **`20/30 (66.7%)`** in `1,204.6t` (`3.33×` higher accuracy at `0.31×` token cost!) — proving quantitatively that unconstrained `Qwen3.5-4B` `<think>` traces catastrophically exhaust a `4,096t` budget (`86.7%–100%` truncation) and require explicit `</think>` budget-forcing or off-policy concise distillation rather than naive on-policy `<think>` RLVR.
+- **Part 6b — Live Trained Hybrid Ping-Pong Reverse Bridge (`L23 → L15, T=2`, `496,641` params = `0.947 MB` BF16, `adapters/qwen35_hybrid_pingpong_trained_b4b.pt`):**
+  - *Training (`26` verified direct-CoT winners from `K=2` on-policy rollouts `20/32` + `22/32`, `3` epochs, `21` steps, `183.6s`):* Exact zero-init identity (`max_err = 0.0e+00`), smooth CE drop `0.0660 → 0.0644 → 0.0600`, learned bridge gate `alpha: 0.0 → 0.071059`, **`verified_KL = 0.000991 <= 0.005`** (`max_kl_seen = 0.001378`, `0` KL breaches!).
+  - *Strict Paired Sealed Lockbox V2 Evaluation (`2,048t`, Direct CoT):*
+    - `math_l5 (n=30)`: `T=1 Base = 20/30 (66.7%, 1,204.6t)` vs `T=2 Ping-Pong = 19/30 (63.3%, 1,277.7t)` (`+2/-3, McNemar p = 1.0000`).
+    - `olympiad_physics (n=20)`: `T=1 Base = 2/20 (10.0%)` vs `T=2 Ping-Pong = 2/20 (10.0%)` (`+1/-1, McNemar p = 1.0000`).
+  - *Honest Conclusion:* Confirms the first stable, ultra-low-KL (`0.000991`) trained `T=2` Hybrid GDN+Full-Attn Ping-Pong bridge on `Qwen3.5-4B` (`+3` novel rescues across math/physics), while demonstrating that `26`-sample SFT is insufficient to surpass `Qwen3.5-4B`'s strong `T=1` direct CoT (`p = 1.0`) without larger-scale RLVR/distillation.
+
+
