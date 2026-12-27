@@ -296,6 +296,7 @@ def _stream_and_answer(
     folds = 0
     trace_tok, trace_kv, trace_vram = [], [], []
 
+    trace_step = max(2048, len(prompt_ids) // 32)
     for start in range(0, len(prompt_ids), chunk_size):
         chunk = torch.tensor([prompt_ids[start:start + chunk_size]], device="cuda")
         pos_ids = torch.arange(seen, seen + chunk.shape[1], device="cuda").unsqueeze(0)
@@ -355,7 +356,7 @@ def _stream_and_answer(
 
         if did_fold:
             folds += 1
-        if record_trace and (seen % 2048 == 0 or seen >= len(prompt_ids)):
+        if record_trace and (seen % trace_step < chunk_size or seen >= len(prompt_ids)):
             trace_tok.append(seen)
             trace_kv.append(max(kv_bytes / (1024 ** 2), 0.1))
             trace_vram.append(torch.cuda.memory_allocated(0) / (1024 ** 2))
@@ -461,7 +462,7 @@ def run_5x_overwrite_demo(
     custom_filler: str,
 ):
     """Tab 2: Live N-Revision Conflicting Fact Overwrite (Token Salience vs. SpanOverwriteBank)."""
-    n_upd = max(2, min(10, int(n_updates)))
+    n_upd = max(2, int(n_updates))
     status = ensure_model_loaded(model_id)
     if not _ENGINE["loaded"]:
         t = get_hardware_telemetry(kv_mib=22.0, spill_mib=0.0)
@@ -480,8 +481,8 @@ def run_5x_overwrite_demo(
         raw_lines.append(f"{prefix}-{1000 + idx * 1117 % 8999}")
     vals = raw_lines[:n_upd]
 
-    # Space updates evenly from 10% to 85% of context (all strictly evicted outside 512t window)
-    fracs = np.linspace(0.10, 0.85, n_upd).tolist()
+    # Space updates evenly from 5% to 90% of context (all strictly evicted outside 512t window)
+    fracs = np.linspace(0.05, 0.90, n_upd).tolist()
     filler_ids = _build_filler(int(context_len), tok, custom_filler)
     cuts = [int(len(filler_ids) * f) for f in fracs]
 
@@ -545,9 +546,9 @@ def build_ui(default_model: str) -> gr.Blocks:
         with gr.Tabs():
             with gr.Tab("1. Custom Streaming O(1) NIAH (Your Text & Fact)"):
                 with gr.Row():
-                    ctx_slider = gr.Slider(4096, 32768, value=8192, step=4096, label="Context Length (tokens)")
-                    depth_slider = gr.Slider(10, 75, value=25, step=5, label="Fact Depth (% into context — strictly evicted)")
-                    msal_slider = gr.Slider(32, 256, value=64, step=32, label="Runtime M_sal Budget (0 s retraining)")
+                    ctx_slider = gr.Number(value=8192, minimum=1024, precision=0, label="Context Length (tokens — uncapped, e.g. 8192, 65536, 1048576, 10485760)")
+                    depth_slider = gr.Number(value=25, minimum=1, maximum=99, precision=0, label="Fact Depth (% into context, 1–99%)")
+                    msal_slider = gr.Number(value=64, minimum=16, precision=0, label="Runtime M_sal Budget (0 s retraining — uncapped, e.g. 64, 256, 512)")
                 with gr.Row():
                     fact_box = gr.Textbox(
                         value="[ARCHIVE NOTE] The verified vault override passcode is ORBIT-9482-FR. Record it verbatim.",
@@ -580,12 +581,12 @@ def build_ui(default_model: str) -> gr.Blocks:
 
             with gr.Tab("2. Live N× Mutable-Fact Overwrite Test (Your Updates)"):
                 gr.Markdown(
-                    "Choose **how many times (`2 → 10`)** the exact same fact gets overwritten (`v1 → v2 → ... → vN`) across an evicted stream! "
+                    "Choose **any context length** and **any number of overwrites (`v1 → v2 → ... → vN`)** across an evicted stream! "
                     "Compare **Token-Level Salience** vs. **SpanOverwriteBank** (Paper B v2) live on your own entity and values."
                 )
                 with gr.Row():
-                    ow_ctx = gr.Slider(8192, 32768, value=16384, step=4096, label="Context Length (tokens)")
-                    ow_n = gr.Slider(2, 10, value=5, step=1, label="Number of Mutable Fact Overwrites (2 → 10)")
+                    ow_ctx = gr.Number(value=16384, minimum=2048, precision=0, label="Context Length (tokens — uncapped, e.g. 16384, 102400, 262144)")
+                    ow_n = gr.Number(value=5, minimum=2, precision=0, label="Number of Mutable Fact Overwrites (uncapped, ≥ 2)")
                 ow_entity = gr.Textbox(value="Project Helios primary vault override passcode", label="Fact Entity Name")
                 ow_revs = gr.Textbox(
                     value="HELIOS-4192\nHELIOS-7831\nHELIOS-2604\nHELIOS-9157\nHELIOS-5489",
