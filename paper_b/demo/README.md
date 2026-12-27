@@ -14,7 +14,10 @@ pinned: false
 Test **Learned Future-Attention Salience for $O(1)$ KV Consolidation** on your own custom passcodes and long contexts while watching live **GPU VRAM, GPU %, CPU RAM, KV Cache MiB, and `0.00 MiB` CPU/SSD spill** telemetry!
 
 ## 1-Click Free GPU (Google Colab T4 — `$0`)
-Open [`Paper_B_Interactive_Demo.ipynb`](Paper_B_Interactive_Demo.ipynb) in Google Colab (`Runtime -> T4 GPU`) and run the two cells to launch the live Gradio dashboard.
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rdcdt1/logidense-fr/blob/main/paper_b/demo/Paper_B_Interactive_Demo.ipynb)
+
+Click the badge above (select `Runtime -> T4 GPU`) and run the two cells to launch the live Gradio dashboard.
 
 ## Local Run (Any 8 GB+ NVIDIA GPU)
 ```bash

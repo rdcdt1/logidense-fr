@@ -4,6 +4,7 @@
 ### **Full-Stack Frontier LLM Systems on One 8 GB Laptop GPU**
 *Bounded-VRAM Hybrid Memory · Zero-Forgetting Continual Learning · Neural Data Compression · Test-Time Reasoning*
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rdcdt1/logidense-fr/blob/main/paper_b/demo/Paper_B_Interactive_Demo.ipynb)
 [![Paper A DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25626620.svg)](https://doi.org/10.5281/zenodo.25626620)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Hardware: 1x RTX 4070 8GB](https://img.shields.io/badge/Hardware-1x_RTX_4070_8GB-76b900.svg)](#)
