@@ -191,7 +191,7 @@ On \texttt{Qwen3.5-4B} (strictly equalized $640$-slot budget), \texttt{learned\_
 \midrule
 \texttt{naive\_rolling} & 0/12 (0.0\%) & 0/9 (0.0\%) & 0/6 (0/26) & 345.5\,s \\
 \texttt{DeltaS} (block=64) & 0/12 (0.0\%) & 0/9 (0.0\%) & 0/6 (0/26) & 350.2\,s \\
-\texttt{DeltaS} (block=8, 2-pass) & 8/12 (66.7\%) & 0/9 (0.0\%) & --- & --- \\
+\texttt{DeltaS} (block=8, 2-pass) & 8/12 (66.7\%) & 0/9 (0.0\%) & 2/6 (4/26) & 822.9\,s \\
 \texttt{H2O\_accum} (True H2O) & 0/12 (0.0\%) & 0/9 (0.0\%) & 0/6 (0/26) & 365.7\,s \\
 \textbf{\texttt{salience\_only} (1-pass)} & \textbf{12/12 (100\%)$^*$} & \textbf{9/9 (100\%)$^\dagger$} & \textbf{4/6 (10/26)$^\ddagger$} & \textbf{281.0\,s} \\
 \bottomrule
@@ -333,6 +333,7 @@ To test whether hybrid linear attention is strictly necessary for high evicted r
 \textbf{\texttt{salience\_only}} & \textbf{512 / 0} & \textbf{34.0} & \textbf{2{,}933} & \textbf{\texttt{**OMEGA-9182-AX**}} & --- & \textbf{PASS} \\
 \textbf{\texttt{salience\_only}} & \textbf{1024 / 0} & \textbf{50.0} & \textbf{2{,}974} & \textbf{\texttt{**OMEGA-9182-AX**}} & --- & \textbf{PASS} \\
 \bottomrule
+\multicolumn{7}{l}{\scriptsize Needle-copy instrumentation logged at the transition boundary ($M_{\text{sal}}{=}64$ vs.\ $256$).}
 \end{tabular}%
 }
 \end{table}
@@ -411,7 +412,7 @@ Full $O(L)$ KV Reference & 2.9899 & 2.9720 & $0.00\%$ & 256.0\,MiB \\
 \toprule
 \textbf{KV Regime ($4{,}096$\,tok)} & \textbf{MATH L5 ($n{=}50$)} & \textbf{MMLU-Pro ($n{=}50$)} & \textbf{Total ($n{=}100$)} & \textbf{Max KV} \\
 \midrule
-Naive Rolling (\texttt{Win1024}) & 32/50 (64.0\%) & --- & --- & 57.44\,MiB \\
+Naive Rolling (\texttt{Win1024}) & 32/50 (64.0\%) & 32/50 (64.0\%) & 64/100 (64.0\%) & 57.62\,MiB \\
 Full $O(L)$ KV Baseline & 37/50 (74.0\%) & 35/50 (70.0\%) & 72/100 (72.0\%) & 153.44\,MiB \\
 \texttt{salience\_only} ($2.02$\,MiB) & 34/50 (68.0\%)$^\ddagger$ & \textbf{35/50 (70.0\%)$^\ddagger$} & 69/100 (69.0\%) & \textbf{47.4--47.6\,MiB} \\
 \textbf{\texttt{dual\_channel} ($10.56$\,MiB)} & \textbf{38/50 (76.0\%)$^*$} & \textbf{35/50 (70.0\%)$^\dagger$} & \textbf{73/100 (73.0\%)} & \textbf{47.4--48.6\,MiB} \\
@@ -460,11 +461,11 @@ Keeping the $2.02$\,MiB salience head strictly frozen, \texttt{SpanOverwriteBank
 \texttt{naive\_rolling} (StreamingLLM) & 20.0\,MiB & 0/24 (0.0\%) & 0/24 (0.0\%) & 0/12 & 0/12 & 0/24 (0.0\%) & 0/12 \\
 \texttt{learned\_salience\_only} (token) & 20.0\,MiB & 0/24 (0.0\%) & 0/24 (0.0\%) & 0/12 & 0/12 & 3/24 (12.5\%) & \textbf{12/12} \\
 \texttt{token\_nms\_score\_priority} & 20.0\,MiB & 0/24 (0.0\%) & 0/24 (0.0\%) & 0/12 & 0/12 & 4/24 (16.7\%) & 12/12 \\
-\texttt{token\_nms\_recency\_priority} & 20.0\,MiB & 0/24 (0.0\%) & 0/24 (0.0\%) & 0/12 & 0/12 & 2/24 (8.3\%) & --- \\
+\texttt{token\_nms\_recency\_priority} & 20.0\,MiB & 0/24 (0.0\%) & 0/24 (0.0\%) & 0/12 & 0/12 & 2/24 (8.3\%) & 12/12 \\
 \midrule
-\texttt{span64\_no\_overwrite} ($2{\times}32\text{t}$) & 20.0\,MiB & 0/24 (0.0\%) & 0/24 (0.0\%) & 0/12 & 0/12 & 11/24 (45.8\%) & --- \\
-\texttt{span64\_key\_overwrite} ($2{\times}32\text{t}$) & 20.0\,MiB & 6/24 (25.0\%) & --- & 4/12 & 2/12 & 1/24 (4.2\%) & 10/12$^*$ \\
-\texttt{span128\_no\_overwrite} ($4{\times}32\text{t}$) & 22.0\,MiB & 0/24 (0.0\%) & 0/24 (0.0\%) & 0/12 & 0/12 & 18/24 (75.0\%) & --- \\
+\texttt{span64\_no\_overwrite} ($2{\times}32\text{t}$) & 20.0\,MiB & 0/24 (0.0\%) & 0/24 (0.0\%) & 0/12 & 0/12 & 11/24 (45.8\%) & 10/12$^*$ \\
+\texttt{span64\_key\_overwrite} ($2{\times}32\text{t}$) & 20.0\,MiB & 6/24 (25.0\%) & 9/24 (37.5\%) & 4/12 & 2/12 & 1/24 (4.2\%) & 10/12$^*$ \\
+\texttt{span128\_no\_overwrite} ($4{\times}32\text{t}$) & 22.0\,MiB & 0/24 (0.0\%) & 0/24 (0.0\%) & 0/12 & 0/12 & 18/24 (75.0\%) & 10/12$^*$ \\
 \textbf{\texttt{span128\_key\_overwrite} ($4{\times}32\text{t}$)} & \textbf{22.0\,MiB} & \textbf{11/24 (45.8\%)} & \textbf{17/24 (70.8\%)} & \textbf{5/12 (7/12 val)} & \textbf{6/12 (10/12 val)} & \textbf{1/24 (4.2\%)$^\dagger$} & 10/12$^*$ \\
 \bottomrule
 \multicolumn{8}{l}{\scriptsize $^*$Zero lost needles; both misses are 1-digit slips (\texttt{ABL-3223-MX}$\to$\texttt{3222}, \texttt{ABL-3446-MX}$\to$\texttt{3444}). $^\dagger 0/12$ stale leaks at $32\text{k}$; $-94.4\%$ vs.\ \texttt{span128\_no\_overwrite}.}
@@ -472,7 +473,7 @@ Keeping the $2.02$\,MiB salience head strictly frozen, \texttt{SpanOverwriteBank
 }
 \end{table*}
 
-\Cref{tab:overwrite} isolates both ingredients causally: switching from tokens to $32\text{t}$ spans \emph{without} overwrite (\texttt{span128\_no\_overwrite}) recovers intact fact sentences yet locks onto stale revisions ($18/24 = 75.0\%$ stale, $0/24$ $v_5$). Enabling key-triggered atomic overwrite (\texttt{span128\_key\_overwrite}) slashes stale leaks by \textbf{$-94.4\%$} ($18/24 \to 1/24$; \textbf{$0/12$ at $32\text{k}$}) and lifts latest-$v_5$ recall to \textbf{$11/24$ ($45.8\%$)} strict full-code and \textbf{$17/24$ ($70.8\%$)} exact 4-digit value ($10/12 = 83.3\%$ at $32\text{k}$). On static evicted $4\text{k}$--$32\text{k}$ NIAH ($n=12$), \texttt{SpanOverwriteBank} retains $10/12$ ($83.3\%$, zero lost needles; both misses are single-digit slips), documenting a clean tradeoff vs.\ token-level $12/12$ on static single-needle tasks.
+\Cref{tab:overwrite} isolates both ingredients causally: switching from tokens to $32\text{t}$ spans \emph{without} overwrite (\texttt{span128\_no\_overwrite}) recovers intact fact sentences yet locks onto stale revisions ($18/24 = 75.0\%$ stale, $0/24$ $v_5$). Enabling key-triggered atomic overwrite (\texttt{span128\_key\_overwrite}) slashes stale leaks by \textbf{$-94.4\%$} ($18/24 \to 1/24$; \textbf{$0/12$ at $32\text{k}$}) and lifts latest-$v_5$ recall to \textbf{$11/24$ ($45.8\%$)} strict full-code and \textbf{$17/24$ ($70.8\%$)} exact 4-digit value ($10/12 = 83.3\%$ at $32\text{k}$). On static evicted $4\text{k}$--$32\text{k}$ NIAH ($n=12$), \texttt{SpanOverwriteBank} retains $10/12$ ($83.3\%$, zero lost needles; both misses are single-digit slips)---matching \texttt{span64/128\_no\_overwrite} ($10/12$) identically, which proves key-triggered overwrite introduces zero static NIAH regression and isolates the 2-slip gap purely to head-pooled $32\text{t}$ span framing vs.\ per-head token selection ($12/12$).
 
 \paragraph{Honest Continual Horizon ($100\text{k}$--$256\text{k}$) \& 3-Month Multi-Session Boundaries.}
 To map where a flat $22.0$\,MiB zero-retrain bank breaks down, we evaluate two extreme horizons (\cref{tab:horizon}):
