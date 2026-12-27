@@ -455,24 +455,33 @@ def run_streaming_niah(
 def run_5x_overwrite_demo(
     model_id: str,
     context_len: int,
+    n_updates: int,
     entity_name: str,
-    v1: str, v2: str, v3: str, v4: str, v5: str,
+    revisions_text: str,
     custom_filler: str,
 ):
-    """Tab 2: Live 5x Conflicting Fact Overwrite (Token Salience vs. SpanOverwriteBank)."""
+    """Tab 2: Live N-Revision Conflicting Fact Overwrite (Token Salience vs. SpanOverwriteBank)."""
+    n_upd = max(2, min(10, int(n_updates)))
     status = ensure_model_loaded(model_id)
     if not _ENGINE["loaded"]:
         t = get_hardware_telemetry(kv_mib=22.0, spill_mib=0.0)
         return (
             status,
             format_telemetry_markdown(t, context_len),
-            "[CPU Preview] Token-Level Salience: 0/24 (0.0%) on latest v5 (3/24 stale v1 leaks).",
-            "[CPU Preview] SpanOverwriteBank (4×32t, 22 MiB): 11/24 (45.8%) strict / 17/24 (70.8%) value-exact, -94.4% stale leaks. Launch on Colab T4 to run live!",
+            f"[CPU Preview] Token-Level Salience: 0/24 (0.0%) on latest v{n_upd} (3/24 stale v1 leaks).",
+            f"[CPU Preview] SpanOverwriteBank (4×32t, 22 MiB): 11/24 (45.8%) strict / 17/24 (70.8%) value-exact, -94.4% stale leaks. Launch on Colab T4 to run live with {n_upd} updates!",
         )
 
     tok = _ENGINE["tokenizer"]
-    vals = [v1.strip(), v2.strip(), v3.strip(), v4.strip(), v5.strip()]
-    fracs = [0.10, 0.30, 0.50, 0.70, 0.85]
+    raw_lines = [ln.strip() for ln in revisions_text.splitlines() if ln.strip()]
+    prefix = raw_lines[0].split("-")[0] if (raw_lines and "-" in raw_lines[0]) else "REV"
+    while len(raw_lines) < n_upd:
+        idx = len(raw_lines) + 1
+        raw_lines.append(f"{prefix}-{1000 + idx * 1117 % 8999}")
+    vals = raw_lines[:n_upd]
+
+    # Space updates evenly from 10% to 85% of context (all strictly evicted outside 512t window)
+    fracs = np.linspace(0.10, 0.85, n_upd).tolist()
     filler_ids = _build_filler(int(context_len), tok, custom_filler)
     cuts = [int(len(filler_ids) * f) for f in fracs]
 
@@ -494,23 +503,25 @@ def run_5x_overwrite_demo(
 
     def _classify(ans: str) -> str:
         up = ans.upper()
-        if vals[4].upper() in up:
-            return "PASS (`latest_v5`)"
-        for idx in (3, 2, 1, 0):
+        if vals[-1].upper() in up:
+            return f"PASS (`latest_v{n_upd}` = `{vals[-1]}`)"
+        for idx in range(n_upd - 2, -1, -1):
             if vals[idx].upper() in up:
-                return f"STALE LEAK (`stale_v{idx+1}`)"
+                return f"STALE LEAK (`stale_v{idx+1}` = `{vals[idx]}`)"
         return "FAIL (`hallucination`)"
 
     t = get_hardware_telemetry(kv_mib=r_span["kv_mib"], spill_mib=0.0)
     tok_md = (
-        f"### Token-Level Salience (`M_sal=128`, 22 MiB KV)\n"
+        f"### Token-Level Salience (`M_sal=128`, 22 MiB KV, `{n_upd}` updates)\n"
         f"**Verdict:** {_classify(r_tok['answer'])} ({r_tok['elapsed_s']:.1f}s, `{r_tok['folds']}` folds)\n\n"
-        f"**Output:** `{r_tok['answer']}`"
+        f"**Output:** `{r_tok['answer']}`  \n"
+        f"**Expected Latest (`v{n_upd}`):** `{vals[-1]}`"
     )
     span_md = (
-        f"### SpanOverwriteBank (`4×32t`, 22 MiB KV, Zero-Retrain)\n"
+        f"### SpanOverwriteBank (`4×32t`, 22 MiB KV, Zero-Retrain, `{n_upd}` updates)\n"
         f"**Verdict:** {_classify(r_span['answer'])} ({r_span['elapsed_s']:.1f}s, `{r_span['folds']}` folds, **`{r_span['overwrites']}` span overwrites**, KV: `{r_span['kv_mib']:.2f} MiB`)\n\n"
-        f"**Output:** `{r_span['answer']}`"
+        f"**Output:** `{r_span['answer']}`  \n"
+        f"**Expected Latest (`v{n_upd}`):** `{vals[-1]}`"
     )
     return status, format_telemetry_markdown(t, len(seq)), tok_md, span_md
 
@@ -567,27 +578,27 @@ def build_ui(default_model: str) -> gr.Blocks:
                     outputs=[status_md, telemetry_md, roll_out, sal_out, vram_plot],
                 )
 
-            with gr.Tab("2. Live 5x Mutable-Fact Overwrite Test (Your Updates)"):
+            with gr.Tab("2. Live N× Mutable-Fact Overwrite Test (Your Updates)"):
                 gr.Markdown(
-                    "Test what happens when the **exact same fact is updated 5 times** (`v1 → v2 → v3 → v4 → v5`) across an evicted stream! "
+                    "Choose **how many times (`2 → 10`)** the exact same fact gets overwritten (`v1 → v2 → ... → vN`) across an evicted stream! "
                     "Compare **Token-Level Salience** vs. **SpanOverwriteBank** (Paper B v2) live on your own entity and values."
                 )
                 with gr.Row():
                     ow_ctx = gr.Slider(8192, 32768, value=16384, step=4096, label="Context Length (tokens)")
-                    ow_entity = gr.Textbox(value="Project Helios primary vault override passcode", label="Fact Entity Name", scale=2)
-                with gr.Row():
-                    ow_v1 = gr.Textbox(value="HELIOS-4192", label="v1 (10% depth)")
-                    ow_v2 = gr.Textbox(value="HELIOS-7831", label="v2 (30% depth)")
-                    ow_v3 = gr.Textbox(value="HELIOS-2604", label="v3 (50% depth)")
-                    ow_v4 = gr.Textbox(value="HELIOS-9157", label="v4 (70% depth)")
-                    ow_v5 = gr.Textbox(value="HELIOS-5489", label="v5 LATEST (85% depth)")
+                    ow_n = gr.Slider(2, 10, value=5, step=1, label="Number of Mutable Fact Overwrites (2 → 10)")
+                ow_entity = gr.Textbox(value="Project Helios primary vault override passcode", label="Fact Entity Name")
+                ow_revs = gr.Textbox(
+                    value="HELIOS-4192\nHELIOS-7831\nHELIOS-2604\nHELIOS-9157\nHELIOS-5489",
+                    label="Revision Values (one per line, v1 -> vN; extra revisions auto-generated if fewer lines than N)",
+                    lines=5,
+                )
                 ow_filler = gr.Textbox(
                     value="",
                     placeholder="Optional: paste your own filler text here (or leave blank for default math filler).",
                     label="Custom Filler Text (optional)",
                     lines=2,
                 )
-                run_ow_btn = gr.Button("Run Live 5x Overwrite Test (Token Salience vs. SpanOverwriteBank)", variant="primary")
+                run_ow_btn = gr.Button("Run Live N× Overwrite Test (Token Salience vs. SpanOverwriteBank)", variant="primary")
 
                 with gr.Row():
                     ow_tok_out = gr.Markdown()
@@ -606,7 +617,7 @@ def build_ui(default_model: str) -> gr.Blocks:
 
                 run_ow_btn.click(
                     fn=run_5x_overwrite_demo,
-                    inputs=[model_box, ow_ctx, ow_entity, ow_v1, ow_v2, ow_v3, ow_v4, ow_v5, ow_filler],
+                    inputs=[model_box, ow_ctx, ow_n, ow_entity, ow_revs, ow_filler],
                     outputs=[status_md, telemetry_md, ow_tok_out, ow_span_out],
                 )
 
