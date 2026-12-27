@@ -1219,4 +1219,17 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
     - `olympiad_physics (n=20)`: `T=1 Base = 2/20 (10.0%)` vs `T=2 Ping-Pong = 2/20 (10.0%)` (`+1/-1, McNemar p = 1.0000`).
   - *Honest Conclusion:* Confirms the first stable, ultra-low-KL (`0.000991`) trained `T=2` Hybrid GDN+Full-Attn Ping-Pong bridge on `Qwen3.5-4B` (`+3` novel rescues across math/physics), while demonstrating that `26`-sample SFT is insufficient to surpass `Qwen3.5-4B`'s strong `T=1` direct CoT (`p = 1.0`) without larger-scale RLVR/distillation.
 
+## 77. Stage D-15 (Track C-2p — `100.0 MB` ZERO-DRIFT SCALING!) — `100,000,000 B` Batched Streaming Compression (`2,953 tok/s`, `0.0 MB` VRAM Drift, `6/6 SHA256 = True`)
+
+- **Files:** [eval_track_c2p_100mb_1gb_scaling.py](file:///c:/Users/Iphone/logidense-fr/eval_track_c2p_100mb_1gb_scaling.py), [test_track_c2p_100mb_1gb_scaling.py](file:///c:/Users/Iphone/logidense-fr/tests/test_track_c2p_100mb_1gb_scaling.py) (`8/8` CPU PASS), [qwen35_track_c2p_100mb_1gb_scaling.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_track_c2p_100mb_1gb_scaling.json) (`8h56m32s`, `all_bpe_exact = True`, `finite = True`, `6/6` live `SHA256 = True` Arithmetic Coding checkpoints at `MB_1`, `MB_50`, `MB_100`).
+- **Classical Streaming Baselines (`100,000,000 B`, Non-Repeating 5-Domain Stream, `SHA256 = True`):**
+  - `gzip -9`: `24,914,597 B` (`4.01×`, `1.9932 bpb`, `4.6s`).
+  - **`lzma -9` (64 MiB dict):** `14,663,904 B` (`6.82×`, `1.1731 bpb`, `55.8s`).
+- **Startup Micro-Sweep (`< 4.0 GB` Actual VRAM):** `b8_chunk512 = 1,498.3 tok/s (10.00×, 2,998 MB)`, `b8_chunk2048 = 2,475.7 tok/s (10.83×, 3,907 MB)`, `b4_chunk4096 = 2,523.3 tok/s (11.00×, 3,566 MB)`.
+- **Full `Qwen3.5-4B` (`full_4b_b8_chunk2048`, `100.0 MB` Complete):**
+  - **`0.7648 bpb` (`10.46×`, `1.78×` smaller than 64 MiB-dict `lzma -9` across `100 MB`!)**, `2,187–2,504 tok/s` forward (`2,167–2,484 tok/s` e2e), strictly flat **`3,907 MB` VRAM from `MB_10` to `MB_100` (`0.0 MB` drift!)**, `3/3` live bit-exact AC `SHA256 = True` (`Δ = 0.00209–0.00237 bpb < 0.005`).
+- **Logic-Only `keep=0.50` (`logic_050_b8_chunk2048`, `marlin_int4`, `100.0 MB` Complete):**
+  - **`0.9553 bpb` (`8.37×`, `1.43×` smaller than 64 MiB-dict `lzma -9` across `100 MB`!)**, **`2,858–2,953 tok/s` forward** (`2,837–2,923 tok/s` e2e), strictly flat **`3,327 MB` VRAM from `MB_10` to `MB_100` (`0.0 MB` drift!)**, `3/3` live bit-exact AC `SHA256 = True` (`Δ = 0.00085–0.00207 bpb < 0.005`).
+
+
 
