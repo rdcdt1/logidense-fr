@@ -59,7 +59,15 @@ _ENGINE: dict[str, Any] = {
 }
 
 
-def get_hardware_telemetry(kv_mib: float = 0.0, spill_mib: float = 0.0) -> dict[str, Any]:
+def _proc_disk_write_mib() -> float:
+    """Real OS process disk bytes written (MiB) via psutil io_counters."""
+    try:
+        return psutil.Process(os.getpid()).io_counters().write_bytes / (1024 ** 2)
+    except Exception:
+        return 0.0
+
+
+def get_hardware_telemetry(kv_mib: float = 0.0, disk_write_delta_mib: float = 0.0) -> dict[str, Any]:
     """Read live GPU VRAM, GPU utilization, CPU RAM, and SSD spill bytes."""
     proc = psutil.Process(os.getpid())
     vm = psutil.virtual_memory()
@@ -102,7 +110,7 @@ def get_hardware_telemetry(kv_mib: float = 0.0, spill_mib: float = 0.0) -> dict[
         "ram_used_gib": round(ram_used_gib, 2),
         "ram_tot_gib": round(ram_tot_gib, 2),
         "kv_mib": round(kv_mib, 2),
-        "spill_mib": round(spill_mib, 2),
+        "spill_mib": round(max(0.0, disk_write_delta_mib), 3),
     }
 
 
@@ -342,6 +350,7 @@ def _stream_and_answer(
             )
 
     torch.cuda.reset_peak_memory_stats()
+    disk_w0 = _proc_disk_write_mib()
     t0 = time.perf_counter()
     past = None
     sal_bank: dict[int, tuple[torch.Tensor, torch.Tensor, torch.Tensor]] = {}
@@ -434,14 +443,15 @@ def _stream_and_answer(
             if did_fold:
                 folds += 1
             if record_trace and (seen % trace_step < chunk_size or seen >= len(prompt_ids)):
-                hw = get_hardware_telemetry(kv_mib=kv_bytes / (1024 ** 2), spill_mib=0.0)
+                disk_delta = max(0.0, _proc_disk_write_mib() - disk_w0)
+                hw = get_hardware_telemetry(kv_mib=kv_bytes / (1024 ** 2), disk_write_delta_mib=disk_delta)
                 trace_tok.append(seen)
                 trace_kv.append(max(kv_bytes / (1024 ** 2), 0.1))
                 trace_vram.append(hw["vram_alloc_mib"])
                 trace_ram.append(hw["ram_used_gib"])
                 trace_cpu.append(hw["cpu_pct"])
                 trace_gpu.append(hw["gpu_util_pct"])
-                trace_ssd.append(0.0)
+                trace_ssd.append(hw["spill_mib"])
 
         # Decode answer
         q_t = torch.tensor([query_ids], device="cuda")
@@ -498,6 +508,7 @@ def _stream_and_answer(
         "trace_cpu": trace_cpu,
         "trace_gpu": trace_gpu,
         "trace_ssd": trace_ssd,
+        "disk_write_mib": max(0.0, _proc_disk_write_mib() - disk_w0),
     }
 
 
@@ -554,7 +565,7 @@ def run_streaming_niah(
 
     roll_ok = "PASS" if (exp and exp in r_roll["answer"].lower()) else "FAIL"
     sal_ok = "PASS" if (exp and exp in r_sal["answer"].lower()) else "FAIL"
-    t = get_hardware_telemetry(kv_mib=r_sal["kv_mib"], spill_mib=0.0)
+    t = get_hardware_telemetry(kv_mib=r_sal["kv_mib"], disk_write_delta_mib=r_sal["disk_write_mib"])
     full_vram_trace = r_full["trace_vram"] if (include_full_kv and not r_full["oom"]) else None
     fig = make_vram_plot(
         r_sal["trace_tok"], r_sal["trace_kv"], r_sal["trace_vram"],
@@ -655,7 +666,7 @@ def run_5x_overwrite_demo(
     r_tok = _stream_and_answer(seq, query_ids, mode="token_salience", m_sal=128, record_trace=False)
     r_span = _stream_and_answer(seq, query_ids, mode="span_overwrite", m_sal=128, record_trace=True)
 
-    t = get_hardware_telemetry(kv_mib=r_span["kv_mib"], spill_mib=0.0)
+    t = get_hardware_telemetry(kv_mib=r_span["kv_mib"], disk_write_delta_mib=r_span["disk_write_mib"])
     tok_md = (
         f"### Token-Level Salience (`M_sal=128`, 22 MiB KV, `{n_upd}` updates)\n"
         f"**Verdict:** {_classify(r_tok['answer'])} ({r_tok['elapsed_s']:.1f}s, `{r_tok['folds']}` folds)\n\n"
