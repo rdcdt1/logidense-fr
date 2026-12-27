@@ -1231,5 +1231,20 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
 - **Logic-Only `keep=0.50` (`logic_050_b8_chunk2048`, `marlin_int4`, `100.0 MB` Complete):**
   - **`0.9553 bpb` (`8.37×`, `1.43×` smaller than 64 MiB-dict `lzma -9` across `100 MB`!)**, **`2,858–2,953 tok/s` forward** (`2,837–2,923 tok/s` e2e), strictly flat **`3,327 MB` VRAM from `MB_10` to `MB_100` (`0.0 MB` drift!)**, `3/3` live bit-exact AC `SHA256 = True` (`Δ = 0.00085–0.00207 bpb < 0.005`).
 
+## 78. Track B-6 — Vectorized `CenteredSpanOverwriteBank` (`16/24` Strict / `19/24` Value-Exact `v5`, `0.0%` Stale, `3,062 tok/s`) & 3-Month `.q35x2` Hybrid Anchor Routing (`3/12 → 8/12`)
+
+- **Files:** [eval_qwen35_centered_span_continual_v2.py](file:///c:/Users/Iphone/logidense-fr/eval_qwen35_centered_span_continual_v2.py), [test_centered_span_continual_v2.py](file:///c:/Users/Iphone/logidense-fr/tests/test_centered_span_continual_v2.py) (`16/16` CPU PASS), [qwen35_centered_span_continual_v2.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_centered_span_continual_v2.json) (`11m35s`, `Peak VRAM = 2,766.2 MB`), [qwen35_centered_span_100k_256k_tight_gate.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_centered_span_100k_256k_tight_gate.json) (`4m42s`).
+- **Part 1 — `16k` & `32k` 5× Conflicting Fact Overwrite (`n = 24`, fixed `22.0 MiB` $O(1)$ KV, `2,900–3,062 tok/s` = `6×` Faster Than Track B-5!):**
+  - `16k`: **`strict_v5 = 9/12 (75.0%)`** | **`digit4_v5 = 10/12 (83.3%)`** | **`stale = 0/12 (0.0%)`** (`2,900 tok/s`).
+  - `32k`: **`strict_v5 = 7/12 (58.3%)`** | **`digit4_v5 = 9/12 (75.0%)`** | **`stale = 0/12 (0.0%)`** (`3,062 tok/s`).
+  - **Combined `16k + 32k` (`n = 24`):** **`16/24 (66.7%)`** strict full-code & **`19/24 (79.2%)`** exact 4-digit `v5` with **`0/24 (0.0%)` stale leaks** (up from `0/24` token-level and `11/24` strict / `17/24` d4 in Track B-5), holding `10/12 (83.3%)` on Paper B `4k–32k` static evicted NIAH.
+- **Part 2 — `100k` & `256k` 8-Fact Continual Overwrite (`22.0 MiB` Fixed KV, `2,904–2,909 tok/s`):**
+  - Default gate (`tau_c=0.65, tau_r=0.86, gate_z=0.5`): `100k` `Static=1/4, Mut-v4=0/4` (`OW=427`); `256k` `Static=0/4, Mut-v4=1/4` (`OW=1038`), `0%` stale.
+  - Tight gate (`tau_c=0.82, tau_r=0.92, gate_z=1.5`): halved overwrites (`427 → 189` at `100k`, `1038 → 493` at `256k`), `Static=1/4` at both `100k` and `256k`, `0%` stale — cleanly confirming the flat `22.0 MiB` zero-slack 8-fact capacity bound across `100k–256k` prose.
+- **Part 3 — 3-Month (`12` Weekly Sessions) Span-Preserving `.q35x2` (`1.582–1.587 MB`) + `<1 KB` Salient-Token Anchor Hybrid Routing:**
+  - **3-Way Routing Ablation (`n = 12`):** `raw_nope = 3/12 (25.0%)`, `centered_nope = 3/12 (25.0%)`, **`hybrid_centered_plus_anchors` (`676–888 B` anchor bag, zero embedding model) = `8/12 (66.7%)`** (`5/6 = 83.3%` mutable, `3/4 = 75.0%` static — **`2.67×`** routing gain!).
+  - Merged QA remained `0/12` (including `stale_v2` on `Top4=[1,3,7,11]`), pinpointing cross-session version collision during `merge_neural_archives` (`dedup_cross_doc=False`, `gdn_blend=normalized_sum`) as the exact remaining bottleneck for multi-session neural archive merging.
+
+
 
 

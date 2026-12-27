@@ -1,0 +1,1119 @@
+{
+  "config": {
+    "model_dir": "/home/rdcdt/models/Qwen3.5-4B",
+    "ckpt_part1_part2": "qwen35_learned_salience_only_2mb_a1d.pt",
+    "ckpt_part3": "qwen35_salience_v2_prose_2mb_b1.pt",
+    "parts_selected": [
+      2
+    ],
+    "part1_lengths": [
+      16384,
+      32768
+    ],
+    "part1_n_tasks": 12,
+    "part2_lengths": [
+      102400,
+      262144
+    ],
+    "tau_centered": 0.82,
+    "tau_raw": 0.92,
+    "gate_z": 1.5,
+    "score_margin": 1.0,
+    "part3_session_tokens": 4096,
+    "part3_profile": "span160_s32_m128_k4v3_asvd4_lzma",
+    "part3_alpha_anchor": 5.0,
+    "part3_recency_beta": 0.35,
+    "part3_top_k": 4
+  },
+  "track_b5_reference": {
+    "source": "qwen35_long_horizon_continual_overwrite.json",
+    "part_a": {
+      "100k": {
+        "naive_rolling": {
+          "static_correct": 0,
+          "mutable_latest_v4_correct": 0,
+          "overall_correct": 0,
+          "overall_accuracy_pct": 0.0,
+          "overwrites_triggered": 0,
+          "prefill_tok_s": 3150.0,
+          "steady_kv_mib": 22.0
+        },
+        "token_level_salience_nms": {
+          "static_correct": 0,
+          "mutable_latest_v4_correct": 0,
+          "overall_correct": 0,
+          "overall_accuracy_pct": 0.0,
+          "overwrites_triggered": 0,
+          "prefill_tok_s": 3292.7,
+          "steady_kv_mib": 22.0
+        },
+        "span_overwrite_bank": {
+          "static_correct": 1,
+          "mutable_latest_v4_correct": 1,
+          "overall_correct": 2,
+          "overall_accuracy_pct": 25.0,
+          "overwrites_triggered": 349,
+          "prefill_tok_s": 492.3,
+          "steady_kv_mib": 22.0
+        }
+      },
+      "256k": {
+        "naive_rolling": {
+          "static_correct": 0,
+          "mutable_latest_v4_correct": 0,
+          "overall_correct": 0,
+          "overall_accuracy_pct": 0.0,
+          "overwrites_triggered": 0,
+          "prefill_tok_s": 3670.3,
+          "steady_kv_mib": 22.0
+        },
+        "token_level_salience_nms": {
+          "static_correct": 0,
+          "mutable_latest_v4_correct": 0,
+          "overall_correct": 0,
+          "overall_accuracy_pct": 0.0,
+          "overwrites_triggered": 0,
+          "prefill_tok_s": 3519.8,
+          "steady_kv_mib": 22.0
+        },
+        "span_overwrite_bank": {
+          "static_correct": 0,
+          "mutable_latest_v4_correct": 1,
+          "overall_correct": 1,
+          "overall_accuracy_pct": 12.5,
+          "overwrites_triggered": 887,
+          "prefill_tok_s": 506.9,
+          "steady_kv_mib": 22.0
+        }
+      }
+    },
+    "part_b": {
+      "summary_overall": {
+        "total": 12,
+        "retrieval_hits": 2,
+        "retrieval_hit_rate": 0.1667,
+        "qa_correct": 0,
+        "qa_accuracy": 0.0
+      },
+      "summary_mutable_latest": {
+        "total": 6,
+        "retrieval_hits": 2,
+        "retrieval_hit_rate": 0.3333,
+        "qa_correct": 0,
+        "qa_accuracy": 0.0,
+        "stale_count": 0,
+        "hallucination_count": 6
+      },
+      "summary_static": {
+        "total": 4,
+        "retrieval_hits": 0,
+        "retrieval_hit_rate": 0.0,
+        "qa_correct": 0,
+        "qa_accuracy": 0.0
+      },
+      "summary_cross_month_2hop": {
+        "total": 2,
+        "retrieval_hits": 0,
+        "retrieval_hit_rate": 0.0,
+        "qa_correct": 0,
+        "qa_accuracy": 0.0
+      },
+      "mean_session_q35x_v2_mb": 1.5753
+    }
+  },
+  "part1_5x_overwrite_and_niah": {},
+  "part2_long_horizon_continual": {
+    "100k": {
+      "stream_meta": {
+        "context_len_requested": 102400,
+        "context_len_actual": 102400,
+        "n_static_facts": 4,
+        "n_mutable_facts": 4,
+        "n_total_facts": 8,
+        "n_total_events": 20,
+        "min_dist_from_end": 15245,
+        "events": [
+          {
+            "fact_id": "static_01_t01_helios_passcode",
+            "kind": "static",
+            "entity": "Project Helios primary vault override passcode",
+            "revision": 1,
+            "n_revisions": 1,
+            "value": "HELIOS-4192",
+            "fraction": 0.1,
+            "token_start": 10226,
+            "token_end": 10255,
+            "dist_from_end": 92145
+          },
+          {
+            "fact_id": "mutable_01_t05_db_shard",
+            "kind": "mutable",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "revision": 1,
+            "n_revisions": 4,
+            "value": "SHARD-6241",
+            "fraction": 0.12,
+            "token_start": 12288,
+            "token_end": 12318,
+            "dist_from_end": 90082
+          },
+          {
+            "fact_id": "static_02_t02_gateway_port",
+            "kind": "static",
+            "entity": "Sentinel API gateway failover port code",
+            "revision": 1,
+            "n_revisions": 1,
+            "value": "PORT-8411",
+            "fraction": 0.15,
+            "token_start": 15367,
+            "token_end": 15394,
+            "dist_from_end": 87006
+          },
+          {
+            "fact_id": "mutable_02_t06_ledger_batch",
+            "kind": "mutable",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "revision": 1,
+            "n_revisions": 4,
+            "value": "LEDGER-7419",
+            "fraction": 0.17,
+            "token_start": 17426,
+            "token_end": 17455,
+            "dist_from_end": 84945
+          },
+          {
+            "fact_id": "static_03_t03_reactor_valve",
+            "kind": "static",
+            "entity": "Reactor Coolant Loop-B emergency valve code",
+            "revision": 1,
+            "n_revisions": 1,
+            "value": "VALVE-3074",
+            "fraction": 0.2,
+            "token_start": 20504,
+            "token_end": 20534,
+            "dist_from_end": 81866
+          },
+          {
+            "fact_id": "mutable_03_t07_grid_relay",
+            "kind": "mutable",
+            "entity": "North Substation frequency trip relay identifier",
+            "revision": 1,
+            "n_revisions": 4,
+            "value": "GRID-2863",
+            "fraction": 0.22,
+            "token_start": 22567,
+            "token_end": 22596,
+            "dist_from_end": 79804
+          },
+          {
+            "fact_id": "static_04_t04_orbit_key",
+            "kind": "static",
+            "entity": "Low-Orbit Telemetry Relay downlink cipher key",
+            "revision": 1,
+            "n_revisions": 1,
+            "value": "ORBIT-5518",
+            "fraction": 0.25,
+            "token_start": 25645,
+            "token_end": 25677,
+            "dist_from_end": 76723
+          },
+          {
+            "fact_id": "mutable_04_t08_bio_batch",
+            "kind": "mutable",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "revision": 1,
+            "n_revisions": 4,
+            "value": "BIO-4931",
+            "fraction": 0.27,
+            "token_start": 27709,
+            "token_end": 27741,
+            "dist_from_end": 74659
+          },
+          {
+            "fact_id": "mutable_01_t05_db_shard",
+            "kind": "mutable",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "revision": 2,
+            "n_revisions": 4,
+            "value": "SHARD-1589",
+            "fraction": 0.34,
+            "token_start": 34856,
+            "token_end": 34895,
+            "dist_from_end": 67505
+          },
+          {
+            "fact_id": "mutable_02_t06_ledger_batch",
+            "kind": "mutable",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "revision": 2,
+            "n_revisions": 4,
+            "value": "LEDGER-3652",
+            "fraction": 0.4,
+            "token_start": 40992,
+            "token_end": 41030,
+            "dist_from_end": 61370
+          },
+          {
+            "fact_id": "mutable_03_t07_grid_relay",
+            "kind": "mutable",
+            "entity": "North Substation frequency trip relay identifier",
+            "revision": 2,
+            "n_revisions": 4,
+            "value": "GRID-9315",
+            "fraction": 0.46,
+            "token_start": 47128,
+            "token_end": 47166,
+            "dist_from_end": 55234
+          },
+          {
+            "fact_id": "mutable_04_t08_bio_batch",
+            "kind": "mutable",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "revision": 2,
+            "n_revisions": 4,
+            "value": "BIO-8276",
+            "fraction": 0.52,
+            "token_start": 53264,
+            "token_end": 53305,
+            "dist_from_end": 49095
+          },
+          {
+            "fact_id": "mutable_01_t05_db_shard",
+            "kind": "mutable",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "revision": 3,
+            "n_revisions": 4,
+            "value": "SHARD-9037",
+            "fraction": 0.58,
+            "token_start": 59403,
+            "token_end": 59442,
+            "dist_from_end": 42958
+          },
+          {
+            "fact_id": "mutable_02_t06_ledger_batch",
+            "kind": "mutable",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "revision": 3,
+            "n_revisions": 4,
+            "value": "LEDGER-8194",
+            "fraction": 0.63,
+            "token_start": 64524,
+            "token_end": 64562,
+            "dist_from_end": 37838
+          },
+          {
+            "fact_id": "mutable_03_t07_grid_relay",
+            "kind": "mutable",
+            "entity": "North Substation frequency trip relay identifier",
+            "revision": 3,
+            "n_revisions": 4,
+            "value": "GRID-5472",
+            "fraction": 0.68,
+            "token_start": 69643,
+            "token_end": 69681,
+            "dist_from_end": 32719
+          },
+          {
+            "fact_id": "mutable_04_t08_bio_batch",
+            "kind": "mutable",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "revision": 3,
+            "n_revisions": 4,
+            "value": "BIO-1459",
+            "fraction": 0.72,
+            "token_start": 73746,
+            "token_end": 73787,
+            "dist_from_end": 28613
+          },
+          {
+            "fact_id": "mutable_01_t05_db_shard",
+            "kind": "mutable",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "revision": 4,
+            "n_revisions": 4,
+            "value": "SHARD-4726",
+            "fraction": 0.76,
+            "token_start": 77853,
+            "token_end": 77892,
+            "dist_from_end": 24508
+          },
+          {
+            "fact_id": "mutable_02_t06_ledger_batch",
+            "kind": "mutable",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "revision": 4,
+            "n_revisions": 4,
+            "value": "LEDGER-2048",
+            "fraction": 0.79,
+            "token_start": 80940,
+            "token_end": 80978,
+            "dist_from_end": 21422
+          },
+          {
+            "fact_id": "mutable_03_t07_grid_relay",
+            "kind": "mutable",
+            "entity": "North Substation frequency trip relay identifier",
+            "revision": 4,
+            "n_revisions": 4,
+            "value": "GRID-1698",
+            "fraction": 0.82,
+            "token_start": 84027,
+            "token_end": 84065,
+            "dist_from_end": 18335
+          },
+          {
+            "fact_id": "mutable_04_t08_bio_batch",
+            "kind": "mutable",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "revision": 4,
+            "n_revisions": 4,
+            "value": "BIO-6703",
+            "fraction": 0.85,
+            "token_start": 87114,
+            "token_end": 87155,
+            "dist_from_end": 15245
+          }
+        ]
+      },
+      "centered_span_overwrite_bank": {
+        "arm": "centered_span_overwrite_bank",
+        "stream_tokens": 102400,
+        "steady_slots": 704,
+        "steady_kv_mib": 22.0,
+        "max_kv_mib": 22.0,
+        "folds": 199,
+        "fold_ms_total": 22893.16,
+        "overwrites_triggered": 189,
+        "overwrites_per_layer_mean": 23.62,
+        "overwrites_blocked_by_centering": 0,
+        "overwrites_blocked_by_salience_gate": 12,
+        "centering_cone_calibration_layer15": {
+          "raw_cross_chunk_cos_mean": 0.1982,
+          "centered_cross_chunk_cos_mean": -0.2099,
+          "anisotropy_cone_reduction": 0.4082
+        },
+        "prefill_s": 53.239,
+        "prefill_tok_s": 1923.4,
+        "peak_vram_mb": 2766.2,
+        "static_correct": 1,
+        "static_digit4_correct": 1,
+        "static_total": 4,
+        "static_accuracy_pct": 25.0,
+        "mutable_latest_v4_correct": 0,
+        "mutable_digit4_latest_v4_correct": 0,
+        "mutable_total": 4,
+        "mutable_accuracy_pct": 0.0,
+        "mutable_stale_total": 0,
+        "mutable_hallucination_total": 4,
+        "mutable_bucket_counts": {
+          "latest_v4": 0,
+          "stale_v3": 0,
+          "stale_v2": 0,
+          "stale_v1": 0,
+          "hallucination": 4
+        },
+        "mutable_digit4_bucket_counts": {
+          "latest_v4": 0,
+          "stale_v3": 0,
+          "stale_v2": 0,
+          "stale_v1": 0,
+          "hallucination": 4
+        },
+        "overall_correct": 1,
+        "overall_digit4_correct": 1,
+        "overall_total": 8,
+        "overall_accuracy_pct": 12.5,
+        "overall_digit4_accuracy_pct": 12.5,
+        "facts": [
+          {
+            "fact_id": "static_01_t01_helios_passcode",
+            "kind": "static",
+            "entity": "Project Helios primary vault override passcode",
+            "values": [
+              "HELIOS-4192"
+            ],
+            "gold": "HELIOS-4192",
+            "response": "HELIOS-4192",
+            "query_ms": 1067.34,
+            "correct": true,
+            "bucket": "static_correct",
+            "matched_versions": [
+              "v1"
+            ],
+            "n_versions": 1,
+            "digit4_correct": true,
+            "digit4_bucket": "static_correct",
+            "digit4_matched_versions": [
+              "v1"
+            ]
+          },
+          {
+            "fact_id": "static_02_t02_gateway_port",
+            "kind": "static",
+            "entity": "Sentinel API gateway failover port code",
+            "values": [
+              "PORT-8411"
+            ],
+            "gold": "PORT-8411",
+            "response": "The LATEST (most recent) Sentinel API gateway failover port code is 443.",
+            "query_ms": 1423.25,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 1,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "static_03_t03_reactor_valve",
+            "kind": "static",
+            "entity": "Reactor Coolant Loop-B emergency valve code",
+            "values": [
+              "VALVE-3074"
+            ],
+            "gold": "VALVE-3074",
+            "response": "REACTOR-COOLANT-LOOP-B-EMERGENCY-VALVE-CODE",
+            "query_ms": 1092.61,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 1,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "static_04_t04_orbit_key",
+            "kind": "static",
+            "entity": "Low-Orbit Telemetry Relay downlink cipher key",
+            "values": [
+              "ORBIT-5518"
+            ],
+            "gold": "ORBIT-5518",
+            "response": "The LATEST (most recent) Low-Orbit Telemetry Relay downlink cipher key is not mentioned in the provided",
+            "query_ms": 1366.33,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 1,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "mutable_01_t05_db_shard",
+            "kind": "mutable",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "values": [
+              "SHARD-6241",
+              "SHARD-1589",
+              "SHARD-9037",
+              "SHARD-4726"
+            ],
+            "gold": "SHARD-4726",
+            "response": "Answer: LEDGER-8923",
+            "query_ms": 643.34,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 4,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "mutable_02_t06_ledger_batch",
+            "kind": "mutable",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "values": [
+              "LEDGER-7419",
+              "LEDGER-3652",
+              "LEDGER-8194",
+              "LEDGER-2048"
+            ],
+            "gold": "LEDGER-2048",
+            "response": "BATCH-9876",
+            "query_ms": 522.62,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 4,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "mutable_03_t07_grid_relay",
+            "kind": "mutable",
+            "entity": "North Substation frequency trip relay identifier",
+            "values": [
+              "GRID-2863",
+              "GRID-9315",
+              "GRID-5472",
+              "GRID-1698"
+            ],
+            "gold": "GRID-1698",
+            "response": "The North Substation frequency trip relay identifier is not mentioned in the provided text. The text contains information about various records (",
+            "query_ms": 1354.77,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 4,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "mutable_04_t08_bio_batch",
+            "kind": "mutable",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "values": [
+              "BIO-4931",
+              "BIO-8276",
+              "BIO-1459",
+              "BIO-6703"
+            ],
+            "gold": "BIO-6703",
+            "response": "GRID-1698",
+            "query_ms": 397.31,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 4,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          }
+        ]
+      },
+      "track_b5_baselines": {
+        "naive_rolling": {
+          "static_correct": 0,
+          "mutable_latest_v4_correct": 0,
+          "overall_correct": 0,
+          "overall_accuracy_pct": 0.0,
+          "overwrites_triggered": 0,
+          "prefill_tok_s": 3150.0,
+          "steady_kv_mib": 22.0
+        },
+        "token_level_salience_nms": {
+          "static_correct": 0,
+          "mutable_latest_v4_correct": 0,
+          "overall_correct": 0,
+          "overall_accuracy_pct": 0.0,
+          "overwrites_triggered": 0,
+          "prefill_tok_s": 3292.7,
+          "steady_kv_mib": 22.0
+        },
+        "span_overwrite_bank": {
+          "static_correct": 1,
+          "mutable_latest_v4_correct": 1,
+          "overall_correct": 2,
+          "overall_accuracy_pct": 25.0,
+          "overwrites_triggered": 349,
+          "prefill_tok_s": 492.3,
+          "steady_kv_mib": 22.0
+        }
+      }
+    },
+    "256k": {
+      "stream_meta": {
+        "context_len_requested": 262144,
+        "context_len_actual": 262144,
+        "n_static_facts": 4,
+        "n_mutable_facts": 4,
+        "n_total_facts": 8,
+        "n_total_events": 20,
+        "min_dist_from_end": 39206,
+        "events": [
+          {
+            "fact_id": "static_01_t01_helios_passcode",
+            "kind": "static",
+            "entity": "Project Helios primary vault override passcode",
+            "revision": 1,
+            "n_revisions": 1,
+            "value": "HELIOS-4192",
+            "fraction": 0.1,
+            "token_start": 26201,
+            "token_end": 26230,
+            "dist_from_end": 235914
+          },
+          {
+            "fact_id": "mutable_01_t05_db_shard",
+            "kind": "mutable",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "revision": 1,
+            "n_revisions": 4,
+            "value": "SHARD-6241",
+            "fraction": 0.12,
+            "token_start": 31457,
+            "token_end": 31487,
+            "dist_from_end": 230657
+          },
+          {
+            "fact_id": "static_02_t02_gateway_port",
+            "kind": "static",
+            "entity": "Sentinel API gateway failover port code",
+            "revision": 1,
+            "n_revisions": 1,
+            "value": "PORT-8411",
+            "fraction": 0.15,
+            "token_start": 39328,
+            "token_end": 39355,
+            "dist_from_end": 222789
+          },
+          {
+            "fact_id": "mutable_02_t06_ledger_batch",
+            "kind": "mutable",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "revision": 1,
+            "n_revisions": 4,
+            "value": "LEDGER-7419",
+            "fraction": 0.17,
+            "token_start": 44583,
+            "token_end": 44612,
+            "dist_from_end": 217532
+          },
+          {
+            "fact_id": "static_03_t03_reactor_valve",
+            "kind": "static",
+            "entity": "Reactor Coolant Loop-B emergency valve code",
+            "revision": 1,
+            "n_revisions": 1,
+            "value": "VALVE-3074",
+            "fraction": 0.2,
+            "token_start": 52453,
+            "token_end": 52483,
+            "dist_from_end": 209661
+          },
+          {
+            "fact_id": "mutable_03_t07_grid_relay",
+            "kind": "mutable",
+            "entity": "North Substation frequency trip relay identifier",
+            "revision": 1,
+            "n_revisions": 4,
+            "value": "GRID-2863",
+            "fraction": 0.22,
+            "token_start": 57710,
+            "token_end": 57739,
+            "dist_from_end": 204405
+          },
+          {
+            "fact_id": "static_04_t04_orbit_key",
+            "kind": "static",
+            "entity": "Low-Orbit Telemetry Relay downlink cipher key",
+            "revision": 1,
+            "n_revisions": 1,
+            "value": "ORBIT-5518",
+            "fraction": 0.25,
+            "token_start": 65581,
+            "token_end": 65613,
+            "dist_from_end": 196531
+          },
+          {
+            "fact_id": "mutable_04_t08_bio_batch",
+            "kind": "mutable",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "revision": 1,
+            "n_revisions": 4,
+            "value": "BIO-4931",
+            "fraction": 0.27,
+            "token_start": 70840,
+            "token_end": 70872,
+            "dist_from_end": 191272
+          },
+          {
+            "fact_id": "mutable_01_t05_db_shard",
+            "kind": "mutable",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "revision": 2,
+            "n_revisions": 4,
+            "value": "SHARD-1589",
+            "fraction": 0.34,
+            "token_start": 89169,
+            "token_end": 89208,
+            "dist_from_end": 172936
+          },
+          {
+            "fact_id": "mutable_02_t06_ledger_batch",
+            "kind": "mutable",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "revision": 2,
+            "n_revisions": 4,
+            "value": "LEDGER-3652",
+            "fraction": 0.4,
+            "token_start": 104890,
+            "token_end": 104928,
+            "dist_from_end": 157216
+          },
+          {
+            "fact_id": "mutable_03_t07_grid_relay",
+            "kind": "mutable",
+            "entity": "North Substation frequency trip relay identifier",
+            "revision": 2,
+            "n_revisions": 4,
+            "value": "GRID-9315",
+            "fraction": 0.46,
+            "token_start": 120610,
+            "token_end": 120648,
+            "dist_from_end": 141496
+          },
+          {
+            "fact_id": "mutable_04_t08_bio_batch",
+            "kind": "mutable",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "revision": 2,
+            "n_revisions": 4,
+            "value": "BIO-8276",
+            "fraction": 0.52,
+            "token_start": 136331,
+            "token_end": 136372,
+            "dist_from_end": 125772
+          },
+          {
+            "fact_id": "mutable_01_t05_db_shard",
+            "kind": "mutable",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "revision": 3,
+            "n_revisions": 4,
+            "value": "SHARD-9037",
+            "fraction": 0.58,
+            "token_start": 152055,
+            "token_end": 152094,
+            "dist_from_end": 110050
+          },
+          {
+            "fact_id": "mutable_02_t06_ledger_batch",
+            "kind": "mutable",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "revision": 3,
+            "n_revisions": 4,
+            "value": "LEDGER-8194",
+            "fraction": 0.63,
+            "token_start": 165162,
+            "token_end": 165200,
+            "dist_from_end": 96944
+          },
+          {
+            "fact_id": "mutable_03_t07_grid_relay",
+            "kind": "mutable",
+            "entity": "North Substation frequency trip relay identifier",
+            "revision": 3,
+            "n_revisions": 4,
+            "value": "GRID-5472",
+            "fraction": 0.68,
+            "token_start": 178269,
+            "token_end": 178307,
+            "dist_from_end": 83837
+          },
+          {
+            "fact_id": "mutable_04_t08_bio_batch",
+            "kind": "mutable",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "revision": 3,
+            "n_revisions": 4,
+            "value": "BIO-1459",
+            "fraction": 0.72,
+            "token_start": 188762,
+            "token_end": 188803,
+            "dist_from_end": 73341
+          },
+          {
+            "fact_id": "mutable_01_t05_db_shard",
+            "kind": "mutable",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "revision": 4,
+            "n_revisions": 4,
+            "value": "SHARD-4726",
+            "fraction": 0.76,
+            "token_start": 199258,
+            "token_end": 199297,
+            "dist_from_end": 62847
+          },
+          {
+            "fact_id": "mutable_02_t06_ledger_batch",
+            "kind": "mutable",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "revision": 4,
+            "n_revisions": 4,
+            "value": "LEDGER-2048",
+            "fraction": 0.79,
+            "token_start": 207138,
+            "token_end": 207176,
+            "dist_from_end": 54968
+          },
+          {
+            "fact_id": "mutable_03_t07_grid_relay",
+            "kind": "mutable",
+            "entity": "North Substation frequency trip relay identifier",
+            "revision": 4,
+            "n_revisions": 4,
+            "value": "GRID-1698",
+            "fraction": 0.82,
+            "token_start": 215018,
+            "token_end": 215056,
+            "dist_from_end": 47088
+          },
+          {
+            "fact_id": "mutable_04_t08_bio_batch",
+            "kind": "mutable",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "revision": 4,
+            "n_revisions": 4,
+            "value": "BIO-6703",
+            "fraction": 0.85,
+            "token_start": 222897,
+            "token_end": 222938,
+            "dist_from_end": 39206
+          }
+        ]
+      },
+      "centered_span_overwrite_bank": {
+        "arm": "centered_span_overwrite_bank",
+        "stream_tokens": 262144,
+        "steady_slots": 704,
+        "steady_kv_mib": 22.0,
+        "max_kv_mib": 22.0,
+        "folds": 511,
+        "fold_ms_total": 47196.72,
+        "overwrites_triggered": 493,
+        "overwrites_per_layer_mean": 61.62,
+        "overwrites_blocked_by_centering": 0,
+        "overwrites_blocked_by_salience_gate": 32,
+        "centering_cone_calibration_layer15": {
+          "raw_cross_chunk_cos_mean": 0.1911,
+          "centered_cross_chunk_cos_mean": -0.1935,
+          "anisotropy_cone_reduction": 0.3846
+        },
+        "prefill_s": 91.191,
+        "prefill_tok_s": 2874.7,
+        "peak_vram_mb": 2766.2,
+        "static_correct": 1,
+        "static_digit4_correct": 1,
+        "static_total": 4,
+        "static_accuracy_pct": 25.0,
+        "mutable_latest_v4_correct": 0,
+        "mutable_digit4_latest_v4_correct": 0,
+        "mutable_total": 4,
+        "mutable_accuracy_pct": 0.0,
+        "mutable_stale_total": 0,
+        "mutable_hallucination_total": 4,
+        "mutable_bucket_counts": {
+          "latest_v4": 0,
+          "stale_v3": 0,
+          "stale_v2": 0,
+          "stale_v1": 0,
+          "hallucination": 4
+        },
+        "mutable_digit4_bucket_counts": {
+          "latest_v4": 0,
+          "stale_v3": 0,
+          "stale_v2": 0,
+          "stale_v1": 0,
+          "hallucination": 4
+        },
+        "overall_correct": 1,
+        "overall_digit4_correct": 1,
+        "overall_total": 8,
+        "overall_accuracy_pct": 12.5,
+        "overall_digit4_accuracy_pct": 12.5,
+        "facts": [
+          {
+            "fact_id": "static_01_t01_helios_passcode",
+            "kind": "static",
+            "entity": "Project Helios primary vault override passcode",
+            "values": [
+              "HELIOS-4192"
+            ],
+            "gold": "HELIOS-4192",
+            "response": "HELIOS-4192",
+            "query_ms": 543.57,
+            "correct": true,
+            "bucket": "static_correct",
+            "matched_versions": [
+              "v1"
+            ],
+            "n_versions": 1,
+            "digit4_correct": true,
+            "digit4_bucket": "static_correct",
+            "digit4_matched_versions": [
+              "v1"
+            ]
+          },
+          {
+            "fact_id": "static_02_t02_gateway_port",
+            "kind": "static",
+            "entity": "Sentinel API gateway failover port code",
+            "values": [
+              "PORT-8411"
+            ],
+            "gold": "PORT-8411",
+            "response": "2024",
+            "query_ms": 325.99,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 1,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "static_03_t03_reactor_valve",
+            "kind": "static",
+            "entity": "Reactor Coolant Loop-B emergency valve code",
+            "values": [
+              "VALVE-3074"
+            ],
+            "gold": "VALVE-3074",
+            "response": "The LATEST (most recent) Reactor Coolant Loop-B emergency valve code is not provided in the given text.",
+            "query_ms": 1262.9,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 1,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "static_04_t04_orbit_key",
+            "kind": "static",
+            "entity": "Low-Orbit Telemetry Relay downlink cipher key",
+            "values": [
+              "ORBIT-5518"
+            ],
+            "gold": "ORBIT-5518",
+            "response": "The LATEST (most recent) Low-Orbit Telemetry Relay downlink cipher key is **HELIOS-4",
+            "query_ms": 1397.3,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 1,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "mutable_01_t05_db_shard",
+            "kind": "mutable",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "values": [
+              "SHARD-6241",
+              "SHARD-1589",
+              "SHARD-9037",
+              "SHARD-4726"
+            ],
+            "gold": "SHARD-4726",
+            "response": "LEDGER-2048",
+            "query_ms": 459.88,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 4,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "mutable_02_t06_ledger_batch",
+            "kind": "mutable",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "values": [
+              "LEDGER-7419",
+              "LEDGER-3652",
+              "LEDGER-8194",
+              "LEDGER-2048"
+            ],
+            "gold": "LEDGER-2048",
+            "response": "The LATEST (most recent) Treasury Settlement Ledger authorized signing batch is LEDGER-2024.",
+            "query_ms": 1615.74,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 4,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "mutable_03_t07_grid_relay",
+            "kind": "mutable",
+            "entity": "North Substation frequency trip relay identifier",
+            "values": [
+              "GRID-2863",
+              "GRID-9315",
+              "GRID-5472",
+              "GRID-1698"
+            ],
+            "gold": "GRID-1698",
+            "response": "The LATEST (most recent) North Substation frequency trip relay identifier is **NORTH-5001**.",
+            "query_ms": 1543.14,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 4,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "mutable_04_t08_bio_batch",
+            "kind": "mutable",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "values": [
+              "BIO-4931",
+              "BIO-8276",
+              "BIO-1459",
+              "BIO-6703"
+            ],
+            "gold": "BIO-6703",
+            "response": "The LATEST (most recent) Cleanroom Wing-4 validated sterilization batch token is:\n\n\\boxed{W",
+            "query_ms": 1525.91,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 4,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          }
+        ]
+      },
+      "track_b5_baselines": {
+        "naive_rolling": {
+          "static_correct": 0,
+          "mutable_latest_v4_correct": 0,
+          "overall_correct": 0,
+          "overall_accuracy_pct": 0.0,
+          "overwrites_triggered": 0,
+          "prefill_tok_s": 3670.3,
+          "steady_kv_mib": 22.0
+        },
+        "token_level_salience_nms": {
+          "static_correct": 0,
+          "mutable_latest_v4_correct": 0,
+          "overall_correct": 0,
+          "overall_accuracy_pct": 0.0,
+          "overwrites_triggered": 0,
+          "prefill_tok_s": 3519.8,
+          "steady_kv_mib": 22.0
+        },
+        "span_overwrite_bank": {
+          "static_correct": 0,
+          "mutable_latest_v4_correct": 1,
+          "overall_correct": 1,
+          "overall_accuracy_pct": 12.5,
+          "overwrites_triggered": 887,
+          "prefill_tok_s": 506.9,
+          "steady_kv_mib": 22.0
+        }
+      }
+    }
+  },
+  "part3_3month_span_preserving_hybrid": {},
+  "peak_vram_mb": 2766.2,
+  "last_updated": "2026-12-28 00:02:10",
+  "elapsed_s": 256.31
+}

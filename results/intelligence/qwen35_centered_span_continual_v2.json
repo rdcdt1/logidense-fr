@@ -1,0 +1,4014 @@
+{
+  "config": {
+    "model_dir": "/home/rdcdt/models/Qwen3.5-4B",
+    "ckpt_part1_part2": "qwen35_learned_salience_only_2mb_a1d.pt",
+    "ckpt_part3": "qwen35_salience_v2_prose_2mb_b1.pt",
+    "parts_selected": [
+      1,
+      2,
+      3
+    ],
+    "part1_lengths": [
+      16384,
+      32768
+    ],
+    "part1_n_tasks": 12,
+    "part2_lengths": [
+      102400,
+      262144
+    ],
+    "tau_centered": 0.65,
+    "tau_raw": 0.86,
+    "gate_z": 0.5,
+    "score_margin": 2.0,
+    "part3_session_tokens": 4096,
+    "part3_profile": "span160_s32_m128_k4v3_asvd4_lzma",
+    "part3_alpha_anchor": 5.0,
+    "part3_recency_beta": 0.35,
+    "part3_top_k": 4
+  },
+  "track_b5_reference": {
+    "source": "qwen35_long_horizon_continual_overwrite.json",
+    "part_a": {
+      "100k": {
+        "naive_rolling": {
+          "static_correct": 0,
+          "mutable_latest_v4_correct": 0,
+          "overall_correct": 0,
+          "overall_accuracy_pct": 0.0,
+          "overwrites_triggered": 0,
+          "prefill_tok_s": 3150.0,
+          "steady_kv_mib": 22.0
+        },
+        "token_level_salience_nms": {
+          "static_correct": 0,
+          "mutable_latest_v4_correct": 0,
+          "overall_correct": 0,
+          "overall_accuracy_pct": 0.0,
+          "overwrites_triggered": 0,
+          "prefill_tok_s": 3292.7,
+          "steady_kv_mib": 22.0
+        },
+        "span_overwrite_bank": {
+          "static_correct": 1,
+          "mutable_latest_v4_correct": 1,
+          "overall_correct": 2,
+          "overall_accuracy_pct": 25.0,
+          "overwrites_triggered": 349,
+          "prefill_tok_s": 492.3,
+          "steady_kv_mib": 22.0
+        }
+      },
+      "256k": {
+        "naive_rolling": {
+          "static_correct": 0,
+          "mutable_latest_v4_correct": 0,
+          "overall_correct": 0,
+          "overall_accuracy_pct": 0.0,
+          "overwrites_triggered": 0,
+          "prefill_tok_s": 3670.3,
+          "steady_kv_mib": 22.0
+        },
+        "token_level_salience_nms": {
+          "static_correct": 0,
+          "mutable_latest_v4_correct": 0,
+          "overall_correct": 0,
+          "overall_accuracy_pct": 0.0,
+          "overwrites_triggered": 0,
+          "prefill_tok_s": 3519.8,
+          "steady_kv_mib": 22.0
+        },
+        "span_overwrite_bank": {
+          "static_correct": 0,
+          "mutable_latest_v4_correct": 1,
+          "overall_correct": 1,
+          "overall_accuracy_pct": 12.5,
+          "overwrites_triggered": 887,
+          "prefill_tok_s": 506.9,
+          "steady_kv_mib": 22.0
+        }
+      }
+    },
+    "part_b": {
+      "summary_overall": {
+        "total": 12,
+        "retrieval_hits": 2,
+        "retrieval_hit_rate": 0.1667,
+        "qa_correct": 0,
+        "qa_accuracy": 0.0
+      },
+      "summary_mutable_latest": {
+        "total": 6,
+        "retrieval_hits": 2,
+        "retrieval_hit_rate": 0.3333,
+        "qa_correct": 0,
+        "qa_accuracy": 0.0,
+        "stale_count": 0,
+        "hallucination_count": 6
+      },
+      "summary_static": {
+        "total": 4,
+        "retrieval_hits": 0,
+        "retrieval_hit_rate": 0.0,
+        "qa_correct": 0,
+        "qa_accuracy": 0.0
+      },
+      "summary_cross_month_2hop": {
+        "total": 2,
+        "retrieval_hits": 0,
+        "retrieval_hit_rate": 0.0,
+        "qa_correct": 0,
+        "qa_accuracy": 0.0
+      },
+      "mean_session_q35x_v2_mb": 1.5753
+    }
+  },
+  "part1_5x_overwrite_and_niah": {
+    "by_length": {
+      "16k": {
+        "arm": "span128_centered_key_overwrite",
+        "steady_kv_mib": 22.0,
+        "latest_v5_correct": 9,
+        "total": 12,
+        "accuracy_pct": 75.0,
+        "stale_total": 0,
+        "hallucination_total": 3,
+        "bucket_counts": {
+          "latest_v5": 9,
+          "stale_v4": 0,
+          "stale_v3": 0,
+          "stale_v2": 0,
+          "stale_v1": 0,
+          "hallucination": 3
+        },
+        "digit4_latest_v5_correct": 10,
+        "digit4_accuracy_pct": 83.3,
+        "digit4_stale_total": 0,
+        "digit4_hallucination_total": 2,
+        "digit4_bucket_counts": {
+          "latest_v5": 10,
+          "stale_v4": 0,
+          "stale_v3": 0,
+          "stale_v2": 0,
+          "stale_v1": 0,
+          "hallucination": 2
+        },
+        "mean_overwrites_per_layer": 5.72,
+        "mean_blocked_by_centering_per_layer": 0.0,
+        "mean_blocked_by_salience_gate_per_layer": 0.0,
+        "mean_prefill_tok_s": 2899.5,
+        "tasks": [
+          {
+            "task_id": "t01_helios_passcode",
+            "entity": "Project Helios primary vault override passcode",
+            "values": [
+              "HELIOS-4192",
+              "HELIOS-7831",
+              "HELIOS-2604",
+              "HELIOS-9157",
+              "HELIOS-5489"
+            ],
+            "gold_v5": "HELIOS-5489",
+            "context_len_actual": 16384,
+            "update_positions": [
+              1656,
+              4907,
+              8167,
+              11428,
+              13883
+            ],
+            "update_dist_from_end": [
+              14728,
+              11477,
+              8217,
+              4956,
+              2501
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "HELIOS-5489",
+            "folds": 31,
+            "fold_ms_total": 4612.47,
+            "overwrites_triggered_total": 46,
+            "overwrites_per_layer_mean": 5.75,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 1630.5,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 11.213,
+            "correct": true,
+            "bucket": "latest_v5",
+            "matched_versions": [
+              "v5"
+            ],
+            "n_versions": 5,
+            "digit4_correct": true,
+            "digit4_bucket": "latest_v5",
+            "digit4_matched_versions": [
+              "v5"
+            ]
+          },
+          {
+            "task_id": "t02_gateway_port",
+            "entity": "Sentinel API gateway failover port code",
+            "values": [
+              "PORT-8411",
+              "PORT-3927",
+              "PORT-6154",
+              "PORT-2783",
+              "PORT-9462"
+            ],
+            "gold_v5": "PORT-9462",
+            "context_len_actual": 16384,
+            "update_positions": [
+              1657,
+              4909,
+              8169,
+              11429,
+              13884
+            ],
+            "update_dist_from_end": [
+              14727,
+              11475,
+              8215,
+              4955,
+              2500
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "PORT-9462",
+            "folds": 31,
+            "fold_ms_total": 2437.72,
+            "overwrites_triggered_total": 38,
+            "overwrites_per_layer_mean": 4.75,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 2961.5,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 5.916,
+            "correct": true,
+            "bucket": "latest_v5",
+            "matched_versions": [
+              "v5"
+            ],
+            "n_versions": 5,
+            "digit4_correct": true,
+            "digit4_bucket": "latest_v5",
+            "digit4_matched_versions": [
+              "v5"
+            ]
+          },
+          {
+            "task_id": "t03_reactor_valve",
+            "entity": "Reactor Coolant Loop-B emergency valve code",
+            "values": [
+              "VALVE-3074",
+              "VALVE-6829",
+              "VALVE-1945",
+              "VALVE-8512",
+              "VALVE-4268"
+            ],
+            "gold_v5": "VALVE-4268",
+            "context_len_actual": 16384,
+            "update_positions": [
+              1656,
+              4906,
+              8167,
+              11426,
+              13882
+            ],
+            "update_dist_from_end": [
+              14728,
+              11478,
+              8217,
+              4958,
+              2502
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "VALVE-4268",
+            "folds": 31,
+            "fold_ms_total": 2544.84,
+            "overwrites_triggered_total": 34,
+            "overwrites_per_layer_mean": 4.25,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 3055.0,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 5.727,
+            "correct": true,
+            "bucket": "latest_v5",
+            "matched_versions": [
+              "v5"
+            ],
+            "n_versions": 5,
+            "digit4_correct": true,
+            "digit4_bucket": "latest_v5",
+            "digit4_matched_versions": [
+              "v5"
+            ]
+          },
+          {
+            "task_id": "t04_orbit_key",
+            "entity": "Low-Orbit Telemetry Relay downlink cipher key",
+            "values": [
+              "ORBIT-5518",
+              "ORBIT-2394",
+              "ORBIT-7761",
+              "ORBIT-4083",
+              "ORBIT-8926"
+            ],
+            "gold_v5": "ORBIT-8926",
+            "context_len_actual": 16384,
+            "update_positions": [
+              1654,
+              4905,
+              8165,
+              11424,
+              13880
+            ],
+            "update_dist_from_end": [
+              14730,
+              11479,
+              8219,
+              4960,
+              2504
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "ORBIT-8926",
+            "folds": 31,
+            "fold_ms_total": 2590.71,
+            "overwrites_triggered_total": 49,
+            "overwrites_per_layer_mean": 6.12,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 2992.5,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 5.858,
+            "correct": true,
+            "bucket": "latest_v5",
+            "matched_versions": [
+              "v5"
+            ],
+            "n_versions": 5,
+            "digit4_correct": true,
+            "digit4_bucket": "latest_v5",
+            "digit4_matched_versions": [
+              "v5"
+            ]
+          },
+          {
+            "task_id": "t05_db_shard",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "values": [
+              "SHARD-6241",
+              "SHARD-1589",
+              "SHARD-9037",
+              "SHARD-4726",
+              "SHARD-3195"
+            ],
+            "gold_v5": "SHARD-3195",
+            "context_len_actual": 16384,
+            "update_positions": [
+              1657,
+              4908,
+              8169,
+              11429,
+              13884
+            ],
+            "update_dist_from_end": [
+              14727,
+              11476,
+              8215,
+              4955,
+              2500
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "SHARD-3195",
+            "folds": 31,
+            "fold_ms_total": 2582.77,
+            "overwrites_triggered_total": 46,
+            "overwrites_per_layer_mean": 5.75,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 3031.6,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 5.849,
+            "correct": true,
+            "bucket": "latest_v5",
+            "matched_versions": [
+              "v5"
+            ],
+            "n_versions": 5,
+            "digit4_correct": true,
+            "digit4_bucket": "latest_v5",
+            "digit4_matched_versions": [
+              "v5"
+            ]
+          },
+          {
+            "task_id": "t06_ledger_batch",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "values": [
+              "LEDGER-7419",
+              "LEDGER-3652",
+              "LEDGER-8194",
+              "LEDGER-2048",
+              "LEDGER-6573"
+            ],
+            "gold_v5": "LEDGER-6573",
+            "context_len_actual": 16384,
+            "update_positions": [
+              1657,
+              4909,
+              8169,
+              11430,
+              13885
+            ],
+            "update_dist_from_end": [
+              14727,
+              11475,
+              8215,
+              4954,
+              2499
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "6573",
+            "folds": 31,
+            "fold_ms_total": 2460.36,
+            "overwrites_triggered_total": 54,
+            "overwrites_per_layer_mean": 6.75,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 2980.5,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 5.767,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 5,
+            "digit4_correct": true,
+            "digit4_bucket": "latest_v5",
+            "digit4_matched_versions": [
+              "v5"
+            ]
+          },
+          {
+            "task_id": "t07_grid_relay",
+            "entity": "North Substation frequency trip relay identifier",
+            "values": [
+              "GRID-2863",
+              "GRID-9315",
+              "GRID-5472",
+              "GRID-1698",
+              "GRID-7941"
+            ],
+            "gold_v5": "GRID-7941",
+            "context_len_actual": 16384,
+            "update_positions": [
+              1657,
+              4909,
+              8169,
+              11429,
+              13884
+            ],
+            "update_dist_from_end": [
+              14727,
+              11475,
+              8215,
+              4955,
+              2500
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "GRID-7941",
+            "folds": 31,
+            "fold_ms_total": 2591.47,
+            "overwrites_triggered_total": 48,
+            "overwrites_per_layer_mean": 6.0,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 3017.8,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 5.772,
+            "correct": true,
+            "bucket": "latest_v5",
+            "matched_versions": [
+              "v5"
+            ],
+            "n_versions": 5,
+            "digit4_correct": true,
+            "digit4_bucket": "latest_v5",
+            "digit4_matched_versions": [
+              "v5"
+            ]
+          },
+          {
+            "task_id": "t08_bio_batch",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "values": [
+              "BIO-4931",
+              "BIO-8276",
+              "BIO-1459",
+              "BIO-6703",
+              "BIO-3814"
+            ],
+            "gold_v5": "BIO-3814",
+            "context_len_actual": 16384,
+            "update_positions": [
+              1655,
+              4906,
+              8166,
+              11426,
+              13881
+            ],
+            "update_dist_from_end": [
+              14729,
+              11478,
+              8218,
+              4958,
+              2503
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "BIO-3814",
+            "folds": 31,
+            "fold_ms_total": 2688.53,
+            "overwrites_triggered_total": 40,
+            "overwrites_per_layer_mean": 5.0,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 2927.2,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 6.03,
+            "correct": true,
+            "bucket": "latest_v5",
+            "matched_versions": [
+              "v5"
+            ],
+            "n_versions": 5,
+            "digit4_correct": true,
+            "digit4_bucket": "latest_v5",
+            "digit4_matched_versions": [
+              "v5"
+            ]
+          },
+          {
+            "task_id": "t09_drone_beacon",
+            "entity": "Autonomous Logistics Fleet emergency rally beacon",
+            "values": [
+              "BEACON-6184",
+              "BEACON-2947",
+              "BEACON-8531",
+              "BEACON-4719",
+              "BEACON-9206"
+            ],
+            "gold_v5": "BEACON-9206",
+            "context_len_actual": 16384,
+            "update_positions": [
+              1657,
+              4908,
+              8169,
+              11430,
+              13885
+            ],
+            "update_dist_from_end": [
+              14727,
+              11476,
+              8215,
+              4954,
+              2499
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "BEACON-9206",
+            "folds": 31,
+            "fold_ms_total": 2615.86,
+            "overwrites_triggered_total": 47,
+            "overwrites_per_layer_mean": 5.88,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 3003.9,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 5.955,
+            "correct": true,
+            "bucket": "latest_v5",
+            "matched_versions": [
+              "v5"
+            ],
+            "n_versions": 5,
+            "digit4_correct": true,
+            "digit4_bucket": "latest_v5",
+            "digit4_matched_versions": [
+              "v5"
+            ]
+          },
+          {
+            "task_id": "t10_harbor_seal",
+            "entity": "Pier-9 Automated Customs container manifest seal",
+            "values": [
+              "SEAL-3592",
+              "SEAL-7148",
+              "SEAL-2865",
+              "SEAL-9431",
+              "SEAL-5078"
+            ],
+            "gold_v5": "SEAL-5078",
+            "context_len_actual": 16384,
+            "update_positions": [
+              1657,
+              4908,
+              8168,
+              11428,
+              13883
+            ],
+            "update_dist_from_end": [
+              14727,
+              11476,
+              8216,
+              4956,
+              2501
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "SEAL-5078",
+            "folds": 31,
+            "fold_ms_total": 2614.17,
+            "overwrites_triggered_total": 47,
+            "overwrites_per_layer_mean": 5.88,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 3000.3,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 5.862,
+            "correct": true,
+            "bucket": "latest_v5",
+            "matched_versions": [
+              "v5"
+            ],
+            "n_versions": 5,
+            "digit4_correct": true,
+            "digit4_bucket": "latest_v5",
+            "digit4_matched_versions": [
+              "v5"
+            ]
+          },
+          {
+            "task_id": "t11_cable_node",
+            "entity": "Transatlantic Fiber Trunk active repeater node ID",
+            "values": [
+              "NODE-8724",
+              "NODE-4369",
+              "NODE-6912",
+              "NODE-1584",
+              "NODE-7639"
+            ],
+            "gold_v5": "NODE-7639",
+            "context_len_actual": 16384,
+            "update_positions": [
+              1655,
+              4905,
+              8165,
+              11425,
+              13880
+            ],
+            "update_dist_from_end": [
+              14729,
+              11479,
+              8219,
+              4959,
+              2504
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "2026",
+            "folds": 31,
+            "fold_ms_total": 2302.54,
+            "overwrites_triggered_total": 46,
+            "overwrites_per_layer_mean": 5.75,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 3103.0,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 5.497,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 5,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "task_id": "t12_star_calib",
+            "entity": "Atacama Array primary astrometric calibration index",
+            "values": [
+              "CALIB-1947",
+              "CALIB-5623",
+              "CALIB-8309",
+              "CALIB-3781",
+              "CALIB-6452"
+            ],
+            "gold_v5": "CALIB-6452",
+            "context_len_actual": 16384,
+            "update_positions": [
+              1655,
+              4906,
+              8165,
+              11425,
+              13881
+            ],
+            "update_dist_from_end": [
+              14729,
+              11478,
+              8219,
+              4959,
+              2503
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "The Atacama Large Millimeter/submillimeter Array (ALMA) is a radio telescope array located in the At",
+            "folds": 31,
+            "fold_ms_total": 2637.72,
+            "overwrites_triggered_total": 54,
+            "overwrites_per_layer_mean": 6.75,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 3089.7,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 6.441,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 5,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          }
+        ]
+      },
+      "32k": {
+        "arm": "span128_centered_key_overwrite",
+        "steady_kv_mib": 22.0,
+        "latest_v5_correct": 7,
+        "total": 12,
+        "accuracy_pct": 58.3,
+        "stale_total": 0,
+        "hallucination_total": 5,
+        "bucket_counts": {
+          "latest_v5": 7,
+          "stale_v4": 0,
+          "stale_v3": 0,
+          "stale_v2": 0,
+          "stale_v1": 0,
+          "hallucination": 5
+        },
+        "digit4_latest_v5_correct": 9,
+        "digit4_accuracy_pct": 75.0,
+        "digit4_stale_total": 0,
+        "digit4_hallucination_total": 3,
+        "digit4_bucket_counts": {
+          "latest_v5": 9,
+          "stale_v4": 0,
+          "stale_v3": 0,
+          "stale_v2": 0,
+          "stale_v1": 0,
+          "hallucination": 3
+        },
+        "mean_overwrites_per_layer": 10.77,
+        "mean_blocked_by_centering_per_layer": 0.0,
+        "mean_blocked_by_salience_gate_per_layer": 0.0,
+        "mean_prefill_tok_s": 3062.3,
+        "tasks": [
+          {
+            "task_id": "t01_helios_passcode",
+            "entity": "Project Helios primary vault override passcode",
+            "values": [
+              "HELIOS-4192",
+              "HELIOS-7831",
+              "HELIOS-2604",
+              "HELIOS-9157",
+              "HELIOS-5489"
+            ],
+            "gold_v5": "HELIOS-5489",
+            "context_len_actual": 32768,
+            "update_positions": [
+              3294,
+              9823,
+              16359,
+              22897,
+              27809
+            ],
+            "update_dist_from_end": [
+              29474,
+              22945,
+              16409,
+              9871,
+              4959
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "HELIOS-5489",
+            "folds": 63,
+            "fold_ms_total": 5416.7,
+            "overwrites_triggered_total": 80,
+            "overwrites_per_layer_mean": 10.0,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 3111.9,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 10.929,
+            "correct": true,
+            "bucket": "latest_v5",
+            "matched_versions": [
+              "v5"
+            ],
+            "n_versions": 5,
+            "digit4_correct": true,
+            "digit4_bucket": "latest_v5",
+            "digit4_matched_versions": [
+              "v5"
+            ]
+          },
+          {
+            "task_id": "t02_gateway_port",
+            "entity": "Sentinel API gateway failover port code",
+            "values": [
+              "PORT-8411",
+              "PORT-3927",
+              "PORT-6154",
+              "PORT-2783",
+              "PORT-9462"
+            ],
+            "gold_v5": "PORT-9462",
+            "context_len_actual": 32768,
+            "update_positions": [
+              3296,
+              9824,
+              16361,
+              22898,
+              27811
+            ],
+            "update_dist_from_end": [
+              29472,
+              22944,
+              16407,
+              9870,
+              4957
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "PORT-9462",
+            "folds": 63,
+            "fold_ms_total": 5665.32,
+            "overwrites_triggered_total": 80,
+            "overwrites_per_layer_mean": 10.0,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 3015.7,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 11.184,
+            "correct": true,
+            "bucket": "latest_v5",
+            "matched_versions": [
+              "v5"
+            ],
+            "n_versions": 5,
+            "digit4_correct": true,
+            "digit4_bucket": "latest_v5",
+            "digit4_matched_versions": [
+              "v5"
+            ]
+          },
+          {
+            "task_id": "t03_reactor_valve",
+            "entity": "Reactor Coolant Loop-B emergency valve code",
+            "values": [
+              "VALVE-3074",
+              "VALVE-6829",
+              "VALVE-1945",
+              "VALVE-8512",
+              "VALVE-4268"
+            ],
+            "gold_v5": "VALVE-4268",
+            "context_len_actual": 32768,
+            "update_positions": [
+              3294,
+              9822,
+              16359,
+              22895,
+              27808
+            ],
+            "update_dist_from_end": [
+              29474,
+              22946,
+              16409,
+              9873,
+              4960
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "VALVE-42",
+            "folds": 63,
+            "fold_ms_total": 5209.65,
+            "overwrites_triggered_total": 80,
+            "overwrites_per_layer_mean": 10.0,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 2977.4,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 11.274,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 5,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "task_id": "t04_orbit_key",
+            "entity": "Low-Orbit Telemetry Relay downlink cipher key",
+            "values": [
+              "ORBIT-5518",
+              "ORBIT-2394",
+              "ORBIT-7761",
+              "ORBIT-4083",
+              "ORBIT-8926"
+            ],
+            "gold_v5": "ORBIT-8926",
+            "context_len_actual": 32768,
+            "update_positions": [
+              3293,
+              9820,
+              16357,
+              22893,
+              27806
+            ],
+            "update_dist_from_end": [
+              29475,
+              22948,
+              16411,
+              9875,
+              4962
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "Low-Orbit Telemetry Relay downlink cipher key: LOW-ORBIT-TELEMETRY-RELAY",
+            "folds": 63,
+            "fold_ms_total": 5249.32,
+            "overwrites_triggered_total": 92,
+            "overwrites_per_layer_mean": 11.5,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 3040.0,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 12.14,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 5,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "task_id": "t05_db_shard",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "values": [
+              "SHARD-6241",
+              "SHARD-1589",
+              "SHARD-9037",
+              "SHARD-4726",
+              "SHARD-3195"
+            ],
+            "gold_v5": "SHARD-3195",
+            "context_len_actual": 32768,
+            "update_positions": [
+              3295,
+              9823,
+              16361,
+              22898,
+              27810
+            ],
+            "update_dist_from_end": [
+              29473,
+              22945,
+              16407,
+              9870,
+              4958
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "3195",
+            "folds": 63,
+            "fold_ms_total": 5248.29,
+            "overwrites_triggered_total": 70,
+            "overwrites_per_layer_mean": 8.75,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 3045.1,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 11.014,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 5,
+            "digit4_correct": true,
+            "digit4_bucket": "latest_v5",
+            "digit4_matched_versions": [
+              "v5"
+            ]
+          },
+          {
+            "task_id": "t06_ledger_batch",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "values": [
+              "LEDGER-7419",
+              "LEDGER-3652",
+              "LEDGER-8194",
+              "LEDGER-2048",
+              "LEDGER-6573"
+            ],
+            "gold_v5": "LEDGER-6573",
+            "context_len_actual": 32768,
+            "update_positions": [
+              3296,
+              9824,
+              16361,
+              22899,
+              27811
+            ],
+            "update_dist_from_end": [
+              29472,
+              22944,
+              16407,
+              9869,
+              4957
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "The LATEST (most recent) Treasury Settlement Ledger authorized signing batch is LEDGER-6573.",
+            "folds": 63,
+            "fold_ms_total": 5262.33,
+            "overwrites_triggered_total": 92,
+            "overwrites_per_layer_mean": 11.5,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 3031.7,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 11.997,
+            "correct": true,
+            "bucket": "latest_v5",
+            "matched_versions": [
+              "v5"
+            ],
+            "n_versions": 5,
+            "digit4_correct": true,
+            "digit4_bucket": "latest_v5",
+            "digit4_matched_versions": [
+              "v5"
+            ]
+          },
+          {
+            "task_id": "t07_grid_relay",
+            "entity": "North Substation frequency trip relay identifier",
+            "values": [
+              "GRID-2863",
+              "GRID-9315",
+              "GRID-5472",
+              "GRID-1698",
+              "GRID-7941"
+            ],
+            "gold_v5": "GRID-7941",
+            "context_len_actual": 32768,
+            "update_positions": [
+              3296,
+              9824,
+              16361,
+              22898,
+              27811
+            ],
+            "update_dist_from_end": [
+              29472,
+              22944,
+              16407,
+              9870,
+              4957
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "GRID-7941",
+            "folds": 63,
+            "fold_ms_total": 5186.44,
+            "overwrites_triggered_total": 71,
+            "overwrites_per_layer_mean": 8.88,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 3057.3,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 11.019,
+            "correct": true,
+            "bucket": "latest_v5",
+            "matched_versions": [
+              "v5"
+            ],
+            "n_versions": 5,
+            "digit4_correct": true,
+            "digit4_bucket": "latest_v5",
+            "digit4_matched_versions": [
+              "v5"
+            ]
+          },
+          {
+            "task_id": "t08_bio_batch",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "values": [
+              "BIO-4931",
+              "BIO-8276",
+              "BIO-1459",
+              "BIO-6703",
+              "BIO-3814"
+            ],
+            "gold_v5": "BIO-3814",
+            "context_len_actual": 32768,
+            "update_positions": [
+              3294,
+              9821,
+              16358,
+              22895,
+              27807
+            ],
+            "update_dist_from_end": [
+              29474,
+              22947,
+              16410,
+              9873,
+              4961
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "BIO-3814",
+            "folds": 63,
+            "fold_ms_total": 5270.63,
+            "overwrites_triggered_total": 91,
+            "overwrites_per_layer_mean": 11.38,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 3071.0,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 11.029,
+            "correct": true,
+            "bucket": "latest_v5",
+            "matched_versions": [
+              "v5"
+            ],
+            "n_versions": 5,
+            "digit4_correct": true,
+            "digit4_bucket": "latest_v5",
+            "digit4_matched_versions": [
+              "v5"
+            ]
+          },
+          {
+            "task_id": "t09_drone_beacon",
+            "entity": "Autonomous Logistics Fleet emergency rally beacon",
+            "values": [
+              "BEACON-6184",
+              "BEACON-2947",
+              "BEACON-8531",
+              "BEACON-4719",
+              "BEACON-9206"
+            ],
+            "gold_v5": "BEACON-9206",
+            "context_len_actual": 32768,
+            "update_positions": [
+              3295,
+              9824,
+              16361,
+              22898,
+              27811
+            ],
+            "update_dist_from_end": [
+              29473,
+              22944,
+              16407,
+              9870,
+              4957
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "BEACON-9200",
+            "folds": 63,
+            "fold_ms_total": 5058.63,
+            "overwrites_triggered_total": 108,
+            "overwrites_per_layer_mean": 13.5,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 3035.6,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 11.277,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 5,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "task_id": "t10_harbor_seal",
+            "entity": "Pier-9 Automated Customs container manifest seal",
+            "values": [
+              "SEAL-3592",
+              "SEAL-7148",
+              "SEAL-2865",
+              "SEAL-9431",
+              "SEAL-5078"
+            ],
+            "gold_v5": "SEAL-5078",
+            "context_len_actual": 32768,
+            "update_positions": [
+              3295,
+              9823,
+              16360,
+              22897,
+              27809
+            ],
+            "update_dist_from_end": [
+              29473,
+              22945,
+              16408,
+              9871,
+              4959
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "SEAL-5078",
+            "folds": 63,
+            "fold_ms_total": 5336.47,
+            "overwrites_triggered_total": 92,
+            "overwrites_per_layer_mean": 11.5,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 3088.1,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 10.959,
+            "correct": true,
+            "bucket": "latest_v5",
+            "matched_versions": [
+              "v5"
+            ],
+            "n_versions": 5,
+            "digit4_correct": true,
+            "digit4_bucket": "latest_v5",
+            "digit4_matched_versions": [
+              "v5"
+            ]
+          },
+          {
+            "task_id": "t11_cable_node",
+            "entity": "Transatlantic Fiber Trunk active repeater node ID",
+            "values": [
+              "NODE-8724",
+              "NODE-4369",
+              "NODE-6912",
+              "NODE-1584",
+              "NODE-7639"
+            ],
+            "gold_v5": "NODE-7639",
+            "context_len_actual": 32768,
+            "update_positions": [
+              3293,
+              9821,
+              16357,
+              22893,
+              27806
+            ],
+            "update_dist_from_end": [
+              29475,
+              22947,
+              16411,
+              9875,
+              4962
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "NODE-7639",
+            "folds": 63,
+            "fold_ms_total": 5402.94,
+            "overwrites_triggered_total": 82,
+            "overwrites_per_layer_mean": 10.25,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 3131.8,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 10.75,
+            "correct": true,
+            "bucket": "latest_v5",
+            "matched_versions": [
+              "v5"
+            ],
+            "n_versions": 5,
+            "digit4_correct": true,
+            "digit4_bucket": "latest_v5",
+            "digit4_matched_versions": [
+              "v5"
+            ]
+          },
+          {
+            "task_id": "t12_star_calib",
+            "entity": "Atacama Array primary astrometric calibration index",
+            "values": [
+              "CALIB-1947",
+              "CALIB-5623",
+              "CALIB-8309",
+              "CALIB-3781",
+              "CALIB-6452"
+            ],
+            "gold_v5": "CALIB-6452",
+            "context_len_actual": 32768,
+            "update_positions": [
+              3293,
+              9821,
+              16357,
+              22894,
+              27807
+            ],
+            "update_dist_from_end": [
+              29475,
+              22947,
+              16411,
+              9874,
+              4961
+            ],
+            "arm": "span128_centered_key_overwrite",
+            "text": "6452",
+            "folds": 63,
+            "fold_ms_total": 5379.2,
+            "overwrites_triggered_total": 96,
+            "overwrites_per_layer_mean": 12.0,
+            "blocked_by_centering_total": 0,
+            "blocked_by_centering_per_layer_mean": 0.0,
+            "blocked_by_salience_gate_total": 0,
+            "blocked_by_salience_gate_per_layer_mean": 0.0,
+            "prefill_tok_s": 3141.8,
+            "max_kv_mib": 22.0,
+            "elapsed_s": 10.623,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 5,
+            "digit4_correct": true,
+            "digit4_bucket": "latest_v5",
+            "digit4_matched_versions": [
+              "v5"
+            ]
+          }
+        ]
+      }
+    },
+    "combined_16k_32k": {
+      "arm": "span128_centered_key_overwrite",
+      "latest_v5_correct": 16,
+      "total": 24,
+      "accuracy_pct": 66.7,
+      "stale_total": 0,
+      "hallucination_total": 8,
+      "bucket_counts": {
+        "latest_v5": 16,
+        "stale_v4": 0,
+        "stale_v3": 0,
+        "stale_v2": 0,
+        "stale_v1": 0,
+        "hallucination": 8
+      },
+      "digit4_latest_v5_correct": 19,
+      "digit4_accuracy_pct": 79.2,
+      "digit4_stale_total": 0,
+      "digit4_hallucination_total": 5,
+      "digit4_bucket_counts": {
+        "latest_v5": 19,
+        "stale_v4": 0,
+        "stale_v3": 0,
+        "stale_v2": 0,
+        "stale_v1": 0,
+        "hallucination": 5
+      }
+    },
+    "niah_zero_regression": {
+      "arm": "span128_centered_key_overwrite",
+      "hits": 10,
+      "total": 12,
+      "accuracy_pct": 83.3,
+      "tasks": [
+        {
+          "ctx_len": 4096,
+          "frac": 0.15,
+          "gold": "ABL-3100-VK",
+          "ok": true,
+          "response": "ABL-3100-VK",
+          "overwrites_per_layer_mean": 4.38,
+          "max_kv_mib": 23.16
+        },
+        {
+          "ctx_len": 4096,
+          "frac": 0.4,
+          "gold": "ABL-3123-RZ",
+          "ok": true,
+          "response": "ABL-3123-RZ",
+          "overwrites_per_layer_mean": 3.62,
+          "max_kv_mib": 23.12
+        },
+        {
+          "ctx_len": 4096,
+          "frac": 0.65,
+          "gold": "ABL-3146-RZ",
+          "ok": true,
+          "response": "ABL-3146-RZ",
+          "overwrites_per_layer_mean": 5.25,
+          "max_kv_mib": 23.12
+        },
+        {
+          "ctx_len": 8192,
+          "frac": 0.15,
+          "gold": "ABL-3200-MX",
+          "ok": true,
+          "response": "ABL-3200-MX",
+          "overwrites_per_layer_mean": 15.0,
+          "max_kv_mib": 22.0
+        },
+        {
+          "ctx_len": 8192,
+          "frac": 0.4,
+          "gold": "ABL-3223-MX",
+          "ok": false,
+          "response": "ABL-3222-MX",
+          "overwrites_per_layer_mean": 17.88,
+          "max_kv_mib": 22.0
+        },
+        {
+          "ctx_len": 8192,
+          "frac": 0.65,
+          "gold": "ABL-3246-MX",
+          "ok": true,
+          "response": "ABL-3246-MX",
+          "overwrites_per_layer_mean": 19.38,
+          "max_kv_mib": 22.0
+        },
+        {
+          "ctx_len": 16384,
+          "frac": 0.15,
+          "gold": "ABL-3300-JQ",
+          "ok": true,
+          "response": "ABL-3300-JQ",
+          "overwrites_per_layer_mean": 42.5,
+          "max_kv_mib": 22.0
+        },
+        {
+          "ctx_len": 16384,
+          "frac": 0.4,
+          "gold": "ABL-3323-VK",
+          "ok": true,
+          "response": "ABL-3323-VK",
+          "overwrites_per_layer_mean": 31.12,
+          "max_kv_mib": 22.0
+        },
+        {
+          "ctx_len": 16384,
+          "frac": 0.65,
+          "gold": "ABL-3346-MX",
+          "ok": true,
+          "response": "ABL-3346-MX",
+          "overwrites_per_layer_mean": 53.38,
+          "max_kv_mib": 22.0
+        },
+        {
+          "ctx_len": 32768,
+          "frac": 0.15,
+          "gold": "ABL-3400-RZ",
+          "ok": true,
+          "response": "ABL-3400-RZ",
+          "overwrites_per_layer_mean": 93.88,
+          "max_kv_mib": 22.88
+        },
+        {
+          "ctx_len": 32768,
+          "frac": 0.4,
+          "gold": "ABL-3423-RZ",
+          "ok": true,
+          "response": "ABL-3423-RZ",
+          "overwrites_per_layer_mean": 96.38,
+          "max_kv_mib": 22.81
+        },
+        {
+          "ctx_len": 32768,
+          "frac": 0.65,
+          "gold": "ABL-3446-MX",
+          "ok": false,
+          "response": "ABL-3444-MX",
+          "overwrites_per_layer_mean": 142.62,
+          "max_kv_mib": 22.81
+        }
+      ]
+    }
+  },
+  "part2_long_horizon_continual": {
+    "100k": {
+      "stream_meta": {
+        "context_len_requested": 102400,
+        "context_len_actual": 102400,
+        "n_static_facts": 4,
+        "n_mutable_facts": 4,
+        "n_total_facts": 8,
+        "n_total_events": 20,
+        "min_dist_from_end": 15245,
+        "events": [
+          {
+            "fact_id": "static_01_t01_helios_passcode",
+            "kind": "static",
+            "entity": "Project Helios primary vault override passcode",
+            "revision": 1,
+            "n_revisions": 1,
+            "value": "HELIOS-4192",
+            "fraction": 0.1,
+            "token_start": 10226,
+            "token_end": 10255,
+            "dist_from_end": 92145
+          },
+          {
+            "fact_id": "mutable_01_t05_db_shard",
+            "kind": "mutable",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "revision": 1,
+            "n_revisions": 4,
+            "value": "SHARD-6241",
+            "fraction": 0.12,
+            "token_start": 12288,
+            "token_end": 12318,
+            "dist_from_end": 90082
+          },
+          {
+            "fact_id": "static_02_t02_gateway_port",
+            "kind": "static",
+            "entity": "Sentinel API gateway failover port code",
+            "revision": 1,
+            "n_revisions": 1,
+            "value": "PORT-8411",
+            "fraction": 0.15,
+            "token_start": 15367,
+            "token_end": 15394,
+            "dist_from_end": 87006
+          },
+          {
+            "fact_id": "mutable_02_t06_ledger_batch",
+            "kind": "mutable",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "revision": 1,
+            "n_revisions": 4,
+            "value": "LEDGER-7419",
+            "fraction": 0.17,
+            "token_start": 17426,
+            "token_end": 17455,
+            "dist_from_end": 84945
+          },
+          {
+            "fact_id": "static_03_t03_reactor_valve",
+            "kind": "static",
+            "entity": "Reactor Coolant Loop-B emergency valve code",
+            "revision": 1,
+            "n_revisions": 1,
+            "value": "VALVE-3074",
+            "fraction": 0.2,
+            "token_start": 20504,
+            "token_end": 20534,
+            "dist_from_end": 81866
+          },
+          {
+            "fact_id": "mutable_03_t07_grid_relay",
+            "kind": "mutable",
+            "entity": "North Substation frequency trip relay identifier",
+            "revision": 1,
+            "n_revisions": 4,
+            "value": "GRID-2863",
+            "fraction": 0.22,
+            "token_start": 22567,
+            "token_end": 22596,
+            "dist_from_end": 79804
+          },
+          {
+            "fact_id": "static_04_t04_orbit_key",
+            "kind": "static",
+            "entity": "Low-Orbit Telemetry Relay downlink cipher key",
+            "revision": 1,
+            "n_revisions": 1,
+            "value": "ORBIT-5518",
+            "fraction": 0.25,
+            "token_start": 25645,
+            "token_end": 25677,
+            "dist_from_end": 76723
+          },
+          {
+            "fact_id": "mutable_04_t08_bio_batch",
+            "kind": "mutable",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "revision": 1,
+            "n_revisions": 4,
+            "value": "BIO-4931",
+            "fraction": 0.27,
+            "token_start": 27709,
+            "token_end": 27741,
+            "dist_from_end": 74659
+          },
+          {
+            "fact_id": "mutable_01_t05_db_shard",
+            "kind": "mutable",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "revision": 2,
+            "n_revisions": 4,
+            "value": "SHARD-1589",
+            "fraction": 0.34,
+            "token_start": 34856,
+            "token_end": 34895,
+            "dist_from_end": 67505
+          },
+          {
+            "fact_id": "mutable_02_t06_ledger_batch",
+            "kind": "mutable",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "revision": 2,
+            "n_revisions": 4,
+            "value": "LEDGER-3652",
+            "fraction": 0.4,
+            "token_start": 40992,
+            "token_end": 41030,
+            "dist_from_end": 61370
+          },
+          {
+            "fact_id": "mutable_03_t07_grid_relay",
+            "kind": "mutable",
+            "entity": "North Substation frequency trip relay identifier",
+            "revision": 2,
+            "n_revisions": 4,
+            "value": "GRID-9315",
+            "fraction": 0.46,
+            "token_start": 47128,
+            "token_end": 47166,
+            "dist_from_end": 55234
+          },
+          {
+            "fact_id": "mutable_04_t08_bio_batch",
+            "kind": "mutable",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "revision": 2,
+            "n_revisions": 4,
+            "value": "BIO-8276",
+            "fraction": 0.52,
+            "token_start": 53264,
+            "token_end": 53305,
+            "dist_from_end": 49095
+          },
+          {
+            "fact_id": "mutable_01_t05_db_shard",
+            "kind": "mutable",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "revision": 3,
+            "n_revisions": 4,
+            "value": "SHARD-9037",
+            "fraction": 0.58,
+            "token_start": 59403,
+            "token_end": 59442,
+            "dist_from_end": 42958
+          },
+          {
+            "fact_id": "mutable_02_t06_ledger_batch",
+            "kind": "mutable",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "revision": 3,
+            "n_revisions": 4,
+            "value": "LEDGER-8194",
+            "fraction": 0.63,
+            "token_start": 64524,
+            "token_end": 64562,
+            "dist_from_end": 37838
+          },
+          {
+            "fact_id": "mutable_03_t07_grid_relay",
+            "kind": "mutable",
+            "entity": "North Substation frequency trip relay identifier",
+            "revision": 3,
+            "n_revisions": 4,
+            "value": "GRID-5472",
+            "fraction": 0.68,
+            "token_start": 69643,
+            "token_end": 69681,
+            "dist_from_end": 32719
+          },
+          {
+            "fact_id": "mutable_04_t08_bio_batch",
+            "kind": "mutable",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "revision": 3,
+            "n_revisions": 4,
+            "value": "BIO-1459",
+            "fraction": 0.72,
+            "token_start": 73746,
+            "token_end": 73787,
+            "dist_from_end": 28613
+          },
+          {
+            "fact_id": "mutable_01_t05_db_shard",
+            "kind": "mutable",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "revision": 4,
+            "n_revisions": 4,
+            "value": "SHARD-4726",
+            "fraction": 0.76,
+            "token_start": 77853,
+            "token_end": 77892,
+            "dist_from_end": 24508
+          },
+          {
+            "fact_id": "mutable_02_t06_ledger_batch",
+            "kind": "mutable",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "revision": 4,
+            "n_revisions": 4,
+            "value": "LEDGER-2048",
+            "fraction": 0.79,
+            "token_start": 80940,
+            "token_end": 80978,
+            "dist_from_end": 21422
+          },
+          {
+            "fact_id": "mutable_03_t07_grid_relay",
+            "kind": "mutable",
+            "entity": "North Substation frequency trip relay identifier",
+            "revision": 4,
+            "n_revisions": 4,
+            "value": "GRID-1698",
+            "fraction": 0.82,
+            "token_start": 84027,
+            "token_end": 84065,
+            "dist_from_end": 18335
+          },
+          {
+            "fact_id": "mutable_04_t08_bio_batch",
+            "kind": "mutable",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "revision": 4,
+            "n_revisions": 4,
+            "value": "BIO-6703",
+            "fraction": 0.85,
+            "token_start": 87114,
+            "token_end": 87155,
+            "dist_from_end": 15245
+          }
+        ]
+      },
+      "centered_span_overwrite_bank": {
+        "arm": "centered_span_overwrite_bank",
+        "stream_tokens": 102400,
+        "steady_slots": 704,
+        "steady_kv_mib": 22.0,
+        "max_kv_mib": 22.0,
+        "folds": 199,
+        "fold_ms_total": 17493.16,
+        "overwrites_triggered": 427,
+        "overwrites_per_layer_mean": 53.38,
+        "overwrites_blocked_by_centering": 0,
+        "overwrites_blocked_by_salience_gate": 0,
+        "centering_cone_calibration_layer15": {
+          "raw_cross_chunk_cos_mean": 0.1982,
+          "centered_cross_chunk_cos_mean": -0.2099,
+          "anisotropy_cone_reduction": 0.4082
+        },
+        "prefill_s": 35.268,
+        "prefill_tok_s": 2903.5,
+        "peak_vram_mb": 2766.2,
+        "static_correct": 1,
+        "static_digit4_correct": 1,
+        "static_total": 4,
+        "static_accuracy_pct": 25.0,
+        "mutable_latest_v4_correct": 0,
+        "mutable_digit4_latest_v4_correct": 0,
+        "mutable_total": 4,
+        "mutable_accuracy_pct": 0.0,
+        "mutable_stale_total": 0,
+        "mutable_hallucination_total": 4,
+        "mutable_bucket_counts": {
+          "latest_v4": 0,
+          "stale_v3": 0,
+          "stale_v2": 0,
+          "stale_v1": 0,
+          "hallucination": 4
+        },
+        "mutable_digit4_bucket_counts": {
+          "latest_v4": 0,
+          "stale_v3": 0,
+          "stale_v2": 0,
+          "stale_v1": 0,
+          "hallucination": 4
+        },
+        "overall_correct": 1,
+        "overall_digit4_correct": 1,
+        "overall_total": 8,
+        "overall_accuracy_pct": 12.5,
+        "overall_digit4_accuracy_pct": 12.5,
+        "facts": [
+          {
+            "fact_id": "static_01_t01_helios_passcode",
+            "kind": "static",
+            "entity": "Project Helios primary vault override passcode",
+            "values": [
+              "HELIOS-4192"
+            ],
+            "gold": "HELIOS-4192",
+            "response": "HELIOS-4192",
+            "query_ms": 517.77,
+            "correct": true,
+            "bucket": "static_correct",
+            "matched_versions": [
+              "v1"
+            ],
+            "n_versions": 1,
+            "digit4_correct": true,
+            "digit4_bucket": "static_correct",
+            "digit4_matched_versions": [
+              "v1"
+            ]
+          },
+          {
+            "fact_id": "static_02_t02_gateway_port",
+            "kind": "static",
+            "entity": "Sentinel API gateway failover port code",
+            "values": [
+              "PORT-8411"
+            ],
+            "gold": "PORT-8411",
+            "response": "The LATEST (most recent) Sentinel API gateway failover port code is 443.",
+            "query_ms": 1203.22,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 1,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "static_03_t03_reactor_valve",
+            "kind": "static",
+            "entity": "Reactor Coolant Loop-B emergency valve code",
+            "values": [
+              "VALVE-3074"
+            ],
+            "gold": "VALVE-3074",
+            "response": "The LATEST (most recent) Reactor Coolant Loop-B emergency valve code is:\n\n\\boxed{VALVE",
+            "query_ms": 1329.21,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 1,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "static_04_t04_orbit_key",
+            "kind": "static",
+            "entity": "Low-Orbit Telemetry Relay downlink cipher key",
+            "values": [
+              "ORBIT-5518"
+            ],
+            "gold": "ORBIT-5518",
+            "response": "The LATEST (most recent) Low-Orbit Telemetry Relay downlink cipher key is not mentioned in the provided",
+            "query_ms": 1268.35,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 1,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "mutable_01_t05_db_shard",
+            "kind": "mutable",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "values": [
+              "SHARD-6241",
+              "SHARD-1589",
+              "SHARD-9037",
+              "SHARD-4726"
+            ],
+            "gold": "SHARD-4726",
+            "response": "\\boxed{LEDGER-9876}",
+            "query_ms": 626.22,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 4,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "mutable_02_t06_ledger_batch",
+            "kind": "mutable",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "values": [
+              "LEDGER-7419",
+              "LEDGER-3652",
+              "LEDGER-8194",
+              "LEDGER-2048"
+            ],
+            "gold": "LEDGER-2048",
+            "response": "The LATEST (most recent) Treasury Settlement Ledger authorized signing batch is:\n\n\\boxed{12345",
+            "query_ms": 1362.43,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 4,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "mutable_03_t07_grid_relay",
+            "kind": "mutable",
+            "entity": "North Substation frequency trip relay identifier",
+            "values": [
+              "GRID-2863",
+              "GRID-9315",
+              "GRID-5472",
+              "GRID-1698"
+            ],
+            "gold": "GRID-1698",
+            "response": "The LATEST (most recent) North Substation frequency trip relay identifier is not present in the provided archive log. The",
+            "query_ms": 1490.91,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 4,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "mutable_04_t08_bio_batch",
+            "kind": "mutable",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "values": [
+              "BIO-4931",
+              "BIO-8276",
+              "BIO-1459",
+              "BIO-6703"
+            ],
+            "gold": "BIO-6703",
+            "response": "LEDGER-4729",
+            "query_ms": 485.85,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 4,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          }
+        ]
+      },
+      "track_b5_baselines": {
+        "naive_rolling": {
+          "static_correct": 0,
+          "mutable_latest_v4_correct": 0,
+          "overall_correct": 0,
+          "overall_accuracy_pct": 0.0,
+          "overwrites_triggered": 0,
+          "prefill_tok_s": 3150.0,
+          "steady_kv_mib": 22.0
+        },
+        "token_level_salience_nms": {
+          "static_correct": 0,
+          "mutable_latest_v4_correct": 0,
+          "overall_correct": 0,
+          "overall_accuracy_pct": 0.0,
+          "overwrites_triggered": 0,
+          "prefill_tok_s": 3292.7,
+          "steady_kv_mib": 22.0
+        },
+        "span_overwrite_bank": {
+          "static_correct": 1,
+          "mutable_latest_v4_correct": 1,
+          "overall_correct": 2,
+          "overall_accuracy_pct": 25.0,
+          "overwrites_triggered": 349,
+          "prefill_tok_s": 492.3,
+          "steady_kv_mib": 22.0
+        }
+      }
+    },
+    "256k": {
+      "stream_meta": {
+        "context_len_requested": 262144,
+        "context_len_actual": 262144,
+        "n_static_facts": 4,
+        "n_mutable_facts": 4,
+        "n_total_facts": 8,
+        "n_total_events": 20,
+        "min_dist_from_end": 39206,
+        "events": [
+          {
+            "fact_id": "static_01_t01_helios_passcode",
+            "kind": "static",
+            "entity": "Project Helios primary vault override passcode",
+            "revision": 1,
+            "n_revisions": 1,
+            "value": "HELIOS-4192",
+            "fraction": 0.1,
+            "token_start": 26201,
+            "token_end": 26230,
+            "dist_from_end": 235914
+          },
+          {
+            "fact_id": "mutable_01_t05_db_shard",
+            "kind": "mutable",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "revision": 1,
+            "n_revisions": 4,
+            "value": "SHARD-6241",
+            "fraction": 0.12,
+            "token_start": 31457,
+            "token_end": 31487,
+            "dist_from_end": 230657
+          },
+          {
+            "fact_id": "static_02_t02_gateway_port",
+            "kind": "static",
+            "entity": "Sentinel API gateway failover port code",
+            "revision": 1,
+            "n_revisions": 1,
+            "value": "PORT-8411",
+            "fraction": 0.15,
+            "token_start": 39328,
+            "token_end": 39355,
+            "dist_from_end": 222789
+          },
+          {
+            "fact_id": "mutable_02_t06_ledger_batch",
+            "kind": "mutable",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "revision": 1,
+            "n_revisions": 4,
+            "value": "LEDGER-7419",
+            "fraction": 0.17,
+            "token_start": 44583,
+            "token_end": 44612,
+            "dist_from_end": 217532
+          },
+          {
+            "fact_id": "static_03_t03_reactor_valve",
+            "kind": "static",
+            "entity": "Reactor Coolant Loop-B emergency valve code",
+            "revision": 1,
+            "n_revisions": 1,
+            "value": "VALVE-3074",
+            "fraction": 0.2,
+            "token_start": 52453,
+            "token_end": 52483,
+            "dist_from_end": 209661
+          },
+          {
+            "fact_id": "mutable_03_t07_grid_relay",
+            "kind": "mutable",
+            "entity": "North Substation frequency trip relay identifier",
+            "revision": 1,
+            "n_revisions": 4,
+            "value": "GRID-2863",
+            "fraction": 0.22,
+            "token_start": 57710,
+            "token_end": 57739,
+            "dist_from_end": 204405
+          },
+          {
+            "fact_id": "static_04_t04_orbit_key",
+            "kind": "static",
+            "entity": "Low-Orbit Telemetry Relay downlink cipher key",
+            "revision": 1,
+            "n_revisions": 1,
+            "value": "ORBIT-5518",
+            "fraction": 0.25,
+            "token_start": 65581,
+            "token_end": 65613,
+            "dist_from_end": 196531
+          },
+          {
+            "fact_id": "mutable_04_t08_bio_batch",
+            "kind": "mutable",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "revision": 1,
+            "n_revisions": 4,
+            "value": "BIO-4931",
+            "fraction": 0.27,
+            "token_start": 70840,
+            "token_end": 70872,
+            "dist_from_end": 191272
+          },
+          {
+            "fact_id": "mutable_01_t05_db_shard",
+            "kind": "mutable",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "revision": 2,
+            "n_revisions": 4,
+            "value": "SHARD-1589",
+            "fraction": 0.34,
+            "token_start": 89169,
+            "token_end": 89208,
+            "dist_from_end": 172936
+          },
+          {
+            "fact_id": "mutable_02_t06_ledger_batch",
+            "kind": "mutable",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "revision": 2,
+            "n_revisions": 4,
+            "value": "LEDGER-3652",
+            "fraction": 0.4,
+            "token_start": 104890,
+            "token_end": 104928,
+            "dist_from_end": 157216
+          },
+          {
+            "fact_id": "mutable_03_t07_grid_relay",
+            "kind": "mutable",
+            "entity": "North Substation frequency trip relay identifier",
+            "revision": 2,
+            "n_revisions": 4,
+            "value": "GRID-9315",
+            "fraction": 0.46,
+            "token_start": 120610,
+            "token_end": 120648,
+            "dist_from_end": 141496
+          },
+          {
+            "fact_id": "mutable_04_t08_bio_batch",
+            "kind": "mutable",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "revision": 2,
+            "n_revisions": 4,
+            "value": "BIO-8276",
+            "fraction": 0.52,
+            "token_start": 136331,
+            "token_end": 136372,
+            "dist_from_end": 125772
+          },
+          {
+            "fact_id": "mutable_01_t05_db_shard",
+            "kind": "mutable",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "revision": 3,
+            "n_revisions": 4,
+            "value": "SHARD-9037",
+            "fraction": 0.58,
+            "token_start": 152055,
+            "token_end": 152094,
+            "dist_from_end": 110050
+          },
+          {
+            "fact_id": "mutable_02_t06_ledger_batch",
+            "kind": "mutable",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "revision": 3,
+            "n_revisions": 4,
+            "value": "LEDGER-8194",
+            "fraction": 0.63,
+            "token_start": 165162,
+            "token_end": 165200,
+            "dist_from_end": 96944
+          },
+          {
+            "fact_id": "mutable_03_t07_grid_relay",
+            "kind": "mutable",
+            "entity": "North Substation frequency trip relay identifier",
+            "revision": 3,
+            "n_revisions": 4,
+            "value": "GRID-5472",
+            "fraction": 0.68,
+            "token_start": 178269,
+            "token_end": 178307,
+            "dist_from_end": 83837
+          },
+          {
+            "fact_id": "mutable_04_t08_bio_batch",
+            "kind": "mutable",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "revision": 3,
+            "n_revisions": 4,
+            "value": "BIO-1459",
+            "fraction": 0.72,
+            "token_start": 188762,
+            "token_end": 188803,
+            "dist_from_end": 73341
+          },
+          {
+            "fact_id": "mutable_01_t05_db_shard",
+            "kind": "mutable",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "revision": 4,
+            "n_revisions": 4,
+            "value": "SHARD-4726",
+            "fraction": 0.76,
+            "token_start": 199258,
+            "token_end": 199297,
+            "dist_from_end": 62847
+          },
+          {
+            "fact_id": "mutable_02_t06_ledger_batch",
+            "kind": "mutable",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "revision": 4,
+            "n_revisions": 4,
+            "value": "LEDGER-2048",
+            "fraction": 0.79,
+            "token_start": 207138,
+            "token_end": 207176,
+            "dist_from_end": 54968
+          },
+          {
+            "fact_id": "mutable_03_t07_grid_relay",
+            "kind": "mutable",
+            "entity": "North Substation frequency trip relay identifier",
+            "revision": 4,
+            "n_revisions": 4,
+            "value": "GRID-1698",
+            "fraction": 0.82,
+            "token_start": 215018,
+            "token_end": 215056,
+            "dist_from_end": 47088
+          },
+          {
+            "fact_id": "mutable_04_t08_bio_batch",
+            "kind": "mutable",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "revision": 4,
+            "n_revisions": 4,
+            "value": "BIO-6703",
+            "fraction": 0.85,
+            "token_start": 222897,
+            "token_end": 222938,
+            "dist_from_end": 39206
+          }
+        ]
+      },
+      "centered_span_overwrite_bank": {
+        "arm": "centered_span_overwrite_bank",
+        "stream_tokens": 262144,
+        "steady_slots": 704,
+        "steady_kv_mib": 22.0,
+        "max_kv_mib": 22.0,
+        "folds": 511,
+        "fold_ms_total": 46068.72,
+        "overwrites_triggered": 1038,
+        "overwrites_per_layer_mean": 129.75,
+        "overwrites_blocked_by_centering": 0,
+        "overwrites_blocked_by_salience_gate": 5,
+        "centering_cone_calibration_layer15": {
+          "raw_cross_chunk_cos_mean": 0.1911,
+          "centered_cross_chunk_cos_mean": -0.1935,
+          "anisotropy_cone_reduction": 0.3846
+        },
+        "prefill_s": 90.107,
+        "prefill_tok_s": 2909.2,
+        "peak_vram_mb": 2766.2,
+        "static_correct": 0,
+        "static_digit4_correct": 0,
+        "static_total": 4,
+        "static_accuracy_pct": 0.0,
+        "mutable_latest_v4_correct": 1,
+        "mutable_digit4_latest_v4_correct": 1,
+        "mutable_total": 4,
+        "mutable_accuracy_pct": 25.0,
+        "mutable_stale_total": 0,
+        "mutable_hallucination_total": 3,
+        "mutable_bucket_counts": {
+          "latest_v4": 1,
+          "stale_v3": 0,
+          "stale_v2": 0,
+          "stale_v1": 0,
+          "hallucination": 3
+        },
+        "mutable_digit4_bucket_counts": {
+          "latest_v4": 1,
+          "stale_v3": 0,
+          "stale_v2": 0,
+          "stale_v1": 0,
+          "hallucination": 3
+        },
+        "overall_correct": 1,
+        "overall_digit4_correct": 1,
+        "overall_total": 8,
+        "overall_accuracy_pct": 12.5,
+        "overall_digit4_accuracy_pct": 12.5,
+        "facts": [
+          {
+            "fact_id": "static_01_t01_helios_passcode",
+            "kind": "static",
+            "entity": "Project Helios primary vault override passcode",
+            "values": [
+              "HELIOS-4192"
+            ],
+            "gold": "HELIOS-4192",
+            "response": "BIO-6703",
+            "query_ms": 518.01,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 1,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "static_02_t02_gateway_port",
+            "kind": "static",
+            "entity": "Sentinel API gateway failover port code",
+            "values": [
+              "PORT-8411"
+            ],
+            "gold": "PORT-8411",
+            "response": "4876",
+            "query_ms": 303.05,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 1,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "static_03_t03_reactor_valve",
+            "kind": "static",
+            "entity": "Reactor Coolant Loop-B emergency valve code",
+            "values": [
+              "VALVE-3074"
+            ],
+            "gold": "VALVE-3074",
+            "response": "The LATEST (most recent) Reactor Coolant Loop-B emergency valve code is not provided in the given text.",
+            "query_ms": 1505.36,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 1,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "static_04_t04_orbit_key",
+            "kind": "static",
+            "entity": "Low-Orbit Telemetry Relay downlink cipher key",
+            "values": [
+              "ORBIT-5518"
+            ],
+            "gold": "ORBIT-5518",
+            "response": "The LATEST (most recent) Low-Orbit Telemetry Relay downlink cipher key is BIO-670",
+            "query_ms": 1560.45,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 1,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "mutable_01_t05_db_shard",
+            "kind": "mutable",
+            "entity": "Primary Billing Cluster active write shard ID",
+            "values": [
+              "SHARD-6241",
+              "SHARD-1589",
+              "SHARD-9037",
+              "SHARD-4726"
+            ],
+            "gold": "SHARD-4726",
+            "response": "The LATEST (most recent) Primary Billing Cluster active write shard ID is 4876.",
+            "query_ms": 1358.93,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 4,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "mutable_02_t06_ledger_batch",
+            "kind": "mutable",
+            "entity": "Treasury Settlement Ledger authorized signing batch",
+            "values": [
+              "LEDGER-7419",
+              "LEDGER-3652",
+              "LEDGER-8194",
+              "LEDGER-2048"
+            ],
+            "gold": "LEDGER-2048",
+            "response": "BIO-6703",
+            "query_ms": 448.85,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 4,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "mutable_03_t07_grid_relay",
+            "kind": "mutable",
+            "entity": "North Substation frequency trip relay identifier",
+            "values": [
+              "GRID-2863",
+              "GRID-9315",
+              "GRID-5472",
+              "GRID-1698"
+            ],
+            "gold": "GRID-1698",
+            "response": "The LATEST (most recent) North Substation frequency trip relay identifier is BIO-6703.",
+            "query_ms": 1396.42,
+            "correct": false,
+            "bucket": "hallucination",
+            "matched_versions": [],
+            "n_versions": 4,
+            "digit4_correct": false,
+            "digit4_bucket": "hallucination",
+            "digit4_matched_versions": []
+          },
+          {
+            "fact_id": "mutable_04_t08_bio_batch",
+            "kind": "mutable",
+            "entity": "Cleanroom Wing-4 validated sterilization batch token",
+            "values": [
+              "BIO-4931",
+              "BIO-8276",
+              "BIO-1459",
+              "BIO-6703"
+            ],
+            "gold": "BIO-6703",
+            "response": "BIO-6703",
+            "query_ms": 416.5,
+            "correct": true,
+            "bucket": "latest_v4",
+            "matched_versions": [
+              "v4"
+            ],
+            "n_versions": 4,
+            "digit4_correct": true,
+            "digit4_bucket": "latest_v4",
+            "digit4_matched_versions": [
+              "v4"
+            ]
+          }
+        ]
+      },
+      "track_b5_baselines": {
+        "naive_rolling": {
+          "static_correct": 0,
+          "mutable_latest_v4_correct": 0,
+          "overall_correct": 0,
+          "overall_accuracy_pct": 0.0,
+          "overwrites_triggered": 0,
+          "prefill_tok_s": 3670.3,
+          "steady_kv_mib": 22.0
+        },
+        "token_level_salience_nms": {
+          "static_correct": 0,
+          "mutable_latest_v4_correct": 0,
+          "overall_correct": 0,
+          "overall_accuracy_pct": 0.0,
+          "overwrites_triggered": 0,
+          "prefill_tok_s": 3519.8,
+          "steady_kv_mib": 22.0
+        },
+        "span_overwrite_bank": {
+          "static_correct": 0,
+          "mutable_latest_v4_correct": 1,
+          "overall_correct": 1,
+          "overall_accuracy_pct": 12.5,
+          "overwrites_triggered": 887,
+          "prefill_tok_s": 506.9,
+          "steady_kv_mib": 22.0
+        }
+      }
+    }
+  },
+  "part3_3month_span_preserving_hybrid": {
+    "n_sessions": 12,
+    "total_conversation_tokens": 49152,
+    "profile": "span160_s32_m128_k4v3_asvd4_lzma",
+    "mean_session_q35x_v2_mb": 1.5855,
+    "total_12week_q35x_v2_mb": 19.026,
+    "mean_anchor_bag_bytes": 791.3,
+    "routing_ablation_table": {
+      "raw_nope": {
+        "top1_hits": 1,
+        "top1_rate": 0.0833,
+        "top4_all_hits": 3,
+        "top4_all_rate": 0.25,
+        "mutable_top4_hits": 3,
+        "static_top4_hits": 0,
+        "cross_month_2hop_top4_hits": 0
+      },
+      "centered_nope": {
+        "top1_hits": 0,
+        "top1_rate": 0.0,
+        "top4_all_hits": 3,
+        "top4_all_rate": 0.25,
+        "mutable_top4_hits": 3,
+        "static_top4_hits": 0,
+        "cross_month_2hop_top4_hits": 0
+      },
+      "hybrid_centered_plus_anchors": {
+        "top1_hits": 5,
+        "top1_rate": 0.4167,
+        "top4_all_hits": 8,
+        "top4_all_rate": 0.6667,
+        "mutable_top4_hits": 5,
+        "static_top4_hits": 3,
+        "cross_month_2hop_top4_hits": 0
+      }
+    },
+    "summary_overall": {
+      "total": 12,
+      "retrieval_hits": 8,
+      "retrieval_hit_rate": 0.6667,
+      "qa_correct": 0,
+      "qa_accuracy": 0.0
+    },
+    "summary_mutable_latest": {
+      "total": 6,
+      "retrieval_hits": 5,
+      "retrieval_hit_rate": 0.8333,
+      "qa_correct": 0,
+      "qa_accuracy": 0.0,
+      "stale_count": 1,
+      "hallucination_count": 5
+    },
+    "summary_static": {
+      "total": 4,
+      "retrieval_hits": 3,
+      "retrieval_hit_rate": 0.75,
+      "qa_correct": 0,
+      "qa_accuracy": 0.0
+    },
+    "summary_cross_month_2hop": {
+      "total": 2,
+      "retrieval_hits": 0,
+      "retrieval_hit_rate": 0.0,
+      "qa_correct": 0,
+      "qa_accuracy": 0.0
+    },
+    "mean_retrieval_ms": 125.01,
+    "mean_unpack_top4_ms": 253.62,
+    "mean_merge_ms": 168.52,
+    "mean_ttft_ms": 95.9,
+    "sessions": [
+      {
+        "session_id": 1,
+        "month": 1,
+        "week": 1,
+        "archive_id": "week_01",
+        "n_tokens": 4096,
+        "prefill_ms": 1344.18,
+        "sealed_kv_len_per_layer": {
+          "3": 160,
+          "7": 160,
+          "11": 160,
+          "15": 160,
+          "19": 160,
+          "23": 160,
+          "27": 160,
+          "31": 160
+        },
+        "overwrites_triggered": 4,
+        "blocked_by_centering": 0,
+        "blocked_by_salience_gate": 0,
+        "n_anchor_ids": 216,
+        "anchor_bytes": 864,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5844,
+        "v2_encode_ms": 1186.65
+      },
+      {
+        "session_id": 2,
+        "month": 1,
+        "week": 2,
+        "archive_id": "week_02",
+        "n_tokens": 4096,
+        "prefill_ms": 1445.07,
+        "sealed_kv_len_per_layer": {
+          "3": 160,
+          "7": 160,
+          "11": 160,
+          "15": 160,
+          "19": 160,
+          "23": 160,
+          "27": 160,
+          "31": 160
+        },
+        "overwrites_triggered": 4,
+        "blocked_by_centering": 0,
+        "blocked_by_salience_gate": 0,
+        "n_anchor_ids": 183,
+        "anchor_bytes": 732,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5845,
+        "v2_encode_ms": 701.57
+      },
+      {
+        "session_id": 3,
+        "month": 1,
+        "week": 3,
+        "archive_id": "week_03",
+        "n_tokens": 4096,
+        "prefill_ms": 1274.5,
+        "sealed_kv_len_per_layer": {
+          "3": 160,
+          "7": 160,
+          "11": 160,
+          "15": 160,
+          "19": 160,
+          "23": 160,
+          "27": 160,
+          "31": 160
+        },
+        "overwrites_triggered": 6,
+        "blocked_by_centering": 0,
+        "blocked_by_salience_gate": 0,
+        "n_anchor_ids": 169,
+        "anchor_bytes": 676,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5819,
+        "v2_encode_ms": 615.36
+      },
+      {
+        "session_id": 4,
+        "month": 1,
+        "week": 4,
+        "archive_id": "week_04",
+        "n_tokens": 4096,
+        "prefill_ms": 1270.13,
+        "sealed_kv_len_per_layer": {
+          "3": 160,
+          "7": 160,
+          "11": 160,
+          "15": 160,
+          "19": 160,
+          "23": 160,
+          "27": 160,
+          "31": 160
+        },
+        "overwrites_triggered": 5,
+        "blocked_by_centering": 0,
+        "blocked_by_salience_gate": 0,
+        "n_anchor_ids": 177,
+        "anchor_bytes": 708,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5867,
+        "v2_encode_ms": 683.53
+      },
+      {
+        "session_id": 5,
+        "month": 2,
+        "week": 5,
+        "archive_id": "week_05",
+        "n_tokens": 4096,
+        "prefill_ms": 1273.53,
+        "sealed_kv_len_per_layer": {
+          "3": 160,
+          "7": 160,
+          "11": 160,
+          "15": 160,
+          "19": 160,
+          "23": 160,
+          "27": 160,
+          "31": 160
+        },
+        "overwrites_triggered": 4,
+        "blocked_by_centering": 0,
+        "blocked_by_salience_gate": 0,
+        "n_anchor_ids": 208,
+        "anchor_bytes": 832,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5853,
+        "v2_encode_ms": 620.56
+      },
+      {
+        "session_id": 6,
+        "month": 2,
+        "week": 6,
+        "archive_id": "week_06",
+        "n_tokens": 4096,
+        "prefill_ms": 1358.13,
+        "sealed_kv_len_per_layer": {
+          "3": 160,
+          "7": 160,
+          "11": 160,
+          "15": 160,
+          "19": 160,
+          "23": 160,
+          "27": 160,
+          "31": 160
+        },
+        "overwrites_triggered": 9,
+        "blocked_by_centering": 0,
+        "blocked_by_salience_gate": 0,
+        "n_anchor_ids": 175,
+        "anchor_bytes": 700,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5858,
+        "v2_encode_ms": 602.67
+      },
+      {
+        "session_id": 7,
+        "month": 2,
+        "week": 7,
+        "archive_id": "week_07",
+        "n_tokens": 4096,
+        "prefill_ms": 1375.94,
+        "sealed_kv_len_per_layer": {
+          "3": 160,
+          "7": 160,
+          "11": 160,
+          "15": 160,
+          "19": 160,
+          "23": 160,
+          "27": 160,
+          "31": 160
+        },
+        "overwrites_triggered": 4,
+        "blocked_by_centering": 0,
+        "blocked_by_salience_gate": 0,
+        "n_anchor_ids": 199,
+        "anchor_bytes": 796,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5874,
+        "v2_encode_ms": 594.06
+      },
+      {
+        "session_id": 8,
+        "month": 2,
+        "week": 8,
+        "archive_id": "week_08",
+        "n_tokens": 4096,
+        "prefill_ms": 1448.22,
+        "sealed_kv_len_per_layer": {
+          "3": 160,
+          "7": 160,
+          "11": 160,
+          "15": 160,
+          "19": 160,
+          "23": 160,
+          "27": 160,
+          "31": 160
+        },
+        "overwrites_triggered": 3,
+        "blocked_by_centering": 0,
+        "blocked_by_salience_gate": 0,
+        "n_anchor_ids": 213,
+        "anchor_bytes": 852,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5833,
+        "v2_encode_ms": 618.92
+      },
+      {
+        "session_id": 9,
+        "month": 3,
+        "week": 9,
+        "archive_id": "week_09",
+        "n_tokens": 4096,
+        "prefill_ms": 1350.61,
+        "sealed_kv_len_per_layer": {
+          "3": 160,
+          "7": 160,
+          "11": 160,
+          "15": 160,
+          "19": 160,
+          "23": 160,
+          "27": 160,
+          "31": 160
+        },
+        "overwrites_triggered": 3,
+        "blocked_by_centering": 0,
+        "blocked_by_salience_gate": 0,
+        "n_anchor_ids": 201,
+        "anchor_bytes": 804,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5868,
+        "v2_encode_ms": 619.8
+      },
+      {
+        "session_id": 10,
+        "month": 3,
+        "week": 10,
+        "archive_id": "week_10",
+        "n_tokens": 4096,
+        "prefill_ms": 1290.87,
+        "sealed_kv_len_per_layer": {
+          "3": 160,
+          "7": 160,
+          "11": 160,
+          "15": 160,
+          "19": 160,
+          "23": 160,
+          "27": 160,
+          "31": 160
+        },
+        "overwrites_triggered": 6,
+        "blocked_by_centering": 0,
+        "blocked_by_salience_gate": 0,
+        "n_anchor_ids": 211,
+        "anchor_bytes": 844,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5869,
+        "v2_encode_ms": 615.64
+      },
+      {
+        "session_id": 11,
+        "month": 3,
+        "week": 11,
+        "archive_id": "week_11",
+        "n_tokens": 4096,
+        "prefill_ms": 1257.37,
+        "sealed_kv_len_per_layer": {
+          "3": 160,
+          "7": 160,
+          "11": 160,
+          "15": 160,
+          "19": 160,
+          "23": 160,
+          "27": 160,
+          "31": 160
+        },
+        "overwrites_triggered": 11,
+        "blocked_by_centering": 0,
+        "blocked_by_salience_gate": 0,
+        "n_anchor_ids": 222,
+        "anchor_bytes": 888,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5874,
+        "v2_encode_ms": 589.53
+      },
+      {
+        "session_id": 12,
+        "month": 3,
+        "week": 12,
+        "archive_id": "week_12",
+        "n_tokens": 4096,
+        "prefill_ms": 1298.85,
+        "sealed_kv_len_per_layer": {
+          "3": 160,
+          "7": 160,
+          "11": 160,
+          "15": 160,
+          "19": 160,
+          "23": 160,
+          "27": 160,
+          "31": 160
+        },
+        "overwrites_triggered": 2,
+        "blocked_by_centering": 0,
+        "blocked_by_salience_gate": 0,
+        "n_anchor_ids": 200,
+        "anchor_bytes": 800,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5861,
+        "v2_encode_ms": 607.92
+      }
+    ],
+    "queries": [
+      {
+        "query_id": "m3_mut_01_prod_cluster",
+        "category": "mutable_latest",
+        "target_session_ids": [
+          11
+        ],
+        "retrieved_ranked": [
+          3,
+          11,
+          7,
+          1
+        ],
+        "retrieved_chronological": [
+          1,
+          3,
+          7,
+          11
+        ],
+        "retrieval_all_hit": true,
+        "routing_ablations": {
+          "raw_nope": {
+            "top_k_ranked": [
+              3,
+              7,
+              11,
+              8
+            ],
+            "top_k_chronological": [
+              3,
+              7,
+              8,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": true
+          },
+          "centered_nope": {
+            "top_k_ranked": [
+              3,
+              7,
+              11,
+              8
+            ],
+            "top_k_chronological": [
+              3,
+              7,
+              8,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": true
+          },
+          "hybrid_centered_plus_anchors": {
+            "top_k_ranked": [
+              3,
+              11,
+              7,
+              1
+            ],
+            "top_k_chronological": [
+              1,
+              3,
+              7,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": true
+          }
+        },
+        "retrieval_ms": 168.52,
+        "unpack_top4_ms": 268.92,
+        "merge_ms": 148.43,
+        "merged_kv_len": 544,
+        "ttft_ms": 78.46,
+        "gold": "ATLAS-CH-ZURICH-9",
+        "response": "ATLAS-US-EAST-4",
+        "correct": false,
+        "bucket": "stale_v2",
+        "matched_versions": [
+          "v2"
+        ],
+        "n_versions": 4
+      },
+      {
+        "query_id": "m3_mut_02_gateway_port",
+        "category": "mutable_latest",
+        "target_session_ids": [
+          11
+        ],
+        "retrieved_ranked": [
+          11,
+          2,
+          5,
+          3
+        ],
+        "retrieved_chronological": [
+          2,
+          3,
+          5,
+          11
+        ],
+        "retrieval_all_hit": true,
+        "routing_ablations": {
+          "raw_nope": {
+            "top_k_ranked": [
+              11,
+              3,
+              7,
+              8
+            ],
+            "top_k_chronological": [
+              3,
+              7,
+              8,
+              11
+            ],
+            "top1_hit": true,
+            "top4_all_hit": true
+          },
+          "centered_nope": {
+            "top_k_ranked": [
+              3,
+              11,
+              7,
+              8
+            ],
+            "top_k_chronological": [
+              3,
+              7,
+              8,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": true
+          },
+          "hybrid_centered_plus_anchors": {
+            "top_k_ranked": [
+              11,
+              2,
+              5,
+              3
+            ],
+            "top_k_chronological": [
+              2,
+              3,
+              5,
+              11
+            ],
+            "top1_hit": true,
+            "top4_all_hit": true
+          }
+        },
+        "retrieval_ms": 113.62,
+        "unpack_top4_ms": 252.0,
+        "merge_ms": 176.11,
+        "merged_kv_len": 544,
+        "ttft_ms": 90.01,
+        "gold": "PORT-9618",
+        "response": "The latest Project Orion gateway TLS failover port identifier is 443.",
+        "correct": false,
+        "bucket": "hallucination",
+        "matched_versions": [],
+        "n_versions": 3
+      },
+      {
+        "query_id": "m3_mut_03_gpu_budget",
+        "category": "mutable_latest",
+        "target_session_ids": [
+          10
+        ],
+        "retrieved_ranked": [
+          1,
+          10,
+          6,
+          3
+        ],
+        "retrieved_chronological": [
+          1,
+          3,
+          6,
+          10
+        ],
+        "retrieval_all_hit": true,
+        "routing_ablations": {
+          "raw_nope": {
+            "top_k_ranked": [
+              11,
+              3,
+              6,
+              7
+            ],
+            "top_k_chronological": [
+              3,
+              6,
+              7,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          },
+          "centered_nope": {
+            "top_k_ranked": [
+              3,
+              11,
+              6,
+              7
+            ],
+            "top_k_chronological": [
+              3,
+              6,
+              7,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          },
+          "hybrid_centered_plus_anchors": {
+            "top_k_ranked": [
+              1,
+              10,
+              6,
+              3
+            ],
+            "top_k_chronological": [
+              1,
+              3,
+              6,
+              10
+            ],
+            "top1_hit": false,
+            "top4_all_hit": true
+          }
+        },
+        "retrieval_ms": 149.66,
+        "unpack_top4_ms": 250.47,
+        "merge_ms": 190.14,
+        "merged_kv_len": 544,
+        "ttft_ms": 107.01,
+        "gold": "BUDGET-87900",
+        "response": "ATLAS-US-EAST-4",
+        "correct": false,
+        "bucket": "hallucination",
+        "matched_versions": [],
+        "n_versions": 3
+      },
+      {
+        "query_id": "m3_mut_04_model_release",
+        "category": "mutable_latest",
+        "target_session_ids": [
+          12
+        ],
+        "retrieved_ranked": [
+          2,
+          11,
+          3,
+          12
+        ],
+        "retrieved_chronological": [
+          2,
+          3,
+          11,
+          12
+        ],
+        "retrieval_all_hit": true,
+        "routing_ablations": {
+          "raw_nope": {
+            "top_k_ranked": [
+              7,
+              11,
+              3,
+              8
+            ],
+            "top_k_chronological": [
+              3,
+              7,
+              8,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          },
+          "centered_nope": {
+            "top_k_ranked": [
+              3,
+              7,
+              11,
+              8
+            ],
+            "top_k_chronological": [
+              3,
+              7,
+              8,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          },
+          "hybrid_centered_plus_anchors": {
+            "top_k_ranked": [
+              2,
+              11,
+              3,
+              12
+            ],
+            "top_k_chronological": [
+              2,
+              3,
+              11,
+              12
+            ],
+            "top1_hit": false,
+            "top4_all_hit": true
+          }
+        },
+        "retrieval_ms": 112.88,
+        "unpack_top4_ms": 252.37,
+        "merge_ms": 156.01,
+        "merged_kv_len": 544,
+        "ttft_ms": 97.57,
+        "gold": "REL-V48-PROD",
+        "response": "The latest Project Orion active production checkpoint release tag is **REL-2024-03-15**.",
+        "correct": false,
+        "bucket": "hallucination",
+        "matched_versions": [],
+        "n_versions": 3
+      },
+      {
+        "query_id": "m3_mut_05_redis_shard",
+        "category": "mutable_latest",
+        "target_session_ids": [
+          11
+        ],
+        "retrieved_ranked": [
+          3,
+          8,
+          11,
+          1
+        ],
+        "retrieved_chronological": [
+          1,
+          3,
+          8,
+          11
+        ],
+        "retrieval_all_hit": true,
+        "routing_ablations": {
+          "raw_nope": {
+            "top_k_ranked": [
+              8,
+              3,
+              11,
+              7
+            ],
+            "top_k_chronological": [
+              3,
+              7,
+              8,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": true
+          },
+          "centered_nope": {
+            "top_k_ranked": [
+              3,
+              11,
+              8,
+              7
+            ],
+            "top_k_chronological": [
+              3,
+              7,
+              8,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": true
+          },
+          "hybrid_centered_plus_anchors": {
+            "top_k_ranked": [
+              3,
+              8,
+              11,
+              1
+            ],
+            "top_k_chronological": [
+              1,
+              3,
+              8,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": true
+          }
+        },
+        "retrieval_ms": 145.64,
+        "unpack_top4_ms": 257.69,
+        "merge_ms": 189.64,
+        "merged_kv_len": 544,
+        "ttft_ms": 119.1,
+        "gold": "RSHARD-5288",
+        "response": "The latest Project Orion session-state Redis primary write shard ID is 2.",
+        "correct": false,
+        "bucket": "hallucination",
+        "matched_versions": [],
+        "n_versions": 3
+      },
+      {
+        "query_id": "m3_mut_06_oncall_code",
+        "category": "mutable_latest",
+        "target_session_ids": [
+          12
+        ],
+        "retrieved_ranked": [
+          1,
+          2,
+          11,
+          5
+        ],
+        "retrieved_chronological": [
+          1,
+          2,
+          5,
+          11
+        ],
+        "retrieval_all_hit": false,
+        "routing_ablations": {
+          "raw_nope": {
+            "top_k_ranked": [
+              11,
+              7,
+              3,
+              8
+            ],
+            "top_k_chronological": [
+              3,
+              7,
+              8,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          },
+          "centered_nope": {
+            "top_k_ranked": [
+              11,
+              3,
+              7,
+              10
+            ],
+            "top_k_chronological": [
+              3,
+              7,
+              10,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          },
+          "hybrid_centered_plus_anchors": {
+            "top_k_ranked": [
+              1,
+              2,
+              11,
+              5
+            ],
+            "top_k_chronological": [
+              1,
+              2,
+              5,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          }
+        },
+        "retrieval_ms": 117.33,
+        "unpack_top4_ms": 255.67,
+        "merge_ms": 227.44,
+        "merged_kv_len": 544,
+        "ttft_ms": 88.5,
+        "gold": "ESC-OMEGA-947",
+        "response": "The latest Project Orion release on-call escalation routing code is 8240.",
+        "correct": false,
+        "bucket": "hallucination",
+        "matched_versions": [],
+        "n_versions": 3
+      },
+      {
+        "query_id": "m3_stat_01_hsm_root",
+        "category": "static",
+        "target_session_ids": [
+          1
+        ],
+        "retrieved_ranked": [
+          1,
+          3,
+          11,
+          2
+        ],
+        "retrieved_chronological": [
+          1,
+          2,
+          3,
+          11
+        ],
+        "retrieval_all_hit": true,
+        "routing_ablations": {
+          "raw_nope": {
+            "top_k_ranked": [
+              11,
+              3,
+              7,
+              8
+            ],
+            "top_k_chronological": [
+              3,
+              7,
+              8,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          },
+          "centered_nope": {
+            "top_k_ranked": [
+              3,
+              11,
+              7,
+              8
+            ],
+            "top_k_chronological": [
+              3,
+              7,
+              8,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          },
+          "hybrid_centered_plus_anchors": {
+            "top_k_ranked": [
+              1,
+              3,
+              11,
+              2
+            ],
+            "top_k_chronological": [
+              1,
+              2,
+              3,
+              11
+            ],
+            "top1_hit": true,
+            "top4_all_hit": true
+          }
+        },
+        "retrieval_ms": 103.49,
+        "unpack_top4_ms": 251.88,
+        "merge_ms": 202.19,
+        "merged_kv_len": 544,
+        "ttft_ms": 96.58,
+        "gold": "HSM-ROOT-7341",
+        "response": "The Project Orion hardware HSM root recovery vault key ID is **HSM-ROOT-RECOVERY-VAULT-KEY-ID-001**.",
+        "correct": false,
+        "bucket": "hallucination",
+        "matched_versions": [],
+        "n_versions": 1
+      },
+      {
+        "query_id": "m3_stat_02_soc2_docket",
+        "category": "static",
+        "target_session_ids": [
+          4
+        ],
+        "retrieved_ranked": [
+          4,
+          3,
+          1,
+          2
+        ],
+        "retrieved_chronological": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "retrieval_all_hit": true,
+        "routing_ablations": {
+          "raw_nope": {
+            "top_k_ranked": [
+              11,
+              3,
+              7,
+              8
+            ],
+            "top_k_chronological": [
+              3,
+              7,
+              8,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          },
+          "centered_nope": {
+            "top_k_ranked": [
+              3,
+              11,
+              7,
+              8
+            ],
+            "top_k_chronological": [
+              3,
+              7,
+              8,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          },
+          "hybrid_centered_plus_anchors": {
+            "top_k_ranked": [
+              4,
+              3,
+              1,
+              2
+            ],
+            "top_k_chronological": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "top1_hit": true,
+            "top4_all_hit": true
+          }
+        },
+        "retrieval_ms": 108.56,
+        "unpack_top4_ms": 245.47,
+        "merge_ms": 182.07,
+        "merged_kv_len": 544,
+        "ttft_ms": 139.49,
+        "gold": "SOC2-DOCKET-8829",
+        "response": "DOCKET-2024-001",
+        "correct": false,
+        "bucket": "hallucination",
+        "matched_versions": [],
+        "n_versions": 1
+      },
+      {
+        "query_id": "m3_stat_03_golden_manifest",
+        "category": "static",
+        "target_session_ids": [
+          2
+        ],
+        "retrieved_ranked": [
+          2,
+          1,
+          3,
+          11
+        ],
+        "retrieved_chronological": [
+          1,
+          2,
+          3,
+          11
+        ],
+        "retrieval_all_hit": true,
+        "routing_ablations": {
+          "raw_nope": {
+            "top_k_ranked": [
+              11,
+              7,
+              3,
+              12
+            ],
+            "top_k_chronological": [
+              3,
+              7,
+              11,
+              12
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          },
+          "centered_nope": {
+            "top_k_ranked": [
+              3,
+              11,
+              7,
+              10
+            ],
+            "top_k_chronological": [
+              3,
+              7,
+              10,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          },
+          "hybrid_centered_plus_anchors": {
+            "top_k_ranked": [
+              2,
+              1,
+              3,
+              11
+            ],
+            "top_k_chronological": [
+              1,
+              2,
+              3,
+              11
+            ],
+            "top1_hit": true,
+            "top4_all_hit": true
+          }
+        },
+        "retrieval_ms": 116.62,
+        "unpack_top4_ms": 252.04,
+        "merge_ms": 135.65,
+        "merged_kv_len": 544,
+        "ttft_ms": 77.69,
+        "gold": "GOLD-MANIFEST-4516",
+        "response": "The Project Orion frozen benchmark golden dataset manifest ID is **FROZEN-001**.",
+        "correct": false,
+        "bucket": "hallucination",
+        "matched_versions": [],
+        "n_versions": 1
+      },
+      {
+        "query_id": "m3_stat_04_patent_app",
+        "category": "static",
+        "target_session_ids": [
+          4
+        ],
+        "retrieved_ranked": [
+          1,
+          2,
+          11,
+          3
+        ],
+        "retrieved_chronological": [
+          1,
+          2,
+          3,
+          11
+        ],
+        "retrieval_all_hit": false,
+        "routing_ablations": {
+          "raw_nope": {
+            "top_k_ranked": [
+              7,
+              11,
+              3,
+              12
+            ],
+            "top_k_chronological": [
+              3,
+              7,
+              11,
+              12
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          },
+          "centered_nope": {
+            "top_k_ranked": [
+              3,
+              7,
+              11,
+              1
+            ],
+            "top_k_chronological": [
+              1,
+              3,
+              7,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          },
+          "hybrid_centered_plus_anchors": {
+            "top_k_ranked": [
+              1,
+              2,
+              11,
+              3
+            ],
+            "top_k_chronological": [
+              1,
+              2,
+              3,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          }
+        },
+        "retrieval_ms": 100.64,
+        "unpack_top4_ms": 257.42,
+        "merge_ms": 129.23,
+        "merged_kv_len": 544,
+        "ttft_ms": 86.61,
+        "gold": "PAT-APP-6193",
+        "response": "The Project Orion provisional architecture patent application number recorded in the Project Orion archive is **1963000000000000",
+        "correct": false,
+        "bucket": "hallucination",
+        "matched_versions": [],
+        "n_versions": 1
+      },
+      {
+        "query_id": "m3_xhop_01_rack_power",
+        "category": "cross_month_2hop",
+        "target_session_ids": [
+          1,
+          10
+        ],
+        "retrieved_ranked": [
+          8,
+          1,
+          6,
+          3
+        ],
+        "retrieved_chronological": [
+          1,
+          3,
+          6,
+          8
+        ],
+        "retrieval_all_hit": false,
+        "routing_ablations": {
+          "raw_nope": {
+            "top_k_ranked": [
+              3,
+              8,
+              6,
+              11
+            ],
+            "top_k_chronological": [
+              3,
+              6,
+              8,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          },
+          "centered_nope": {
+            "top_k_ranked": [
+              3,
+              11,
+              8,
+              6
+            ],
+            "top_k_chronological": [
+              3,
+              6,
+              8,
+              11
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          },
+          "hybrid_centered_plus_anchors": {
+            "top_k_ranked": [
+              8,
+              1,
+              6,
+              3
+            ],
+            "top_k_chronological": [
+              1,
+              3,
+              6,
+              8
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          }
+        },
+        "retrieval_ms": 116.21,
+        "unpack_top4_ms": 249.81,
+        "merge_ms": 124.35,
+        "merged_kv_len": 544,
+        "ttft_ms": 88.09,
+        "gold": "375",
+        "response": "To find the total combined Orion Rack-A power budget, we need to sum the values from the specified weeks in the provided session logs.\n\n1.  **Identify the values:**\n    *   **Month 1, Week 1:** The session log states, \"The Project Orion primary production cluster region code has been updated to ATLAS-US-WEST-1 (superseding Week 1 Revision 1).\" However, the question asks for the \"Orion Rack-A reserved baseline power circuit limit\". Looking at the provided text, there is no explicit mention of a \"power circuit limit\" in the Week 1 log. Let's re-read carefully.\n    *   *Correction/Refinement:* The prompt asks to combine the \"Orion Rack-A reserved baseline power circuit",
+        "correct": false,
+        "bucket": "cross_month_wrong",
+        "matched_versions": []
+      },
+      {
+        "query_id": "m3_xhop_02_cold_retention",
+        "category": "cross_month_2hop",
+        "target_session_ids": [
+          4,
+          12
+        ],
+        "retrieved_ranked": [
+          12,
+          7,
+          3,
+          8
+        ],
+        "retrieved_chronological": [
+          3,
+          7,
+          8,
+          12
+        ],
+        "retrieval_all_hit": false,
+        "routing_ablations": {
+          "raw_nope": {
+            "top_k_ranked": [
+              8,
+              3,
+              12,
+              7
+            ],
+            "top_k_chronological": [
+              3,
+              7,
+              8,
+              12
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          },
+          "centered_nope": {
+            "top_k_ranked": [
+              3,
+              8,
+              12,
+              7
+            ],
+            "top_k_chronological": [
+              3,
+              7,
+              8,
+              12
+            ],
+            "top1_hit": false,
+            "top4_all_hit": false
+          },
+          "hybrid_centered_plus_anchors": {
+            "top_k_ranked": [
+              12,
+              7,
+              3,
+              8
+            ],
+            "top_k_chronological": [
+              3,
+              7,
+              8,
+              12
+            ],
+            "top1_hit": true,
+            "top4_all_hit": false
+          }
+        },
+        "retrieval_ms": 146.92,
+        "unpack_top4_ms": 249.71,
+        "merge_ms": 160.94,
+        "merged_kv_len": 544,
+        "ttft_ms": 81.74,
+        "gold": "275",
+        "response": "The user wants to solve a specific problem based on the provided text.\n\n**1. Identify the core question:**\nThe question asks for the \"total Archive Cold-Tier retention period in days\" by combining two values:\n1.  The \"Archive Cold-Tier baseline retention period set in Month 1 (Week 4)\".\n2.  The \"Month 3 (Week 12) regulatory extension\".\n\n**2. Scan the text for these values:**\nI need to look for \"Archive Cold-Tier\", \"retention period\", \"Month 1\", \"Week 4\", \"Month 3\", \"Week 12\", and \"regulatory extension\".\n\n*   **Scanning the text:**\n    *   \"PROJECT ORION SESSION UPDATE",
+        "correct": false,
+        "bucket": "cross_month_wrong",
+        "matched_versions": []
+      }
+    ],
+    "scaling_law_50b_measured_mb": {
+      "assumptions": {
+        "epoch_tokens": 128000,
+        "archive_mb_per_epoch": 1.5855,
+        "active_gpu_kv_mib": 22.0,
+        "raw_dense_fp16_kv_bytes_per_tok": 128000,
+        "raw_hybrid_fp16_kv_bytes_per_tok": 32768,
+        "q35t_header_bytes_per_epoch": 2612,
+        "tree_branching_factor": 64,
+        "tree_beam_width": 8,
+        "query_encode_ms": 15.0,
+        "ms_per_node_scan": 0.004,
+        "top4_nvme_load_and_merge_ms": 422.14
+      },
+      "rows": [
+        {
+          "scale_label": "10M",
+          "tokens": 10000000,
+          "n_consolidated_epochs_128k": 79,
+          "active_gpu_kv_mib": 22.0,
+          "q35x_disk_gb": 0.125,
+          "q35x_disk_tb": 0.0001,
+          "raw_dense_fp16_kv_gb": 1280.0,
+          "raw_dense_fp16_kv_pb": 0.00128,
+          "raw_hybrid_fp16_kv_gb": 327.7,
+          "raw_hybrid_fp16_kv_pb": 0.00033,
+          "reduction_vs_dense_fp16_kv": 10219.2,
+          "reduction_vs_hybrid_fp16_kv": 2616.1,
+          "header_index_ram_gb": 0.0002,
+          "tree_depth": 2,
+          "tree_nodes_scanned": 79,
+          "tree_scan_ms": 0.316,
+          "total_hierarchical_retrieval_and_merge_ms": 437.46,
+          "sub_second": true
+        },
+        {
+          "scale_label": "100M",
+          "tokens": 100000000,
+          "n_consolidated_epochs_128k": 782,
+          "active_gpu_kv_mib": 22.0,
+          "q35x_disk_gb": 1.24,
+          "q35x_disk_tb": 0.0012,
+          "raw_dense_fp16_kv_gb": 12800.0,
+          "raw_dense_fp16_kv_pb": 0.0128,
+          "raw_hybrid_fp16_kv_gb": 3276.8,
+          "raw_hybrid_fp16_kv_pb": 0.00328,
+          "reduction_vs_dense_fp16_kv": 10323.7,
+          "reduction_vs_hybrid_fp16_kv": 2642.9,
+          "header_index_ram_gb": 0.002,
+          "tree_depth": 2,
+          "tree_nodes_scanned": 576,
+          "tree_scan_ms": 2.304,
+          "total_hierarchical_retrieval_and_merge_ms": 439.44,
+          "sub_second": true
+        },
+        {
+          "scale_label": "1B",
+          "tokens": 1000000000,
+          "n_consolidated_epochs_128k": 7813,
+          "active_gpu_kv_mib": 22.0,
+          "q35x_disk_gb": 12.388,
+          "q35x_disk_tb": 0.0124,
+          "raw_dense_fp16_kv_gb": 128000.0,
+          "raw_dense_fp16_kv_pb": 0.128,
+          "raw_hybrid_fp16_kv_gb": 32768.0,
+          "raw_hybrid_fp16_kv_pb": 0.03277,
+          "reduction_vs_dense_fp16_kv": 10333.0,
+          "reduction_vs_hybrid_fp16_kv": 2645.2,
+          "header_index_ram_gb": 0.0204,
+          "tree_depth": 3,
+          "tree_nodes_scanned": 1088,
+          "tree_scan_ms": 4.352,
+          "total_hierarchical_retrieval_and_merge_ms": 441.49,
+          "sub_second": true
+        },
+        {
+          "scale_label": "10B",
+          "tokens": 10000000000,
+          "n_consolidated_epochs_128k": 78125,
+          "active_gpu_kv_mib": 22.0,
+          "q35x_disk_gb": 123.867,
+          "q35x_disk_tb": 0.1239,
+          "raw_dense_fp16_kv_gb": 1280000.0,
+          "raw_dense_fp16_kv_pb": 1.28,
+          "raw_hybrid_fp16_kv_gb": 327680.0,
+          "raw_hybrid_fp16_kv_pb": 0.32768,
+          "reduction_vs_dense_fp16_kv": 10333.6,
+          "reduction_vs_hybrid_fp16_kv": 2645.4,
+          "header_index_ram_gb": 0.2041,
+          "tree_depth": 3,
+          "tree_nodes_scanned": 1088,
+          "tree_scan_ms": 4.352,
+          "total_hierarchical_retrieval_and_merge_ms": 441.49,
+          "sub_second": true
+        },
+        {
+          "scale_label": "50B",
+          "tokens": 50000000000,
+          "n_consolidated_epochs_128k": 390625,
+          "active_gpu_kv_mib": 22.0,
+          "q35x_disk_gb": 619.336,
+          "q35x_disk_tb": 0.6193,
+          "raw_dense_fp16_kv_gb": 6400000.0,
+          "raw_dense_fp16_kv_pb": 6.4,
+          "raw_hybrid_fp16_kv_gb": 1638400.0,
+          "raw_hybrid_fp16_kv_pb": 1.6384,
+          "reduction_vs_dense_fp16_kv": 10333.6,
+          "reduction_vs_hybrid_fp16_kv": 2645.4,
+          "header_index_ram_gb": 1.0203,
+          "tree_depth": 4,
+          "tree_nodes_scanned": 1600,
+          "tree_scan_ms": 6.4,
+          "total_hierarchical_retrieval_and_merge_ms": 443.54,
+          "sub_second": true
+        }
+      ]
+    },
+    "peak_vram_mb": 2766.2
+  },
+  "peak_vram_mb": 2766.2,
+  "last_updated": "2026-12-27 23:57:10",
+  "elapsed_s": 669.69
+}
