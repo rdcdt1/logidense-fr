@@ -1,0 +1,2405 @@
+{
+  "part_a_split_stream_q35x_v2": {
+    "n_audited_docs": 6,
+    "all_bit_exact": true,
+    "mean_raw_mb": 1.8574,
+    "mean_v1_lzma3_mb": 1.6391,
+    "mean_v1_lzma9_mb": 1.5948,
+    "mean_v2_split_mb": 1.575,
+    "mean_saved_mb_vs_v1_lzma3": 0.064,
+    "mean_saved_pct_vs_v1_lzma3": 3.9,
+    "mean_saved_mb_vs_v1_lzma9": 0.0198,
+    "mean_saved_pct_vs_v1_lzma9": 1.24,
+    "mean_float_stream_ratio": 1.434,
+    "mean_int_stream_ratio": 1.124,
+    "total_24doc_v2_disk_mb": 37.809,
+    "mean_q35t_header_bytes": 2612.0,
+    "mean_q35t_header_kb": 2.551,
+    "docs": [
+      {
+        "archive_id": "phys_01",
+        "profile_name": "sub1p5mb_160t_k4v3_asvd4_lzma",
+        "raw_payload_mb": 1.834,
+        "v1_raw_none": {
+          "disk_bytes": 1947583,
+          "disk_mb": 1.8574,
+          "encode_ms": 3.38,
+          "decode_ms": 3.08,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "v1_lzma3_stage_d3": {
+          "disk_bytes": 1719380,
+          "disk_mb": 1.6397,
+          "encode_ms": 424.9,
+          "decode_ms": 47.14,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "v1_lzma9_raw": {
+          "disk_bytes": 1673040,
+          "disk_mb": 1.5955,
+          "encode_ms": 860.63,
+          "decode_ms": 48.43,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "v2_split_stream_lzma9": {
+          "disk_bytes": 1652440,
+          "disk_mb": 1.5759,
+          "encode_ms": 632.09,
+          "decode_ms": 50.07,
+          "float_raw_bytes": 317440,
+          "float_comp_bytes": 221368,
+          "float_ratio": 1.434,
+          "int_raw_bytes": 1605632,
+          "int_comp_bytes": 1429076,
+          "int_ratio": 1.1235,
+          "meta_comp_bytes": 1940,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "saved_mb_vs_raw": 0.2815,
+        "saved_pct_vs_raw": 15.15,
+        "saved_mb_vs_v1_lzma3": 0.0638,
+        "saved_pct_vs_v1_lzma3": 3.89,
+        "saved_mb_vs_v1_lzma9": 0.0196,
+        "saved_pct_vs_v1_lzma9": 1.23
+      },
+      {
+        "archive_id": "phys_02",
+        "profile_name": "sub1p5mb_160t_k4v3_asvd4_lzma",
+        "raw_payload_mb": 1.834,
+        "v1_raw_none": {
+          "disk_bytes": 1947563,
+          "disk_mb": 1.8573,
+          "encode_ms": 2.96,
+          "decode_ms": 2.38,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "v1_lzma3_stage_d3": {
+          "disk_bytes": 1719292,
+          "disk_mb": 1.6396,
+          "encode_ms": 474.72,
+          "decode_ms": 45.09,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "v1_lzma9_raw": {
+          "disk_bytes": 1673104,
+          "disk_mb": 1.5956,
+          "encode_ms": 622.92,
+          "decode_ms": 46.21,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "v2_split_stream_lzma9": {
+          "disk_bytes": 1652124,
+          "disk_mb": 1.5756,
+          "encode_ms": 701.32,
+          "decode_ms": 55.29,
+          "float_raw_bytes": 317440,
+          "float_comp_bytes": 221256,
+          "float_ratio": 1.4347,
+          "int_raw_bytes": 1605632,
+          "int_comp_bytes": 1428832,
+          "int_ratio": 1.1237,
+          "meta_comp_bytes": 1980,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "saved_mb_vs_raw": 0.2818,
+        "saved_pct_vs_raw": 15.17,
+        "saved_mb_vs_v1_lzma3": 0.0641,
+        "saved_pct_vs_v1_lzma3": 3.91,
+        "saved_mb_vs_v1_lzma9": 0.02,
+        "saved_pct_vs_v1_lzma9": 1.25
+      },
+      {
+        "archive_id": "phys_03",
+        "profile_name": "sub1p5mb_160t_k4v3_asvd4_lzma",
+        "raw_payload_mb": 1.834,
+        "v1_raw_none": {
+          "disk_bytes": 1947575,
+          "disk_mb": 1.8574,
+          "encode_ms": 2.76,
+          "decode_ms": 2.13,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "v1_lzma3_stage_d3": {
+          "disk_bytes": 1718108,
+          "disk_mb": 1.6385,
+          "encode_ms": 436.94,
+          "decode_ms": 47.3,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "v1_lzma9_raw": {
+          "disk_bytes": 1671388,
+          "disk_mb": 1.594,
+          "encode_ms": 577.37,
+          "decode_ms": 46.13,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "v2_split_stream_lzma9": {
+          "disk_bytes": 1650848,
+          "disk_mb": 1.5744,
+          "encode_ms": 566.34,
+          "decode_ms": 50.74,
+          "float_raw_bytes": 317440,
+          "float_comp_bytes": 221724,
+          "float_ratio": 1.4317,
+          "int_raw_bytes": 1605632,
+          "int_comp_bytes": 1427096,
+          "int_ratio": 1.1251,
+          "meta_comp_bytes": 1972,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "saved_mb_vs_raw": 0.283,
+        "saved_pct_vs_raw": 15.24,
+        "saved_mb_vs_v1_lzma3": 0.0641,
+        "saved_pct_vs_v1_lzma3": 3.91,
+        "saved_mb_vs_v1_lzma9": 0.0196,
+        "saved_pct_vs_v1_lzma9": 1.23
+      },
+      {
+        "archive_id": "dist_01",
+        "profile_name": "sub1p5mb_160t_k4v3_asvd4_lzma",
+        "raw_payload_mb": 1.834,
+        "v1_raw_none": {
+          "disk_bytes": 1947567,
+          "disk_mb": 1.8573,
+          "encode_ms": 3.01,
+          "decode_ms": 1.76,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "v1_lzma3_stage_d3": {
+          "disk_bytes": 1717948,
+          "disk_mb": 1.6384,
+          "encode_ms": 467.49,
+          "decode_ms": 45.06,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "v1_lzma9_raw": {
+          "disk_bytes": 1671420,
+          "disk_mb": 1.594,
+          "encode_ms": 568.18,
+          "decode_ms": 45.26,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "v2_split_stream_lzma9": {
+          "disk_bytes": 1650592,
+          "disk_mb": 1.5741,
+          "encode_ms": 554.81,
+          "decode_ms": 55.24,
+          "float_raw_bytes": 317440,
+          "float_comp_bytes": 221376,
+          "float_ratio": 1.4339,
+          "int_raw_bytes": 1605632,
+          "int_comp_bytes": 1427180,
+          "int_ratio": 1.125,
+          "meta_comp_bytes": 1980,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "saved_mb_vs_raw": 0.2832,
+        "saved_pct_vs_raw": 15.25,
+        "saved_mb_vs_v1_lzma3": 0.0642,
+        "saved_pct_vs_v1_lzma3": 3.92,
+        "saved_mb_vs_v1_lzma9": 0.0199,
+        "saved_pct_vs_v1_lzma9": 1.25
+      },
+      {
+        "archive_id": "dist_02",
+        "profile_name": "sub1p5mb_160t_k4v3_asvd4_lzma",
+        "raw_payload_mb": 1.834,
+        "v1_raw_none": {
+          "disk_bytes": 1947571,
+          "disk_mb": 1.8573,
+          "encode_ms": 3.65,
+          "decode_ms": 2.84,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "v1_lzma3_stage_d3": {
+          "disk_bytes": 1719072,
+          "disk_mb": 1.6394,
+          "encode_ms": 463.44,
+          "decode_ms": 50.36,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "v1_lzma9_raw": {
+          "disk_bytes": 1672520,
+          "disk_mb": 1.595,
+          "encode_ms": 559.51,
+          "decode_ms": 45.2,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "v2_split_stream_lzma9": {
+          "disk_bytes": 1651620,
+          "disk_mb": 1.5751,
+          "encode_ms": 583.03,
+          "decode_ms": 56.8,
+          "float_raw_bytes": 317440,
+          "float_comp_bytes": 221360,
+          "float_ratio": 1.434,
+          "int_raw_bytes": 1605632,
+          "int_comp_bytes": 1428204,
+          "int_ratio": 1.1242,
+          "meta_comp_bytes": 2000,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "saved_mb_vs_raw": 0.2822,
+        "saved_pct_vs_raw": 15.2,
+        "saved_mb_vs_v1_lzma3": 0.0643,
+        "saved_pct_vs_v1_lzma3": 3.92,
+        "saved_mb_vs_v1_lzma9": 0.0199,
+        "saved_pct_vs_v1_lzma9": 1.25
+      },
+      {
+        "archive_id": "dist_03",
+        "profile_name": "sub1p5mb_160t_k4v3_asvd4_lzma",
+        "raw_payload_mb": 1.834,
+        "v1_raw_none": {
+          "disk_bytes": 1947577,
+          "disk_mb": 1.8574,
+          "encode_ms": 3.68,
+          "decode_ms": 3.0,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "v1_lzma3_stage_d3": {
+          "disk_bytes": 1718376,
+          "disk_mb": 1.6388,
+          "encode_ms": 473.71,
+          "decode_ms": 47.14,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "v1_lzma9_raw": {
+          "disk_bytes": 1672112,
+          "disk_mb": 1.5947,
+          "encode_ms": 568.34,
+          "decode_ms": 47.68,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "v2_split_stream_lzma9": {
+          "disk_bytes": 1651640,
+          "disk_mb": 1.5751,
+          "encode_ms": 597.2,
+          "decode_ms": 52.51,
+          "float_raw_bytes": 317440,
+          "float_comp_bytes": 221396,
+          "float_ratio": 1.4338,
+          "int_raw_bytes": 1605632,
+          "int_comp_bytes": 1428200,
+          "int_ratio": 1.1242,
+          "meta_comp_bytes": 1988,
+          "bit_exact": true,
+          "n_tensors_verified": 200
+        },
+        "saved_mb_vs_raw": 0.2822,
+        "saved_pct_vs_raw": 15.2,
+        "saved_mb_vs_v1_lzma3": 0.0636,
+        "saved_pct_vs_v1_lzma3": 3.88,
+        "saved_mb_vs_v1_lzma9": 0.0195,
+        "saved_pct_vs_v1_lzma9": 1.22
+      }
+    ],
+    "all_24_ingest": [
+      {
+        "doc_id": "phys_01",
+        "domain": "physics_optics",
+        "n_tokens": 4095,
+        "prefill_ms": 3253.83,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5759,
+        "v2_encode_ms": 1295.99,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "phys_02",
+        "domain": "physics_optics",
+        "n_tokens": 4096,
+        "prefill_ms": 1384.4,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5756,
+        "v2_encode_ms": 634.47,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "phys_03",
+        "domain": "physics_optics",
+        "n_tokens": 4096,
+        "prefill_ms": 1508.74,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5744,
+        "v2_encode_ms": 748.02,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "dist_01",
+        "domain": "distributed_systems",
+        "n_tokens": 4096,
+        "prefill_ms": 1535.74,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5741,
+        "v2_encode_ms": 655.33,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "dist_02",
+        "domain": "distributed_systems",
+        "n_tokens": 4096,
+        "prefill_ms": 1504.53,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5751,
+        "v2_encode_ms": 623.4,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "dist_03",
+        "domain": "distributed_systems",
+        "n_tokens": 4096,
+        "prefill_ms": 1585.29,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5751,
+        "v2_encode_ms": 601.13,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "biochem_01",
+        "domain": "clinical_biochemistry",
+        "n_tokens": 4096,
+        "prefill_ms": 1443.94,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5765,
+        "v2_encode_ms": 649.98,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "biochem_02",
+        "domain": "clinical_biochemistry",
+        "n_tokens": 4095,
+        "prefill_ms": 1198.71,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5747,
+        "v2_encode_ms": 602.77,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "biochem_03",
+        "domain": "clinical_biochemistry",
+        "n_tokens": 4096,
+        "prefill_ms": 1211.95,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5747,
+        "v2_encode_ms": 608.96,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "aero_01",
+        "domain": "aerospace_telemetry",
+        "n_tokens": 4096,
+        "prefill_ms": 1208.19,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5769,
+        "v2_encode_ms": 590.39,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "aero_02",
+        "domain": "aerospace_telemetry",
+        "n_tokens": 4096,
+        "prefill_ms": 1198.63,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5735,
+        "v2_encode_ms": 600.31,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "aero_03",
+        "domain": "aerospace_telemetry",
+        "n_tokens": 4096,
+        "prefill_ms": 1184.86,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5758,
+        "v2_encode_ms": 616.73,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "crypto_01",
+        "domain": "cryptography",
+        "n_tokens": 4096,
+        "prefill_ms": 1195.39,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5753,
+        "v2_encode_ms": 589.12,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "crypto_02",
+        "domain": "cryptography",
+        "n_tokens": 4096,
+        "prefill_ms": 1201.24,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5772,
+        "v2_encode_ms": 583.66,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "crypto_03",
+        "domain": "cryptography",
+        "n_tokens": 4095,
+        "prefill_ms": 1198.14,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.575,
+        "v2_encode_ms": 591.01,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "grid_01",
+        "domain": "power_grid_engineering",
+        "n_tokens": 4096,
+        "prefill_ms": 1181.81,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5779,
+        "v2_encode_ms": 596.95,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "grid_02",
+        "domain": "power_grid_engineering",
+        "n_tokens": 4096,
+        "prefill_ms": 1148.89,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5738,
+        "v2_encode_ms": 616.13,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "grid_03",
+        "domain": "power_grid_engineering",
+        "n_tokens": 4096,
+        "prefill_ms": 1113.66,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5749,
+        "v2_encode_ms": 647.44,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "marine_01",
+        "domain": "marine_robotics",
+        "n_tokens": 4096,
+        "prefill_ms": 1113.28,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5761,
+        "v2_encode_ms": 600.31,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "marine_02",
+        "domain": "marine_robotics",
+        "n_tokens": 4096,
+        "prefill_ms": 1104.97,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5743,
+        "v2_encode_ms": 614.61,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "marine_03",
+        "domain": "marine_robotics",
+        "n_tokens": 4096,
+        "prefill_ms": 1101.65,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5756,
+        "v2_encode_ms": 608.93,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "mat_01",
+        "domain": "materials_science",
+        "n_tokens": 4096,
+        "prefill_ms": 1122.09,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5757,
+        "v2_encode_ms": 590.27,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "mat_02",
+        "domain": "materials_science",
+        "n_tokens": 4096,
+        "prefill_ms": 1128.78,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5758,
+        "v2_encode_ms": 593.24,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      },
+      {
+        "doc_id": "mat_03",
+        "domain": "materials_science",
+        "n_tokens": 4095,
+        "prefill_ms": 1136.31,
+        "raw_payload_mb": 1.834,
+        "v2_disk_mb": 1.5752,
+        "v2_encode_ms": 598.2,
+        "q35t_header_bytes": 2612,
+        "q35t_header_kb": 2.551
+      }
+    ],
+    "peak_vram_mb": 2784.5
+  },
+  "last_updated": "2026-12-27 00:42:43",
+  "part_b_compressed_semantic_search": {
+    "n_docs": 24,
+    "n_queries": 48,
+    "total_library_tokens": 98300,
+    "total_library_raw_mb": 0.292,
+    "hub_layers": [
+      11,
+      15,
+      19,
+      23
+    ],
+    "mean_query_encode_ms": 74.413,
+    "bm25_index_ms": 14.21,
+    "tfidf_index_ms": 148.04,
+    "methods": {
+      "bm25_raw_text": {
+        "all_48": {
+          "n_queries": 48,
+          "recall_at_1": 0.5,
+          "recall_at_3": 0.5,
+          "mrr_at_10": 0.5157
+        },
+        "lexical_24": {
+          "n_queries": 24,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "mrr_at_10": 1.0
+        },
+        "paraphrase_24": {
+          "n_queries": 24,
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "mrr_at_10": 0.0314
+        },
+        "total_retrieval_ms": 10.19,
+        "ms_per_query": 0.212,
+        "ms_per_doc": 0.0088
+      },
+      "tfidf_char_word_raw_text": {
+        "all_48": {
+          "n_queries": 48,
+          "recall_at_1": 0.5833,
+          "recall_at_3": 0.6042,
+          "mrr_at_10": 0.6154
+        },
+        "lexical_24": {
+          "n_queries": 24,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "mrr_at_10": 1.0
+        },
+        "paraphrase_24": {
+          "n_queries": 24,
+          "recall_at_1": 0.1667,
+          "recall_at_3": 0.2083,
+          "mrr_at_10": 0.2308
+        },
+        "total_retrieval_ms": 103.79,
+        "ms_per_query": 2.162,
+        "ms_per_doc": 0.0901
+      },
+      "nope_maxsim_q35x_zero_decomp": {
+        "all_48": {
+          "n_queries": 48,
+          "recall_at_1": 0.2917,
+          "recall_at_3": 0.4583,
+          "mrr_at_10": 0.4044
+        },
+        "lexical_24": {
+          "n_queries": 24,
+          "recall_at_1": 0.3333,
+          "recall_at_3": 0.5417,
+          "mrr_at_10": 0.4645
+        },
+        "paraphrase_24": {
+          "n_queries": 24,
+          "recall_at_1": 0.25,
+          "recall_at_3": 0.375,
+          "mrr_at_10": 0.3443
+        },
+        "total_retrieval_ms": 4592.75,
+        "ms_per_query": 95.682,
+        "ms_per_doc": 3.9868
+      },
+      "q35t_header_2p5kb_zero_decomp": {
+        "all_48": {
+          "n_queries": 48,
+          "recall_at_1": 0.0417,
+          "recall_at_3": 0.1458,
+          "mrr_at_10": 0.1316
+        },
+        "lexical_24": {
+          "n_queries": 24,
+          "recall_at_1": 0.0417,
+          "recall_at_3": 0.1667,
+          "mrr_at_10": 0.1254
+        },
+        "paraphrase_24": {
+          "n_queries": 24,
+          "recall_at_1": 0.0417,
+          "recall_at_3": 0.125,
+          "mrr_at_10": 0.1379
+        },
+        "total_retrieval_ms": 4304.66,
+        "ms_per_query": 89.68,
+        "ms_per_doc": 3.7367
+      },
+      "nope_maxsim_q35x_uncentered_diag": {
+        "all_48": {
+          "n_queries": 48,
+          "recall_at_1": 0.2917,
+          "recall_at_3": 0.5,
+          "mrr_at_10": 0.437
+        },
+        "lexical_24": {
+          "n_queries": 24,
+          "recall_at_1": 0.4583,
+          "recall_at_3": 0.6667,
+          "mrr_at_10": 0.5789
+        },
+        "paraphrase_24": {
+          "n_queries": 24,
+          "recall_at_1": 0.125,
+          "recall_at_3": 0.3333,
+          "mrr_at_10": 0.2951
+        },
+        "total_retrieval_ms": 4460.24,
+        "ms_per_query": 92.922,
+        "ms_per_doc": 3.8717
+      },
+      "nope_k2k_maxsim_q35x_diag": {
+        "all_48": {
+          "n_queries": 48,
+          "recall_at_1": 0.1875,
+          "recall_at_3": 0.3542,
+          "mrr_at_10": 0.325
+        },
+        "lexical_24": {
+          "n_queries": 24,
+          "recall_at_1": 0.3333,
+          "recall_at_3": 0.5417,
+          "mrr_at_10": 0.4786
+        },
+        "paraphrase_24": {
+          "n_queries": 24,
+          "recall_at_1": 0.0417,
+          "recall_at_3": 0.1667,
+          "mrr_at_10": 0.1714
+        },
+        "total_retrieval_ms": 4194.66,
+        "ms_per_query": 87.389,
+        "ms_per_doc": 3.6412
+      }
+    },
+    "per_query": [
+      {
+        "query_id": "phys_01_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "phys_01",
+        "bm25_top3": [
+          "phys_01",
+          "phys_02",
+          "phys_03"
+        ],
+        "tfidf_top3": [
+          "phys_01",
+          "dist_02",
+          "mat_03"
+        ],
+        "nope_q35x_top3": [
+          "phys_01",
+          "grid_03",
+          "biochem_02"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "crypto_01",
+          "aero_03"
+        ],
+        "k2k_diag_top3": [
+          "phys_01",
+          "aero_02",
+          "biochem_02"
+        ]
+      },
+      {
+        "query_id": "phys_01_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "phys_01",
+        "bm25_top3": [
+          "marine_02",
+          "phys_02",
+          "marine_01"
+        ],
+        "tfidf_top3": [
+          "marine_02",
+          "marine_01",
+          "phys_01"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "phys_01",
+          "grid_01"
+        ],
+        "q35t_hdr_top3": [
+          "aero_03",
+          "aero_01",
+          "biochem_03"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "phys_01",
+          "grid_01"
+        ]
+      },
+      {
+        "query_id": "phys_02_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "phys_02",
+        "bm25_top3": [
+          "phys_02",
+          "aero_03",
+          "mat_02"
+        ],
+        "tfidf_top3": [
+          "phys_02",
+          "mat_02",
+          "grid_02"
+        ],
+        "nope_q35x_top3": [
+          "phys_01",
+          "dist_02",
+          "biochem_03"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "aero_03",
+          "crypto_01"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "phys_01",
+          "aero_03"
+        ]
+      },
+      {
+        "query_id": "phys_02_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "phys_02",
+        "bm25_top3": [
+          "mat_03",
+          "crypto_01",
+          "grid_02"
+        ],
+        "tfidf_top3": [
+          "grid_02",
+          "marine_01",
+          "dist_01"
+        ],
+        "nope_q35x_top3": [
+          "phys_01",
+          "aero_02",
+          "grid_03"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "phys_02",
+          "crypto_01"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "phys_01",
+          "mat_02"
+        ]
+      },
+      {
+        "query_id": "phys_03_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "phys_03",
+        "bm25_top3": [
+          "phys_03",
+          "biochem_01",
+          "phys_01"
+        ],
+        "tfidf_top3": [
+          "phys_03",
+          "marine_03",
+          "dist_01"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "grid_03",
+          "phys_01"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "crypto_01",
+          "aero_03"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "grid_03",
+          "phys_01"
+        ]
+      },
+      {
+        "query_id": "phys_03_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "phys_03",
+        "bm25_top3": [
+          "marine_03",
+          "marine_01",
+          "marine_02"
+        ],
+        "tfidf_top3": [
+          "marine_03",
+          "biochem_01",
+          "crypto_02"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "phys_01",
+          "aero_03"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "biochem_03",
+          "grid_03"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "mat_03",
+          "phys_01"
+        ]
+      },
+      {
+        "query_id": "dist_01_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "dist_01",
+        "bm25_top3": [
+          "dist_01",
+          "dist_02",
+          "phys_01"
+        ],
+        "tfidf_top3": [
+          "dist_01",
+          "dist_02",
+          "phys_01"
+        ],
+        "nope_q35x_top3": [
+          "dist_01",
+          "dist_02",
+          "phys_01"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "aero_03",
+          "crypto_01"
+        ],
+        "k2k_diag_top3": [
+          "dist_01",
+          "aero_02",
+          "aero_03"
+        ]
+      },
+      {
+        "query_id": "dist_01_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "dist_01",
+        "bm25_top3": [
+          "biochem_03",
+          "biochem_02",
+          "grid_01"
+        ],
+        "tfidf_top3": [
+          "dist_03",
+          "biochem_03",
+          "phys_03"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "mat_02",
+          "biochem_03"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "phys_02",
+          "aero_03"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "aero_03",
+          "phys_01"
+        ]
+      },
+      {
+        "query_id": "dist_02_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "dist_02",
+        "bm25_top3": [
+          "dist_02",
+          "phys_02",
+          "grid_03"
+        ],
+        "tfidf_top3": [
+          "dist_02",
+          "phys_02",
+          "dist_03"
+        ],
+        "nope_q35x_top3": [
+          "phys_01",
+          "dist_02",
+          "aero_02"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "crypto_01",
+          "dist_02"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "phys_01",
+          "aero_03"
+        ]
+      },
+      {
+        "query_id": "dist_02_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "dist_02",
+        "bm25_top3": [
+          "grid_01",
+          "marine_01",
+          "crypto_01"
+        ],
+        "tfidf_top3": [
+          "marine_03",
+          "biochem_03",
+          "dist_01"
+        ],
+        "nope_q35x_top3": [
+          "phys_01",
+          "grid_01",
+          "biochem_03"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "aero_03",
+          "crypto_01"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "phys_01",
+          "dist_03"
+        ]
+      },
+      {
+        "query_id": "dist_03_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "dist_03",
+        "bm25_top3": [
+          "dist_03",
+          "dist_02",
+          "grid_01"
+        ],
+        "tfidf_top3": [
+          "dist_03",
+          "phys_01",
+          "dist_02"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "grid_03",
+          "dist_01"
+        ],
+        "q35t_hdr_top3": [
+          "grid_03",
+          "aero_01",
+          "aero_03"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "aero_03",
+          "phys_01"
+        ]
+      },
+      {
+        "query_id": "dist_03_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "dist_03",
+        "bm25_top3": [
+          "aero_01",
+          "crypto_02",
+          "biochem_01"
+        ],
+        "tfidf_top3": [
+          "dist_03",
+          "grid_01",
+          "aero_01"
+        ],
+        "nope_q35x_top3": [
+          "phys_01",
+          "aero_03",
+          "biochem_03"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "phys_02",
+          "aero_03"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "phys_01",
+          "aero_03"
+        ]
+      },
+      {
+        "query_id": "biochem_01_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "biochem_01",
+        "bm25_top3": [
+          "biochem_01",
+          "crypto_01",
+          "dist_03"
+        ],
+        "tfidf_top3": [
+          "biochem_01",
+          "biochem_02",
+          "dist_03"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "biochem_02",
+          "phys_01"
+        ],
+        "q35t_hdr_top3": [
+          "crypto_01",
+          "aero_03",
+          "dist_02"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "mat_03",
+          "phys_01"
+        ]
+      },
+      {
+        "query_id": "biochem_01_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "biochem_01",
+        "bm25_top3": [
+          "biochem_02",
+          "crypto_01",
+          "marine_02"
+        ],
+        "tfidf_top3": [
+          "biochem_01",
+          "biochem_02",
+          "phys_01"
+        ],
+        "nope_q35x_top3": [
+          "phys_01",
+          "aero_02",
+          "biochem_02"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "aero_03",
+          "marine_03"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "phys_01",
+          "mat_03"
+        ]
+      },
+      {
+        "query_id": "biochem_02_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "biochem_02",
+        "bm25_top3": [
+          "biochem_02",
+          "biochem_01",
+          "aero_03"
+        ],
+        "tfidf_top3": [
+          "biochem_02",
+          "biochem_01",
+          "crypto_02"
+        ],
+        "nope_q35x_top3": [
+          "biochem_02",
+          "phys_01",
+          "dist_01"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "crypto_01",
+          "aero_03"
+        ],
+        "k2k_diag_top3": [
+          "biochem_02",
+          "aero_02",
+          "phys_01"
+        ]
+      },
+      {
+        "query_id": "biochem_02_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "biochem_02",
+        "bm25_top3": [
+          "dist_03",
+          "marine_02",
+          "grid_02"
+        ],
+        "tfidf_top3": [
+          "grid_02",
+          "phys_01",
+          "dist_03"
+        ],
+        "nope_q35x_top3": [
+          "dist_01",
+          "biochem_03",
+          "biochem_02"
+        ],
+        "q35t_hdr_top3": [
+          "aero_03",
+          "phys_02",
+          "aero_01"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "mat_03",
+          "biochem_02"
+        ]
+      },
+      {
+        "query_id": "biochem_03_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "biochem_03",
+        "bm25_top3": [
+          "biochem_03",
+          "dist_02",
+          "crypto_02"
+        ],
+        "tfidf_top3": [
+          "biochem_03",
+          "biochem_01",
+          "biochem_02"
+        ],
+        "nope_q35x_top3": [
+          "biochem_02",
+          "biochem_03",
+          "phys_01"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "phys_02",
+          "crypto_01"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "mat_03",
+          "phys_01"
+        ]
+      },
+      {
+        "query_id": "biochem_03_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "biochem_03",
+        "bm25_top3": [
+          "crypto_01",
+          "marine_03",
+          "marine_02"
+        ],
+        "tfidf_top3": [
+          "grid_03",
+          "marine_02",
+          "grid_02"
+        ],
+        "nope_q35x_top3": [
+          "marine_01",
+          "phys_01",
+          "dist_01"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "aero_03",
+          "phys_02"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "phys_01",
+          "mat_03"
+        ]
+      },
+      {
+        "query_id": "aero_01_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "aero_01",
+        "bm25_top3": [
+          "aero_01",
+          "phys_01",
+          "marine_01"
+        ],
+        "tfidf_top3": [
+          "aero_01",
+          "phys_01",
+          "marine_01"
+        ],
+        "nope_q35x_top3": [
+          "aero_01",
+          "aero_02",
+          "grid_03"
+        ],
+        "q35t_hdr_top3": [
+          "crypto_01",
+          "aero_01",
+          "aero_03"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "aero_01",
+          "grid_03"
+        ]
+      },
+      {
+        "query_id": "aero_01_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "aero_01",
+        "bm25_top3": [
+          "marine_02",
+          "dist_02",
+          "grid_01"
+        ],
+        "tfidf_top3": [
+          "marine_02",
+          "dist_02",
+          "dist_03"
+        ],
+        "nope_q35x_top3": [
+          "aero_01",
+          "biochem_03",
+          "aero_02"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "biochem_03",
+          "phys_02"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "phys_01",
+          "biochem_03"
+        ]
+      },
+      {
+        "query_id": "aero_02_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "aero_02",
+        "bm25_top3": [
+          "aero_02",
+          "marine_02",
+          "marine_03"
+        ],
+        "tfidf_top3": [
+          "aero_02",
+          "marine_02",
+          "marine_03"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "grid_03",
+          "biochem_03"
+        ],
+        "q35t_hdr_top3": [
+          "crypto_01",
+          "aero_03",
+          "phys_02"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "grid_03",
+          "phys_01"
+        ]
+      },
+      {
+        "query_id": "aero_02_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "aero_02",
+        "bm25_top3": [
+          "crypto_03",
+          "dist_03",
+          "aero_01"
+        ],
+        "tfidf_top3": [
+          "aero_02",
+          "grid_03",
+          "dist_03"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "grid_01",
+          "phys_01"
+        ],
+        "q35t_hdr_top3": [
+          "aero_03",
+          "biochem_03",
+          "aero_01"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "grid_01",
+          "phys_01"
+        ]
+      },
+      {
+        "query_id": "aero_03_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "aero_03",
+        "bm25_top3": [
+          "aero_03",
+          "dist_01",
+          "crypto_02"
+        ],
+        "tfidf_top3": [
+          "aero_03",
+          "crypto_02",
+          "phys_01"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "aero_03",
+          "grid_03"
+        ],
+        "q35t_hdr_top3": [
+          "aero_03",
+          "phys_02",
+          "crypto_01"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "aero_03",
+          "grid_03"
+        ]
+      },
+      {
+        "query_id": "aero_03_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "aero_03",
+        "bm25_top3": [
+          "dist_02",
+          "marine_03",
+          "biochem_03"
+        ],
+        "tfidf_top3": [
+          "dist_02",
+          "phys_03",
+          "dist_03"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "grid_01",
+          "phys_01"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "phys_02",
+          "aero_03"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "phys_01",
+          "grid_01"
+        ]
+      },
+      {
+        "query_id": "crypto_01_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "crypto_01",
+        "bm25_top3": [
+          "crypto_01",
+          "biochem_02",
+          "dist_02"
+        ],
+        "tfidf_top3": [
+          "crypto_01",
+          "biochem_02",
+          "mat_03"
+        ],
+        "nope_q35x_top3": [
+          "crypto_01",
+          "biochem_02",
+          "aero_01"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "marine_03",
+          "crypto_01"
+        ],
+        "k2k_diag_top3": [
+          "crypto_01",
+          "aero_02",
+          "biochem_02"
+        ]
+      },
+      {
+        "query_id": "crypto_01_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "crypto_01",
+        "bm25_top3": [
+          "aero_01",
+          "aero_02",
+          "grid_03"
+        ],
+        "tfidf_top3": [
+          "aero_02",
+          "crypto_02",
+          "aero_01"
+        ],
+        "nope_q35x_top3": [
+          "biochem_03",
+          "phys_01",
+          "dist_02"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "biochem_03",
+          "aero_03"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "aero_03",
+          "mat_03"
+        ]
+      },
+      {
+        "query_id": "crypto_02_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "crypto_02",
+        "bm25_top3": [
+          "crypto_02",
+          "phys_03",
+          "grid_02"
+        ],
+        "tfidf_top3": [
+          "crypto_02",
+          "aero_02",
+          "biochem_02"
+        ],
+        "nope_q35x_top3": [
+          "phys_01",
+          "biochem_03",
+          "dist_02"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "aero_03",
+          "marine_03"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "crypto_03",
+          "crypto_02"
+        ]
+      },
+      {
+        "query_id": "crypto_02_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "crypto_02",
+        "bm25_top3": [
+          "crypto_01",
+          "grid_01",
+          "marine_01"
+        ],
+        "tfidf_top3": [
+          "crypto_02",
+          "crypto_01",
+          "marine_01"
+        ],
+        "nope_q35x_top3": [
+          "dist_01",
+          "phys_01",
+          "biochem_03"
+        ],
+        "q35t_hdr_top3": [
+          "aero_03",
+          "aero_01",
+          "grid_03"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "phys_01",
+          "mat_02"
+        ]
+      },
+      {
+        "query_id": "crypto_03_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "crypto_03",
+        "bm25_top3": [
+          "crypto_03",
+          "dist_03",
+          "phys_01"
+        ],
+        "tfidf_top3": [
+          "crypto_03",
+          "dist_03",
+          "phys_02"
+        ],
+        "nope_q35x_top3": [
+          "dist_01",
+          "biochem_02",
+          "mat_02"
+        ],
+        "q35t_hdr_top3": [
+          "crypto_01",
+          "aero_01",
+          "aero_03"
+        ],
+        "k2k_diag_top3": [
+          "crypto_03",
+          "aero_02",
+          "biochem_03"
+        ]
+      },
+      {
+        "query_id": "crypto_03_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "crypto_03",
+        "bm25_top3": [
+          "grid_03",
+          "crypto_01",
+          "marine_02"
+        ],
+        "tfidf_top3": [
+          "grid_03",
+          "marine_02",
+          "aero_01"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "phys_01",
+          "grid_01"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "biochem_03",
+          "aero_03"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "phys_01",
+          "grid_01"
+        ]
+      },
+      {
+        "query_id": "grid_01_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "grid_01",
+        "bm25_top3": [
+          "grid_01",
+          "biochem_01",
+          "dist_03"
+        ],
+        "tfidf_top3": [
+          "grid_01",
+          "biochem_01",
+          "dist_03"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "grid_01",
+          "grid_03"
+        ],
+        "q35t_hdr_top3": [
+          "crypto_01",
+          "phys_02",
+          "aero_03"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "grid_01",
+          "grid_03"
+        ]
+      },
+      {
+        "query_id": "grid_01_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "grid_01",
+        "bm25_top3": [
+          "biochem_03",
+          "crypto_03",
+          "crypto_01"
+        ],
+        "tfidf_top3": [
+          "dist_01",
+          "biochem_03",
+          "mat_01"
+        ],
+        "nope_q35x_top3": [
+          "grid_01",
+          "aero_02",
+          "biochem_03"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "aero_03",
+          "biochem_03"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "grid_01",
+          "phys_01"
+        ]
+      },
+      {
+        "query_id": "grid_02_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "grid_02",
+        "bm25_top3": [
+          "grid_02",
+          "dist_03",
+          "biochem_03"
+        ],
+        "tfidf_top3": [
+          "grid_02",
+          "crypto_02",
+          "marine_03"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "aero_03",
+          "phys_01"
+        ],
+        "q35t_hdr_top3": [
+          "aero_03",
+          "aero_01",
+          "crypto_01"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "grid_03",
+          "aero_03"
+        ]
+      },
+      {
+        "query_id": "grid_02_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "grid_02",
+        "bm25_top3": [
+          "mat_01",
+          "biochem_02",
+          "biochem_01"
+        ],
+        "tfidf_top3": [
+          "marine_02",
+          "phys_01",
+          "mat_01"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "grid_01",
+          "aero_03"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "biochem_03",
+          "aero_03"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "phys_01",
+          "aero_03"
+        ]
+      },
+      {
+        "query_id": "grid_03_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "grid_03",
+        "bm25_top3": [
+          "grid_03",
+          "phys_03",
+          "aero_01"
+        ],
+        "tfidf_top3": [
+          "grid_03",
+          "phys_03",
+          "grid_01"
+        ],
+        "nope_q35x_top3": [
+          "grid_03",
+          "aero_02",
+          "phys_01"
+        ],
+        "q35t_hdr_top3": [
+          "crypto_01",
+          "aero_01",
+          "phys_02"
+        ],
+        "k2k_diag_top3": [
+          "grid_03",
+          "aero_02",
+          "phys_01"
+        ]
+      },
+      {
+        "query_id": "grid_03_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "grid_03",
+        "bm25_top3": [
+          "grid_01",
+          "dist_03",
+          "grid_02"
+        ],
+        "tfidf_top3": [
+          "dist_03",
+          "grid_01",
+          "biochem_03"
+        ],
+        "nope_q35x_top3": [
+          "grid_03",
+          "grid_01",
+          "marine_01"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "aero_03",
+          "phys_02"
+        ],
+        "k2k_diag_top3": [
+          "phys_01",
+          "aero_03",
+          "biochem_03"
+        ]
+      },
+      {
+        "query_id": "marine_01_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "marine_01",
+        "bm25_top3": [
+          "marine_01",
+          "phys_01",
+          "marine_03"
+        ],
+        "tfidf_top3": [
+          "marine_01",
+          "phys_01",
+          "marine_03"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "grid_03",
+          "biochem_02"
+        ],
+        "q35t_hdr_top3": [
+          "crypto_01",
+          "aero_01",
+          "phys_02"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "aero_03",
+          "biochem_02"
+        ]
+      },
+      {
+        "query_id": "marine_01_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "marine_01",
+        "bm25_top3": [
+          "crypto_01",
+          "biochem_01",
+          "phys_01"
+        ],
+        "tfidf_top3": [
+          "marine_02",
+          "crypto_01",
+          "dist_03"
+        ],
+        "nope_q35x_top3": [
+          "marine_01",
+          "biochem_03",
+          "phys_01"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "grid_03",
+          "phys_02"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "phys_01",
+          "biochem_03"
+        ]
+      },
+      {
+        "query_id": "marine_02_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "marine_02",
+        "bm25_top3": [
+          "marine_02",
+          "marine_03",
+          "phys_01"
+        ],
+        "tfidf_top3": [
+          "marine_02",
+          "phys_01",
+          "marine_03"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "biochem_02",
+          "grid_03"
+        ],
+        "q35t_hdr_top3": [
+          "phys_02",
+          "aero_03",
+          "crypto_01"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "mat_01",
+          "biochem_02"
+        ]
+      },
+      {
+        "query_id": "marine_02_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "marine_02",
+        "bm25_top3": [
+          "biochem_01",
+          "phys_01",
+          "aero_03"
+        ],
+        "tfidf_top3": [
+          "phys_01",
+          "marine_01",
+          "aero_03"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "phys_01",
+          "biochem_03"
+        ],
+        "q35t_hdr_top3": [
+          "phys_02",
+          "aero_01",
+          "biochem_03"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "aero_03",
+          "phys_01"
+        ]
+      },
+      {
+        "query_id": "marine_03_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "marine_03",
+        "bm25_top3": [
+          "marine_03",
+          "crypto_01",
+          "crypto_03"
+        ],
+        "tfidf_top3": [
+          "marine_03",
+          "marine_01",
+          "phys_03"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "grid_03",
+          "biochem_03"
+        ],
+        "q35t_hdr_top3": [
+          "crypto_01",
+          "aero_03",
+          "aero_01"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "grid_03",
+          "phys_01"
+        ]
+      },
+      {
+        "query_id": "marine_03_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "marine_03",
+        "bm25_top3": [
+          "phys_02",
+          "mat_01",
+          "crypto_03"
+        ],
+        "tfidf_top3": [
+          "phys_02",
+          "marine_01",
+          "grid_02"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "biochem_03",
+          "aero_03"
+        ],
+        "q35t_hdr_top3": [
+          "aero_03",
+          "phys_02",
+          "aero_01"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "phys_01",
+          "aero_03"
+        ]
+      },
+      {
+        "query_id": "mat_01_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "mat_01",
+        "bm25_top3": [
+          "mat_01",
+          "aero_03",
+          "mat_03"
+        ],
+        "tfidf_top3": [
+          "mat_01",
+          "aero_03",
+          "mat_03"
+        ],
+        "nope_q35x_top3": [
+          "mat_01",
+          "aero_02",
+          "grid_01"
+        ],
+        "q35t_hdr_top3": [
+          "aero_03",
+          "crypto_01",
+          "marine_03"
+        ],
+        "k2k_diag_top3": [
+          "mat_01",
+          "aero_02",
+          "biochem_02"
+        ]
+      },
+      {
+        "query_id": "mat_01_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "mat_01",
+        "bm25_top3": [
+          "aero_02",
+          "mat_02",
+          "grid_01"
+        ],
+        "tfidf_top3": [
+          "dist_03",
+          "grid_03",
+          "marine_01"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "grid_01",
+          "mat_01"
+        ],
+        "q35t_hdr_top3": [
+          "aero_03",
+          "phys_02",
+          "aero_01"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "phys_01",
+          "mat_02"
+        ]
+      },
+      {
+        "query_id": "mat_02_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "mat_02",
+        "bm25_top3": [
+          "mat_02",
+          "phys_02",
+          "marine_02"
+        ],
+        "tfidf_top3": [
+          "mat_02",
+          "biochem_01",
+          "marine_03"
+        ],
+        "nope_q35x_top3": [
+          "aero_02",
+          "biochem_02",
+          "mat_03"
+        ],
+        "q35t_hdr_top3": [
+          "crypto_01",
+          "aero_03",
+          "marine_03"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "mat_03",
+          "biochem_02"
+        ]
+      },
+      {
+        "query_id": "mat_02_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "mat_02",
+        "bm25_top3": [
+          "marine_03",
+          "biochem_03",
+          "grid_01"
+        ],
+        "tfidf_top3": [
+          "grid_02",
+          "marine_03",
+          "dist_03"
+        ],
+        "nope_q35x_top3": [
+          "mat_02",
+          "phys_01",
+          "grid_01"
+        ],
+        "q35t_hdr_top3": [
+          "aero_01",
+          "aero_03",
+          "phys_02"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "phys_01",
+          "grid_01"
+        ]
+      },
+      {
+        "query_id": "mat_03_lexical",
+        "query_type": "lexical",
+        "target_doc_id": "mat_03",
+        "bm25_top3": [
+          "mat_03",
+          "biochem_03",
+          "phys_03"
+        ],
+        "tfidf_top3": [
+          "mat_03",
+          "biochem_03",
+          "phys_03"
+        ],
+        "nope_q35x_top3": [
+          "biochem_02",
+          "aero_02",
+          "mat_03"
+        ],
+        "q35t_hdr_top3": [
+          "marine_03",
+          "crypto_01",
+          "aero_01"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "mat_03",
+          "biochem_02"
+        ]
+      },
+      {
+        "query_id": "mat_03_paraphrase",
+        "query_type": "paraphrase",
+        "target_doc_id": "mat_03",
+        "bm25_top3": [
+          "marine_02",
+          "phys_01",
+          "dist_03"
+        ],
+        "tfidf_top3": [
+          "dist_02",
+          "marine_03",
+          "marine_02"
+        ],
+        "nope_q35x_top3": [
+          "grid_01",
+          "mat_02",
+          "phys_01"
+        ],
+        "q35t_hdr_top3": [
+          "aero_03",
+          "aero_01",
+          "phys_02"
+        ],
+        "k2k_diag_top3": [
+          "aero_02",
+          "mat_02",
+          "biochem_02"
+        ]
+      }
+    ],
+    "peak_vram_mb": 2784.5
+  },
+  "part_c_end_to_end_compressed_rag": {
+    "n_questions": 8,
+    "retrieval_hit_rate_all": 0.625,
+    "retrieval_hit_rate_single": 1.0,
+    "retrieval_hit_rate_cross": 0.25,
+    "qa_accuracy_all": 0.0,
+    "qa_accuracy_single": 0.0,
+    "qa_accuracy_cross": 0.0,
+    "qa_accuracy_given_retrieval_hit": 0.0,
+    "mean_retrieval_ms": 127.5,
+    "mean_unpack_top4_ms": 261.2,
+    "mean_merge_ms": 174.7,
+    "mean_ttft_ms": 118.04,
+    "questions": [
+      {
+        "qa_id": "rag_single_phys_01",
+        "query_type": "single_doc",
+        "target_doc_ids": [
+          "phys_01"
+        ],
+        "retrieved_top4": [
+          "aero_02",
+          "phys_01",
+          "biochem_02",
+          "dist_02"
+        ],
+        "retrieval_all_hit": true,
+        "retrieval_targets_hit": 1,
+        "retrieval_targets_total": 1,
+        "retrieval_ms": 134.21,
+        "unpack_top4_ms": 264.98,
+        "merge_ms": 149.5,
+        "ttft_ms": 119.34,
+        "end_to_end_ttft_ms": 668.03,
+        "gold": "48200",
+        "qa_ok": false,
+        "pred_tail": " the document states:\n\n\"Fabry-Perot optical cavity finesse is measured at 12000.\"\n\nTherefore, the exact measured optical cavity finesse is 12000.\n\n\\boxed{12000}"
+      },
+      {
+        "qa_id": "rag_single_dist_02",
+        "query_type": "single_doc",
+        "target_doc_ids": [
+          "dist_02"
+        ],
+        "retrieved_top4": [
+          "dist_02",
+          "phys_01",
+          "aero_02",
+          "dist_01"
+        ],
+        "retrieval_all_hit": true,
+        "retrieval_targets_hit": 1,
+        "retrieval_targets_total": 1,
+        "retrieval_ms": 143.86,
+        "unpack_top4_ms": 268.2,
+        "merge_ms": 218.04,
+        "ttft_ms": 125.79,
+        "end_to_end_ttft_ms": 755.89,
+        "gold": "80",
+        "qa_ok": false,
+        "pred_tail": "0 compaction trigger is set to 1000 SSTables.\"\nValue 2 = 1000.\n\n**Step 3: Perform the multiplication.**\nCalculation: $128 \\times 1000 = 128000$.\n\n\\boxed{128000}"
+      },
+      {
+        "qa_id": "rag_single_crypto_01",
+        "query_type": "single_doc",
+        "target_doc_ids": [
+          "crypto_01"
+        ],
+        "retrieved_top4": [
+          "crypto_03",
+          "biochem_02",
+          "crypto_01",
+          "phys_01"
+        ],
+        "retrieval_all_hit": true,
+        "retrieval_targets_hit": 1,
+        "retrieval_targets_total": 1,
+        "retrieval_ms": 110.5,
+        "unpack_top4_ms": 257.51,
+        "merge_ms": 149.58,
+        "ttft_ms": 85.0,
+        "end_to_end_ttft_ms": 602.59,
+        "gold": "4417",
+        "qa_ok": false,
+        "pred_tail": "perform the calculation.\n\nIn standard cryptographic specifications like ML-KEM-768:\n- The prime modulus $q$ is typically $2^{255} - 19$ (a 256-bit prime).\n- The"
+      },
+      {
+        "qa_id": "rag_single_mat_01",
+        "query_type": "single_doc",
+        "target_doc_ids": [
+          "mat_01"
+        ],
+        "retrieved_top4": [
+          "mat_01",
+          "aero_02",
+          "aero_03",
+          "phys_01"
+        ],
+        "retrieval_all_hit": true,
+        "retrieval_targets_hit": 1,
+        "retrieval_targets_total": 1,
+        "retrieval_ms": 107.74,
+        "unpack_top4_ms": 263.15,
+        "merge_ms": 203.52,
+        "ttft_ms": 148.89,
+        "end_to_end_ttft_ms": 723.3,
+        "gold": "1530",
+        "qa_ok": false,
+        "pred_tail": "lue: $100$\n\n**Step 3: Calculate the sum.**\nSum = (Solution heat-treatment peak temperature) + (1000-hour rupture stress)\nSum = $1200 + 100 = 1300$\n\n\\boxed{1300}"
+      },
+      {
+        "qa_id": "rag_cross_dist_01_02",
+        "query_type": "cross_doc_2hop",
+        "target_doc_ids": [
+          "dist_01",
+          "dist_02"
+        ],
+        "retrieved_top4": [
+          "dist_02",
+          "dist_01",
+          "phys_01",
+          "biochem_03"
+        ],
+        "retrieval_all_hit": true,
+        "retrieval_targets_hit": 2,
+        "retrieval_targets_total": 2,
+        "retrieval_ms": 118.5,
+        "unpack_top4_ms": 257.83,
+        "merge_ms": 186.66,
+        "ttft_ms": 132.24,
+        "end_to_end_ttft_ms": 695.23,
+        "gold": "330",
+        "qa_ok": false,
+        "pred_tail": "\n    *Re-evaluating the provided text for Raft:*\n    The text says: \"The metadata specifies a minimum election timeout of 150 ms.\" -> Wait, the provided text is"
+      },
+      {
+        "qa_id": "rag_cross_grid_01_02",
+        "query_type": "cross_doc_2hop",
+        "target_doc_ids": [
+          "grid_01",
+          "grid_02"
+        ],
+        "retrieved_top4": [
+          "aero_02",
+          "grid_01",
+          "grid_03",
+          "biochem_03"
+        ],
+        "retrieval_all_hit": false,
+        "retrieval_targets_hit": 1,
+        "retrieval_targets_total": 2,
+        "retrieval_ms": 164.25,
+        "unpack_top4_ms": 254.31,
+        "merge_ms": 165.76,
+        "ttft_ms": 102.32,
+        "end_to_end_ttft_ms": 686.64,
+        "gold": "152",
+        "qa_ok": false,
+        "pred_tail": "slope percentage by the SF6 circuit breaker fault clearing time in milliseconds.\nCalculation: $5 \\times 120$\n$5 \\times 120 = 600$\n\n**Final Answer:**\n\\boxed{600}"
+      },
+      {
+        "qa_id": "rag_cross_biochem_01_02",
+        "query_type": "cross_doc_2hop",
+        "target_doc_ids": [
+          "biochem_01",
+          "biochem_02"
+        ],
+        "retrieved_top4": [
+          "biochem_02",
+          "aero_02",
+          "phys_01",
+          "crypto_03"
+        ],
+        "retrieval_all_hit": false,
+        "retrieval_targets_hit": 1,
+        "retrieval_targets_total": 2,
+        "retrieval_ms": 120.96,
+        "unpack_top4_ms": 261.83,
+        "merge_ms": 177.96,
+        "ttft_ms": 140.78,
+        "end_to_end_ttft_ms": 701.53,
+        "gold": "205",
+        "qa_ok": false,
+        "pred_tail": "]`, the text states: \"The heated C18 analytical column temperature is 60 degrees Celsius\".\n    Value = $60$.\n\n**Calculation**:\nSum = $10 + 60 = 70$.\n\n\\boxed{70}"
+      },
+      {
+        "qa_id": "rag_cross_marine_01_02",
+        "query_type": "cross_doc_2hop",
+        "target_doc_ids": [
+          "marine_01",
+          "marine_02"
+        ],
+        "retrieved_top4": [
+          "aero_02",
+          "phys_01",
+          "mat_01",
+          "grid_03"
+        ],
+        "retrieval_all_hit": false,
+        "retrieval_targets_hit": 0,
+        "retrieval_targets_total": 2,
+        "retrieval_ms": 120.02,
+        "unpack_top4_ms": 261.81,
+        "merge_ms": 146.61,
+        "ttft_ms": 89.98,
+        "end_to_end_ttft_ms": 618.42,
+        "gold": "6110",
+        "qa_ok": false,
+        "pred_tail": "ANIUM-HULL-02: DEEP SEA]`:\n    \"The certified titanium sphere ocean depth rating is **3000** meters.\"\n\n**Calculation**:\nSum = $150 + 3000 = 3150$.\n\n\\boxed{3150}"
+      }
+    ],
+    "peak_vram_mb": 2784.5
+  },
+  "summary": {
+    "status": "complete",
+    "peak_vram_mb": 2784.5,
+    "elapsed_s": 370.78
+  }
+}

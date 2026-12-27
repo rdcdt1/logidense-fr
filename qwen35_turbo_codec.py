@@ -40,6 +40,7 @@ Stage D-4's `179.9 tok/s` (`B=8`, full-248k CDF) via four complementary systems 
 """
 from __future__ import annotations
 
+import contextlib
 import gc
 import hashlib
 import math
@@ -270,6 +271,73 @@ def unpack_q35t_container(data: bytes | bytearray | memoryview) -> Q35TContainer
 # ---------------------------------------------------------------------------
 
 
+def _deterministic_topk(
+    xf: torch.Tensor,
+    k: int,
+    inv_tok_ids: torch.Tensor | None = None,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """100% mathematically tie-free deterministic `topk` across ALL `V` tokens with `< 23 MB` VRAM!
+
+    BF16 logits have only 7 mantissa bits, so hundreds of tokens can share the exact same value at
+    rank `K = 1024`, making CUDA `torch.topk` non-deterministic across encode/decode CUDAGraphs.
+      - On **CUDA**: processes `xf [B, V]` in micro-chunks of `4` rows (`chunk_b = 4`, only `~23 MB`
+        temp VRAM even at `B = 64` — `16x` smaller than unchunked `[64, V]` int64!), packing the
+        exact IEEE-754 order-preserving key `(ordered_u32(xf) << 20) | (V - 1 - tok_id)` across all
+        `V` tokens. 100% CUDAGraph-capturable (zero host branches) and 100% tie-free even if all
+        `V` logits are identical!
+      - On **CPU**: fast 2-stage `k_ext = min(V, K + 256)` with automatic exact full-vocab tie-break
+        fallback whenever `v_ext[:, K - 1] == v_ext[:, -1]`.
+    """
+    B, V = int(xf.shape[0]), int(xf.shape[-1])
+    K = int(k)
+    dev = xf.device
+    if inv_tok_ids is None or int(inv_tok_ids.shape[-1]) != V or inv_tok_ids.device != dev:
+        inv_tok = torch.arange(V - 1, -1, -1, dtype=torch.int64, device=dev).unsqueeze(0)
+    else:
+        inv_tok = inv_tok_ids
+
+    if xf.is_cuda:
+        chunk_b = 4
+        if B <= chunk_b:
+            xc = xf.contiguous()
+            bits = xc.view(torch.int32).to(torch.int64)
+            ordered_u32 = torch.where(bits < 0, (~bits) & 0xFFFFFFFF, (bits ^ 0x80000000) & 0xFFFFFFFF)
+            key = (ordered_u32 << 20) | inv_tok
+            _, ti = torch.topk(key, k=K, dim=-1, largest=True, sorted=True)
+            tv = xc.gather(-1, ti)
+            return tv, ti
+        tv_parts: list[torch.Tensor] = []
+        ti_parts: list[torch.Tensor] = []
+        for s in range(0, B, chunk_b):
+            xc = xf[s : s + chunk_b].contiguous()
+            bits = xc.view(torch.int32).to(torch.int64)
+            ordered_u32 = torch.where(bits < 0, (~bits) & 0xFFFFFFFF, (bits ^ 0x80000000) & 0xFFFFFFFF)
+            key = (ordered_u32 << 20) | inv_tok
+            _, ti_c = torch.topk(key, k=K, dim=-1, largest=True, sorted=True)
+            tv_parts.append(xc.gather(-1, ti_c))
+            ti_parts.append(ti_c)
+        return torch.cat(tv_parts, dim=0), torch.cat(ti_parts, dim=0)
+
+    k_ext = min(V, K + 256)
+    v_ext, i_ext = torch.topk(xf, k=k_ext, dim=-1, largest=True, sorted=True)
+    if k_ext < V and bool((v_ext[:, K - 1] == v_ext[:, -1]).any().item()):
+        xc = xf.contiguous()
+        bits = xc.view(torch.int32).to(torch.int64)
+        ordered_u32 = torch.where(bits < 0, (~bits) & 0xFFFFFFFF, (bits ^ 0x80000000) & 0xFFFFFFFF)
+        key = (ordered_u32 << 20) | inv_tok
+        _, ti = torch.topk(key, k=K, dim=-1, largest=True, sorted=True)
+        tv = xc.gather(-1, ti)
+        return tv, ti
+    vc = v_ext.contiguous()
+    bits = vc.view(torch.int32).to(torch.int64)
+    ordered_u32 = torch.where(bits < 0, (~bits) & 0xFFFFFFFF, (bits ^ 0x80000000) & 0xFFFFFFFF)
+    key = (ordered_u32 << 20) | ((V - 1) - i_ext.to(torch.int64))
+    _, sel = torch.topk(key, k=K, dim=-1, largest=True, sorted=True)
+    ti = i_ext.gather(-1, sel)
+    tv = vc.gather(-1, sel)
+    return tv, ti
+
+
 class TopKFastGPUCDF:
     """Ultra-fast on-device `Top-K + Uniform-Tail` bit-exact integer CDF builder (`242x` smaller!).
 
@@ -308,6 +376,7 @@ class TopKFastGPUCDF:
         self.total_freq: int = int(total_freq)
         self._cdf_buf: torch.Tensor | None = None
         self._rows_cache: tuple[int, torch.device, torch.Tensor] | None = None
+        self._inv_tok_cache: tuple[int, torch.device, torch.Tensor] | None = None
         self._esc_cache: tuple[int, int, torch.device, torch.Tensor] | None = None
 
     def _get_cdf_buf(self, B: int, M: int, device: torch.device) -> torch.Tensor:
@@ -360,7 +429,13 @@ class TopKFastGPUCDF:
             inv_t = torch.tensor([float(v) for v in inv_temps], dtype=torch.float32, device=dev).view(B, 1)
             xf = xf * inv_t
 
-        top_vals, top_idx = torch.topk(xf, k=K, dim=-1, largest=True, sorted=True)
+        if self._inv_tok_cache is None or self._inv_tok_cache[0] != V or self._inv_tok_cache[1] != dev:
+            self._inv_tok_cache = (
+                V,
+                dev,
+                torch.arange(V - 1, -1, -1, dtype=torch.int64, device=dev).unsqueeze(0),
+            )
+        top_vals, top_idx = _deterministic_topk(xf, k=K, inv_tok_ids=self._inv_tok_cache[2])
         log_z = torch.logsumexp(xf, dim=-1, keepdim=True)
         return top_vals, top_idx, log_z, xf
 
@@ -691,6 +766,58 @@ def _infer_vocab_size(model: Any) -> int:
     raise AttributeError(f"Cannot infer vocab_size from {type(model).__name__}")
 
 
+@contextlib.contextmanager
+def _deterministic_zero_repeat_gqa_sdpa():
+    """Temporarily replace `F.scaled_dot_product_attention` during `L_q = 1` CUDAGraph capture
+    with 100% deterministic, zero-`repeat_interleave` GQA math attention!
+
+    Avoids BOTH:
+      1. PyTorch `mem_efficient_sdp` Split-K non-determinism across `L_kv > 128` (`t = 129`), AND
+      2. PyTorch `SDPBackend.MATH`'s `repeat_interleave(G)` (`4x` memory bandwidth & `+570 MB`
+         VRAM WDDM spill at `B = 64`!).
+    """
+    orig = F.scaled_dot_product_attention
+
+    def _det_sdpa(
+        q: torch.Tensor,
+        k: torch.Tensor,
+        v: torch.Tensor,
+        attn_mask: torch.Tensor | None = None,
+        dropout_p: float = 0.0,
+        is_causal: bool = False,
+        scale: float | None = None,
+        enable_gqa: bool = False,
+    ) -> torch.Tensor:
+        if q.ndim == 4 and int(q.shape[-2]) == 1 and k.ndim == 4 and v.ndim == 4 and dropout_p == 0.0:
+            B_, Hq, _, D_ = q.shape
+            Hkv = int(k.shape[1])
+            if Hkv > 0 and Hq % Hkv == 0:
+                G = Hq // Hkv
+                sc = (1.0 / math.sqrt(float(D_))) if scale is None else float(scale)
+                qg = q.view(B_, Hkv, G, D_)
+                scores = torch.matmul(qg, k.transpose(-1, -2)) * sc
+                if attn_mask is not None:
+                    m = attn_mask
+                    if m.ndim == 4 and int(m.shape[1]) == Hq:
+                        m = m.view(B_, Hkv, G, -1)
+                    if m.dtype == torch.bool:
+                        scores = scores.masked_fill(~m, float("-inf"))
+                    else:
+                        scores = scores + m
+                probs = torch.softmax(scores.float(), dim=-1).to(v.dtype)
+                return torch.matmul(probs, v).view(B_, Hq, 1, D_)
+        return orig(
+            q, k, v, attn_mask=attn_mask, dropout_p=dropout_p,
+            is_causal=is_causal, scale=scale, enable_gqa=enable_gqa,
+        )
+
+    F.scaled_dot_product_attention = _det_sdpa  # type: ignore[assignment]
+    try:
+        yield
+    finally:
+        F.scaled_dot_product_attention = orig  # type: ignore[assignment]
+
+
 @torch.no_grad()
 def create_turbo_qwen35_cudagraph_decode_step(
     model: nn.Module,
@@ -739,6 +866,11 @@ def create_turbo_qwen35_cudagraph_decode_step(
     g_log_z: torch.Tensor | None = None
     K = min(int(fused_topk), vocab_size) if use_fused_cdf else 0
     safe_scale = 0.0
+    g_inv_tok_ids = (
+        torch.arange(vocab_size - 1, -1, -1, dtype=torch.int64, device=dev).unsqueeze(0)
+        if use_fused_cdf
+        else None
+    )
     if use_fused_cdf:
         M = K + 1
         budget = int(total_freq) - M
@@ -805,7 +937,7 @@ def create_turbo_qwen35_cudagraph_decode_step(
         lg = model.lm_head(h[:, -1:, :])[:, -1, :]
         if use_fused_cdf and g_cdf is not None and g_top_idx is not None and g_top_vals is not None and g_log_z is not None:
             lg_f = lg.float()
-            tv, ti = torch.topk(lg_f, k=K, dim=-1, largest=True, sorted=True)
+            tv, ti = _deterministic_topk(lg_f, k=K, inv_tok_ids=g_inv_tok_ids)
             lz = torch.logsumexp(lg_f, dim=-1, keepdim=True)
             g_top_vals.copy_(tv)
             g_top_idx.copy_(ti)
@@ -822,17 +954,18 @@ def create_turbo_qwen35_cudagraph_decode_step(
             assert g_logits is not None
             g_logits.copy_(lg)
 
-    for _ in range(3):
-        _reset_to_scratch()
-        _body()
-    torch.cuda.synchronize(dev)
+    with _deterministic_zero_repeat_gqa_sdpa():
+        for _ in range(3):
+            _reset_to_scratch()
+            _body()
+        torch.cuda.synchronize(dev)
 
-    _reset_to_scratch()
-    torch.cuda.synchronize(dev)
-    graph = torch.cuda.CUDAGraph()
-    with torch.cuda.graph(graph):
-        _body()
-    torch.cuda.synchronize(dev)
+        _reset_to_scratch()
+        torch.cuda.synchronize(dev)
+        graph = torch.cuda.CUDAGraph()
+        with torch.cuda.graph(graph):
+            _body()
+        torch.cuda.synchronize(dev)
 
     _restore_states()
     # Immediately release CPU snapshots (0 retained GPU or CPU snapshot overhead!)
@@ -841,7 +974,7 @@ def create_turbo_qwen35_cudagraph_decode_step(
 
     _keepalive = (
         g_embeds, g_text_pos, g_mrope_pos, g_cpos, g_full_mask, kv_idx,
-        g_logits, g_cdf, g_top_idx, g_top_vals, g_log_z, static_cache,
+        g_logits, g_cdf, g_top_idx, g_top_vals, g_log_z, g_inv_tok_ids, static_cache,
     )
 
     def _replay(tok_ids: torch.LongTensor, text_pos: torch.LongTensor, cpos_val: int) -> Any:

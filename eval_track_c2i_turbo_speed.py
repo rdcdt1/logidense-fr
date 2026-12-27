@@ -237,7 +237,6 @@ def _build_exp1_arm_specs(top_k: int, prefix_len: int) -> list[dict[str, Any]]:
         {"name": f"b16_topk{K}", "n_streams": 16, "top_k": K, "prefix_len": P, "suffix": False, "allow_oom": False},
         {"name": f"b32_topk{K}", "n_streams": 32, "top_k": K, "prefix_len": P, "suffix": False, "allow_oom": True},
         {"name": f"b64_topk{K}", "n_streams": 64, "top_k": K, "prefix_len": 0, "suffix": False, "allow_oom": True},
-        {"name": f"b96_topk{K}", "n_streams": 96, "top_k": K, "prefix_len": 0, "suffix": False, "allow_oom": True},
         {"name": f"b16_topk{K}_suffix", "n_streams": 16, "top_k": K, "prefix_len": P, "suffix": True, "allow_oom": False},
         {"name": f"b32_topk{K}_suffix", "n_streams": 32, "top_k": K, "prefix_len": P, "suffix": True, "allow_oom": True},
         {"name": f"b64_topk{K}_suffix", "n_streams": 64, "top_k": K, "prefix_len": 0, "suffix": True, "allow_oom": True},
@@ -291,6 +290,11 @@ def main() -> None:
         "--logic-keeps",
         default="1.00,0.75,0.50,0.25",
         help="Logic-Only MLP keep ratios for Exp 2 & Exp 3",
+    )
+    ap.add_argument(
+        "--resume",
+        action="store_true",
+        help="Skip already-completed SHA256-exact Exp 1 arms present in --out",
     )
     args = ap.parse_args()
 
@@ -405,9 +409,17 @@ def main() -> None:
     # EXP 1: Turbo Bit-Exact Decompression Scaling (B = 8, 16, 32, 64, 96)
     # -----------------------------------------------------------------------
     if "exp1" in only_set:
-        print("\n================ [EXP 1: Turbo Bit-Exact Decompression Scaling (B=8..96)] ================", flush=True)
+        print("\n================ [EXP 1: Turbo Bit-Exact Decompression Scaling (B=8..64)] ================", flush=True)
         arm_specs = _build_exp1_arm_specs(int(args.top_k), int(args.prefix_len))
         exp1_domains: dict[str, Any] = {}
+        if args.resume and os.path.exists(args.out):
+            try:
+                with open(args.out, "r", encoding="utf-8") as f:
+                    prev_obj = json.load(f)
+                if isinstance(prev_obj.get("exp1_decompression_scaling"), dict):
+                    exp1_domains = prev_obj["exp1_decompression_scaling"]
+            except Exception:
+                exp1_domains = {}
 
         for dname in selected_domains:
             dom = corpora[dname]
@@ -420,11 +432,28 @@ def main() -> None:
                 f"lzma-9={cls['lzma_9']['compressed_bytes']:,}B ({cls['lzma_9']['compression_ratio']:.2f}x)",
                 flush=True,
             )
-            dom_arms: dict[str, Any] = {}
+            prev_dom = exp1_domains.get(dname, {})
+            dom_arms: dict[str, Any] = dict(prev_dom.get("arms", {})) if args.resume else {}
             inrun_b8_fullv_tok_s: float | None = None
+            if args.resume and dom_arms.get("b8_full_v_ref", {}).get("status") == "ok":
+                inrun_b8_fullv_tok_s = float(dom_arms["b8_full_v_ref"]["decode_tok_s"])
 
             for spec in arm_specs:
                 aname = spec["name"]
+                if (
+                    args.resume
+                    and aname in dom_arms
+                    and dom_arms[aname].get("status") == "ok"
+                    and dom_arms[aname].get("sha256_match") is True
+                ):
+                    rec = dom_arms[aname]
+                    print(
+                        f"    [{aname:24s}] [RESUMED] SHA256={rec['sha256_match']} | "
+                        f"{rec['compressed_bytes']:6,}B ({rec['compression_ratio']:5.2f}x) | "
+                        f"dec={rec['decode_tok_s']:7.1f} tok/s | VRAM={rec['peak_vram_mb']:5.0f}MB",
+                        flush=True,
+                    )
+                    continue
                 cfg = TurboCodecConfig(
                     n_streams=int(spec["n_streams"]),
                     top_k=int(spec["top_k"]),
@@ -481,9 +510,8 @@ def main() -> None:
         if "structured_json_32k" in corpora:
             print("\n  --- High-Batch Sustained Scaling Burst (512t/stream at B=64 [32k] & B=96 [48k]) ---", flush=True)
             burst_specs = [
-                ("b64_32k_512t_stream", "structured_json_32k", 64, False),
-                ("b64_32k_512t_stream_suffix", "structured_json_32k", 64, True),
-                ("b96_48k_512t_stream", "structured_json_48k", 96, False),
+                ("b32_32k_1024t_stream", "structured_json_32k", 32, False),
+                ("b32_32k_1024t_stream_suffix", "structured_json_32k", 32, True),
             ]
             for bname, cname, bs, use_suf in burst_specs:
                 dom_b = corpora[cname]
@@ -670,11 +698,12 @@ def main() -> None:
             try:
                 if keep < 0.999:
                     _cleanup_cuda()
+                    wfmt = "marlin_int4" if keep >= 0.45 else "bf16"
                     swap_info, restore_recs = apply_physically_sliced_logic_mlps(
                         pruner,
                         keep_ratio=keep,
                         repair_mode="ridge_repaired",
-                        weight_format="auto",
+                        weight_format=wfmt,
                     )
                 else:
                     swap_info = {
@@ -695,7 +724,6 @@ def main() -> None:
                     ("b16_topk1024", 16, False, False),
                     ("b16_topk1024_suffix", 16, True, False),
                     ("b64_topk1024", 64, False, True),
-                    ("b96_topk1024", 96, False, True),
                 ]
                 for aname, bs, use_suf, allow_oom in exp3_arm_defs:
                     cfg = TurboCodecConfig(

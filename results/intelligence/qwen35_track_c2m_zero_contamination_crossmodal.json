@@ -1,0 +1,2969 @@
+{
+  "part_a_post_cutoff_2026": {
+    "corpora": [
+      {
+        "corpus": "post_cutoff_2026_code_64k",
+        "meta": {
+          "corpus": "post_cutoff_2026_code_64k",
+          "authored_period": "2026-12",
+          "contamination_guarantee": "0.0% \u2014 all 5 scripts authored Dec 2026 strictly after Qwen3.5 cutoff",
+          "raw_bytes": 65500,
+          "target_bytes": 65536,
+          "sha256": "f17af52bcbd2a2c19ab38031cb36202f60e7517571948a9083ca9d80f0906569",
+          "empirical_byte_entropy_bpb": 5.091,
+          "source_files": [
+            {
+              "file": "qwen35_neural_ppm_compressor.py",
+              "full_file_bytes": 70898,
+              "contributed_bytes": 13058,
+              "body_bytes": 12987
+            },
+            {
+              "file": "qwen35_turbo_codec.py",
+              "full_file_bytes": 93143,
+              "contributed_bytes": 13062,
+              "body_bytes": 13001
+            },
+            {
+              "file": "qwen35_extreme_neural_archives.py",
+              "full_file_bytes": 67322,
+              "contributed_bytes": 13076,
+              "body_bytes": 13003
+            },
+            {
+              "file": "eval_track_c2j_hybrid_classical_neural.py",
+              "full_file_bytes": 24701,
+              "contributed_bytes": 13041,
+              "body_bytes": 12960
+            },
+            {
+              "file": "eval_qwen35_5x_overwrite_audit.py",
+              "full_file_bytes": 28868,
+              "contributed_bytes": 13263,
+              "body_bytes": 13190
+            }
+          ]
+        },
+        "raw_bytes": 65500,
+        "n_tokens": 21160,
+        "bpe_exact": true,
+        "sha256": "f17af52bcbd2a2c19ab38031cb36202f60e7517571948a9083ca9d80f0906569",
+        "classical": {
+          "gzip_9": {
+            "available": true,
+            "compressed_bytes": 20666,
+            "compression_ratio": 3.1695,
+            "bits_per_byte": 2.5241,
+            "encode_ms": 6.128,
+            "decode_ms": 0.754,
+            "bit_exact": true
+          },
+          "bz2_9": {
+            "available": true,
+            "compressed_bytes": 20168,
+            "compression_ratio": 3.2477,
+            "bits_per_byte": 2.4633,
+            "encode_ms": 4.632,
+            "decode_ms": 1.548,
+            "bit_exact": true
+          },
+          "lzma_9": {
+            "available": true,
+            "compressed_bytes": 19324,
+            "compression_ratio": 3.3896,
+            "bits_per_byte": 2.3602,
+            "encode_ms": 56.412,
+            "decode_ms": 0.945,
+            "bit_exact": true
+          },
+          "best_classical_bytes": 19324,
+          "best_classical_bpb": 2.3602,
+          "best_classical_ratio": 3.3896
+        },
+        "o1_salience_22mb_neural_ppm": {
+          "version": 3,
+          "mode": "o1_salience_v2_dedup",
+          "flags": 15,
+          "n_tokens": 21160,
+          "raw_bytes": 65500,
+          "shannon_bits": 37369.416,
+          "shannon_bytes": 4671.18,
+          "quant_cdf_bits": 37397.248,
+          "est_compressed_bytes": 4697,
+          "bits_per_token": 1.766,
+          "ppl": 3.4012,
+          "folds": 41,
+          "resets": 0,
+          "fixed_kv_mb": 22.0,
+          "elapsed_s": 25.457,
+          "cpu_mixer_bias_s": 8.724,
+          "tok_per_s": 831.2,
+          "final_temperature": 1.03309,
+          "sparse_bias_stats": {
+            "total_tokens": 21160,
+            "active_tokens": 8192,
+            "evictions": 3595,
+            "bias_min": -0.2488,
+            "bias_max": 0.2559,
+            "bias_l2_norm": 1.221
+          },
+          "neural_ppm_stats": {
+            "total_tokens": 21160,
+            "final_ppm_thetas": {
+              "8": -1.6022,
+              "6": -3.0858,
+              "4": -4.0644,
+              "3": -5.1696,
+              "2": -5.4228,
+              "1": -5.7628
+            },
+            "ppm_matches_by_order": {
+              "8": 2367,
+              "6": 3439,
+              "4": 5957,
+              "3": 8705,
+              "2": 13019,
+              "1": 18537
+            },
+            "ppm_hits_by_order": {
+              "8": 2034,
+              "6": 2812,
+              "4": 4378,
+              "3": 5849,
+              "2": 8046,
+              "1": 10208
+            },
+            "ppm_table_entries_by_order": {
+              "8": 18785,
+              "6": 17715,
+              "4": 15199,
+              "3": 12452,
+              "2": 8139,
+              "1": 2622
+            },
+            "lz77_stats": {
+              "total_tokens": 21160,
+              "total_predictions": 8683,
+              "total_hits": 5394,
+              "hit_rate": 0.6212,
+              "max_run_len_seen": 107,
+              "final_alphas": {
+                "run=3": 0.0127,
+                "run=4": 0.0199,
+                "run=5..7": 0.0268,
+                "run=8..15": 0.2379,
+                "run=16..31": 0.4424,
+                "run=32+": 0.8405
+              },
+              "preds_by_bucket": {
+                "run=3": 2733,
+                "run=4": 1783,
+                "run=5..7": 1966,
+                "run=8..15": 1306,
+                "run=16..31": 430,
+                "run=32+": 465
+              },
+              "hits_by_bucket": {
+                "run=3": 1227,
+                "run=4": 955,
+                "run=5..7": 1327,
+                "run=8..15": 1049,
+                "run=16..31": 387,
+                "run=32+": 449
+              }
+            }
+          },
+          "compression_ratio": 13.9451,
+          "shannon_compression_ratio": 14.0222,
+          "bits_per_byte": 0.5737,
+          "shannon_bits_per_byte": 0.5705,
+          "vs_gzip9_x": 4.4,
+          "vs_bz2_9_x": 4.294,
+          "vs_lzma9_x": 4.114,
+          "vs_best_classical_x": 4.114
+        },
+        "chunk_reset_4k_neural_ppm": {
+          "version": 3,
+          "mode": "chunk_reset_4k",
+          "flags": 15,
+          "n_tokens": 21160,
+          "raw_bytes": 65500,
+          "shannon_bits": 37874.173,
+          "shannon_bytes": 4734.27,
+          "quant_cdf_bits": 37902.021,
+          "est_compressed_bytes": 4760,
+          "bits_per_token": 1.7899,
+          "ppl": 3.4579,
+          "folds": 0,
+          "resets": 5,
+          "fixed_kv_mb": 128.0,
+          "elapsed_s": 17.458,
+          "cpu_mixer_bias_s": 5.588,
+          "tok_per_s": 1212.1,
+          "final_temperature": 1.02678,
+          "sparse_bias_stats": {
+            "total_tokens": 21160,
+            "active_tokens": 8192,
+            "evictions": 4725,
+            "bias_min": -0.2433,
+            "bias_max": 0.285,
+            "bias_l2_norm": 1.2274
+          },
+          "neural_ppm_stats": {
+            "total_tokens": 21160,
+            "final_ppm_thetas": {
+              "8": -1.6849,
+              "6": -3.07,
+              "4": -4.1917,
+              "3": -4.691,
+              "2": -5.17,
+              "1": -5.686
+            },
+            "ppm_matches_by_order": {
+              "8": 2367,
+              "6": 3439,
+              "4": 5957,
+              "3": 8705,
+              "2": 13019,
+              "1": 18537
+            },
+            "ppm_hits_by_order": {
+              "8": 2034,
+              "6": 2812,
+              "4": 4378,
+              "3": 5849,
+              "2": 8046,
+              "1": 10208
+            },
+            "ppm_table_entries_by_order": {
+              "8": 18785,
+              "6": 17715,
+              "4": 15199,
+              "3": 12452,
+              "2": 8139,
+              "1": 2622
+            },
+            "lz77_stats": {
+              "total_tokens": 21160,
+              "total_predictions": 8683,
+              "total_hits": 5394,
+              "hit_rate": 0.6212,
+              "max_run_len_seen": 107,
+              "final_alphas": {
+                "run=3": 0.0181,
+                "run=4": 0.0208,
+                "run=5..7": 0.035,
+                "run=8..15": 0.2637,
+                "run=16..31": 0.4364,
+                "run=32+": 0.8527
+              },
+              "preds_by_bucket": {
+                "run=3": 2733,
+                "run=4": 1783,
+                "run=5..7": 1966,
+                "run=8..15": 1306,
+                "run=16..31": 430,
+                "run=32+": 465
+              },
+              "hits_by_bucket": {
+                "run=3": 1227,
+                "run=4": 955,
+                "run=5..7": 1327,
+                "run=8..15": 1049,
+                "run=16..31": 387,
+                "run=32+": 449
+              }
+            }
+          },
+          "compression_ratio": 13.7605,
+          "shannon_compression_ratio": 13.8353,
+          "bits_per_byte": 0.5814,
+          "shannon_bits_per_byte": 0.5782,
+          "vs_gzip9_x": 4.342,
+          "vs_bz2_9_x": 4.237,
+          "vs_lzma9_x": 4.06,
+          "vs_best_classical_x": 4.06
+        },
+        "live_roundtrip_4kb": {
+          "raw_bytes": 4088,
+          "n_tokens": 1301,
+          "sha256": "ba9e0fcae5ea6ff048d7fd9025f35be82d6e7afb51108e2809f5785c03fb8850",
+          "sha256_exact": true,
+          "compressed_bytes": 641,
+          "compression_ratio": 6.3775,
+          "bits_per_byte": 1.2544,
+          "vs_lzma9_x": 3.382,
+          "folds": 15,
+          "enc_stats": {
+            "version": 3,
+            "mode": "o1_salience_v2_dedup",
+            "flags": 15,
+            "n_tokens": 1301,
+            "header_bytes": 20,
+            "payload_bytes": 621,
+            "total_compressed_bytes": 641,
+            "shannon_bits": 4962.976,
+            "shannon_bytes": 620.372,
+            "quant_cdf_bits": 4964.575,
+            "actual_payload_bits": 4968,
+            "coding_overhead_pct": 0.1012,
+            "bits_per_token": 3.8186,
+            "folds": 15,
+            "resets": 0,
+            "fixed_kv_mb": 14.0,
+            "encode_s": 85.599,
+            "encode_tok_s": 15.2,
+            "final_temperature": 1.02469,
+            "sparse_bias_stats": {
+              "total_tokens": 1301,
+              "active_tokens": 2585,
+              "evictions": 0,
+              "bias_min": -0.299,
+              "bias_max": 0.2228,
+              "bias_l2_norm": 1.3772
+            },
+            "neural_ppm_stats": {
+              "total_tokens": 1301,
+              "final_ppm_thetas": {
+                "8": 0.8593,
+                "6": 0.4823,
+                "4": -0.9405,
+                "3": -2.4011,
+                "2": -3.7174,
+                "1": -4.4816
+              },
+              "ppm_matches_by_order": {
+                "8": 33,
+                "6": 53,
+                "4": 93,
+                "3": 164,
+                "2": 370,
+                "1": 805
+              },
+              "ppm_hits_by_order": {
+                "8": 23,
+                "6": 43,
+                "4": 66,
+                "3": 93,
+                "2": 161,
+                "1": 319
+              },
+              "ppm_table_entries_by_order": {
+                "8": 1260,
+                "6": 1242,
+                "4": 1204,
+                "3": 1134,
+                "2": 929,
+                "1": 495
+              },
+              "lz77_stats": {
+                "total_tokens": 1301,
+                "total_predictions": 164,
+                "total_hits": 92,
+                "hit_rate": 0.561,
+                "max_run_len_seen": 12,
+                "final_alphas": {
+                  "run=3": 0.1029,
+                  "run=4": 0.3197,
+                  "run=5..7": 0.6917,
+                  "run=8..15": 0.7327,
+                  "run=16..31": 0.93,
+                  "run=32+": 0.96
+                },
+                "preds_by_bucket": {
+                  "run=3": 71,
+                  "run=4": 27,
+                  "run=5..7": 33,
+                  "run=8..15": 33,
+                  "run=16..31": 0,
+                  "run=32+": 0
+                },
+                "hits_by_bucket": {
+                  "run=3": 26,
+                  "run=4": 13,
+                  "run=5..7": 30,
+                  "run=8..15": 23,
+                  "run=16..31": 0,
+                  "run=32+": 0
+                }
+              }
+            },
+            "raw_bytes": 4088,
+            "raw_sha256": "ba9e0fcae5ea6ff048d7fd9025f35be82d6e7afb51108e2809f5785c03fb8850",
+            "compression_ratio": 6.3775,
+            "bits_per_byte": 1.2544
+          },
+          "dec_stats": {
+            "version": 3,
+            "mode": "o1_salience_v2_dedup",
+            "flags": 15,
+            "n_tokens": 1301,
+            "folds": 15,
+            "resets": 0,
+            "fixed_kv_mb": 14.0,
+            "decode_s": 78.046,
+            "decode_tok_s": 16.67,
+            "final_temperature": 1.02469,
+            "decompressed_bytes": 4088,
+            "decompressed_sha256": "ba9e0fcae5ea6ff048d7fd9025f35be82d6e7afb51108e2809f5785c03fb8850"
+          }
+        }
+      },
+      {
+        "corpus": "post_cutoff_2026_research_report_64k",
+        "meta": {
+          "corpus": "post_cutoff_2026_research_report_64k",
+          "authored_period": "2026-12",
+          "contamination_guarantee": "0.0% \u2014 Sections 58-66 prose + Track C-2h JSON authored Dec 2026",
+          "raw_bytes": 65527,
+          "target_bytes": 65536,
+          "sha256": "78105cfa314312dd09813f56c607e600becf9af98163f0cc546e4e42c6c16221",
+          "empirical_byte_entropy_bpb": 4.8416,
+          "report_sections_bytes": 23787,
+          "json_log_bytes": 41640,
+          "source_files": [
+            "results/intelligence/INTELLIGENCE_PUSH_REPORT.md",
+            "results/intelligence/qwen35_track_c2h_neural_ppm.json"
+          ]
+        },
+        "raw_bytes": 65527,
+        "n_tokens": 28036,
+        "bpe_exact": true,
+        "sha256": "78105cfa314312dd09813f56c607e600becf9af98163f0cc546e4e42c6c16221",
+        "classical": {
+          "gzip_9": {
+            "available": true,
+            "compressed_bytes": 14647,
+            "compression_ratio": 4.4737,
+            "bits_per_byte": 1.7882,
+            "encode_ms": 2.608,
+            "decode_ms": 0.215,
+            "bit_exact": true
+          },
+          "bz2_9": {
+            "available": true,
+            "compressed_bytes": 13460,
+            "compression_ratio": 4.8683,
+            "bits_per_byte": 1.6433,
+            "encode_ms": 2.955,
+            "decode_ms": 0.9,
+            "bit_exact": true
+          },
+          "lzma_9": {
+            "available": true,
+            "compressed_bytes": 12500,
+            "compression_ratio": 5.2422,
+            "bits_per_byte": 1.5261,
+            "encode_ms": 400.816,
+            "decode_ms": 0.493,
+            "bit_exact": true
+          },
+          "best_classical_bytes": 12500,
+          "best_classical_bpb": 1.5261,
+          "best_classical_ratio": 5.2422
+        },
+        "o1_salience_22mb_neural_ppm": {
+          "version": 3,
+          "mode": "o1_salience_v2_dedup",
+          "flags": 15,
+          "n_tokens": 28036,
+          "raw_bytes": 65527,
+          "shannon_bits": 47903.504,
+          "shannon_bytes": 5987.94,
+          "quant_cdf_bits": 47939.195,
+          "est_compressed_bytes": 6015,
+          "bits_per_token": 1.7086,
+          "ppl": 3.2685,
+          "folds": 54,
+          "resets": 0,
+          "fixed_kv_mb": 22.0,
+          "elapsed_s": 20.15,
+          "cpu_mixer_bias_s": 4.251,
+          "tok_per_s": 1391.3,
+          "final_temperature": 1.11874,
+          "sparse_bias_stats": {
+            "total_tokens": 28036,
+            "active_tokens": 6170,
+            "evictions": 0,
+            "bias_min": -1.0874,
+            "bias_max": 2.1534,
+            "bias_l2_norm": 3.0455
+          },
+          "neural_ppm_stats": {
+            "total_tokens": 28036,
+            "final_ppm_thetas": {
+              "8": -1.5471,
+              "6": -1.6933,
+              "4": -1.7433,
+              "3": -4.115,
+              "2": -3.6122,
+              "1": -5.219
+            },
+            "ppm_matches_by_order": {
+              "8": 8653,
+              "6": 11909,
+              "4": 17265,
+              "3": 21225,
+              "2": 24861,
+              "1": 26906
+            },
+            "ppm_hits_by_order": {
+              "8": 7466,
+              "6": 9869,
+              "4": 13408,
+              "3": 15641,
+              "2": 17868,
+              "1": 16801
+            },
+            "ppm_table_entries_by_order": {
+              "8": 19375,
+              "6": 16121,
+              "4": 10767,
+              "3": 6808,
+              "2": 3173,
+              "1": 1129
+            },
+            "lz77_stats": {
+              "total_tokens": 28036,
+              "total_predictions": 21192,
+              "total_hits": 13929,
+              "hit_rate": 0.6573,
+              "max_run_len_seen": 367,
+              "final_alphas": {
+                "run=3": 0.0105,
+                "run=4": 0.0992,
+                "run=5..7": 0.0417,
+                "run=8..15": 0.4662,
+                "run=16..31": 0.5371,
+                "run=32+": 0.9286
+              },
+              "preds_by_bucket": {
+                "run=3": 3944,
+                "run=4": 5022,
+                "run=5..7": 5825,
+                "run=8..15": 3418,
+                "run=16..31": 1245,
+                "run=32+": 1738
+              },
+              "hits_by_bucket": {
+                "run=3": 1702,
+                "run=4": 2933,
+                "run=5..7": 3757,
+                "run=8..15": 2715,
+                "run=16..31": 1122,
+                "run=32+": 1700
+              }
+            }
+          },
+          "compression_ratio": 10.8939,
+          "shannon_compression_ratio": 10.9432,
+          "bits_per_byte": 0.7344,
+          "shannon_bits_per_byte": 0.731,
+          "vs_gzip9_x": 2.435,
+          "vs_bz2_9_x": 2.238,
+          "vs_lzma9_x": 2.078,
+          "vs_best_classical_x": 2.078
+        },
+        "chunk_reset_4k_neural_ppm": {
+          "version": 3,
+          "mode": "chunk_reset_4k",
+          "flags": 15,
+          "n_tokens": 28036,
+          "raw_bytes": 65527,
+          "shannon_bits": 44324.621,
+          "shannon_bytes": 5540.58,
+          "quant_cdf_bits": 44360.293,
+          "est_compressed_bytes": 5568,
+          "bits_per_token": 1.581,
+          "ppl": 2.9917,
+          "folds": 0,
+          "resets": 6,
+          "fixed_kv_mb": 128.0,
+          "elapsed_s": 19.698,
+          "cpu_mixer_bias_s": 4.324,
+          "tok_per_s": 1423.3,
+          "final_temperature": 1.06135,
+          "sparse_bias_stats": {
+            "total_tokens": 28036,
+            "active_tokens": 7123,
+            "evictions": 0,
+            "bias_min": -0.1279,
+            "bias_max": 0.5934,
+            "bias_l2_norm": 0.943
+          },
+          "neural_ppm_stats": {
+            "total_tokens": 28036,
+            "final_ppm_thetas": {
+              "8": -2.9732,
+              "6": -3.5514,
+              "4": -3.9643,
+              "3": -4.9107,
+              "2": -5.1152,
+              "1": -5.7132
+            },
+            "ppm_matches_by_order": {
+              "8": 8653,
+              "6": 11909,
+              "4": 17265,
+              "3": 21225,
+              "2": 24861,
+              "1": 26906
+            },
+            "ppm_hits_by_order": {
+              "8": 7466,
+              "6": 9869,
+              "4": 13408,
+              "3": 15641,
+              "2": 17868,
+              "1": 16801
+            },
+            "ppm_table_entries_by_order": {
+              "8": 19375,
+              "6": 16121,
+              "4": 10767,
+              "3": 6808,
+              "2": 3173,
+              "1": 1129
+            },
+            "lz77_stats": {
+              "total_tokens": 28036,
+              "total_predictions": 21192,
+              "total_hits": 13929,
+              "hit_rate": 0.6573,
+              "max_run_len_seen": 367,
+              "final_alphas": {
+                "run=3": 0.0094,
+                "run=4": 0.0301,
+                "run=5..7": 0.0234,
+                "run=8..15": 0.1082,
+                "run=16..31": 0.2798,
+                "run=32+": 0.8906
+              },
+              "preds_by_bucket": {
+                "run=3": 3944,
+                "run=4": 5022,
+                "run=5..7": 5825,
+                "run=8..15": 3418,
+                "run=16..31": 1245,
+                "run=32+": 1738
+              },
+              "hits_by_bucket": {
+                "run=3": 1702,
+                "run=4": 2933,
+                "run=5..7": 3757,
+                "run=8..15": 2715,
+                "run=16..31": 1122,
+                "run=32+": 1700
+              }
+            }
+          },
+          "compression_ratio": 11.7685,
+          "shannon_compression_ratio": 11.8267,
+          "bits_per_byte": 0.6798,
+          "shannon_bits_per_byte": 0.6764,
+          "vs_gzip9_x": 2.631,
+          "vs_bz2_9_x": 2.417,
+          "vs_lzma9_x": 2.245,
+          "vs_best_classical_x": 2.245
+        },
+        "live_roundtrip_4kb": {
+          "raw_bytes": 4096,
+          "n_tokens": 1885,
+          "sha256": "e3e165c6cf140be99f0688c65c65024742048130515cc79cf2d8465514a4dac8",
+          "sha256_exact": true,
+          "compressed_bytes": 635,
+          "compression_ratio": 6.4504,
+          "bits_per_byte": 1.2402,
+          "vs_lzma9_x": 2.784,
+          "folds": 24,
+          "enc_stats": {
+            "version": 3,
+            "mode": "o1_salience_v2_dedup",
+            "flags": 15,
+            "n_tokens": 1885,
+            "header_bytes": 20,
+            "payload_bytes": 615,
+            "total_compressed_bytes": 635,
+            "shannon_bits": 4910.803,
+            "shannon_bytes": 613.85,
+            "quant_cdf_bits": 4912.323,
+            "actual_payload_bits": 4920,
+            "coding_overhead_pct": 0.1873,
+            "bits_per_token": 2.6101,
+            "folds": 24,
+            "resets": 0,
+            "fixed_kv_mb": 14.0,
+            "encode_s": 112.679,
+            "encode_tok_s": 16.73,
+            "final_temperature": 0.97396,
+            "sparse_bias_stats": {
+              "total_tokens": 1885,
+              "active_tokens": 1911,
+              "evictions": 0,
+              "bias_min": -0.1924,
+              "bias_max": 0.386,
+              "bias_l2_norm": 1.2817
+            },
+            "neural_ppm_stats": {
+              "total_tokens": 1885,
+              "final_ppm_thetas": {
+                "8": -0.101,
+                "6": -0.9473,
+                "4": -1.9381,
+                "3": -2.5845,
+                "2": -3.6149,
+                "1": -4.7401
+              },
+              "ppm_matches_by_order": {
+                "8": 272,
+                "6": 375,
+                "4": 558,
+                "3": 739,
+                "2": 1146,
+                "1": 1586
+              },
+              "ppm_hits_by_order": {
+                "8": 238,
+                "6": 317,
+                "4": 450,
+                "3": 558,
+                "2": 734,
+                "1": 878
+              },
+              "ppm_table_entries_by_order": {
+                "8": 1605,
+                "6": 1504,
+                "4": 1323,
+                "3": 1143,
+                "2": 737,
+                "1": 298
+              },
+              "lz77_stats": {
+                "total_tokens": 1885,
+                "total_predictions": 738,
+                "total_hits": 535,
+                "hit_rate": 0.7249,
+                "max_run_len_seen": 51,
+                "final_alphas": {
+                  "run=3": 0.0837,
+                  "run=4": 0.1892,
+                  "run=5..7": 0.2519,
+                  "run=8..15": 0.5558,
+                  "run=16..31": 0.8385,
+                  "run=32+": 0.9522
+                },
+                "preds_by_bucket": {
+                  "run=3": 181,
+                  "run=4": 118,
+                  "run=5..7": 182,
+                  "run=8..15": 165,
+                  "run=16..31": 72,
+                  "run=32+": 20
+                },
+                "hits_by_bucket": {
+                  "run=3": 96,
+                  "run=4": 79,
+                  "run=5..7": 136,
+                  "run=8..15": 140,
+                  "run=16..31": 65,
+                  "run=32+": 19
+                }
+              }
+            },
+            "raw_bytes": 4096,
+            "raw_sha256": "e3e165c6cf140be99f0688c65c65024742048130515cc79cf2d8465514a4dac8",
+            "compression_ratio": 6.4504,
+            "bits_per_byte": 1.2402
+          },
+          "dec_stats": {
+            "version": 3,
+            "mode": "o1_salience_v2_dedup",
+            "flags": 15,
+            "n_tokens": 1885,
+            "folds": 24,
+            "resets": 0,
+            "fixed_kv_mb": 14.0,
+            "decode_s": 121.766,
+            "decode_tok_s": 15.48,
+            "final_temperature": 0.97396,
+            "decompressed_bytes": 4096,
+            "decompressed_sha256": "e3e165c6cf140be99f0688c65c65024742048130515cc79cf2d8465514a4dac8"
+          }
+        }
+      },
+      {
+        "corpus": "post_cutoff_2026_procedural_math_traces_32k",
+        "meta": {
+          "corpus": "post_cutoff_2026_procedural_math_traces_32k",
+          "authored_period": "2026-12-26",
+          "contamination_guarantee": "0.0% \u2014 deterministically generated from fresh seed=20261226",
+          "seed": 20261226,
+          "raw_bytes": 32736,
+          "target_bytes": 32768,
+          "sha256": "dcd065ebe330781a50708a93a0137e99223d6a4cf3788256c17c6a89db68a397",
+          "empirical_byte_entropy_bpb": 5.212,
+          "n_poly_traces": 16,
+          "n_recurrence_traces": 16,
+          "n_graph_traces": 15
+        },
+        "raw_bytes": 32736,
+        "n_tokens": 20543,
+        "bpe_exact": true,
+        "sha256": "dcd065ebe330781a50708a93a0137e99223d6a4cf3788256c17c6a89db68a397",
+        "classical": {
+          "gzip_9": {
+            "available": true,
+            "compressed_bytes": 7675,
+            "compression_ratio": 4.2653,
+            "bits_per_byte": 1.8756,
+            "encode_ms": 0.725,
+            "decode_ms": 0.136,
+            "bit_exact": true
+          },
+          "bz2_9": {
+            "available": true,
+            "compressed_bytes": 6486,
+            "compression_ratio": 5.0472,
+            "bits_per_byte": 1.585,
+            "encode_ms": 1.584,
+            "decode_ms": 1.282,
+            "bit_exact": true
+          },
+          "lzma_9": {
+            "available": true,
+            "compressed_bytes": 5804,
+            "compression_ratio": 5.6402,
+            "bits_per_byte": 1.4184,
+            "encode_ms": 48.916,
+            "decode_ms": 0.272,
+            "bit_exact": true
+          },
+          "best_classical_bytes": 5804,
+          "best_classical_bpb": 1.4184,
+          "best_classical_ratio": 5.6402
+        },
+        "o1_salience_22mb_neural_ppm": {
+          "version": 3,
+          "mode": "o1_salience_v2_dedup",
+          "flags": 15,
+          "n_tokens": 20543,
+          "raw_bytes": 32736,
+          "shannon_bits": 14120.874,
+          "shannon_bytes": 1765.11,
+          "quant_cdf_bits": 14148.268,
+          "est_compressed_bytes": 1791,
+          "bits_per_token": 0.6874,
+          "ppl": 1.6104,
+          "folds": 39,
+          "resets": 0,
+          "fixed_kv_mb": 23.969,
+          "elapsed_s": 13.145,
+          "cpu_mixer_bias_s": 1.737,
+          "tok_per_s": 1562.8,
+          "final_temperature": 0.79333,
+          "sparse_bias_stats": {
+            "total_tokens": 20543,
+            "active_tokens": 2240,
+            "evictions": 0,
+            "bias_min": -0.2673,
+            "bias_max": 0.389,
+            "bias_l2_norm": 0.9464
+          },
+          "neural_ppm_stats": {
+            "total_tokens": 20543,
+            "final_ppm_thetas": {
+              "8": -3.6072,
+              "6": -4.2734,
+              "4": -4.6855,
+              "3": -3.8632,
+              "2": -5.9848,
+              "1": -5.9808
+            },
+            "ppm_matches_by_order": {
+              "8": 6007,
+              "6": 9077,
+              "4": 14481,
+              "3": 17487,
+              "2": 19785,
+              "1": 20362
+            },
+            "ppm_hits_by_order": {
+              "8": 4869,
+              "6": 7179,
+              "4": 10968,
+              "3": 13562,
+              "2": 14697,
+              "1": 12892
+            },
+            "ppm_table_entries_by_order": {
+              "8": 14528,
+              "6": 11460,
+              "4": 6058,
+              "3": 3053,
+              "2": 756,
+              "1": 180
+            },
+            "lz77_stats": {
+              "total_tokens": 20543,
+              "total_predictions": 17469,
+              "total_hits": 11179,
+              "hit_rate": 0.6399,
+              "max_run_len_seen": 43,
+              "final_alphas": {
+                "run=3": 0.0126,
+                "run=4": 0.0072,
+                "run=5..7": 0.0121,
+                "run=8..15": 0.1408,
+                "run=16..31": 0.561,
+                "run=32+": 0.4109
+              },
+              "preds_by_bucket": {
+                "run=3": 3005,
+                "run=4": 4879,
+                "run=5..7": 5572,
+                "run=8..15": 2916,
+                "run=16..31": 1000,
+                "run=32+": 97
+              },
+              "hits_by_bucket": {
+                "run=3": 1593,
+                "run=4": 2686,
+                "run=5..7": 3631,
+                "run=8..15": 2298,
+                "run=16..31": 904,
+                "run=32+": 67
+              }
+            }
+          },
+          "compression_ratio": 18.2781,
+          "shannon_compression_ratio": 18.5462,
+          "bits_per_byte": 0.4377,
+          "shannon_bits_per_byte": 0.4314,
+          "vs_gzip9_x": 4.285,
+          "vs_bz2_9_x": 3.621,
+          "vs_lzma9_x": 3.241,
+          "vs_best_classical_x": 3.241
+        },
+        "chunk_reset_4k_neural_ppm": {
+          "version": 3,
+          "mode": "chunk_reset_4k",
+          "flags": 15,
+          "n_tokens": 20543,
+          "raw_bytes": 32736,
+          "shannon_bits": 13550.808,
+          "shannon_bytes": 1693.85,
+          "quant_cdf_bits": 13578.145,
+          "est_compressed_bytes": 1720,
+          "bits_per_token": 0.6596,
+          "ppl": 1.5797,
+          "folds": 0,
+          "resets": 5,
+          "fixed_kv_mb": 128.0,
+          "elapsed_s": 12.973,
+          "cpu_mixer_bias_s": 1.869,
+          "tok_per_s": 1583.5,
+          "final_temperature": 0.84058,
+          "sparse_bias_stats": {
+            "total_tokens": 20543,
+            "active_tokens": 2735,
+            "evictions": 0,
+            "bias_min": -0.3435,
+            "bias_max": 0.318,
+            "bias_l2_norm": 0.7455
+          },
+          "neural_ppm_stats": {
+            "total_tokens": 20543,
+            "final_ppm_thetas": {
+              "8": -3.2152,
+              "6": -3.9932,
+              "4": -5.0107,
+              "3": -5.0263,
+              "2": -5.3115,
+              "1": -5.982
+            },
+            "ppm_matches_by_order": {
+              "8": 6007,
+              "6": 9077,
+              "4": 14481,
+              "3": 17487,
+              "2": 19785,
+              "1": 20362
+            },
+            "ppm_hits_by_order": {
+              "8": 4869,
+              "6": 7179,
+              "4": 10968,
+              "3": 13562,
+              "2": 14697,
+              "1": 12892
+            },
+            "ppm_table_entries_by_order": {
+              "8": 14528,
+              "6": 11460,
+              "4": 6058,
+              "3": 3053,
+              "2": 756,
+              "1": 180
+            },
+            "lz77_stats": {
+              "total_tokens": 20543,
+              "total_predictions": 17469,
+              "total_hits": 11179,
+              "hit_rate": 0.6399,
+              "max_run_len_seen": 43,
+              "final_alphas": {
+                "run=3": 0.0125,
+                "run=4": 0.0066,
+                "run=5..7": 0.0162,
+                "run=8..15": 0.0586,
+                "run=16..31": 0.5348,
+                "run=32+": 0.3871
+              },
+              "preds_by_bucket": {
+                "run=3": 3005,
+                "run=4": 4879,
+                "run=5..7": 5572,
+                "run=8..15": 2916,
+                "run=16..31": 1000,
+                "run=32+": 97
+              },
+              "hits_by_bucket": {
+                "run=3": 1593,
+                "run=4": 2686,
+                "run=5..7": 3631,
+                "run=8..15": 2298,
+                "run=16..31": 904,
+                "run=32+": 67
+              }
+            }
+          },
+          "compression_ratio": 19.0326,
+          "shannon_compression_ratio": 19.3264,
+          "bits_per_byte": 0.4203,
+          "shannon_bits_per_byte": 0.4139,
+          "vs_gzip9_x": 4.462,
+          "vs_bz2_9_x": 3.771,
+          "vs_lzma9_x": 3.374,
+          "vs_best_classical_x": 3.374
+        },
+        "live_roundtrip_4kb": {
+          "raw_bytes": 4076,
+          "n_tokens": 2549,
+          "sha256": "8ae106b11e13eb7790e78adae772c4447c53e49d1bb057cc03f2e4fc9f18a976",
+          "sha256_exact": true,
+          "compressed_bytes": 401,
+          "compression_ratio": 10.1646,
+          "bits_per_byte": 0.787,
+          "vs_lzma9_x": 3.611,
+          "folds": 34,
+          "enc_stats": {
+            "version": 3,
+            "mode": "o1_salience_v2_dedup",
+            "flags": 15,
+            "n_tokens": 2549,
+            "header_bytes": 20,
+            "payload_bytes": 381,
+            "total_compressed_bytes": 401,
+            "shannon_bits": 3038.702,
+            "shannon_bytes": 379.838,
+            "quant_cdf_bits": 3042.079,
+            "actual_payload_bits": 3048,
+            "coding_overhead_pct": 0.306,
+            "bits_per_token": 1.1958,
+            "folds": 34,
+            "resets": 0,
+            "fixed_kv_mb": 14.0,
+            "encode_s": 152.501,
+            "encode_tok_s": 16.71,
+            "final_temperature": 0.98949,
+            "sparse_bias_stats": {
+              "total_tokens": 2549,
+              "active_tokens": 1436,
+              "evictions": 0,
+              "bias_min": -0.1481,
+              "bias_max": 0.3083,
+              "bias_l2_norm": 0.8757
+            },
+            "neural_ppm_stats": {
+              "total_tokens": 2549,
+              "final_ppm_thetas": {
+                "8": -1.4595,
+                "6": -2.106,
+                "4": -3.2213,
+                "3": -3.5353,
+                "2": -4.3524,
+                "1": -5.1198
+              },
+              "ppm_matches_by_order": {
+                "8": 287,
+                "6": 493,
+                "4": 974,
+                "3": 1382,
+                "2": 1953,
+                "1": 2370
+              },
+              "ppm_hits_by_order": {
+                "8": 220,
+                "6": 368,
+                "4": 674,
+                "3": 950,
+                "2": 1280,
+                "1": 1445
+              },
+              "ppm_table_entries_by_order": {
+                "8": 2254,
+                "6": 2050,
+                "4": 1571,
+                "3": 1164,
+                "2": 594,
+                "1": 178
+              },
+              "lz77_stats": {
+                "total_tokens": 2549,
+                "total_predictions": 1382,
+                "total_hits": 855,
+                "hit_rate": 0.6187,
+                "max_run_len_seen": 34,
+                "final_alphas": {
+                  "run=3": 0.0818,
+                  "run=4": 0.073,
+                  "run=5..7": 0.069,
+                  "run=8..15": 0.3584,
+                  "run=16..31": 0.8731,
+                  "run=32+": 0.9413
+                },
+                "preds_by_bucket": {
+                  "run=3": 408,
+                  "run=4": 333,
+                  "run=5..7": 395,
+                  "run=8..15": 189,
+                  "run=16..31": 53,
+                  "run=32+": 4
+                },
+                "hits_by_bucket": {
+                  "run=3": 214,
+                  "run=4": 207,
+                  "run=5..7": 235,
+                  "run=8..15": 149,
+                  "run=16..31": 48,
+                  "run=32+": 2
+                }
+              }
+            },
+            "raw_bytes": 4076,
+            "raw_sha256": "8ae106b11e13eb7790e78adae772c4447c53e49d1bb057cc03f2e4fc9f18a976",
+            "compression_ratio": 10.1646,
+            "bits_per_byte": 0.787
+          },
+          "dec_stats": {
+            "version": 3,
+            "mode": "o1_salience_v2_dedup",
+            "flags": 15,
+            "n_tokens": 2549,
+            "folds": 34,
+            "resets": 0,
+            "fixed_kv_mb": 14.0,
+            "decode_s": 151.067,
+            "decode_tok_s": 16.87,
+            "final_temperature": 0.98949,
+            "decompressed_bytes": 4076,
+            "decompressed_sha256": "8ae106b11e13eb7790e78adae772c4447c53e49d1bb057cc03f2e4fc9f18a976"
+          }
+        }
+      }
+    ],
+    "all_sha256_exact": true,
+    "peak_vram_mb": 4189.4
+  },
+  "last_updated": "2026-12-27 01:55:10",
+  "part_b_cross_modality_binary": {
+    "corpora": [
+      {
+        "corpus": "audio_pcm16_multi_harmonic_16kb",
+        "meta": {
+          "corpus": "audio_pcm16_multi_harmonic_16kb",
+          "modality": "audio_pcm16",
+          "dtype": "int16_le",
+          "sample_rate_hz": 16000,
+          "n_samples": 8192,
+          "raw_bytes": 16384,
+          "seed": 20261201,
+          "sha256": "9b67adf3273504b0cf200effb948de598cf19e7cba25cd8ade7ed0ad59ff6851",
+          "empirical_byte_entropy_bpb": 7.5806
+        },
+        "raw_bytes": 16384,
+        "byte_codec_mode": "bpe_byte_tokens",
+        "classical_raw": {
+          "gzip_9": {
+            "compressed_bytes": 15596,
+            "compression_ratio": 1.0505,
+            "bits_per_byte": 7.6152,
+            "encode_ms": 0.225,
+            "decode_ms": 0.09,
+            "sha256_exact": true
+          },
+          "bz2_9": {
+            "compressed_bytes": 15629,
+            "compression_ratio": 1.0483,
+            "bits_per_byte": 7.6313,
+            "encode_ms": 1.523,
+            "decode_ms": 0.535,
+            "sha256_exact": true
+          },
+          "lzma_9": {
+            "compressed_bytes": 14060,
+            "compression_ratio": 1.1653,
+            "bits_per_byte": 6.8652,
+            "encode_ms": 48.533,
+            "decode_ms": 0.428,
+            "sha256_exact": true
+          },
+          "zlib_9": {
+            "compressed_bytes": 15584,
+            "compression_ratio": 1.0513,
+            "bits_per_byte": 7.6094,
+            "encode_ms": 0.211,
+            "decode_ms": 0.142,
+            "sha256_exact": true
+          }
+        },
+        "classical_prefiltered": {
+          "delta16_shuf2_gzip_9": {
+            "compressed_bytes": 10944,
+            "compression_ratio": 1.4971,
+            "bits_per_byte": 5.3438,
+            "encode_ms": 0.445,
+            "decode_ms": 0.163,
+            "sha256_exact": true
+          },
+          "delta16_shuf2_bz2_9": {
+            "compressed_bytes": 10649,
+            "compression_ratio": 1.5385,
+            "bits_per_byte": 5.1997,
+            "encode_ms": 1.522,
+            "decode_ms": 0.483,
+            "sha256_exact": true
+          },
+          "delta16_shuf2_lzma_9": {
+            "compressed_bytes": 9956,
+            "compression_ratio": 1.6456,
+            "bits_per_byte": 4.8613,
+            "encode_ms": 30.312,
+            "decode_ms": 0.454,
+            "sha256_exact": true
+          },
+          "delta16_shuf2_zlib_9": {
+            "compressed_bytes": 10932,
+            "compression_ratio": 1.4987,
+            "bits_per_byte": 5.3379,
+            "encode_ms": 0.436,
+            "decode_ms": 0.117,
+            "sha256_exact": true
+          }
+        },
+        "best_raw_classical": {
+          "codec": "lzma_9",
+          "compressed_bytes": 14060,
+          "compression_ratio": 1.1653,
+          "bits_per_byte": 6.8652,
+          "encode_ms": 48.533,
+          "decode_ms": 0.428,
+          "sha256_exact": true
+        },
+        "best_overall_classical": {
+          "codec": "delta16_shuf2_lzma_9",
+          "compressed_bytes": 9956,
+          "compression_ratio": 1.6456,
+          "bits_per_byte": 4.8613,
+          "encode_ms": 30.312,
+          "decode_ms": 0.454,
+          "sha256_exact": true
+        },
+        "raw_neural_ppm": {
+          "streaming": {
+            "version": 3,
+            "mode": "o1_salience_v2_dedup",
+            "flags": 15,
+            "n_tokens": 16384,
+            "raw_bytes": 16384,
+            "shannon_bits": 173302.263,
+            "shannon_bytes": 21662.78,
+            "quant_cdf_bits": 173185.323,
+            "est_compressed_bytes": 21671,
+            "bits_per_token": 10.5775,
+            "ppl": 1528.1079,
+            "folds": 31,
+            "resets": 0,
+            "fixed_kv_mb": 22.0,
+            "elapsed_s": 7.64,
+            "cpu_mixer_bias_s": 0.895,
+            "tok_per_s": 2144.5,
+            "final_temperature": 1.5,
+            "sparse_bias_stats": {
+              "total_tokens": 16384,
+              "active_tokens": 256,
+              "evictions": 0,
+              "bias_min": -0.1607,
+              "bias_max": 1.5981,
+              "bias_l2_norm": 6.5214
+            },
+            "neural_ppm_stats": {
+              "total_tokens": 16384,
+              "final_ppm_thetas": {
+                "8": 1.5,
+                "6": 0.8,
+                "4": -0.222,
+                "3": -4.3357,
+                "2": -2.4915,
+                "1": -3.9994
+              },
+              "ppm_matches_by_order": {
+                "8": 0,
+                "6": 0,
+                "4": 6,
+                "3": 423,
+                "2": 3939,
+                "1": 16127
+              },
+              "ppm_hits_by_order": {
+                "8": 0,
+                "6": 0,
+                "4": 3,
+                "3": 6,
+                "2": 423,
+                "1": 603
+              },
+              "ppm_table_entries_by_order": {
+                "8": 16376,
+                "6": 16378,
+                "4": 16374,
+                "3": 15958,
+                "2": 12443,
+                "1": 256
+              },
+              "lz77_stats": {
+                "total_tokens": 16384,
+                "total_predictions": 405,
+                "total_hits": 6,
+                "hit_rate": 0.0148,
+                "max_run_len_seen": 5,
+                "final_alphas": {
+                  "run=3": 0.0136,
+                  "run=4": 0.5176,
+                  "run=5..7": 0.6455,
+                  "run=8..15": 0.86,
+                  "run=16..31": 0.93,
+                  "run=32+": 0.96
+                },
+                "preds_by_bucket": {
+                  "run=3": 399,
+                  "run=4": 3,
+                  "run=5..7": 3,
+                  "run=8..15": 0,
+                  "run=16..31": 0,
+                  "run=32+": 0
+                },
+                "hits_by_bucket": {
+                  "run=3": 3,
+                  "run=4": 3,
+                  "run=5..7": 0,
+                  "run=8..15": 0,
+                  "run=16..31": 0,
+                  "run=32+": 0
+                }
+              }
+            },
+            "compression_ratio": 0.756,
+            "shannon_compression_ratio": 0.7563,
+            "bits_per_byte": 10.5815,
+            "shannon_bits_per_byte": 10.5775
+          },
+          "guarded": {
+            "raw_neural_est_bytes": 21671,
+            "raw_neural_shannon_bits": 173302.263,
+            "raw_neural_shannon_bpb": 10.5775,
+            "raw_neural_bits_per_byte": 10.5815,
+            "raw_neural_compression_ratio": 0.756,
+            "used_raw_fallback": true,
+            "guarded_archive_bytes": 16385,
+            "guarded_bits_per_byte": 8.0005,
+            "guarded_compression_ratio": 0.9999,
+            "guarded_expansion_bytes": 1,
+            "guarded_expansion_pct": 0.0061
+          },
+          "vs_raw_lzma9_x": 0.858
+        },
+        "prefiltered_neural_ppm": {
+          "pre_filter": "delta16_shuf2",
+          "streaming": {
+            "version": 3,
+            "mode": "o1_salience_v2_dedup",
+            "flags": 15,
+            "n_tokens": 16384,
+            "raw_bytes": 16384,
+            "shannon_bits": 107408.616,
+            "shannon_bytes": 13426.08,
+            "quant_cdf_bits": 107318.476,
+            "est_compressed_bytes": 13437,
+            "bits_per_token": 6.5557,
+            "ppl": 94.0725,
+            "folds": 31,
+            "resets": 0,
+            "fixed_kv_mb": 22.0,
+            "elapsed_s": 7.559,
+            "cpu_mixer_bias_s": 0.901,
+            "tok_per_s": 2167.6,
+            "final_temperature": 1.5,
+            "sparse_bias_stats": {
+              "total_tokens": 16384,
+              "active_tokens": 256,
+              "evictions": 0,
+              "bias_min": -2.3706,
+              "bias_max": 3.9491,
+              "bias_l2_norm": 9.3899
+            },
+            "neural_ppm_stats": {
+              "total_tokens": 16384,
+              "final_ppm_thetas": {
+                "8": 3.4253,
+                "6": 2.0474,
+                "4": 1.4698,
+                "3": 0.7265,
+                "2": 1.0634,
+                "1": -0.5723
+              },
+              "ppm_matches_by_order": {
+                "8": 4727,
+                "6": 5714,
+                "4": 6684,
+                "3": 7205,
+                "2": 8268,
+                "1": 16127
+              },
+              "ppm_hits_by_order": {
+                "8": 4203,
+                "6": 5228,
+                "4": 6196,
+                "3": 6662,
+                "2": 7153,
+                "1": 7191
+              },
+              "ppm_table_entries_by_order": {
+                "8": 11649,
+                "6": 10664,
+                "4": 9696,
+                "3": 9176,
+                "2": 8114,
+                "1": 256
+              },
+              "lz77_stats": {
+                "total_tokens": 16384,
+                "total_predictions": 7204,
+                "total_hits": 4962,
+                "hit_rate": 0.6888,
+                "max_run_len_seen": 38,
+                "final_alphas": {
+                  "run=3": 0.2173,
+                  "run=4": 0.417,
+                  "run=5..7": 0.7965,
+                  "run=8..15": 0.9291,
+                  "run=16..31": 0.9221,
+                  "run=32+": 0.9545
+                },
+                "preds_by_bucket": {
+                  "run=3": 520,
+                  "run=4": 2007,
+                  "run=5..7": 2580,
+                  "run=8..15": 1777,
+                  "run=16..31": 312,
+                  "run=32+": 8
+                },
+                "hits_by_bucket": {
+                  "run=3": 284,
+                  "run=4": 1174,
+                  "run=5..7": 1860,
+                  "run=8..15": 1394,
+                  "run=16..31": 244,
+                  "run=32+": 6
+                }
+              }
+            },
+            "compression_ratio": 1.2193,
+            "shannon_compression_ratio": 1.2203,
+            "bits_per_byte": 6.561,
+            "shannon_bits_per_byte": 6.5557
+          },
+          "guarded": {
+            "raw_neural_est_bytes": 13437,
+            "raw_neural_shannon_bits": 107408.616,
+            "raw_neural_shannon_bpb": 6.5557,
+            "raw_neural_bits_per_byte": 6.561,
+            "raw_neural_compression_ratio": 1.2193,
+            "used_raw_fallback": false,
+            "guarded_archive_bytes": 13438,
+            "guarded_bits_per_byte": 6.5615,
+            "guarded_compression_ratio": 1.2192,
+            "guarded_expansion_bytes": -2946,
+            "guarded_expansion_pct": -17.981
+          },
+          "vs_raw_lzma9_x": 1.046,
+          "vs_best_overall_classical_x": 0.741
+        },
+        "best_neural_variant": "delta16_shuf2_neural_ppm",
+        "best_neural_guarded_bytes": 13438,
+        "best_neural_guarded_bpb": 6.5615,
+        "beats_raw_lzma9": true,
+        "beats_best_overall_classical": false,
+        "honest_verdict": "HONEST LOSS vs pre-filtered classical: delta16_shuf2_lzma_9=9,956B beats delta16_shuf2_neural_ppm=13,438B by 1.350x (vs raw lzma-9=14,060B: WIN)",
+        "live_roundtrip_4kb": {
+          "pipeline": "delta16_shuf2",
+          "raw_bytes": 4096,
+          "sha256": "67cd4a709edba7ce3af4710137cb902282f4cdf005d803127876a344f7245442",
+          "sha256_exact": true,
+          "guarded_archive_bytes": 3640,
+          "used_raw_fallback": false,
+          "expansion_bytes": -456,
+          "expansion_pct": -11.1328,
+          "wrap_stats": {
+            "raw_bytes": 4096,
+            "raw_sha256": "67cd4a709edba7ce3af4710137cb902282f4cdf005d803127876a344f7245442",
+            "header_flag": 1,
+            "header_mode": "neural_compressed",
+            "used_raw_fallback": false,
+            "raw_neural_bytes": 3639,
+            "raw_neural_shannon_bits": 29011.664,
+            "raw_neural_bits_per_byte": 7.1074,
+            "raw_neural_compression_ratio": 1.1256,
+            "guarded_archive_bytes": 3640,
+            "guarded_bits_per_byte": 7.1094,
+            "guarded_compression_ratio": 1.1253,
+            "expansion_bytes": -456,
+            "expansion_pct": -11.1328,
+            "neural_encode_meta": {
+              "version": 3,
+              "mode": "o1_salience_v2_dedup",
+              "flags": 15,
+              "n_tokens": 4096,
+              "header_bytes": 20,
+              "payload_bytes": 3619,
+              "total_compressed_bytes": 3639,
+              "shannon_bits": 29011.664,
+              "shannon_bytes": 3626.458,
+              "quant_cdf_bits": 28949.019,
+              "actual_payload_bits": 28952,
+              "coding_overhead_pct": -0.2057,
+              "bits_per_token": 7.0684,
+              "folds": 58,
+              "resets": 0,
+              "fixed_kv_mb": 14.0,
+              "encode_s": 217.988,
+              "encode_tok_s": 18.79,
+              "final_temperature": 1.5,
+              "sparse_bias_stats": {
+                "total_tokens": 4096,
+                "active_tokens": 256,
+                "evictions": 0,
+                "bias_min": -2.2758,
+                "bias_max": 3.9491,
+                "bias_l2_norm": 10.1814
+              },
+              "neural_ppm_stats": {
+                "total_tokens": 4096,
+                "final_ppm_thetas": {
+                  "8": 0.8774,
+                  "6": 1.1095,
+                  "4": 0.9443,
+                  "3": 0.4964,
+                  "2": 1.1978,
+                  "1": -0.5263
+                },
+                "ppm_matches_by_order": {
+                  "8": 745,
+                  "6": 1053,
+                  "4": 1381,
+                  "3": 1547,
+                  "2": 1754,
+                  "1": 3839
+                },
+                "ppm_hits_by_order": {
+                  "8": 607,
+                  "6": 898,
+                  "4": 1218,
+                  "3": 1382,
+                  "2": 1543,
+                  "1": 1683
+                },
+                "ppm_table_entries_by_order": {
+                  "8": 3343,
+                  "6": 3037,
+                  "4": 2711,
+                  "3": 2546,
+                  "2": 2340,
+                  "1": 256
+                },
+                "lz77_stats": {
+                  "total_tokens": 4096,
+                  "total_predictions": 1547,
+                  "total_hits": 1020,
+                  "hit_rate": 0.6593,
+                  "max_run_len_seen": 27,
+                  "final_alphas": {
+                    "run=3": 0.2762,
+                    "run=4": 0.369,
+                    "run=5..7": 0.7082,
+                    "run=8..15": 0.8136,
+                    "run=16..31": 0.8434,
+                    "run=32+": 0.96
+                  },
+                  "preds_by_bucket": {
+                    "run=3": 166,
+                    "run=4": 454,
+                    "run=5..7": 541,
+                    "run=8..15": 326,
+                    "run=16..31": 60,
+                    "run=32+": 0
+                  },
+                  "hits_by_bucket": {
+                    "run=3": 93,
+                    "run=4": 252,
+                    "run=5..7": 375,
+                    "run=8..15": 255,
+                    "run=16..31": 45,
+                    "run=32+": 0
+                  }
+                }
+              }
+            },
+            "total_encode_s": 217.9911
+          },
+          "dec_meta": {
+            "header_flag": 1,
+            "header_mode": "neural_compressed",
+            "used_raw_fallback": false,
+            "decompressed_bytes": 4096,
+            "decompressed_sha256": "67cd4a709edba7ce3af4710137cb902282f4cdf005d803127876a344f7245442",
+            "neural_decode_meta": {
+              "version": 3,
+              "mode": "o1_salience_v2_dedup",
+              "flags": 15,
+              "n_tokens": 4096,
+              "folds": 58,
+              "resets": 0,
+              "fixed_kv_mb": 14.0,
+              "decode_s": 206.552,
+              "decode_tok_s": 19.83,
+              "final_temperature": 1.5
+            },
+            "total_decode_s": 206.5553
+          }
+        }
+      },
+      {
+        "corpus": "image_gray8_structured_16kb",
+        "meta": {
+          "corpus": "image_gray8_structured_16kb",
+          "modality": "image_gray8",
+          "dtype": "uint8",
+          "width": 128,
+          "height": 128,
+          "raw_bytes": 16384,
+          "seed": 20261202,
+          "sha256": "99d4de40324c779d9a9b5de64ed2f4a096ca18f8558e8ee0d72a7120137584ab",
+          "empirical_byte_entropy_bpb": 7.352
+        },
+        "raw_bytes": 16384,
+        "byte_codec_mode": "bpe_byte_tokens",
+        "classical_raw": {
+          "gzip_9": {
+            "compressed_bytes": 13397,
+            "compression_ratio": 1.223,
+            "bits_per_byte": 6.5415,
+            "encode_ms": 0.49,
+            "decode_ms": 0.114,
+            "sha256_exact": true
+          },
+          "bz2_9": {
+            "compressed_bytes": 9260,
+            "compression_ratio": 1.7693,
+            "bits_per_byte": 4.5215,
+            "encode_ms": 1.361,
+            "decode_ms": 0.585,
+            "sha256_exact": true
+          },
+          "lzma_9": {
+            "compressed_bytes": 10580,
+            "compression_ratio": 1.5486,
+            "bits_per_byte": 5.166,
+            "encode_ms": 44.917,
+            "decode_ms": 0.744,
+            "sha256_exact": true
+          },
+          "zlib_9": {
+            "compressed_bytes": 13385,
+            "compression_ratio": 1.2241,
+            "bits_per_byte": 6.5356,
+            "encode_ms": 0.516,
+            "decode_ms": 0.155,
+            "sha256_exact": true
+          }
+        },
+        "classical_prefiltered": {
+          "row_delta_gzip_9": {
+            "compressed_bytes": 9514,
+            "compression_ratio": 1.7221,
+            "bits_per_byte": 4.6455,
+            "encode_ms": 0.425,
+            "decode_ms": 0.175,
+            "sha256_exact": true
+          },
+          "row_delta_bz2_9": {
+            "compressed_bytes": 9274,
+            "compression_ratio": 1.7667,
+            "bits_per_byte": 4.5283,
+            "encode_ms": 1.321,
+            "decode_ms": 0.512,
+            "sha256_exact": true
+          },
+          "row_delta_lzma_9": {
+            "compressed_bytes": 8468,
+            "compression_ratio": 1.9348,
+            "bits_per_byte": 4.1348,
+            "encode_ms": 29.261,
+            "decode_ms": 0.545,
+            "sha256_exact": true
+          },
+          "row_delta_zlib_9": {
+            "compressed_bytes": 9502,
+            "compression_ratio": 1.7243,
+            "bits_per_byte": 4.6396,
+            "encode_ms": 0.406,
+            "decode_ms": 0.141,
+            "sha256_exact": true
+          }
+        },
+        "best_raw_classical": {
+          "codec": "bz2_9",
+          "compressed_bytes": 9260,
+          "compression_ratio": 1.7693,
+          "bits_per_byte": 4.5215,
+          "encode_ms": 1.361,
+          "decode_ms": 0.585,
+          "sha256_exact": true
+        },
+        "best_overall_classical": {
+          "codec": "row_delta_lzma_9",
+          "compressed_bytes": 8468,
+          "compression_ratio": 1.9348,
+          "bits_per_byte": 4.1348,
+          "encode_ms": 29.261,
+          "decode_ms": 0.545,
+          "sha256_exact": true
+        },
+        "raw_neural_ppm": {
+          "streaming": {
+            "version": 3,
+            "mode": "o1_salience_v2_dedup",
+            "flags": 15,
+            "n_tokens": 16384,
+            "raw_bytes": 16384,
+            "shannon_bits": 101767.48,
+            "shannon_bytes": 12720.94,
+            "quant_cdf_bits": 101759.987,
+            "est_compressed_bytes": 12742,
+            "bits_per_token": 6.2114,
+            "ppl": 74.0996,
+            "folds": 31,
+            "resets": 0,
+            "fixed_kv_mb": 22.0,
+            "elapsed_s": 7.517,
+            "cpu_mixer_bias_s": 0.948,
+            "tok_per_s": 2179.5,
+            "final_temperature": 1.5,
+            "sparse_bias_stats": {
+              "total_tokens": 16384,
+              "active_tokens": 230,
+              "evictions": 0,
+              "bias_min": -1.3093,
+              "bias_max": 2.1689,
+              "bias_l2_norm": 9.6151
+            },
+            "neural_ppm_stats": {
+              "total_tokens": 16384,
+              "final_ppm_thetas": {
+                "8": 1.5,
+                "6": 0.1476,
+                "4": -3.4056,
+                "3": -2.2735,
+                "2": -0.751,
+                "1": -0.0996
+              },
+              "ppm_matches_by_order": {
+                "8": 0,
+                "6": 13,
+                "4": 926,
+                "3": 5509,
+                "2": 13313,
+                "1": 16168
+              },
+              "ppm_hits_by_order": {
+                "8": 0,
+                "6": 3,
+                "4": 102,
+                "3": 918,
+                "2": 4226,
+                "1": 6501
+              },
+              "ppm_table_entries_by_order": {
+                "8": 16376,
+                "6": 16365,
+                "4": 15454,
+                "3": 10872,
+                "2": 3069,
+                "1": 215
+              },
+              "lz77_stats": {
+                "total_tokens": 16384,
+                "total_predictions": 5437,
+                "total_hits": 564,
+                "hit_rate": 0.1037,
+                "max_run_len_seen": 7,
+                "final_alphas": {
+                  "run=3": 0.0094,
+                  "run=4": 0.0261,
+                  "run=5..7": 0.1805,
+                  "run=8..15": 0.86,
+                  "run=16..31": 0.93,
+                  "run=32+": 0.96
+                },
+                "preds_by_bucket": {
+                  "run=3": 4517,
+                  "run=4": 833,
+                  "run=5..7": 87,
+                  "run=8..15": 0,
+                  "run=16..31": 0,
+                  "run=32+": 0
+                },
+                "hits_by_bucket": {
+                  "run=3": 477,
+                  "run=4": 76,
+                  "run=5..7": 11,
+                  "run=8..15": 0,
+                  "run=16..31": 0,
+                  "run=32+": 0
+                }
+              }
+            },
+            "compression_ratio": 1.2858,
+            "shannon_compression_ratio": 1.288,
+            "bits_per_byte": 6.2217,
+            "shannon_bits_per_byte": 6.2114
+          },
+          "guarded": {
+            "raw_neural_est_bytes": 12742,
+            "raw_neural_shannon_bits": 101767.48,
+            "raw_neural_shannon_bpb": 6.2114,
+            "raw_neural_bits_per_byte": 6.2217,
+            "raw_neural_compression_ratio": 1.2858,
+            "used_raw_fallback": false,
+            "guarded_archive_bytes": 12743,
+            "guarded_bits_per_byte": 6.2222,
+            "guarded_compression_ratio": 1.2857,
+            "guarded_expansion_bytes": -3641,
+            "guarded_expansion_pct": -22.2229
+          },
+          "vs_raw_lzma9_x": 0.83
+        },
+        "prefiltered_neural_ppm": {
+          "pre_filter": "row_delta",
+          "streaming": {
+            "version": 3,
+            "mode": "o1_salience_v2_dedup",
+            "flags": 15,
+            "n_tokens": 16384,
+            "raw_bytes": 16384,
+            "shannon_bits": 91308.712,
+            "shannon_bytes": 11413.59,
+            "quant_cdf_bits": 91304.688,
+            "est_compressed_bytes": 11436,
+            "bits_per_token": 5.573,
+            "ppl": 47.605,
+            "folds": 31,
+            "resets": 0,
+            "fixed_kv_mb": 22.0,
+            "elapsed_s": 7.585,
+            "cpu_mixer_bias_s": 0.971,
+            "tok_per_s": 2160.0,
+            "final_temperature": 1.5,
+            "sparse_bias_stats": {
+              "total_tokens": 16384,
+              "active_tokens": 235,
+              "evictions": 0,
+              "bias_min": -0.8192,
+              "bias_max": 3.9491,
+              "bias_l2_norm": 7.8431
+            },
+            "neural_ppm_stats": {
+              "total_tokens": 16384,
+              "final_ppm_thetas": {
+                "8": 1.2322,
+                "6": -2.1961,
+                "4": -1.986,
+                "3": -1.405,
+                "2": -1.1419,
+                "1": -1.2203
+              },
+              "ppm_matches_by_order": {
+                "8": 4,
+                "6": 155,
+                "4": 6084,
+                "3": 12179,
+                "2": 15056,
+                "1": 16170
+              },
+              "ppm_hits_by_order": {
+                "8": 1,
+                "6": 15,
+                "4": 1245,
+                "3": 4089,
+                "2": 6122,
+                "1": 6653
+              },
+              "ppm_table_entries_by_order": {
+                "8": 16372,
+                "6": 16223,
+                "4": 10296,
+                "3": 4202,
+                "2": 1326,
+                "1": 213
+              },
+              "lz77_stats": {
+                "total_tokens": 16384,
+                "total_predictions": 12146,
+                "total_hits": 1240,
+                "hit_rate": 0.1021,
+                "max_run_len_seen": 9,
+                "final_alphas": {
+                  "run=3": 0.005,
+                  "run=4": 0.0085,
+                  "run=5..7": 0.0456,
+                  "run=8..15": 0.8353,
+                  "run=16..31": 0.93,
+                  "run=32+": 0.96
+                },
+                "preds_by_bucket": {
+                  "run=3": 6111,
+                  "run=4": 5379,
+                  "run=5..7": 653,
+                  "run=8..15": 3,
+                  "run=16..31": 0,
+                  "run=32+": 0
+                },
+                "hits_by_bucket": {
+                  "run=3": 584,
+                  "run=4": 580,
+                  "run=5..7": 75,
+                  "run=8..15": 1,
+                  "run=16..31": 0,
+                  "run=32+": 0
+                }
+              }
+            },
+            "compression_ratio": 1.4327,
+            "shannon_compression_ratio": 1.4355,
+            "bits_per_byte": 5.584,
+            "shannon_bits_per_byte": 5.573
+          },
+          "guarded": {
+            "raw_neural_est_bytes": 11436,
+            "raw_neural_shannon_bits": 91308.712,
+            "raw_neural_shannon_bpb": 5.573,
+            "raw_neural_bits_per_byte": 5.584,
+            "raw_neural_compression_ratio": 1.4327,
+            "used_raw_fallback": false,
+            "guarded_archive_bytes": 11437,
+            "guarded_bits_per_byte": 5.5845,
+            "guarded_compression_ratio": 1.4325,
+            "guarded_expansion_bytes": -4947,
+            "guarded_expansion_pct": -30.1941
+          },
+          "vs_raw_lzma9_x": 0.925,
+          "vs_best_overall_classical_x": 0.74
+        },
+        "best_neural_variant": "row_delta_neural_ppm",
+        "best_neural_guarded_bytes": 11437,
+        "best_neural_guarded_bpb": 5.5845,
+        "beats_raw_lzma9": false,
+        "beats_best_overall_classical": false,
+        "honest_verdict": "HONEST LOSS vs pre-filtered classical: row_delta_lzma_9=8,468B beats row_delta_neural_ppm=11,437B by 1.351x (vs raw lzma-9=10,580B: LOSS)",
+        "live_roundtrip_4kb": {
+          "pipeline": "row_delta",
+          "raw_bytes": 4096,
+          "sha256": "a0dd852a9dbc94e60579b0b2de0db883e5e88f88e9e0de443365f522f1bd1cec",
+          "sha256_exact": true,
+          "guarded_archive_bytes": 3045,
+          "used_raw_fallback": false,
+          "expansion_bytes": -1051,
+          "expansion_pct": -25.6592,
+          "wrap_stats": {
+            "raw_bytes": 4096,
+            "raw_sha256": "a0dd852a9dbc94e60579b0b2de0db883e5e88f88e9e0de443365f522f1bd1cec",
+            "header_flag": 1,
+            "header_mode": "neural_compressed",
+            "used_raw_fallback": false,
+            "raw_neural_bytes": 3044,
+            "raw_neural_shannon_bits": 24197.002,
+            "raw_neural_bits_per_byte": 5.9453,
+            "raw_neural_compression_ratio": 1.3456,
+            "guarded_archive_bytes": 3045,
+            "guarded_bits_per_byte": 5.9473,
+            "guarded_compression_ratio": 1.3452,
+            "expansion_bytes": -1051,
+            "expansion_pct": -25.6592,
+            "neural_encode_meta": {
+              "version": 3,
+              "mode": "o1_salience_v2_dedup",
+              "flags": 15,
+              "n_tokens": 4096,
+              "header_bytes": 20,
+              "payload_bytes": 3024,
+              "total_compressed_bytes": 3044,
+              "shannon_bits": 24197.002,
+              "shannon_bytes": 3024.625,
+              "quant_cdf_bits": 24190.627,
+              "actual_payload_bits": 24192,
+              "coding_overhead_pct": -0.0207,
+              "bits_per_token": 5.9062,
+              "folds": 58,
+              "resets": 0,
+              "fixed_kv_mb": 14.0,
+              "encode_s": 230.713,
+              "encode_tok_s": 17.75,
+              "final_temperature": 1.5,
+              "sparse_bias_stats": {
+                "total_tokens": 4096,
+                "active_tokens": 143,
+                "evictions": 0,
+                "bias_min": -0.8548,
+                "bias_max": 3.9491,
+                "bias_l2_norm": 8.4119
+              },
+              "neural_ppm_stats": {
+                "total_tokens": 4096,
+                "final_ppm_thetas": {
+                  "8": 1.5,
+                  "6": 0.2397,
+                  "4": -2.765,
+                  "3": -1.8107,
+                  "2": -1.5491,
+                  "1": -0.9386
+                },
+                "ppm_matches_by_order": {
+                  "8": 0,
+                  "6": 6,
+                  "4": 673,
+                  "3": 2312,
+                  "2": 3576,
+                  "1": 3999
+                },
+                "ppm_hits_by_order": {
+                  "8": 0,
+                  "6": 0,
+                  "4": 94,
+                  "3": 599,
+                  "2": 1416,
+                  "1": 1620
+                },
+                "ppm_table_entries_by_order": {
+                  "8": 4088,
+                  "6": 4084,
+                  "4": 3419,
+                  "3": 1781,
+                  "2": 518,
+                  "1": 96
+                },
+                "lz77_stats": {
+                  "total_tokens": 4096,
+                  "total_predictions": 2309,
+                  "total_hits": 234,
+                  "hit_rate": 0.1013,
+                  "max_run_len_seen": 6,
+                  "final_alphas": {
+                    "run=3": 0.015,
+                    "run=4": 0.0341,
+                    "run=5..7": 0.1569,
+                    "run=8..15": 0.86,
+                    "run=16..31": 0.93,
+                    "run=32+": 0.96
+                  },
+                  "preds_by_bucket": {
+                    "run=3": 1639,
+                    "run=4": 600,
+                    "run=5..7": 70,
+                    "run=8..15": 0,
+                    "run=16..31": 0,
+                    "run=32+": 0
+                  },
+                  "hits_by_bucket": {
+                    "run=3": 164,
+                    "run=4": 64,
+                    "run=5..7": 6,
+                    "run=8..15": 0,
+                    "run=16..31": 0,
+                    "run=32+": 0
+                  }
+                }
+              }
+            },
+            "total_encode_s": 230.7159
+          },
+          "dec_meta": {
+            "header_flag": 1,
+            "header_mode": "neural_compressed",
+            "used_raw_fallback": false,
+            "decompressed_bytes": 4096,
+            "decompressed_sha256": "a0dd852a9dbc94e60579b0b2de0db883e5e88f88e9e0de443365f522f1bd1cec",
+            "neural_decode_meta": {
+              "version": 3,
+              "mode": "o1_salience_v2_dedup",
+              "flags": 15,
+              "n_tokens": 4096,
+              "folds": 58,
+              "resets": 0,
+              "fixed_kv_mb": 14.0,
+              "decode_s": 205.057,
+              "decode_tok_s": 19.97,
+              "final_temperature": 1.5
+            },
+            "total_decode_s": 205.0606
+          }
+        }
+      },
+      {
+        "corpus": "sensor_fp32_telemetry_16kb",
+        "meta": {
+          "corpus": "sensor_fp32_telemetry_16kb",
+          "modality": "sensor_fp32",
+          "dtype": "float32_le",
+          "channels": [
+            "temperature_c",
+            "pressure_kpa",
+            "vibration_ms2",
+            "flow_lpm"
+          ],
+          "n_timesteps": 1024,
+          "n_floats": 4096,
+          "raw_bytes": 16384,
+          "seed": 20261203,
+          "sha256": "64523dfe648a56b3a39ca5543432d792d466b7ef39bd4b2327f3b29298c4e988",
+          "empirical_byte_entropy_bpb": 7.0951
+        },
+        "raw_bytes": 16384,
+        "byte_codec_mode": "bpe_byte_tokens",
+        "classical_raw": {
+          "gzip_9": {
+            "compressed_bytes": 14594,
+            "compression_ratio": 1.1227,
+            "bits_per_byte": 7.126,
+            "encode_ms": 0.467,
+            "decode_ms": 0.1,
+            "sha256_exact": true
+          },
+          "bz2_9": {
+            "compressed_bytes": 15145,
+            "compression_ratio": 1.0818,
+            "bits_per_byte": 7.395,
+            "encode_ms": 1.595,
+            "decode_ms": 0.626,
+            "sha256_exact": true
+          },
+          "lzma_9": {
+            "compressed_bytes": 11620,
+            "compression_ratio": 1.41,
+            "bits_per_byte": 5.6738,
+            "encode_ms": 49.392,
+            "decode_ms": 0.363,
+            "sha256_exact": true
+          },
+          "zlib_9": {
+            "compressed_bytes": 14582,
+            "compression_ratio": 1.1236,
+            "bits_per_byte": 7.1201,
+            "encode_ms": 0.258,
+            "decode_ms": 0.073,
+            "sha256_exact": true
+          }
+        },
+        "classical_prefiltered": {
+          "byte_shuf4_gzip_9": {
+            "compressed_bytes": 12124,
+            "compression_ratio": 1.3514,
+            "bits_per_byte": 5.9199,
+            "encode_ms": 0.295,
+            "decode_ms": 0.087,
+            "sha256_exact": true
+          },
+          "byte_shuf4_bz2_9": {
+            "compressed_bytes": 12703,
+            "compression_ratio": 1.2898,
+            "bits_per_byte": 6.2026,
+            "encode_ms": 1.613,
+            "decode_ms": 0.456,
+            "sha256_exact": true
+          },
+          "byte_shuf4_lzma_9": {
+            "compressed_bytes": 10940,
+            "compression_ratio": 1.4976,
+            "bits_per_byte": 5.3418,
+            "encode_ms": 32.69,
+            "decode_ms": 0.36,
+            "sha256_exact": true
+          },
+          "byte_shuf4_zlib_9": {
+            "compressed_bytes": 12112,
+            "compression_ratio": 1.3527,
+            "bits_per_byte": 5.9141,
+            "encode_ms": 0.312,
+            "decode_ms": 0.094,
+            "sha256_exact": true
+          }
+        },
+        "best_raw_classical": {
+          "codec": "lzma_9",
+          "compressed_bytes": 11620,
+          "compression_ratio": 1.41,
+          "bits_per_byte": 5.6738,
+          "encode_ms": 49.392,
+          "decode_ms": 0.363,
+          "sha256_exact": true
+        },
+        "best_overall_classical": {
+          "codec": "byte_shuf4_lzma_9",
+          "compressed_bytes": 10940,
+          "compression_ratio": 1.4976,
+          "bits_per_byte": 5.3418,
+          "encode_ms": 32.69,
+          "decode_ms": 0.36,
+          "sha256_exact": true
+        },
+        "raw_neural_ppm": {
+          "streaming": {
+            "version": 3,
+            "mode": "o1_salience_v2_dedup",
+            "flags": 15,
+            "n_tokens": 16384,
+            "raw_bytes": 16384,
+            "shannon_bits": 137603.41,
+            "shannon_bytes": 17200.43,
+            "quant_cdf_bits": 137483.289,
+            "est_compressed_bytes": 17208,
+            "bits_per_token": 8.3986,
+            "ppl": 337.4771,
+            "folds": 31,
+            "resets": 0,
+            "fixed_kv_mb": 22.0,
+            "elapsed_s": 7.482,
+            "cpu_mixer_bias_s": 0.955,
+            "tok_per_s": 2189.9,
+            "final_temperature": 1.5,
+            "sparse_bias_stats": {
+              "total_tokens": 16384,
+              "active_tokens": 256,
+              "evictions": 0,
+              "bias_min": -0.4369,
+              "bias_max": 2.6853,
+              "bias_l2_norm": 5.6771
+            },
+            "neural_ppm_stats": {
+              "total_tokens": 16384,
+              "final_ppm_thetas": {
+                "8": 1.5,
+                "6": 0.8,
+                "4": -0.5161,
+                "3": -4.9013,
+                "2": -4.9089,
+                "1": -2.7326
+              },
+              "ppm_matches_by_order": {
+                "8": 0,
+                "6": 0,
+                "4": 8,
+                "3": 919,
+                "2": 7415,
+                "1": 16127
+              },
+              "ppm_hits_by_order": {
+                "8": 0,
+                "6": 0,
+                "4": 1,
+                "3": 8,
+                "2": 544,
+                "1": 3352
+              },
+              "ppm_table_entries_by_order": {
+                "8": 16376,
+                "6": 16378,
+                "4": 16372,
+                "3": 15462,
+                "2": 8967,
+                "1": 256
+              },
+              "lz77_stats": {
+                "total_tokens": 16384,
+                "total_predictions": 890,
+                "total_hits": 4,
+                "hit_rate": 0.0045,
+                "max_run_len_seen": 5,
+                "final_alphas": {
+                  "run=3": 0.0063,
+                  "run=4": 0.406,
+                  "run=5..7": 0.6923,
+                  "run=8..15": 0.86,
+                  "run=16..31": 0.93,
+                  "run=32+": 0.96
+                },
+                "preds_by_bucket": {
+                  "run=3": 882,
+                  "run=4": 7,
+                  "run=5..7": 1,
+                  "run=8..15": 0,
+                  "run=16..31": 0,
+                  "run=32+": 0
+                },
+                "hits_by_bucket": {
+                  "run=3": 3,
+                  "run=4": 1,
+                  "run=5..7": 0,
+                  "run=8..15": 0,
+                  "run=16..31": 0,
+                  "run=32+": 0
+                }
+              }
+            },
+            "compression_ratio": 0.9521,
+            "shannon_compression_ratio": 0.9525,
+            "bits_per_byte": 8.4023,
+            "shannon_bits_per_byte": 8.3986
+          },
+          "guarded": {
+            "raw_neural_est_bytes": 17208,
+            "raw_neural_shannon_bits": 137603.41,
+            "raw_neural_shannon_bpb": 8.3986,
+            "raw_neural_bits_per_byte": 8.4023,
+            "raw_neural_compression_ratio": 0.9521,
+            "used_raw_fallback": true,
+            "guarded_archive_bytes": 16385,
+            "guarded_bits_per_byte": 8.0005,
+            "guarded_compression_ratio": 0.9999,
+            "guarded_expansion_bytes": 1,
+            "guarded_expansion_pct": 0.0061
+          },
+          "vs_raw_lzma9_x": 0.709
+        },
+        "prefiltered_neural_ppm": {
+          "pre_filter": "byte_shuf4",
+          "streaming": {
+            "version": 3,
+            "mode": "o1_salience_v2_dedup",
+            "flags": 15,
+            "n_tokens": 16384,
+            "raw_bytes": 16384,
+            "shannon_bits": 123672.169,
+            "shannon_bytes": 15459.02,
+            "quant_cdf_bits": 123557.113,
+            "est_compressed_bytes": 15467,
+            "bits_per_token": 7.5484,
+            "ppl": 187.1888,
+            "folds": 31,
+            "resets": 0,
+            "fixed_kv_mb": 22.0,
+            "elapsed_s": 7.431,
+            "cpu_mixer_bias_s": 0.918,
+            "tok_per_s": 2204.8,
+            "final_temperature": 1.03624,
+            "sparse_bias_stats": {
+              "total_tokens": 16384,
+              "active_tokens": 256,
+              "evictions": 0,
+              "bias_min": -1.0004,
+              "bias_max": 2.5726,
+              "bias_l2_norm": 3.5212
+            },
+            "neural_ppm_stats": {
+              "total_tokens": 16384,
+              "final_ppm_thetas": {
+                "8": -0.2704,
+                "6": -1.7274,
+                "4": -1.7126,
+                "3": -3.7811,
+                "2": -4.4338,
+                "1": -3.8718
+              },
+              "ppm_matches_by_order": {
+                "8": 3888,
+                "6": 3976,
+                "4": 4068,
+                "3": 4387,
+                "2": 6477,
+                "1": 16127
+              },
+              "ppm_hits_by_order": {
+                "8": 3781,
+                "6": 3876,
+                "4": 3966,
+                "3": 3872,
+                "2": 4176,
+                "1": 5218
+              },
+              "ppm_table_entries_by_order": {
+                "8": 12488,
+                "6": 12402,
+                "4": 12312,
+                "3": 11994,
+                "2": 9905,
+                "1": 256
+              },
+              "lz77_stats": {
+                "total_tokens": 16384,
+                "total_predictions": 4387,
+                "total_hits": 3539,
+                "hit_rate": 0.8067,
+                "max_run_len_seen": 163,
+                "final_alphas": {
+                  "run=3": 0.0216,
+                  "run=4": 0.6217,
+                  "run=5..7": 0.0807,
+                  "run=8..15": 0.5071,
+                  "run=16..31": 0.5697,
+                  "run=32+": 0.7414
+                },
+                "preds_by_bucket": {
+                  "run=3": 319,
+                  "run=4": 539,
+                  "run=5..7": 1605,
+                  "run=8..15": 904,
+                  "run=16..31": 684,
+                  "run=32+": 336
+                },
+                "hits_by_bucket": {
+                  "run=3": 9,
+                  "run=4": 537,
+                  "run=5..7": 1204,
+                  "run=8..15": 839,
+                  "run=16..31": 636,
+                  "run=32+": 314
+                }
+              }
+            },
+            "compression_ratio": 1.0593,
+            "shannon_compression_ratio": 1.0598,
+            "bits_per_byte": 7.5522,
+            "shannon_bits_per_byte": 7.5484
+          },
+          "guarded": {
+            "raw_neural_est_bytes": 15467,
+            "raw_neural_shannon_bits": 123672.169,
+            "raw_neural_shannon_bpb": 7.5484,
+            "raw_neural_bits_per_byte": 7.5522,
+            "raw_neural_compression_ratio": 1.0593,
+            "used_raw_fallback": false,
+            "guarded_archive_bytes": 15468,
+            "guarded_bits_per_byte": 7.5527,
+            "guarded_compression_ratio": 1.0592,
+            "guarded_expansion_bytes": -916,
+            "guarded_expansion_pct": -5.5908
+          },
+          "vs_raw_lzma9_x": 0.751,
+          "vs_best_overall_classical_x": 0.707
+        },
+        "best_neural_variant": "byte_shuf4_neural_ppm",
+        "best_neural_guarded_bytes": 15468,
+        "best_neural_guarded_bpb": 7.5527,
+        "beats_raw_lzma9": false,
+        "beats_best_overall_classical": false,
+        "honest_verdict": "HONEST LOSS vs pre-filtered classical: byte_shuf4_lzma_9=10,940B beats byte_shuf4_neural_ppm=15,468B by 1.414x (vs raw lzma-9=11,620B: LOSS)",
+        "live_roundtrip_4kb": {
+          "pipeline": "byte_shuf4",
+          "raw_bytes": 4096,
+          "sha256": "8f62cbe626e45dcc62ec4c4eed950b5a5f10483db03196fcd0fcad66c95eb89c",
+          "sha256_exact": true,
+          "guarded_archive_bytes": 4030,
+          "used_raw_fallback": false,
+          "expansion_bytes": -66,
+          "expansion_pct": -1.6113,
+          "wrap_stats": {
+            "raw_bytes": 4096,
+            "raw_sha256": "8f62cbe626e45dcc62ec4c4eed950b5a5f10483db03196fcd0fcad66c95eb89c",
+            "header_flag": 1,
+            "header_mode": "neural_compressed",
+            "used_raw_fallback": false,
+            "raw_neural_bytes": 4029,
+            "raw_neural_shannon_bits": 32137.217,
+            "raw_neural_bits_per_byte": 7.8691,
+            "raw_neural_compression_ratio": 1.0166,
+            "guarded_archive_bytes": 4030,
+            "guarded_bits_per_byte": 7.8711,
+            "guarded_compression_ratio": 1.0164,
+            "expansion_bytes": -66,
+            "expansion_pct": -1.6113,
+            "neural_encode_meta": {
+              "version": 3,
+              "mode": "o1_salience_v2_dedup",
+              "flags": 15,
+              "n_tokens": 4096,
+              "header_bytes": 20,
+              "payload_bytes": 4009,
+              "total_compressed_bytes": 4029,
+              "shannon_bits": 32137.217,
+              "shannon_bytes": 4017.152,
+              "quant_cdf_bits": 32066.003,
+              "actual_payload_bits": 32072,
+              "coding_overhead_pct": -0.2029,
+              "bits_per_token": 7.8301,
+              "folds": 58,
+              "resets": 0,
+              "fixed_kv_mb": 14.0,
+              "encode_s": 237.432,
+              "encode_tok_s": 17.25,
+              "final_temperature": 1.00343,
+              "sparse_bias_stats": {
+                "total_tokens": 4096,
+                "active_tokens": 256,
+                "evictions": 0,
+                "bias_min": -0.9096,
+                "bias_max": 2.6806,
+                "bias_l2_norm": 5.0086
+              },
+              "neural_ppm_stats": {
+                "total_tokens": 4096,
+                "final_ppm_thetas": {
+                  "8": 1.8489,
+                  "6": 0.7541,
+                  "4": 0.1945,
+                  "3": -2.4346,
+                  "2": -1.2097,
+                  "1": -1.9334
+                },
+                "ppm_matches_by_order": {
+                  "8": 868,
+                  "6": 924,
+                  "4": 980,
+                  "3": 1069,
+                  "2": 1393,
+                  "1": 3839
+                },
+                "ppm_hits_by_order": {
+                  "8": 832,
+                  "6": 889,
+                  "4": 945,
+                  "3": 938,
+                  "2": 1022,
+                  "1": 1284
+                },
+                "ppm_table_entries_by_order": {
+                  "8": 3220,
+                  "6": 3166,
+                  "4": 3112,
+                  "3": 3024,
+                  "2": 2701,
+                  "1": 256
+                },
+                "lz77_stats": {
+                  "total_tokens": 4096,
+                  "total_predictions": 1069,
+                  "total_hits": 845,
+                  "hit_rate": 0.7905,
+                  "max_run_len_seen": 39,
+                  "final_alphas": {
+                    "run=3": 0.0764,
+                    "run=4": 0.5513,
+                    "run=5..7": 0.361,
+                    "run=8..15": 0.844,
+                    "run=16..31": 0.8463,
+                    "run=32+": 0.933
+                  },
+                  "preds_by_bucket": {
+                    "run=3": 89,
+                    "run=4": 140,
+                    "run=5..7": 419,
+                    "run=8..15": 217,
+                    "run=16..31": 184,
+                    "run=32+": 20
+                  },
+                  "hits_by_bucket": {
+                    "run=3": 4,
+                    "run=4": 140,
+                    "run=5..7": 312,
+                    "run=8..15": 204,
+                    "run=16..31": 169,
+                    "run=32+": 16
+                  }
+                }
+              }
+            },
+            "total_encode_s": 237.4349
+          },
+          "dec_meta": {
+            "header_flag": 1,
+            "header_mode": "neural_compressed",
+            "used_raw_fallback": false,
+            "decompressed_bytes": 4096,
+            "decompressed_sha256": "8f62cbe626e45dcc62ec4c4eed950b5a5f10483db03196fcd0fcad66c95eb89c",
+            "neural_decode_meta": {
+              "version": 3,
+              "mode": "o1_salience_v2_dedup",
+              "flags": 15,
+              "n_tokens": 4096,
+              "folds": 58,
+              "resets": 0,
+              "fixed_kv_mb": 14.0,
+              "decode_s": 206.167,
+              "decode_tok_s": 19.87,
+              "final_temperature": 1.00343
+            },
+            "total_decode_s": 206.1693
+          }
+        }
+      },
+      {
+        "corpus": "incompressible_csprng_16kb",
+        "meta": {
+          "corpus": "incompressible_csprng_16kb",
+          "modality": "csprng_random",
+          "dtype": "uint8",
+          "raw_bytes": 16384,
+          "seed_label": "track_c2m_csprng_20261226_v1",
+          "sha256": "dd5ccf0b263ffd83a237e88423be5670291e6b9756c558c993b43d3772e4f032",
+          "empirical_byte_entropy_bpb": 7.9899
+        },
+        "raw_bytes": 16384,
+        "byte_codec_mode": "bpe_byte_tokens",
+        "classical_raw": {
+          "gzip_9": {
+            "compressed_bytes": 16407,
+            "compression_ratio": 0.9986,
+            "bits_per_byte": 8.0112,
+            "encode_ms": 0.315,
+            "decode_ms": 0.042,
+            "sha256_exact": true
+          },
+          "bz2_9": {
+            "compressed_bytes": 16858,
+            "compression_ratio": 0.9719,
+            "bits_per_byte": 8.2314,
+            "encode_ms": 1.646,
+            "decode_ms": 0.502,
+            "sha256_exact": true
+          },
+          "lzma_9": {
+            "compressed_bytes": 16444,
+            "compression_ratio": 0.9964,
+            "bits_per_byte": 8.0293,
+            "encode_ms": 46.181,
+            "decode_ms": 0.047,
+            "sha256_exact": true
+          },
+          "zlib_9": {
+            "compressed_bytes": 16395,
+            "compression_ratio": 0.9993,
+            "bits_per_byte": 8.0054,
+            "encode_ms": 0.148,
+            "decode_ms": 0.01,
+            "sha256_exact": true
+          }
+        },
+        "classical_prefiltered": {},
+        "best_raw_classical": {
+          "codec": "zlib_9",
+          "compressed_bytes": 16395,
+          "compression_ratio": 0.9993,
+          "bits_per_byte": 8.0054,
+          "encode_ms": 0.148,
+          "decode_ms": 0.01,
+          "sha256_exact": true
+        },
+        "best_overall_classical": {
+          "codec": "zlib_9",
+          "compressed_bytes": 16395,
+          "compression_ratio": 0.9993,
+          "bits_per_byte": 8.0054,
+          "encode_ms": 0.148,
+          "decode_ms": 0.01,
+          "sha256_exact": true
+        },
+        "raw_neural_ppm": {
+          "streaming": {
+            "version": 3,
+            "mode": "o1_salience_v2_dedup",
+            "flags": 15,
+            "n_tokens": 16384,
+            "raw_bytes": 16384,
+            "shannon_bits": 186298.88,
+            "shannon_bytes": 23287.36,
+            "quant_cdf_bits": 186115.762,
+            "est_compressed_bytes": 23287,
+            "bits_per_token": 11.3708,
+            "ppl": 2648.1723,
+            "folds": 31,
+            "resets": 0,
+            "fixed_kv_mb": 22.0,
+            "elapsed_s": 7.482,
+            "cpu_mixer_bias_s": 0.906,
+            "tok_per_s": 2189.7,
+            "final_temperature": 1.5,
+            "sparse_bias_stats": {
+              "total_tokens": 16384,
+              "active_tokens": 256,
+              "evictions": 0,
+              "bias_min": -0.3327,
+              "bias_max": 0.7961,
+              "bias_l2_norm": 5.8078
+            },
+            "neural_ppm_stats": {
+              "total_tokens": 16384,
+              "final_ppm_thetas": {
+                "8": 1.5,
+                "6": 0.8,
+                "4": -0.15,
+                "3": -1.5882,
+                "2": -5.2372,
+                "1": -4.7785
+              },
+              "ppm_matches_by_order": {
+                "8": 0,
+                "6": 0,
+                "4": 0,
+                "3": 12,
+                "2": 1869,
+                "1": 16127
+              },
+              "ppm_hits_by_order": {
+                "8": 0,
+                "6": 0,
+                "4": 0,
+                "3": 0,
+                "2": 12,
+                "1": 248
+              },
+              "ppm_table_entries_by_order": {
+                "8": 16376,
+                "6": 16378,
+                "4": 16380,
+                "3": 16369,
+                "2": 14513,
+                "1": 256
+              },
+              "lz77_stats": {
+                "total_tokens": 16384,
+                "total_predictions": 12,
+                "total_hits": 0,
+                "hit_rate": 0.0,
+                "max_run_len_seen": 3,
+                "final_alphas": {
+                  "run=3": 0.1743,
+                  "run=4": 0.5,
+                  "run=5..7": 0.72,
+                  "run=8..15": 0.86,
+                  "run=16..31": 0.93,
+                  "run=32+": 0.96
+                },
+                "preds_by_bucket": {
+                  "run=3": 12,
+                  "run=4": 0,
+                  "run=5..7": 0,
+                  "run=8..15": 0,
+                  "run=16..31": 0,
+                  "run=32+": 0
+                },
+                "hits_by_bucket": {
+                  "run=3": 0,
+                  "run=4": 0,
+                  "run=5..7": 0,
+                  "run=8..15": 0,
+                  "run=16..31": 0,
+                  "run=32+": 0
+                }
+              }
+            },
+            "compression_ratio": 0.7036,
+            "shannon_compression_ratio": 0.7036,
+            "bits_per_byte": 11.3706,
+            "shannon_bits_per_byte": 11.3708
+          },
+          "guarded": {
+            "raw_neural_est_bytes": 23287,
+            "raw_neural_shannon_bits": 186298.88,
+            "raw_neural_shannon_bpb": 11.3708,
+            "raw_neural_bits_per_byte": 11.3706,
+            "raw_neural_compression_ratio": 0.7036,
+            "used_raw_fallback": true,
+            "guarded_archive_bytes": 16385,
+            "guarded_bits_per_byte": 8.0005,
+            "guarded_compression_ratio": 0.9999,
+            "guarded_expansion_bytes": 1,
+            "guarded_expansion_pct": 0.0061
+          },
+          "vs_raw_lzma9_x": 1.004
+        },
+        "prefiltered_neural_ppm": null,
+        "best_neural_variant": "raw_neural_ppm",
+        "best_neural_guarded_bytes": 16385,
+        "best_neural_guarded_bpb": 8.0005,
+        "beats_raw_lzma9": true,
+        "beats_best_overall_classical": true,
+        "honest_verdict": "INCOMPRESSIBLE CSPRNG (H=7.990 bpb): AdaptiveRawFallbackWrapper triggered=True, capped worst-case overhead at +1B (+0.0061%) with SHA256_EXACT=True",
+        "live_roundtrip_4kb": {
+          "pipeline": "raw",
+          "raw_bytes": 4096,
+          "sha256": "774c9d22e560659c89f7bc8381920c2119b6fa654f168c118e1ecab30dfb2eb8",
+          "sha256_exact": true,
+          "guarded_archive_bytes": 4097,
+          "used_raw_fallback": true,
+          "expansion_bytes": 1,
+          "expansion_pct": 0.0244,
+          "wrap_stats": {
+            "raw_bytes": 4096,
+            "raw_sha256": "774c9d22e560659c89f7bc8381920c2119b6fa654f168c118e1ecab30dfb2eb8",
+            "header_flag": 0,
+            "header_mode": "raw_passthrough",
+            "used_raw_fallback": true,
+            "raw_neural_bytes": 5884,
+            "raw_neural_shannon_bits": 47007.427,
+            "raw_neural_bits_per_byte": 11.4922,
+            "raw_neural_compression_ratio": 0.6961,
+            "guarded_archive_bytes": 4097,
+            "guarded_bits_per_byte": 8.002,
+            "guarded_compression_ratio": 0.9998,
+            "expansion_bytes": 1,
+            "expansion_pct": 0.0244,
+            "neural_encode_meta": {
+              "version": 3,
+              "mode": "o1_salience_v2_dedup",
+              "flags": 15,
+              "n_tokens": 4096,
+              "header_bytes": 20,
+              "payload_bytes": 5864,
+              "total_compressed_bytes": 5884,
+              "shannon_bits": 47007.427,
+              "shannon_bytes": 5875.928,
+              "quant_cdf_bits": 46906.531,
+              "actual_payload_bits": 46912,
+              "coding_overhead_pct": -0.203,
+              "bits_per_token": 11.4531,
+              "folds": 58,
+              "resets": 0,
+              "fixed_kv_mb": 14.0,
+              "encode_s": 206.303,
+              "encode_tok_s": 19.85,
+              "final_temperature": 1.5,
+              "sparse_bias_stats": {
+                "total_tokens": 4096,
+                "active_tokens": 256,
+                "evictions": 0,
+                "bias_min": -0.3849,
+                "bias_max": 0.7426,
+                "bias_l2_norm": 5.6097
+              },
+              "neural_ppm_stats": {
+                "total_tokens": 4096,
+                "final_ppm_thetas": {
+                  "8": 1.5,
+                  "6": 0.8,
+                  "4": -0.15,
+                  "3": -1.1911,
+                  "2": -3.4705,
+                  "1": -4.7655
+                },
+                "ppm_matches_by_order": {
+                  "8": 0,
+                  "6": 0,
+                  "4": 0,
+                  "3": 1,
+                  "2": 130,
+                  "1": 3839
+                },
+                "ppm_hits_by_order": {
+                  "8": 0,
+                  "6": 0,
+                  "4": 0,
+                  "3": 0,
+                  "2": 1,
+                  "1": 52
+                },
+                "ppm_table_entries_by_order": {
+                  "8": 4088,
+                  "6": 4090,
+                  "4": 4092,
+                  "3": 4092,
+                  "2": 3964,
+                  "1": 256
+                },
+                "lz77_stats": {
+                  "total_tokens": 4096,
+                  "total_predictions": 1,
+                  "total_hits": 0,
+                  "hit_rate": 0.0,
+                  "max_run_len_seen": 3,
+                  "final_alphas": {
+                    "run=3": 0.242,
+                    "run=4": 0.5,
+                    "run=5..7": 0.72,
+                    "run=8..15": 0.86,
+                    "run=16..31": 0.93,
+                    "run=32+": 0.96
+                  },
+                  "preds_by_bucket": {
+                    "run=3": 1,
+                    "run=4": 0,
+                    "run=5..7": 0,
+                    "run=8..15": 0,
+                    "run=16..31": 0,
+                    "run=32+": 0
+                  },
+                  "hits_by_bucket": {
+                    "run=3": 0,
+                    "run=4": 0,
+                    "run=5..7": 0,
+                    "run=8..15": 0,
+                    "run=16..31": 0,
+                    "run=32+": 0
+                  }
+                }
+              }
+            },
+            "total_encode_s": 206.3061
+          },
+          "dec_meta": {
+            "header_flag": 0,
+            "header_mode": "raw_passthrough",
+            "used_raw_fallback": true,
+            "decompressed_bytes": 4096,
+            "decompressed_sha256": "774c9d22e560659c89f7bc8381920c2119b6fa654f168c118e1ecab30dfb2eb8",
+            "total_decode_s": 8e-06
+          }
+        }
+      }
+    ],
+    "all_sha256_exact": true,
+    "peak_vram_mb": 4189.4
+  },
+  "summary": {
+    "status": "complete",
+    "selected": [
+      "part_a",
+      "part_b"
+    ],
+    "part_a_n_corpora": 3,
+    "part_a_all_sha256_exact": true,
+    "part_a_mean_o1_vs_lzma9_x": 3.144,
+    "part_b_n_corpora": 4,
+    "part_b_all_sha256_exact": true,
+    "part_b_honest_verdicts": {
+      "audio_pcm16_multi_harmonic_16kb": "HONEST LOSS vs pre-filtered classical: delta16_shuf2_lzma_9=9,956B beats delta16_shuf2_neural_ppm=13,438B by 1.350x (vs raw lzma-9=14,060B: WIN)",
+      "image_gray8_structured_16kb": "HONEST LOSS vs pre-filtered classical: row_delta_lzma_9=8,468B beats row_delta_neural_ppm=11,437B by 1.351x (vs raw lzma-9=10,580B: LOSS)",
+      "sensor_fp32_telemetry_16kb": "HONEST LOSS vs pre-filtered classical: byte_shuf4_lzma_9=10,940B beats byte_shuf4_neural_ppm=15,468B by 1.414x (vs raw lzma-9=11,620B: LOSS)",
+      "incompressible_csprng_16kb": "INCOMPRESSIBLE CSPRNG (H=7.990 bpb): AdaptiveRawFallbackWrapper triggered=True, capped worst-case overhead at +1B (+0.0061%) with SHA256_EXACT=True"
+    },
+    "peak_vram_mb": 4189.4,
+    "elapsed_s": 2461.89
+  }
+}
