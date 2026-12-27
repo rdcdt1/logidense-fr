@@ -1,7 +1,7 @@
 # Learned Future-Attention Salience for $O(1)$ KV Consolidation in Hybrid Linear-Attention LLMs
 
 **Author:** Wandrille du Chalard de Taveau (*Independent Researcher — LogiDense Research, France*)  
-**Contact:** `wanduchalard@gmail.com` | https://github.com/rdcdt1/logidense-fr  
+**Contact:** `wanduchalard@gmail.com` | https://github.com/rdcdt1/logidense-fr | [Interactive Colab T4 Demo](https://colab.research.google.com/github/rdcdt1/logidense-fr/blob/main/paper_b/demo/Paper_B_Interactive_Demo.ipynb)  
 **Hardware Testbed:** Single consumer laptop NVIDIA RTX 4070 (`8,188 MiB` VRAM, SM 8.9, strictly offline)
 
 ---
@@ -74,5 +74,4 @@ Across strictly offline evaluations with **`0.00 MiB` external CPU spill**:
 | `span128_no_overwrite` (`4×32t`) | `22.0 MiB` | `0/24 (0.0%)` | `0/24` | `0/12` | `0/12` | `18/24 (75.0%)` | `10/12` |
 | **`span128_key_overwrite` (`4×32t`)** | **`22.0 MiB`** | **`11/24 (45.8%)`** | **`17/24 (70.8%)`** | **`5/12 (7/12 val)`** | **`6/12 (10/12 val)`** | **`1/24 (4.2%, -94.4%)`** | `10/12` |
 
-- **Continual `100k`–`256k` Horizon (`8` facts, `22.0 MiB` KV):** `naive_rolling` and `token_level_salience_nms` both score `0/16 (0.0%)`; `span_overwrite_bank` is the sole survivor (`2/8 = 25.0%` at `100k`, `1/8 = 12.5%` at `256k`, `0%` stale), exposing the false-overwrite churn wall (`349` / `887` triggers vs. `12` true updates).
-- **3-Month (`12` Weekly Sessions, `49,152t`) `.q35x2` Audit:** `1.5753 MB`/week (`18.904 MB` total; scales at `50B` tokens to `615.35 GB` NVMe vs. `6.40 PB` dense FP16 KV = `10,400.6×`, `451.05 ms` retrieval+merge), while honestly reporting zero-shot cross-session NoPE hubness (`2/12` Top-4 retrieval, `0/12` merged QA).
+- **Continual `100k`–`256k` Horizon (`8` facts in `4` span slots, equalized `22.0 MiB` KV):** `naive_rolling` and `token_level_salience_nms` both score `0/16 (0.0%)`; `span_overwrite_bank` is the sole survivor (`2/8 = 25.0%` at `100k`, `1/8 = 12.5%` at `256k`, `0%` stale), bounded by 4-slot capacity saturation (`4×32t = 128` for 8 facts), false-overwrite churn (`349`/`887` triggers), and unvectorized Python fold loops (`507 tok/s`).
