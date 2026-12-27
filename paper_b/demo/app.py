@@ -577,7 +577,7 @@ def run_5x_overwrite_demo(
 
 
 def build_ui(default_model: str) -> gr.Blocks:
-    with gr.Blocks(title="Paper B: O(1) Learned KV Consolidation — Live Telemetry Demo", theme=gr.themes.Soft()) as demo:
+    with gr.Blocks(title="Paper B: O(1) Learned KV Consolidation — Live Telemetry Demo") as demo:
         gr.Markdown(
             "# Learned Future-Attention Salience for O(1) KV Consolidation\n"
             "**Build Your Own Live Tests + Real-Time Hardware Telemetry** — Paste your own filler text, facts, "
@@ -690,7 +690,7 @@ def main():
     ap.add_argument("--port", type=int, default=7860)
     args = ap.parse_args()
     demo = build_ui(args.model)
-    demo.launch(server_name="0.0.0.0", server_port=args.port, share=args.share)
+    demo.launch(server_name="0.0.0.0", server_port=args.port, share=args.share, theme=gr.themes.Soft())
 
 
 if __name__ == "__main__":
