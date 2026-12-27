@@ -265,6 +265,7 @@ def _stream_and_answer(
     *,
     mode: str,  # "full_kv" | "rolling" | "token_salience" | "span_overwrite"
     m_sal: int = 64,
+    use_dedup_nms: bool = True,
     sink: int = 64,
     window: int = 512,
     chunk_size: int = 512,
@@ -337,9 +338,29 @@ def _stream_and_answer(
                             else:
                                 k_pool, v_pool, s_pool = k_ev, v_ev, s_ev
                             k_keep = min(m_sal, int(k_pool.shape[-2]))
-                            top_s, top_idx = torch.topk(s_pool.float(), k=k_keep, dim=-1, sorted=False)
-                            top_idx_s, perm = torch.sort(top_idx, dim=-1)
-                            ss = top_s.gather(-1, perm)
+                            if use_dedup_nms and int(k_pool.shape[-2]) > k_keep:
+                                kn = torch.nn.functional.normalize(k_pool[:, :, :, 64:].float(), dim=-1)
+                                scores_adj = s_pool.float().clone()
+                                H_kv = scores_adj.shape[1]
+                                chosen_all = []
+                                for h in range(H_kv):
+                                    sc = scores_adj[0, h]
+                                    kh = kn[0, h]
+                                    picked = []
+                                    for _ in range(k_keep):
+                                        best_i = int(sc.argmax().item())
+                                        picked.append(best_i)
+                                        sims = torch.mv(kh, kh[best_i])
+                                        sc = sc.masked_fill(sims > 0.88, -1e9)
+                                        sc[best_i] = -1e9
+                                    picked.sort()
+                                    chosen_all.append(picked)
+                                top_idx_s = torch.tensor([chosen_all], device=k_pool.device, dtype=torch.long)
+                                ss = s_pool.float().gather(-1, top_idx_s)
+                            else:
+                                top_s, top_idx = torch.topk(s_pool.float(), k=k_keep, dim=-1, sorted=False)
+                                top_idx_s, perm = torch.sort(top_idx, dim=-1)
+                                ss = top_s.gather(-1, perm)
                             g_idx = top_idx_s.unsqueeze(-1).expand(-1, -1, -1, int(k_pool.shape[-1]))
                             ks = k_pool.gather(-2, g_idx)
                             vs = v_pool.gather(-2, g_idx)
@@ -443,11 +464,14 @@ def run_streaming_niah(
         )
 
     tok = _ENGINE["tokenizer"]
+    sys_prefix = "<|im_start|>system\nYou are a precise archive assistant. Answer directly with ONLY the requested value.<|im_end|>\n<|im_start|>user\n"
+    prefix_ids = tok.encode(sys_prefix, add_special_tokens=False)
     needle_ids = tok.encode(f"\n{fact_sentence.strip()}\n", add_special_tokens=False)
     filler_ids = _build_filler(int(context_len), tok, custom_filler)
     pos = int(len(filler_ids) * (needle_depth_pct / 100.0))
-    prompt_ids = filler_ids[:pos] + needle_ids + filler_ids[pos:max(pos, int(context_len) - len(needle_ids))]
-    query_ids = tok.encode(f"\n\nQuestion: {question_text.strip()}\nAnswer:", add_special_tokens=False)
+    prompt_ids = prefix_ids + filler_ids[:pos] + needle_ids + filler_ids[pos:max(pos, int(context_len) - len(needle_ids))]
+    query_str = f"\n\nQuestion: {question_text.strip()}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    query_ids = tok.encode(query_str, add_special_tokens=False)
     exp = expected_answer.strip().lower()
 
     if include_full_kv:
@@ -521,7 +545,10 @@ def run_5x_overwrite_demo(
     filler_ids = _build_filler(int(context_len), tok, custom_filler)
     cuts = [int(len(filler_ids) * f) for f in fracs]
 
-    seq: list[int] = []
+    seq: list[int] = tok.encode(
+        "<|im_start|>system\nYou are a precise archive assistant. Answer directly with ONLY the latest value.<|im_end|>\n<|im_start|>user\n",
+        add_special_tokens=False,
+    )
     prev = 0
     for rev_i, (cut, val) in enumerate(zip(cuts, vals), start=1):
         seq.extend(filler_ids[prev:cut])
@@ -530,7 +557,7 @@ def run_5x_overwrite_demo(
         prev = cut
     seq.extend(filler_ids[prev:])
     query_ids = tok.encode(
-        f"\n\nQuestion: What is the LATEST (most recent) {entity_name.strip()}? Reply with ONLY the latest value.\nAnswer:",
+        f"\n\nQuestion: What is the LATEST (most recent) {entity_name.strip()}? Reply with ONLY the latest value.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
         add_special_tokens=False,
     )
 
