@@ -6,10 +6,10 @@ Runs on:
   - Hugging Face Spaces (T4 / ZeroGPU / CPU preview fallback)
 
 Loads Qwen3.5-4B + the frozen 2.02 MiB Learned Future-Attention Salience adapter
-(`adapters/qwen35_learned_salience_only_2mb_a1d.pt`) and lets anyone test:
-  1. Custom Streaming O(1) NIAH (4k -> 64k) with live VRAM-vs-Context curve
+(`adapters/qwen35_learned_salience_only_2mb_a1d.pt`) and lets anyone build & run
+their OWN tests live:
+  1. Custom Streaming O(1) NIAH (custom filler text, custom fact, custom question)
   2. Custom 5x Mutable-Fact Overwrite (Token Salience vs. SpanOverwriteBank)
-  3. Multi-Fact Runtime M_sal Scaling (0 s retraining)
 """
 from __future__ import annotations
 
@@ -43,7 +43,12 @@ for p in (
 DEFAULT_ADAPTER = ROOT / "adapters" / "qwen35_learned_salience_only_2mb_a1d.pt"
 FULL_LAYERS = [3, 7, 11, 15, 19, 23, 27, 31]
 
-# Global lazy-loaded state
+DEFAULT_FILLER = (
+    "In numerical linear algebra, Krylov subspace methods approximate the solution of large sparse linear systems "
+    "by projecting onto spaces spanned by repeated matrix-vector products. Arnoldi iteration constructs an orthonormal "
+    "basis for the Krylov subspace while Lanczos specializes this recurrence to symmetric operators. "
+)
+
 _ENGINE: dict[str, Any] = {
     "loaded": False,
     "error": None,
@@ -184,35 +189,33 @@ def ensure_model_loaded(model_id: str) -> str:
         return f"Model load failed (`{exc}`). Check model path/HF token or run on Colab T4."
 
 
-def _build_filler(n_tokens: int, tok) -> list[int]:
-    base_para = (
-        "In numerical linear algebra, Krylov subspace methods approximate the solution of large sparse linear systems "
-        "by projecting onto spaces spanned by repeated matrix-vector products. Arnoldi iteration constructs an orthonormal "
-        "basis for the Krylov subspace while Lanczos specializes this recurrence to symmetric operators. "
-    )
-    ids = tok.encode(base_para, add_special_tokens=False)
+def _build_filler(n_tokens: int, tok, custom_filler: str = "") -> list[int]:
+    src = custom_filler.strip() if custom_filler and custom_filler.strip() else DEFAULT_FILLER
+    if not src.endswith(" "):
+        src += " "
+    ids = tok.encode(src, add_special_tokens=False)
+    if not ids:
+        ids = tok.encode(DEFAULT_FILLER, add_special_tokens=False)
     reps = (n_tokens // max(len(ids), 1)) + 2
     return (ids * reps)[:n_tokens]
 
 
 def _score_salience_tokens(k: torch.Tensor, v: torch.Tensor, sd: dict[str, torch.Tensor] | None, li: int) -> torch.Tensor:
     """Exact Paper B Eq. (2)-(3) grouped-conv1d per-KV-head 2.02 MiB salience scorer."""
-    # k, v: [B, H, C, D] where H=4, D=256
     B, H, C, D = k.shape
     kn = k.float().norm(dim=-1, keepdim=True).clamp_min(1e-6)
     vn = v.float().norm(dim=-1, keepdim=True).clamp_min(1e-6)
-    feat = torch.cat([k.float() / kn, v.float() / vn, torch.log1p(kn), torch.log1p(vn)], dim=-1)  # [B, H, C, 514]
+    feat = torch.cat([k.float() / kn, v.float() / vn, torch.log1p(kn), torch.log1p(vn)], dim=-1)
     w1_key = f"layers.{li}.scorer_fc1.weight"
     if sd is None or w1_key not in sd:
         raise RuntimeError(f"Missing 2.02 MiB learned salience weights for layer {li} ({DEFAULT_ADAPTER}).")
-    x = feat.permute(0, 1, 3, 2).reshape(B, H * (2 * D + 2), C)  # [B, H*514, C]
+    x = feat.permute(0, 1, 3, 2).reshape(B, H * (2 * D + 2), C)
     w1 = sd[w1_key].to(device=x.device, dtype=torch.float32)
     b1 = sd[f"layers.{li}.scorer_fc1.bias"].to(device=x.device, dtype=torch.float32)
     w2 = sd[f"layers.{li}.scorer_fc2.weight"].to(device=x.device, dtype=torch.float32)
     b2 = sd[f"layers.{li}.scorer_fc2.bias"].to(device=x.device, dtype=torch.float32)
     h = torch.nn.functional.silu(torch.nn.functional.conv1d(x, w1, b1, groups=H))
-    s = torch.nn.functional.conv1d(h, w2, b2, groups=H)  # [B, H, C]
-    return s
+    return torch.nn.functional.conv1d(h, w2, b2, groups=H)
 
 
 def _get_kv(past: Any, li: int) -> tuple[torch.Tensor | None, torch.Tensor | None]:
@@ -243,36 +246,7 @@ def _set_kv(past: Any, li: int, k: torch.Tensor, v: torch.Tensor) -> None:
         past.value_cache[li] = v.contiguous()
 
 
-@torch.no_grad()
-def run_streaming_niah(
-    model_id: str,
-    context_len: int,
-    needle_code: str,
-    needle_depth_pct: int,
-    m_sal: int,
-):
-    """Tab 1: Side-by-side Naive Rolling vs. Paper B 2.02 MiB Learned Salience."""
-    status = ensure_model_loaded(model_id)
-    if not _ENGINE["loaded"]:
-        t = get_hardware_telemetry(kv_mib=20.0, spill_mib=0.0)
-        fig = make_vram_plot([4096, 8192, 16384, 32768], [20.0, 20.0, 20.0, 20.0], [2766.0] * 4, "Verified Paper B Reference Trace (CPU Preview)")
-        return (
-            status,
-            format_telemetry_markdown(t, context_len),
-            "[CPU Preview] Naive Rolling: 0/12 (0.0%) on evicted 4k-32k NIAH (middle tokens permanently dropped).",
-            f"[CPU Preview] Paper B 2.02 MiB Learned Salience: 12/12 (100.0%) on evicted 4k-32k NIAH, 9/9 (100.0%) on 16k-64k QA. Launch on Free Colab T4 or local RTX 4070 to run live on `{needle_code}`!",
-            fig,
-        )
-
-    model, tok = _ENGINE["model"], _ENGINE["tokenizer"]
-    needle_sentence = f"\n[ARCHIVE NOTE] The verified vault override passcode is {needle_code}. Record it verbatim.\n"
-    needle_ids = tok.encode(needle_sentence, add_special_tokens=False)
-    filler_ids = _build_filler(context_len, tok)
-    pos = int(len(filler_ids) * (needle_depth_pct / 100.0))
-    prompt_ids = filler_ids[:pos] + needle_ids + filler_ids[pos:max(pos, context_len - len(needle_ids))]
-    query_text = "\n\nQuestion: What is the exact verified vault override passcode mentioned earlier? Reply with ONLY the code and nothing else.\nAnswer:"
-    query_ids = tok.encode(query_text, add_special_tokens=False)
-
+def _get_eos_ids(tok) -> set[int]:
     eos_ids = set()
     if isinstance(tok.eos_token_id, int):
         eos_ids.add(tok.eos_token_id)
@@ -281,124 +255,272 @@ def run_streaming_niah(
     im_end = tok.convert_tokens_to_ids("<|im_end|>")
     if isinstance(im_end, int) and im_end >= 0:
         eos_ids.add(im_end)
+    return eos_ids
 
+
+@torch.no_grad()
+def _stream_and_answer(
+    prompt_ids: list[int],
+    query_ids: list[int],
+    *,
+    mode: str,  # "rolling" | "token_salience" | "span_overwrite"
+    m_sal: int = 64,
+    sink: int = 64,
+    window: int = 512,
+    chunk_size: int = 512,
+    record_trace: bool = False,
+) -> dict[str, Any]:
+    model, tok = _ENGINE["model"], _ENGINE["tokenizer"]
+    sal_sd = (
+        _ENGINE["salience"]["state_dict"]
+        if isinstance(_ENGINE["salience"], dict) and "state_dict" in _ENGINE["salience"]
+        else _ENGINE["salience"]
+    )
+    eos_ids = _get_eos_ids(tok)
+
+    span_banks: dict[int, Any] = {}
+    if mode == "span_overwrite":
+        from eval_qwen35_5x_overwrite_span_fix import SpanOverwriteBank
+        for li in FULL_LAYERS:
+            span_banks[li] = SpanOverwriteBank(
+                m_sal=m_sal, span_len=32, left_ctx=14, tau_span=0.88,
+                top_key_tokens=4, age_decay=1.0, enable_key_overwrite=True, rot_dim=64,
+            )
+
+    torch.cuda.reset_peak_memory_stats()
+    t0 = time.perf_counter()
+    past = None
+    sal_bank: dict[int, tuple[torch.Tensor, torch.Tensor, torch.Tensor]] = {}
+    mem_lens: dict[int, int] = {li: 0 for li in FULL_LAYERS}
+    seen = 0
+    folds = 0
     trace_tok, trace_kv, trace_vram = [], [], []
-    chunk_size = 512
-    sink, window = 64, 512
 
-    def _run_mode(use_salience: bool) -> tuple[str, float, float, int]:
-        torch.cuda.reset_peak_memory_stats()
-        t0 = time.perf_counter()
-        past = None
-        sal_bank: dict[int, tuple[torch.Tensor, torch.Tensor, torch.Tensor]] = {}
-        seen = 0
-        folds = 0
-        sal_sd = (
-            _ENGINE["salience"]["state_dict"]
-            if isinstance(_ENGINE["salience"], dict) and "state_dict" in _ENGINE["salience"]
-            else _ENGINE["salience"]
-        )
-        for start in range(0, len(prompt_ids), chunk_size):
-            chunk = torch.tensor([prompt_ids[start:start + chunk_size]], device="cuda")
-            pos_ids = torch.arange(seen, seen + chunk.shape[1], device="cuda").unsqueeze(0)
-            out = model(input_ids=chunk, position_ids=pos_ids, past_key_values=past, use_cache=True)
-            past = out.past_key_values
-            seen += chunk.shape[1]
+    for start in range(0, len(prompt_ids), chunk_size):
+        chunk = torch.tensor([prompt_ids[start:start + chunk_size]], device="cuda")
+        pos_ids = torch.arange(seen, seen + chunk.shape[1], device="cuda").unsqueeze(0)
+        out = model(input_ids=chunk, position_ids=pos_ids, past_key_values=past, use_cache=True)
+        past = out.past_key_values
+        seen += chunk.shape[1]
 
-            # Evict middle tokens strictly on the 8 full-attention layers (supports transformers 4.x & 5.x)
-            kv_bytes = 0
-            did_fold = False
-            for li in FULL_LAYERS:
-                k, v = _get_kv(past, li)
-                if k is None or v is None:
-                    continue
-                L = int(k.shape[-2])
-                mem_len = int(sal_bank[li][0].shape[-2]) if (use_salience and li in sal_bank) else 0
-                local_len = L - sink - mem_len
-                if local_len > window:
-                    did_fold = True
-                    evict_n = local_len - window
-                    k_sink, v_sink = k[:, :, :sink, :], v[:, :, :sink, :]
-                    ev_s = sink + mem_len
-                    ev_e = ev_s + evict_n
-                    k_ev, v_ev = k[:, :, ev_s:ev_e, :], v[:, :, ev_s:ev_e, :]
-                    k_win, v_win = k[:, :, ev_e:, :], v[:, :, ev_e:, :]
-                    if use_salience:
-                        s_ev = _score_salience_tokens(k_ev, v_ev, sal_sd, li)
-                        if li in sal_bank:
-                            kp, vp, sp = sal_bank[li]
-                            k_pool = torch.cat([kp, k_ev], dim=-2)
-                            v_pool = torch.cat([vp, v_ev], dim=-2)
-                            s_pool = torch.cat([sp, s_ev], dim=-1)
-                        else:
-                            k_pool, v_pool, s_pool = k_ev, v_ev, s_ev
-                        k_keep = min(m_sal, int(k_pool.shape[-2]))
-                        top_s, top_idx = torch.topk(s_pool.float(), k=k_keep, dim=-1, sorted=False)
-                        top_idx_s, perm = torch.sort(top_idx, dim=-1)
-                        ss = top_s.gather(-1, perm)
-                        g_idx = top_idx_s.unsqueeze(-1).expand(-1, -1, -1, int(k_pool.shape[-1]))
-                        ks = k_pool.gather(-2, g_idx)
-                        vs = v_pool.gather(-2, g_idx)
-                        sal_bank[li] = (ks, vs, ss)
-                        _set_kv(past, li, torch.cat([k_sink, ks, k_win], dim=-2), torch.cat([v_sink, vs, v_win], dim=-2))
+        kv_bytes = 0
+        did_fold = False
+        for li in FULL_LAYERS:
+            k, v = _get_kv(past, li)
+            if k is None or v is None:
+                continue
+            L = int(k.shape[-2])
+            mem_len = mem_lens[li]
+            local_len = L - sink - mem_len
+            if local_len > window:
+                did_fold = True
+                evict_n = local_len - window
+                k_sink, v_sink = k[:, :, :sink, :], v[:, :, :sink, :]
+                ev_s = sink + mem_len
+                ev_e = ev_s + evict_n
+                k_ev, v_ev = k[:, :, ev_s:ev_e, :], v[:, :, ev_s:ev_e, :]
+                k_win, v_win = k[:, :, ev_e:, :], v[:, :, ev_e:, :]
+
+                if mode == "rolling":
+                    _set_kv(past, li, torch.cat([k_sink, k_win], dim=-2), torch.cat([v_sink, v_win], dim=-2))
+                    mem_lens[li] = 0
+                elif mode == "token_salience":
+                    s_ev = _score_salience_tokens(k_ev, v_ev, sal_sd, li)
+                    if li in sal_bank:
+                        kp, vp, sp = sal_bank[li]
+                        k_pool = torch.cat([kp, k_ev], dim=-2)
+                        v_pool = torch.cat([vp, v_ev], dim=-2)
+                        s_pool = torch.cat([sp, s_ev], dim=-1)
                     else:
-                        _set_kv(past, li, torch.cat([k_sink, k_win], dim=-2), torch.cat([v_sink, v_win], dim=-2))
-                k_now, v_now = _get_kv(past, li)
-                if k_now is not None and v_now is not None:
-                    kv_bytes += k_now.numel() * k_now.element_size() + v_now.numel() * v_now.element_size()
+                        k_pool, v_pool, s_pool = k_ev, v_ev, s_ev
+                    k_keep = min(m_sal, int(k_pool.shape[-2]))
+                    top_s, top_idx = torch.topk(s_pool.float(), k=k_keep, dim=-1, sorted=False)
+                    top_idx_s, perm = torch.sort(top_idx, dim=-1)
+                    ss = top_s.gather(-1, perm)
+                    g_idx = top_idx_s.unsqueeze(-1).expand(-1, -1, -1, int(k_pool.shape[-1]))
+                    ks = k_pool.gather(-2, g_idx)
+                    vs = v_pool.gather(-2, g_idx)
+                    sal_bank[li] = (ks, vs, ss)
+                    mem_lens[li] = int(ks.shape[-2])
+                    _set_kv(past, li, torch.cat([k_sink, ks, k_win], dim=-2), torch.cat([v_sink, vs, v_win], dim=-2))
+                elif mode == "span_overwrite":
+                    s_ev = _score_salience_tokens(k_ev, v_ev, sal_sd, li)
+                    ks, vs = span_banks[li].fold_evicted(k_ev, v_ev, s_ev)
+                    mem_lens[li] = int(ks.shape[-2])
+                    _set_kv(past, li, torch.cat([k_sink, ks, k_win], dim=-2), torch.cat([v_sink, vs, v_win], dim=-2))
 
-            if did_fold:
-                folds += 1
-            if use_salience and (seen % 2048 == 0 or seen >= len(prompt_ids)):
-                trace_tok.append(seen)
-                trace_kv.append(max(kv_bytes / (1024 ** 2), 0.1))
-                trace_vram.append(torch.cuda.memory_allocated(0) / (1024 ** 2))
+            k_now, v_now = _get_kv(past, li)
+            if k_now is not None and v_now is not None:
+                kv_bytes += k_now.numel() * k_now.element_size() + v_now.numel() * v_now.element_size()
 
-        # Decode answer
-        q_t = torch.tensor([query_ids], device="cuda")
-        pos_q = torch.arange(seen, seen + q_t.shape[1], device="cuda").unsqueeze(0)
-        out = model(input_ids=q_t, position_ids=pos_q, past_key_values=past, use_cache=True)
+        if did_fold:
+            folds += 1
+        if record_trace and (seen % 2048 == 0 or seen >= len(prompt_ids)):
+            trace_tok.append(seen)
+            trace_kv.append(max(kv_bytes / (1024 ** 2), 0.1))
+            trace_vram.append(torch.cuda.memory_allocated(0) / (1024 ** 2))
+
+    # Decode answer
+    q_t = torch.tensor([query_ids], device="cuda")
+    pos_q = torch.arange(seen, seen + q_t.shape[1], device="cuda").unsqueeze(0)
+    out = model(input_ids=q_t, position_ids=pos_q, past_key_values=past, use_cache=True)
+    past = out.past_key_values
+    next_tok = out.logits[:, -1, :].argmax(dim=-1, keepdim=True)
+    gen = [int(next_tok.item())]
+    cur_pos = seen + q_t.shape[1]
+    for _ in range(24):
+        out = model(input_ids=next_tok, position_ids=torch.tensor([[cur_pos]], device="cuda"), past_key_values=past, use_cache=True)
         past = out.past_key_values
         next_tok = out.logits[:, -1, :].argmax(dim=-1, keepdim=True)
-        gen = [int(next_tok.item())]
-        cur_pos = seen + q_t.shape[1]
-        for _ in range(20):
-            out = model(input_ids=next_tok, position_ids=torch.tensor([[cur_pos]], device="cuda"), past_key_values=past, use_cache=True)
-            past = out.past_key_values
-            next_tok = out.logits[:, -1, :].argmax(dim=-1, keepdim=True)
-            tid = int(next_tok.item())
-            if tid in eos_ids:
-                break
-            gen.append(tid)
-            cur_pos += 1
+        tid = int(next_tok.item())
+        if tid in eos_ids:
+            break
+        gen.append(tid)
+        cur_pos += 1
 
-        elapsed = time.perf_counter() - t0
-        ans = tok.decode(gen, skip_special_tokens=True).strip().splitlines()[0] if gen else ""
-        kv_final = trace_kv[-1] if trace_kv else (sink + (m_sal if use_salience else 0) + window) * 32.0 / 1024.0
-        del past, sal_bank
-        gc.collect()
-        torch.cuda.empty_cache()
-        return ans, elapsed, kv_final, folds
+    elapsed = time.perf_counter() - t0
+    raw_ans = tok.decode(gen, skip_special_tokens=True).strip()
+    ans = raw_ans.splitlines()[0].strip() if raw_ans else ""
+    kv_final = trace_kv[-1] if trace_kv else (sink + (0 if mode == "rolling" else m_sal) + window) * 32.0 / 1024.0
+    ow_total = sum(b.overwrites_triggered for b in span_banks.values()) if span_banks else 0
+    del past, sal_bank, span_banks
+    gc.collect()
+    torch.cuda.empty_cache()
+    return {
+        "answer": ans,
+        "elapsed_s": elapsed,
+        "kv_mib": kv_final,
+        "folds": folds,
+        "overwrites": ow_total,
+        "trace_tok": trace_tok,
+        "trace_kv": trace_kv,
+        "trace_vram": trace_vram,
+    }
 
-    roll_ans, roll_s, _, roll_folds = _run_mode(use_salience=False)
-    sal_ans, sal_s, sal_kv, sal_folds = _run_mode(use_salience=True)
 
-    roll_ok = "PASS" if needle_code in roll_ans else "FAIL"
-    sal_ok = "PASS" if needle_code in sal_ans else "FAIL"
-    t = get_hardware_telemetry(kv_mib=sal_kv, spill_mib=0.0)
-    fig = make_vram_plot(trace_tok, trace_kv, trace_vram, f"Live O(1) KV Trace ({context_len:,} tokens, M_sal={m_sal}, {sal_folds} folds)")
+def run_streaming_niah(
+    model_id: str,
+    context_len: int,
+    needle_depth_pct: int,
+    m_sal: int,
+    fact_sentence: str,
+    expected_answer: str,
+    question_text: str,
+    custom_filler: str,
+):
+    """Tab 1: User-customizable side-by-side Naive Rolling vs. Paper B 2.02 MiB Learned Salience."""
+    status = ensure_model_loaded(model_id)
+    if not _ENGINE["loaded"]:
+        t = get_hardware_telemetry(kv_mib=20.0, spill_mib=0.0)
+        fig = make_vram_plot([4096, 8192, 16384, 32768], [20.0] * 4, [2766.0] * 4, "Verified Paper B Reference Trace (CPU Preview)")
+        return (
+            status,
+            format_telemetry_markdown(t, context_len),
+            "[CPU Preview] Naive Rolling: 0/12 (0.0%) on evicted 4k-32k NIAH.",
+            f"[CPU Preview] Paper B 2.02 MiB Learned Salience: 12/12 (100.0%) NIAH, 9/9 (100.0%) 64k QA. Launch on Colab T4 to test `{expected_answer}` live!",
+            fig,
+        )
 
-    roll_md = f"**Verdict: `{roll_ok}`** ({roll_s:.1f}s, `{context_len/max(roll_s,0.1):.0f} tok/s`, `{roll_folds}` folds)\n\nOutput: `{roll_ans}`"
-    sal_md = f"**Verdict: `{sal_ok}`** ({sal_s:.1f}s, `{context_len/max(sal_s,0.1):.0f} tok/s`, `{sal_folds}` folds, KV: **`{sal_kv:.2f} MiB`**)\n\nOutput: `{sal_ans}`"
-    return status, format_telemetry_markdown(t, context_len), roll_md, sal_md, fig
+    tok = _ENGINE["tokenizer"]
+    needle_ids = tok.encode(f"\n{fact_sentence.strip()}\n", add_special_tokens=False)
+    filler_ids = _build_filler(int(context_len), tok, custom_filler)
+    pos = int(len(filler_ids) * (needle_depth_pct / 100.0))
+    prompt_ids = filler_ids[:pos] + needle_ids + filler_ids[pos:max(pos, int(context_len) - len(needle_ids))]
+    query_ids = tok.encode(f"\n\nQuestion: {question_text.strip()}\nAnswer:", add_special_tokens=False)
+
+    r_roll = _stream_and_answer(prompt_ids, query_ids, mode="rolling", m_sal=int(m_sal), record_trace=False)
+    r_sal = _stream_and_answer(prompt_ids, query_ids, mode="token_salience", m_sal=int(m_sal), record_trace=True)
+
+    exp = expected_answer.strip().lower()
+    roll_ok = "PASS" if (exp and exp in r_roll["answer"].lower()) else "FAIL"
+    sal_ok = "PASS" if (exp and exp in r_sal["answer"].lower()) else "FAIL"
+    t = get_hardware_telemetry(kv_mib=r_sal["kv_mib"], spill_mib=0.0)
+    fig = make_vram_plot(
+        r_sal["trace_tok"], r_sal["trace_kv"], r_sal["trace_vram"],
+        f"Live O(1) KV Trace ({len(prompt_ids):,} tokens, M_sal={int(m_sal)}, {r_sal['folds']} folds)",
+    )
+    roll_md = (
+        f"### Naive Rolling (StreamingLLM)\n"
+        f"**Verdict: `{roll_ok}`** ({r_roll['elapsed_s']:.1f}s, `{len(prompt_ids)/max(r_roll['elapsed_s'],0.1):.0f} tok/s`, `{r_roll['folds']}` folds)\n\n"
+        f"**Output:** `{r_roll['answer']}`"
+    )
+    sal_md = (
+        f"### Paper B: 2.02 MiB Learned Salience\n"
+        f"**Verdict: `{sal_ok}`** ({r_sal['elapsed_s']:.1f}s, `{len(prompt_ids)/max(r_sal['elapsed_s'],0.1):.0f} tok/s`, `{r_sal['folds']}` folds, KV: **`{r_sal['kv_mib']:.2f} MiB`**)\n\n"
+        f"**Output:** `{r_sal['answer']}`"
+    )
+    return status, format_telemetry_markdown(t, len(prompt_ids)), roll_md, sal_md, fig
+
+
+def run_5x_overwrite_demo(
+    model_id: str,
+    context_len: int,
+    entity_name: str,
+    v1: str, v2: str, v3: str, v4: str, v5: str,
+    custom_filler: str,
+):
+    """Tab 2: Live 5x Conflicting Fact Overwrite (Token Salience vs. SpanOverwriteBank)."""
+    status = ensure_model_loaded(model_id)
+    if not _ENGINE["loaded"]:
+        t = get_hardware_telemetry(kv_mib=22.0, spill_mib=0.0)
+        return (
+            status,
+            format_telemetry_markdown(t, context_len),
+            "[CPU Preview] Token-Level Salience: 0/24 (0.0%) on latest v5 (3/24 stale v1 leaks).",
+            "[CPU Preview] SpanOverwriteBank (4×32t, 22 MiB): 11/24 (45.8%) strict / 17/24 (70.8%) value-exact, -94.4% stale leaks. Launch on Colab T4 to run live!",
+        )
+
+    tok = _ENGINE["tokenizer"]
+    vals = [v1.strip(), v2.strip(), v3.strip(), v4.strip(), v5.strip()]
+    fracs = [0.10, 0.30, 0.50, 0.70, 0.85]
+    filler_ids = _build_filler(int(context_len), tok, custom_filler)
+    cuts = [int(len(filler_ids) * f) for f in fracs]
+
+    seq: list[int] = []
+    prev = 0
+    for rev_i, (cut, val) in enumerate(zip(cuts, vals), start=1):
+        seq.extend(filler_ids[prev:cut])
+        upd = f"\n[UPDATE REVISION {rev_i}] The {entity_name.strip()} has been updated to {val}. Supersedes all earlier values.\n"
+        seq.extend(tok.encode(upd, add_special_tokens=False))
+        prev = cut
+    seq.extend(filler_ids[prev:])
+    query_ids = tok.encode(
+        f"\n\nQuestion: What is the LATEST (most recent) {entity_name.strip()}? Reply with ONLY the latest value.\nAnswer:",
+        add_special_tokens=False,
+    )
+
+    r_tok = _stream_and_answer(seq, query_ids, mode="token_salience", m_sal=128, record_trace=False)
+    r_span = _stream_and_answer(seq, query_ids, mode="span_overwrite", m_sal=128, record_trace=True)
+
+    def _classify(ans: str) -> str:
+        up = ans.upper()
+        if vals[4].upper() in up:
+            return "PASS (`latest_v5`)"
+        for idx in (3, 2, 1, 0):
+            if vals[idx].upper() in up:
+                return f"STALE LEAK (`stale_v{idx+1}`)"
+        return "FAIL (`hallucination`)"
+
+    t = get_hardware_telemetry(kv_mib=r_span["kv_mib"], spill_mib=0.0)
+    tok_md = (
+        f"### Token-Level Salience (`M_sal=128`, 22 MiB KV)\n"
+        f"**Verdict:** {_classify(r_tok['answer'])} ({r_tok['elapsed_s']:.1f}s, `{r_tok['folds']}` folds)\n\n"
+        f"**Output:** `{r_tok['answer']}`"
+    )
+    span_md = (
+        f"### SpanOverwriteBank (`4×32t`, 22 MiB KV, Zero-Retrain)\n"
+        f"**Verdict:** {_classify(r_span['answer'])} ({r_span['elapsed_s']:.1f}s, `{r_span['folds']}` folds, **`{r_span['overwrites']}` span overwrites**, KV: `{r_span['kv_mib']:.2f} MiB`)\n\n"
+        f"**Output:** `{r_span['answer']}`"
+    )
+    return status, format_telemetry_markdown(t, len(seq)), tok_md, span_md
 
 
 def build_ui(default_model: str) -> gr.Blocks:
     with gr.Blocks(title="Paper B: O(1) Learned KV Consolidation — Live Telemetry Demo", theme=gr.themes.Soft()) as demo:
         gr.Markdown(
             "# Learned Future-Attention Salience for O(1) KV Consolidation\n"
-            "**Live Interactive Demo & Hardware Telemetry** — Verify bounded VRAM, `0.00 MiB` CPU/SSD spill, "
-            "and real eviction behavior on your own custom inputs.  "
+            "**Build Your Own Live Tests + Real-Time Hardware Telemetry** — Paste your own filler text, facts, "
+            "and conflicting updates to verify bounded VRAM (`0.00 MiB` CPU/SSD spill) live on GPU.  "
             "[GitHub Repo](https://github.com/rdcdt1/logidense-fr) | [Paper A (Zenodo DOI)](https://doi.org/10.5281/zenodo.25626620)"
         )
 
@@ -407,42 +529,85 @@ def build_ui(default_model: str) -> gr.Blocks:
             refresh_btn = gr.Button("Refresh Telemetry", scale=1)
 
         telemetry_md = gr.Markdown(format_telemetry_markdown(get_hardware_telemetry()))
-        status_md = gr.Markdown("Ready. Click **Run Live Side-by-Side Test** below.")
+        status_md = gr.Markdown("Ready. Customize any text below and click **Run Live Test**!")
 
         with gr.Tabs():
-            with gr.Tab("1. Live O(1) Streaming NIAH (Custom Needle)"):
+            with gr.Tab("1. Custom Streaming O(1) NIAH (Your Text & Fact)"):
                 with gr.Row():
                     ctx_slider = gr.Slider(4096, 32768, value=8192, step=4096, label="Context Length (tokens)")
-                    depth_slider = gr.Slider(10, 75, value=25, step=5, label="Needle Depth (% into context — strictly evicted)")
+                    depth_slider = gr.Slider(10, 75, value=25, step=5, label="Fact Depth (% into context — strictly evicted)")
                     msal_slider = gr.Slider(32, 256, value=64, step=32, label="Runtime M_sal Budget (0 s retraining)")
-                needle_input = gr.Textbox(value="ORBIT-9482-FR", label="Your Custom Secret Passcode (type anything!)")
+                with gr.Row():
+                    fact_box = gr.Textbox(
+                        value="[ARCHIVE NOTE] The verified vault override passcode is ORBIT-9482-FR. Record it verbatim.",
+                        label="Your Custom Fact Sentence (buried inside the stream)",
+                        scale=2,
+                    )
+                    expected_box = gr.Textbox(value="ORBIT-9482-FR", label="Expected Answer (for PASS/FAIL check)", scale=1)
+                question_box = gr.Textbox(
+                    value="What is the exact verified vault override passcode mentioned earlier? Reply with ONLY the code.",
+                    label="Your Custom Question",
+                )
+                filler_box = gr.Textbox(
+                    value="",
+                    placeholder="Optional: paste your own article, code, or prose here (will be padded/repeated to Context Length). Leave blank for default math filler.",
+                    label="Your Custom Filler Text (optional)",
+                    lines=3,
+                )
                 run_niah_btn = gr.Button("Run Live Side-by-Side Test (Naive Rolling vs. 2.02 MiB Learned Salience)", variant="primary")
 
                 with gr.Row():
-                    roll_out = gr.Markdown(label="Naive Rolling (StreamingLLM)")
-                    sal_out = gr.Markdown(label="Paper B: 2.02 MiB Learned Salience")
+                    roll_out = gr.Markdown()
+                    sal_out = gr.Markdown()
                 vram_plot = gr.Plot(value=make_vram_plot([], [], []))
 
                 run_niah_btn.click(
                     fn=run_streaming_niah,
-                    inputs=[model_box, ctx_slider, needle_input, depth_slider, msal_slider],
+                    inputs=[model_box, ctx_slider, depth_slider, msal_slider, fact_box, expected_box, question_box, filler_box],
                     outputs=[status_md, telemetry_md, roll_out, sal_out, vram_plot],
                 )
 
-            with gr.Tab("2. Verified 5x Mutable-Fact Overwrite & Horizon Receipts"):
+            with gr.Tab("2. Live 5x Mutable-Fact Overwrite Test (Your Updates)"):
                 gr.Markdown(
-                    "### Brutally Honest Audit: 5× Conflicting Fact Overwrites (`16k–32k`, `n=24`)\n"
+                    "Test what happens when the **exact same fact is updated 5 times** (`v1 → v2 → v3 → v4 → v5`) across an evicted stream! "
+                    "Compare **Token-Level Salience** vs. **SpanOverwriteBank** (Paper B v2) live on your own entity and values."
+                )
+                with gr.Row():
+                    ow_ctx = gr.Slider(8192, 32768, value=16384, step=4096, label="Context Length (tokens)")
+                    ow_entity = gr.Textbox(value="Project Helios primary vault override passcode", label="Fact Entity Name", scale=2)
+                with gr.Row():
+                    ow_v1 = gr.Textbox(value="HELIOS-4192", label="v1 (10% depth)")
+                    ow_v2 = gr.Textbox(value="HELIOS-7831", label="v2 (30% depth)")
+                    ow_v3 = gr.Textbox(value="HELIOS-2604", label="v3 (50% depth)")
+                    ow_v4 = gr.Textbox(value="HELIOS-9157", label="v4 (70% depth)")
+                    ow_v5 = gr.Textbox(value="HELIOS-5489", label="v5 LATEST (85% depth)")
+                ow_filler = gr.Textbox(
+                    value="",
+                    placeholder="Optional: paste your own filler text here (or leave blank for default math filler).",
+                    label="Custom Filler Text (optional)",
+                    lines=2,
+                )
+                run_ow_btn = gr.Button("Run Live 5x Overwrite Test (Token Salience vs. SpanOverwriteBank)", variant="primary")
+
+                with gr.Row():
+                    ow_tok_out = gr.Markdown()
+                    ow_span_out = gr.Markdown()
+
+                gr.Markdown(
+                    "---\n"
+                    "### Verified Paper B v2 Receipts (`16k + 32k`, `n=24` tasks)\n"
                     "| Eviction Policy | Fixed KV | Strict `v5` (`n=24`) | Value-Exact `v5` | Stale Leaks (`v1–v4`) | Static NIAH (`n=12`) |\n"
                     "|---|---:|---:|---:|---:|---:|\n"
                     "| `naive_rolling` (StreamingLLM) | `20.0 MiB` | `0/24 (0.0%)` | `0/24` | `0/24` | `0/12` |\n"
                     "| `learned_salience_only` (token) | `20.0 MiB` | `0/24 (0.0%)` | `0/24` | `3/24 (12.5%)` | **`12/12`** |\n"
-                    "| `token_nms_recency_priority` | `20.0 MiB` | `0/24 (0.0%)` | `0/24` | `2/24 (8.3%)` | — |\n"
                     "| `span128_no_overwrite` (`4×32t`) | `22.0 MiB` | `0/24 (0.0%)` | `0/24` | `18/24 (75.0%)` | — |\n"
-                    "| **`span128_key_overwrite` (`4×32t`)** | **`22.0 MiB`** | **`11/24 (45.8%)`** | **`17/24 (70.8%)`** | **`1/24 (4.2%, -94.4%)`** | `10/12` |\n\n"
-                    "> To run the full 5× overwrite benchmark live on your own GPU or Colab T4:\n"
-                    "> ```bash\n"
-                    "> python eval_qwen35_5x_overwrite_span_fix.py\n"
-                    "> ```"
+                    "| **`span128_key_overwrite` (`4×32t`)** | **`22.0 MiB`** | **`11/24 (45.8%)`** | **`17/24 (70.8%)`** | **`1/24 (4.2%, -94.4%)`** | `10/12` |"
+                )
+
+                run_ow_btn.click(
+                    fn=run_5x_overwrite_demo,
+                    inputs=[model_box, ow_ctx, ow_entity, ow_v1, ow_v2, ow_v3, ow_v4, ow_v5, ow_filler],
+                    outputs=[status_md, telemetry_md, ow_tok_out, ow_span_out],
                 )
 
         refresh_btn.click(
