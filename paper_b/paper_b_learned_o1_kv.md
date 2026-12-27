@@ -60,3 +60,19 @@ Across strictly offline evaluations with **`0.00 MiB` external CPU spill**:
 | Full `O(L)` KV Baseline | `37/50 (74.0%)` | `35/50 (70.0%)` | `72/100 (72.0%)` | `153.44 MiB` |
 | `learned_salience_only` (`2.02 MiB`) | `34/50 (68.0%)` | **`35/50 (70.0%)`** | `69/100 (69.0%)` | **`47.4–47.6 MiB`** |
 | **`learned_dual_channel` (`10.56 MiB`)** | **`38/50 (76.0%, p=0.0312)`** | **`35/50 (70.0%)`** | **`73/100 (73.0%)`** | **`47.4–48.6 MiB`** |
+
+### 5. Mutable-Fact 5× Conflicting Overwrite Audit (`16k + 32k`, `n=24`) & Zero-Retrain `SpanOverwriteBank` Fix
+
+| Eviction Policy | Fixed KV | Strict `v5` (`n=24`) | Value-Exact `v5` | `16k` (`n=12`) | `32k` (`n=12`) | Stale (`v1–v4`) | Static NIAH (`n=12`) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `naive_rolling` (StreamingLLM) | `20.0 MiB` | `0/24 (0.0%)` | `0/24` | `0/12` | `0/12` | `0/24 (0.0%)` | `0/12` |
+| `learned_salience_only` (token) | `20.0 MiB` | `0/24 (0.0%)` | `0/24` | `0/12` | `0/12` | `3/24 (12.5%)` | **`12/12`** |
+| `token_nms_score_priority` | `20.0 MiB` | `0/24 (0.0%)` | `0/24` | `0/12` | `0/12` | `4/24 (16.7%)` | `12/12` |
+| `token_nms_recency_priority` | `20.0 MiB` | `0/24 (0.0%)` | `0/24` | `0/12` | `0/12` | `2/24 (8.3%)` | — |
+| `span64_no_overwrite` (`2×32t`) | `20.0 MiB` | `0/24 (0.0%)` | `0/24` | `0/12` | `0/12` | `11/24 (45.8%)` | — |
+| `span64_key_overwrite` (`2×32t`) | `20.0 MiB` | `6/24 (25.0%)` | — | `4/12` | `2/12` | `1/24 (4.2%)` | `10/12` |
+| `span128_no_overwrite` (`4×32t`) | `22.0 MiB` | `0/24 (0.0%)` | `0/24` | `0/12` | `0/12` | `18/24 (75.0%)` | — |
+| **`span128_key_overwrite` (`4×32t`)** | **`22.0 MiB`** | **`11/24 (45.8%)`** | **`17/24 (70.8%)`** | **`5/12 (7/12 val)`** | **`6/12 (10/12 val)`** | **`1/24 (4.2%, -94.4%)`** | `10/12` |
+
+- **Continual `100k`–`256k` Horizon (`8` facts, `22.0 MiB` KV):** `naive_rolling` and `token_level_salience_nms` both score `0/16 (0.0%)`; `span_overwrite_bank` is the sole survivor (`2/8 = 25.0%` at `100k`, `1/8 = 12.5%` at `256k`, `0%` stale), exposing the false-overwrite churn wall (`349` / `887` triggers vs. `12` true updates).
+- **3-Month (`12` Weekly Sessions, `49,152t`) `.q35x2` Audit:** `1.5753 MB`/week (`18.904 MB` total; scales at `50B` tokens to `615.35 GB` NVMe vs. `6.40 PB` dense FP16 KV = `10,400.6×`, `451.05 ms` retrieval+merge), while honestly reporting zero-shot cross-session NoPE hubness (`2/12` Top-4 retrieval, `0/12` merged QA).

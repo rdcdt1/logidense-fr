@@ -43,11 +43,12 @@
 \begin{abstract}
 Hybrid linear-attention language models such as \texttt{Qwen3.5-4B} replace 24 of 32 Transformer layers with fixed-$O(1)$-state Gated Delta Networks, yet their remaining 8 full-attention layers still incur linear $O(L)$ key--value (KV) cache growth. Naive $O(1)$ rolling eviction collapses verbatim retrieval on evicted tokens ($0\%$) and degrades multi-page $4{,}096$-token math reasoning by $-10.0$\,pp. We introduce \textbf{Internalized $O(1)$ Learned KV-Consolidation}, a lightweight per-KV-head module trained in \textbf{21.4--71.4 seconds} ($3{,}140.3$\,MiB peak VRAM on a single $8$\,GiB laptop RTX 4070) via exact layer-local post-RoPE scaled dot-product attention (SDPA) distillation over 72 disjoint $1.5\text{k}$--$2.1\text{k}$ sequences while keeping the 4-bit quantized backbone strictly frozen ($\text{KL}=0.000$).
 
-Across strictly offline evaluations with \textbf{$0.00$\,MiB external CPU spill}, we establish four core results:
+Across strictly offline evaluations with \textbf{$0.00$\,MiB external CPU spill}, we establish five core results:
 (1) \textbf{Hybrid Division-of-Labor \& Competitor Knockout:} In a strictly equalized $640$-slot ($21.19$\,MiB) 6-arm ablation on \texttt{Qwen3.5-4B}, crisp \texttt{learned\_salience\_only} ($1.06$\,M parameters $= \mathbf{2.02}$\,\textbf{MiB} BF16, $M_{\text{lat}}=0$) cuts held-out SDPA error by \textbf{$-49.5\%$} ($0.06400 \to 0.03233$) and achieves \textbf{$12/12$ ($100.0\%$)} evicted $4\text{k}$--$32\text{k}$ NIAH, \textbf{$9/9$ ($100.0\%$)} real $16\text{k}$--$64\text{k}$ multi-hop QA, and \textbf{$4/6$ ($66.7\%$; $10/26 = 38.5\%$ item recall)} custom RULER-style $16\text{k}$--$32\text{k}$ diagnostics---whereas \texttt{StreamingLLM}, \texttt{KV-Norm}, \texttt{learned\_latent\_only} ($M_{\text{lat}}{=}64$), block-64 \texttt{DeltaS}~\cite{kwon2026deltas}, and true accumulated post-RoPE \texttt{H2O}~\cite{zhang2023h2o} all score \textbf{$0/12$}, \textbf{$0/9$}, and \textbf{$0/6$} ($p=0.00049$ / $p=0.00391$). A non-strawman fine-grained \texttt{DeltaS} ($8$-token blocks, 2-pass) reaches $8/12$ ($66.7\%$) on NIAH yet still collapses to \textbf{$0/9$ ($0.0\%$)} on real $16\text{k}$--$64\text{k}$ multi-hop QA ($p=0.00391$).
 (2) \textbf{Cross-Architecture Mechanistic Proof:} On dense 36-layer \texttt{Qwen3-4B} ($0$ GDN layers, $24.99$\,M params), \texttt{learned\_salience\_only} still wins all 5 baselines ($-42.1\%$ SDPA err, $3/9$ vs.\ $0/9$ NIAH), yet hybrid \texttt{Qwen3.5-4B} achieves \textbf{$3\times$ higher evicted recall} ($100\%$ vs.\ $33.3\%$) at \textbf{$4.51\times$ fewer dual-channel parameters} ($5.54$\,M vs.\ $24.99$\,M; $23.6\times$ fewer active scorer params) because its 24 GDN layers continuously carry residual context.
 (3) \textbf{Zero-Spill Scaling, 75\% NoPE Stability \& Supervision-Distribution Law:} Because $75\%$ of \texttt{Qwen3.5-4B}'s full-attention head dimension is position-invariant NoPE ($d_{\text{NoPE}}{=}192/256$), raw monotonic RoPE with fused Triton \texttt{causal\_conv1d\_fn} ($2.52\times$ faster, $3{,}074$\,tok/s) generalizes zero-shot on synthetic repetitive-filler NIAH to \textbf{$1.05\text{M}$}, \textbf{$2.10\text{M}$} ($20.00$\,MiB KV), and \textbf{$10.49\text{M}$ tokens ($5{,}120$ folds)} at \textbf{$26.00$\,MiB} KV ($M_{\text{sal}}{=}256$; $75.50$\,MiB total GPU state) via a verified extreme-value $M_{\text{sal}}$ threshold ($64 \to 128 \to 256$). Zero-retrain \textbf{NoPE Cosine-Dedup NMS} ($\tau_{\cos}{=}0.88$) boosts pooled $16\text{k}$ tagged multi-fact recall \textbf{$2.90\times$} ($10/112 \to 29/112$) and flips $10.49\text{M}$ at $M_{\text{sal}}{=}64$ ($20.00$\,MiB KV) to \texttt{PASS}, while raising runtime $M_{\text{sal}}$ ($32 \to 512$, $0$\,s retraining) scales $K\in\{4,\dots,32\}$ passcode recall from $40.6\% \to \mathbf{100.0\%}$ ($32/32$). A zero-needle pure-prose OOD control achieves the best unseen $8\text{k}$ real-doc PPL (\textbf{$2.9531$} vs.\ $3.0728$ rolling) yet scores $0/12$ NIAH and $0/9$ QA, proving that supervision distribution causally governs topical-continuation vs.\ exact-fact retention (bridged by mixed prose+retrieval training).
 (4) \textbf{Complementary Dual-Channel $4\text{k}$ STEM Parity:} On sealed $4{,}096$-token competition STEM ($n=100$), standalone $2.02$\,MiB \texttt{learned\_salience\_only} matches Full-KV on \texttt{MMLU-Pro STEM} ($35/50 = 70.0\%$) and lifts \texttt{MATH Level-5} to $34/50$ ($68.0\%$, $+4.0$\,pp over rolling), while adding Channel 2 (\texttt{learned\_dual\_channel}, $10.56$\,MiB) lifts \texttt{MATH Level-5} to \textbf{$38/50$ ($76.0\%$)} vs.\ $37/50$ Full-KV ($73/100$ vs.\ $72/100$ combined; $p=0.0312$ vs.\ rolling).
+(5) \textbf{Mutable-Fact Overwrite Audit, Span Fix \& Horizon Limits:} Stress-testing $5\times$ conflicting updates across evicted $16\text{k}$--$32\text{k}$ streams ($n=24$, $20.0$\,MiB KV) exposes a token-level blind spot: all 4 token-level arms---including recency-priority NoPE NMS---score \textbf{$0/24$ ($0.0\%$)} on $v_5$ due to key-vs.-value NoPE decoupling and first-occurrence novelty bias. Our zero-retrain \texttt{SpanOverwriteBank} ($4 \times 32\text{t}$ head-coherent spans + symmetric key-anchor NoPE overwrite, $22.0$\,MiB KV) lifts $v_5$ recall to \textbf{$11/24$ ($45.8\%$)} strict (\textbf{$17/24 = 70.8\%$} value-exact; $10/12$ at $32\text{k}$, $0/12$ stale) and cuts stale leaks \textbf{$-94.4\%$} ($18/24 \to 1/24$), trading $10/12$ vs.\ $12/12$ on static NIAH. On $100\text{k}$--$256\text{k}$ streams ($8$ facts) and 12-week ($49\text{k}$-token) \texttt{.q35x2} archives, \texttt{SpanOverwriteBank} is the sole survivor ($2/8$, $1/8$, $0\%$ stale vs.\ $0/16$) before false-overwrite churn ($349$--$887$) and zero-shot cross-session NoPE hubness ($2/12$ Top-4, $0/12$ QA) bound flat $22$\,MiB banks.
 \end{abstract}
 
 % ============================================================================
@@ -58,12 +59,13 @@ Long-context inference in Transformer language models~\cite{vaswani2017attention
 
 Existing bounded-KV approaches fail to close this gap on hybrid models without external CPU offload~\cite{duchalard2026papera}. Streaming eviction~\cite{xiao2024streamingllm} deletes middle tokens permanently, collapsing evicted Needle-in-a-Haystack (NIAH) recall to $0\%$ and losing $-10.0$\,pp on $4{,}096$-token \texttt{MATH Level-5} derivations ($32/50$ vs.\ $37/50$ Full-KV~\cite{duchalard2026papera}). Attention-heuristic eviction methods such as \texttt{H2O}~\cite{zhang2023h2o} and \texttt{SnapKV}~\cite{li2024snapkv} score tokens using \emph{past} or local-window attention, while hybrid state-drift heuristics such as \texttt{DeltaS}~\cite{kwon2026deltas} rely on GDN Frobenius drift; both fail when a critical fact is written early in a single pass and never attended to until a query arrives tens of thousands of tokens later. Post-hoc KV quantization~\cite{hooper2024kvquant} reduces memory by a constant factor while remaining $O(L)$.
 
-In this paper, we ask: \emph{can a tiny, frozen-backbone learned salience predictor inside \texttt{Qwen3.5-4B}'s 8 full-attention layers predict future query-attention importance directly from $(K, V)$---enabling zero-spill, strictly $O(1)$ GPU memory across millions of tokens and full-KV parity on $4\text{k}$ STEM reasoning?} We make four contributions:
+In this paper, we ask: \emph{can a tiny, frozen-backbone learned salience predictor inside \texttt{Qwen3.5-4B}'s 8 full-attention layers predict future query-attention importance directly from $(K, V)$---enabling zero-spill, strictly $O(1)$ GPU memory across millions of tokens and full-KV parity on $4\text{k}$ STEM reasoning?} We make five contributions:
 \begin{enumerate}
   \item \textbf{Layer-Local Post-RoPE SDPA Distillation (\cref{sec:method}):} We formulate a dual-channel $O(1)$ KV consolidator (\texttt{Salience Top-$M_{\text{sal}}$} + optional \texttt{Latent Cross-Attention $M_{\text{lat}}$}) trained in $21.4$--$71.4$\,s ($3{,}140$\,MiB VRAM) on 72 disjoint $1.5\text{k}$--$2.1\text{k}$ sequences while keeping the 4-bit Marlin~\cite{frantar2025marlin} backbone completely frozen ($\text{KL}=0.000$).
   \item \textbf{Hybrid Division-of-Labor \& Competitor Knockout (\cref{sec:ablation}):} In a strictly equalized $640$-slot 6-arm ablation and head-to-head tests against \texttt{DeltaS} and true accumulated post-RoPE \texttt{H2O}, crisp $2.02$\,MiB \texttt{learned\_salience\_only} hits $12/12$ evicted NIAH ($p=0.00049$ vs.\ block-64 \texttt{DeltaS}/\texttt{H2O}), $9/9$ $16\text{k}$--$64\text{k}$ multi-hop QA ($p=0.00391$ vs.\ all baselines including fine-grained block-8 \texttt{DeltaS}, which hits $8/12$ NIAH yet $0/9$ QA), and $4/6$ RULER-style diagnostics. A cross-architecture control on dense 36-layer \texttt{Qwen3-4B} explains why hybrid models achieve $3\times$ higher evicted recall at $4.51\times$ fewer dual-channel parameters.
   \item \textbf{Zero-Spill Scaling, 75\% NoPE Stability \& Real-Doc PPL (\cref{sec:scaling}):} Exploiting \texttt{Qwen3.5-4B}'s $75\%$ position-invariant NoPE subspace ($d_{\text{NoPE}}{=}192$) and fused Triton \texttt{causal\_conv1d\_fn} ($2.52\times$ speedup), our consolidator scales zero-shot on synthetic repetitive-filler NIAH to $10.49\text{M}$ tokens ($5{,}120$ folds) at $26.00$\,MiB KV ($20.00$\,MiB with NoPE Dedup-NMS), scales $16\text{k}$ multi-fact recall to $100.0\%$ ($32/32$) with $0$\,s retraining, and maintains rock-solid unseen $8\text{k}$ real-document perplexity ($3.2212$ vs.\ $3.1728$ rolling).
   \item \textbf{Complementary Dual-Channel $4\text{k}$ STEM Parity (\cref{sec:reasoning}):} Standalone $2.02$\,MiB \texttt{learned\_salience\_only} matches Full-KV on \texttt{MMLU-Pro STEM} ($35/50$) and beats rolling on \texttt{MATH Level-5} ($34/50$ vs.\ $32/50$), while adding Channel 2 (\texttt{learned\_dual\_channel}, $10.56$\,MiB) adds $+8.0$\,pp on multi-page math proofs ($38/50$ vs.\ $37/50$ Full-KV; $73/100$ vs.\ $72/100$ combined).
+  \item \textbf{Mutable-Fact Overwrite Audit, Span Fix \& Continual Horizon Boundaries (\cref{sec:overwrite}):} We expose why token-level $O(1)$ eviction fails $5\times$ conflicting fact overwrites ($0/24$ across all 4 token-level arms), introduce a zero-retrain \texttt{SpanOverwriteBank} that recovers $11/24$ strict / $17/24$ value-exact latest-$v_5$ recall and cuts stale leaks $-94.4\%$ ($18/24 \to 1/24$), and honestly map the $100\text{k}$--$256\text{k}$ false-overwrite churn wall and 12-week cross-session hubness limit.
 \end{enumerate}
 
 % ============================================================================
@@ -99,10 +101,12 @@ Whenever the cache exceeds $S + M_{\text{sal}} + M_{\text{lat}} + W + \Delta_{\t
 
 \paragraph{Channel 1 --- Per-KV-Head Learned Salience Scorer ($M_{\text{sal}}$).}
 To predict whether an evicted key--value pair will be attended to by \emph{unknown future queries} without seeing those queries, we extract norm-invariant direction features plus log-magnitudes for each head $h \in \{1,\dots,H_{kv}\}$:
+{\small
 \begin{equation}
-  \phi(k, v) = \Bigl[\frac{k}{\|k\|_2},\; \frac{v}{\|v\|_2},\; \log(1+\|k\|_2),\; \log(1+\|v\|_2)\Bigr] \in \mathbb{R}^{2D+2},
+  \phi(k, v) = \Bigl[\frac{k}{\|k\|_2},\, \frac{v}{\|v\|_2},\, \log(1{+}\|k\|_2),\, \log(1{+}\|v\|_2)\Bigr] \in \mathbb{R}^{2D+2}
   \label{eq:feat}
 \end{equation}
+}
 and apply a grouped $1\times 1$ convolutional two-layer SiLU MLP (\texttt{groups}=$H_{kv}$, hidden width $h_s = 64$) with zero cross-head bleed:
 \begin{equation}
   s_{\ell,h}(t) = W_{2,\ell,h}\,\operatorname{SiLU}\!\bigl(W_{1,\ell,h}\,\phi(k_{\ell,h,t}, v_{\ell,h,t}) + b_{1,\ell,h}\bigr) + b_{2,\ell,h}.
@@ -425,6 +429,84 @@ Full $O(L)$ KV Baseline & 37/50 (74.0\%) & 35/50 (70.0\%) & 72/100 (72.0\%) & 15
 \end{itemize}
 
 % ============================================================================
+\section{Mutable-Fact Overwrites, Span Fix, and Continual Horizon Limits}
+\label{sec:overwrite}
+
+Retrieving a unique static needle is strictly easier than tracking a \emph{mutable} fact overwritten repeatedly across an evicted stream. We evaluate $n=24$ tasks ($12$ at $16\text{k}$ + $12$ at $32\text{k}$ in authentic math/code prose) where the same factual key (e.g., \texttt{Project Helios vault passcode}) is updated \textbf{5 times} ($v_1 \to v_2 \to v_3 \to v_4 \to v_5$ at $10\%, 30\%, 50\%, 70\%, 85\%$ of context, all strictly outside the $512\text{t}$ rolling window) and queried for the \emph{latest} revision $v_5$.
+
+\begin{finding}[Token-Level Overwrite Collapse \& Zero-Retrain Span Recovery]
+Across all 4 token-level arms at equalized $640$ slots ($20.0$\,MiB KV), latest-$v_5$ recall is \textbf{$0/24$ ($0.0\%$)}---even with recency-priority NoPE Dedup-NMS. Grouping evicted facts into head-coherent $32\text{t}$ atomic spans with symmetric key-anchor NoPE overwrite and score inheritance (\texttt{SpanOverwriteBank}, $0$\,s retraining, $22.0$\,MiB KV) lifts latest-$v_5$ recall to \textbf{$11/24$ ($45.8\%$)} strict full-code (\textbf{$17/24 = 70.8\%$} exact 4-digit value; $10/12 = 83.3\%$ at $32\text{k}$ with $0/12$ stale leaks) and cuts stale leaks by \textbf{$-94.4\%$} ($18/24 \to 1/24$).
+\end{finding}
+
+\paragraph{Two Mechanistic Root Causes of Token-Level Collapse.}
+Inspecting the $0/24$ token-level failures (\cref{tab:overwrite}) exposes two orthogonal failure modes:
+(1) \textbf{Key-vs.-Value NoPE Decoupling:} Token-level NoPE Dedup-NMS ($\cos_{\text{NoPE}} > 0.90$) matches repeated \emph{entity key} tokens (\texttt{HELIOS}, \texttt{PORT}), but mutated \emph{value digit} tokens (\texttt{4192} vs.\ \texttt{5489}) have low cosine similarity---so recency-priority token NMS still leaves stale value digits orphaned in $M_{\text{sal}}$.
+(2) \textbf{First-Occurrence Novelty Bias \& Per-Head Fragmentation:} Revision $v_1$ triggers peak surprise salience, whereas updates $v_2$--$v_5$ score lower and get crowded out by dense prose; independent per-head token top-$k$ further scatters prefixes from value digits (causing partial hallucinations like \texttt{PORT-8000} or \texttt{CALIB-2024}, plus $8/9$ stale leaks being $v_1$).
+
+\paragraph{Zero-Retrain Fix: \texttt{SpanOverwriteBank}.}
+Keeping the $2.02$\,MiB salience head strictly frozen, \texttt{SpanOverwriteBank} fixes both mechanisms at eviction time: (i) pool salience across KV heads ($\max_h$) to extract \textbf{head-coherent $32$-token atomic spans} ($\text{left\_ctx}{=}14$) binding entity, prefix, and value digits into one indivisible slot; (ii) compute \textbf{Symmetric Value-Invariant Key-Anchor NoPE Overlap}---$\min(\text{new}\to\text{old},\,\text{old}\to\text{new})$ over the top-$4$ best-matching tokens among each span's top-$10$ salient tokens ($\tau_{\text{span}}{=}0.88$), locking onto shared entity anchors while remaining invariant to mutated value digits; and (iii) on a match, \textbf{atomically evict the entire old span} (stale key + stale digits), insert the new span, and \textbf{inherit $\text{score} = \max(s_{\text{old}}, s_{\text{new}})$} with zero multiplicative decay ($\text{age\_decay}{=}1.0$).
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{5$\times$ Conflicting Fact Overwrite Audit ($16\text{k} + 32\text{k}$, $n=24$ total) \& Controlled \texttt{SpanOverwriteBank} Ablation} on frozen \texttt{Qwen3.5-4B} ($2.02$\,MiB salience head, $0$\,s retraining, $2{,}766.2$\,MiB VRAM). Value-exact counts exact 4-digit $v_5$ codes recalled (including 6 bare-digit matches where only the prefix was omitted). Rightmost column checks static evicted $4\text{k}$--$32\text{k}$ NIAH ($n=12$).}
+\label{tab:overwrite}
+\small
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Eviction Policy} & \textbf{Fixed KV} & \textbf{Strict $v_5$ ($n{=}24$)} & \textbf{Value-Exact $v_5$} & \textbf{$16\text{k}$ ($n{=}12$)} & \textbf{$32\text{k}$ ($n{=}12$)} & \textbf{Stale ($v_1$--$v_4$)} & \textbf{Static NIAH} \\
+\midrule
+\texttt{naive\_rolling} (StreamingLLM) & 20.0\,MiB & 0/24 (0.0\%) & 0/24 (0.0\%) & 0/12 & 0/12 & 0/24 (0.0\%) & 0/12 \\
+\texttt{learned\_salience\_only} (token) & 20.0\,MiB & 0/24 (0.0\%) & 0/24 (0.0\%) & 0/12 & 0/12 & 3/24 (12.5\%) & \textbf{12/12} \\
+\texttt{token\_nms\_score\_priority} & 20.0\,MiB & 0/24 (0.0\%) & 0/24 (0.0\%) & 0/12 & 0/12 & 4/24 (16.7\%) & 12/12 \\
+\texttt{token\_nms\_recency\_priority} & 20.0\,MiB & 0/24 (0.0\%) & 0/24 (0.0\%) & 0/12 & 0/12 & 2/24 (8.3\%) & --- \\
+\midrule
+\texttt{span64\_no\_overwrite} ($2{\times}32\text{t}$) & 20.0\,MiB & 0/24 (0.0\%) & 0/24 (0.0\%) & 0/12 & 0/12 & 11/24 (45.8\%) & --- \\
+\texttt{span64\_key\_overwrite} ($2{\times}32\text{t}$) & 20.0\,MiB & 6/24 (25.0\%) & --- & 4/12 & 2/12 & 1/24 (4.2\%) & 10/12$^*$ \\
+\texttt{span128\_no\_overwrite} ($4{\times}32\text{t}$) & 22.0\,MiB & 0/24 (0.0\%) & 0/24 (0.0\%) & 0/12 & 0/12 & 18/24 (75.0\%) & --- \\
+\textbf{\texttt{span128\_key\_overwrite} ($4{\times}32\text{t}$)} & \textbf{22.0\,MiB} & \textbf{11/24 (45.8\%)} & \textbf{17/24 (70.8\%)} & \textbf{5/12 (7/12 val)} & \textbf{6/12 (10/12 val)} & \textbf{1/24 (4.2\%)$^\dagger$} & 10/12$^*$ \\
+\bottomrule
+\multicolumn{8}{l}{\scriptsize $^*$Zero lost needles; both misses are 1-digit slips (\texttt{ABL-3223-MX}$\to$\texttt{3222}, \texttt{ABL-3446-MX}$\to$\texttt{3444}). $^\dagger 0/12$ stale leaks at $32\text{k}$; $-94.4\%$ vs.\ \texttt{span128\_no\_overwrite}.}
+\end{tabular}%
+}
+\end{table*}
+
+\Cref{tab:overwrite} isolates both ingredients causally: switching from tokens to $32\text{t}$ spans \emph{without} overwrite (\texttt{span128\_no\_overwrite}) recovers intact fact sentences yet locks onto stale revisions ($18/24 = 75.0\%$ stale, $0/24$ $v_5$). Enabling key-triggered atomic overwrite (\texttt{span128\_key\_overwrite}) slashes stale leaks by \textbf{$-94.4\%$} ($18/24 \to 1/24$; \textbf{$0/12$ at $32\text{k}$}) and lifts latest-$v_5$ recall to \textbf{$11/24$ ($45.8\%$)} strict full-code and \textbf{$17/24$ ($70.8\%$)} exact 4-digit value ($10/12 = 83.3\%$ at $32\text{k}$). On static evicted $4\text{k}$--$32\text{k}$ NIAH ($n=12$), \texttt{SpanOverwriteBank} retains $10/12$ ($83.3\%$, zero lost needles; both misses are single-digit slips), documenting a clean tradeoff vs.\ token-level $12/12$ on static single-needle tasks.
+
+\paragraph{Honest Continual Horizon ($100\text{k}$--$256\text{k}$) \& 3-Month Multi-Session Boundaries.}
+To map where a flat $22.0$\,MiB zero-retrain bank breaks down, we evaluate two extreme horizons (\cref{tab:horizon}):
+\begin{enumerate}
+  \item \textbf{Continuous $100\text{k}$ \& $256\text{k}$ ($8$ simultaneous facts = $4$ static + $4$ mutable $\times 4$ waves, equalized $22.0$\,MiB KV, $2{,}766.2$\,MiB VRAM):} Both \texttt{naive\_rolling} ($3{,}150$--$3{,}670$\,tok/s) and \texttt{token\_level\_salience\_nms} ($3{,}293$--$3{,}520$\,tok/s) score \textbf{$0/16$ ($0.0\%$)}, whereas \texttt{span\_overwrite\_bank} ($492$--$507$\,tok/s, $0\%$ stale) is the only arm to survive ($2/8 = 25.0\%$ at $100\text{k}$; $1/8 = 12.5\%$ at $256\text{k}$). Crucially, inspecting overwrite counters exposes a \textbf{false-overwrite churn wall}: over $100\text{k}$--$256\text{k}$ tokens, generic prose anchors trigger $349$ ($100\text{k}$) and $887$ ($256\text{k}$) overwrites against only $12$ true updates, bounding flat zero-retrain $22$\,MiB banks beyond $\sim 32\text{k}$--$64\text{k}$.
+  \item \textbf{3-Month ($12$ Weekly Sessions, $49{,}152\text{t}$) \texttt{.q35x2} Sleep-Consolidation \& $50\text{B}$ Scaling:} Sealing each $4{,}096\text{t}$ week into a split-stream \texttt{.q35x2} archive takes $1.5753$\,MB/week ($18.904$\,MB total; scaling linearly to $390{,}625$ $128\text{k}$ epochs $= \mathbf{615.35}$\,\textbf{GB NVMe} at $50\text{B}$ tokens vs.\ $6.40$\,PB dense FP16 KV $= \mathbf{10{,}400.6\times}$ at $22.0$\,MiB active GPU KV and $451.05$\,ms tree retrieval + Top-4 merge). However, we honestly report a sharp zero-shot retrieval limit: across 12 homogeneous weekly chat logs, \textbf{zero-shot cross-session NoPE hubness} limits Top-4 session retrieval to $2/12$ ($16.7\%$) and merged QA to $0/12$ (compounded by token-level \texttt{apply\_final\_fold} fragmenting spans), motivating span-preserving archives and trained session-routing keys as future work.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Continual $100\text{k}$--$256\text{k}$ Overwrite Horizon ($8$ Facts, $22.0$\,MiB KV)} \& 3-Month \texttt{.q35x2} Audit ($2{,}802.2$\,MiB VRAM).}
+\label{tab:horizon}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Horizon / Arm} & \textbf{Static} & \textbf{Mut-$v_4$} & \textbf{Total} & \textbf{Stale} & \textbf{OW / Speed} \\
+\midrule
+$100\text{k}$ \texttt{naive\_rolling} & 0/4 & 0/4 & 0/8 (0\%) & 0 & 0 / 3,150\,t/s \\
+$100\text{k}$ \texttt{token\_salience\_nms} & 0/4 & 0/4 & 0/8 (0\%) & 0 & 0 / 3,293\,t/s \\
+\textbf{$100\text{k}$ \texttt{span\_overwrite\_bank}} & \textbf{1/4} & \textbf{1/4} & \textbf{2/8 (25\%)} & \textbf{0} & 349 / 492\,t/s \\
+\midrule
+$256\text{k}$ \texttt{naive\_rolling} & 0/4 & 0/4 & 0/8 (0\%) & 0 & 0 / 3,670\,t/s \\
+$256\text{k}$ \texttt{token\_salience\_nms} & 0/4 & 0/4 & 0/8 (0\%) & 0 & 0 / 3,520\,t/s \\
+\textbf{$256\text{k}$ \texttt{span\_overwrite\_bank}} & 0/4 & \textbf{1/4} & \textbf{1/8 (12.5\%)} & \textbf{0} & 887 / 507\,t/s \\
+\midrule
+3-Mo \texttt{.q35x2} (12 wks, 18.9\,MB) & \multicolumn{5}{c}{Top-4 Retr: 2/12 (16.7\% hubness), QA: 0/12; 50B proj: 615.4\,GB ($10{,}401\times$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ============================================================================
 \section{Related Work, Limitations, and Conclusion}
 \label{sec:conclusion}
 
@@ -436,6 +518,7 @@ StreamingLLM~\cite{xiao2024streamingllm}, H2O~\cite{zhang2023h2o}, and SnapKV~\c
 (2) The $543\text{k}$--$10.49\text{M}$ scaling runs evaluate a single buried needle inside synthetic repetitive filler ($n=1$ pass/fail per length), validating numerical stability and extreme-value capacity scaling rather than $10\text{M}$-token unique-prose comprehension.
 (3) \Cref{tab:stem100} retains items already finished within the $1{,}536\text{t}$ base budget and regenerates truncated items at $4{,}096\text{t}$ under bounded $O(1)$ KV; full end-to-end $4{,}096\text{t}$ evaluation across all 100 items is left for future verification.
 (4) Total GPU working state always includes \texttt{Qwen3.5-4B}'s fixed $49.50$\,MiB FP32 GDN state alongside the bounded $20$--$50$\,MiB full-attention KV cache.
+(5) While \texttt{SpanOverwriteBank} solves $16\text{k}$--$32\text{k}$ $5\times$ conflicting overwrites ($0/24 \to 11/24$ strict / $17/24$ value-exact, $-94.4\%$ stale leaks), false-overwrite churn ($349$--$887$ triggers) bounds flat zero-retrain $22$\,MiB banks at $100\text{k}$--$256\text{k}$, and zero-shot cross-session NoPE routing exhibits hubness ($2/12$ Top-4) on homogeneous weekly templates.
 
 \paragraph{Conclusion.}
 We demonstrated that a $2.02$\,MiB ($1.06$\,M-parameter) per-KV-head future-attention salience predictor trained in $21.4$--$71.4$\,s via differentiable KL supervision on layer-local post-RoPE attention achieves bounded-$O(1)$ KV consolidation in hybrid \texttt{Qwen3.5-4B} with zero external CPU spill. It knocks out \texttt{StreamingLLM}, block-64 \texttt{DeltaS}, and true accumulated \texttt{H2O} ($12/12$ vs.\ $0/12$ evicted NIAH, $p=0.00049$; $9/9$ vs.\ $0/9$ $64\text{k}$ multi-hop QA, $p=0.00391$; $4/6$ vs.\ $0/6$ RULER-style tasks) and beats fine-grained 2-pass block-8 \texttt{DeltaS} ($12/12$ vs.\ $8/12$ NIAH; $9/9$ vs.\ $0/9$ QA), explains why hybrid architectures achieve $3\times$ higher evicted recall than dense \texttt{Qwen3-4B} at $4.51\times$ fewer dual-channel parameters, leverages \texttt{Qwen3.5-4B}'s $75\%$ NoPE subspace for $10.49\text{M}$-token monotonic-RoPE stability and $2.90\times$ NoPE Dedup-NMS multi-fact gains, and combines with an optional $8.55$\,MiB latent channel to match Full $O(L)$ KV on $4\text{k}$ STEM reasoning ($73/100$ vs.\ $72/100$).
