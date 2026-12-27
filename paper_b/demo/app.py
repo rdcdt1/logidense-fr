@@ -215,6 +215,34 @@ def _score_salience_tokens(k: torch.Tensor, v: torch.Tensor, sd: dict[str, torch
     return s
 
 
+def _get_kv(past: Any, li: int) -> tuple[torch.Tensor | None, torch.Tensor | None]:
+    """Support both transformers 5.x (past.layers[li].keys) and 4.x (past.key_cache[li])."""
+    if hasattr(past, "layers") and li < len(past.layers):
+        lyr = past.layers[li]
+        k = getattr(lyr, "keys", None)
+        v = getattr(lyr, "values", None)
+        if k is not None and v is not None:
+            return k, v
+    if hasattr(past, "key_cache") and li < len(past.key_cache):
+        k = past.key_cache[li]
+        v = past.value_cache[li]
+        if k is not None and v is not None:
+            return k, v
+    return None, None
+
+
+def _set_kv(past: Any, li: int, k: torch.Tensor, v: torch.Tensor) -> None:
+    if hasattr(past, "layers") and li < len(past.layers):
+        lyr = past.layers[li]
+        if hasattr(lyr, "keys"):
+            lyr.keys = k.contiguous()
+            lyr.values = v.contiguous()
+            return
+    if hasattr(past, "key_cache") and li < len(past.key_cache):
+        past.key_cache[li] = k.contiguous()
+        past.value_cache[li] = v.contiguous()
+
+
 @torch.no_grad()
 def run_streaming_niah(
     model_id: str,
@@ -242,20 +270,34 @@ def run_streaming_niah(
     filler_ids = _build_filler(context_len, tok)
     pos = int(len(filler_ids) * (needle_depth_pct / 100.0))
     prompt_ids = filler_ids[:pos] + needle_ids + filler_ids[pos:max(pos, context_len - len(needle_ids))]
-    query_text = "\nQuestion: What is the exact verified vault override passcode mentioned earlier? Reply with ONLY the code.\nAnswer:"
+    query_text = "\n\nQuestion: What is the exact verified vault override passcode mentioned earlier? Reply with ONLY the code and nothing else.\nAnswer:"
     query_ids = tok.encode(query_text, add_special_tokens=False)
 
-    # Stream in chunks and track live VRAM / KV trace
+    eos_ids = set()
+    if isinstance(tok.eos_token_id, int):
+        eos_ids.add(tok.eos_token_id)
+    elif isinstance(tok.eos_token_id, (list, tuple)):
+        eos_ids.update(int(x) for x in tok.eos_token_id)
+    im_end = tok.convert_tokens_to_ids("<|im_end|>")
+    if isinstance(im_end, int) and im_end >= 0:
+        eos_ids.add(im_end)
+
     trace_tok, trace_kv, trace_vram = [], [], []
     chunk_size = 512
     sink, window = 64, 512
 
-    def _run_mode(use_salience: bool) -> tuple[str, float, float]:
+    def _run_mode(use_salience: bool) -> tuple[str, float, float, int]:
         torch.cuda.reset_peak_memory_stats()
         t0 = time.perf_counter()
         past = None
         sal_bank: dict[int, tuple[torch.Tensor, torch.Tensor, torch.Tensor]] = {}
         seen = 0
+        folds = 0
+        sal_sd = (
+            _ENGINE["salience"]["state_dict"]
+            if isinstance(_ENGINE["salience"], dict) and "state_dict" in _ENGINE["salience"]
+            else _ENGINE["salience"]
+        )
         for start in range(0, len(prompt_ids), chunk_size):
             chunk = torch.tensor([prompt_ids[start:start + chunk_size]], device="cuda")
             pos_ids = torch.arange(seen, seen + chunk.shape[1], device="cuda").unsqueeze(0)
@@ -263,44 +305,53 @@ def run_streaming_niah(
             past = out.past_key_values
             seen += chunk.shape[1]
 
-            # Evict middle tokens strictly on the 8 full-attention layers
+            # Evict middle tokens strictly on the 8 full-attention layers (supports transformers 4.x & 5.x)
             kv_bytes = 0
+            did_fold = False
             for li in FULL_LAYERS:
-                if hasattr(past, "key_cache") and li < len(past.key_cache) and past.key_cache[li] is not None:
-                    k, v = past.key_cache[li], past.value_cache[li]
-                    L = k.shape[2]
-                    cap = sink + (m_sal if use_salience else 0) + window
-                    if L > cap:
-                        k_sink, v_sink = k[:, :, :sink], v[:, :, :sink]
-                        k_win, v_win = k[:, :, -window:], v[:, :, -window:]
-                        if use_salience:
-                            k_ev, v_ev = k[:, :, sink:-window], v[:, :, sink:-window]
-                            sal_sd = _ENGINE["salience"]["state_dict"] if isinstance(_ENGINE["salience"], dict) and "state_dict" in _ENGINE["salience"] else _ENGINE["salience"]
-                            s_ev = _score_salience_tokens(k_ev, v_ev, sal_sd, li)
-                            if li in sal_bank:
-                                kp, vp, sp = sal_bank[li]
-                                k_pool = torch.cat([kp, k_ev], dim=2)
-                                v_pool = torch.cat([vp, v_ev], dim=2)
-                                s_pool = torch.cat([sp, s_ev], dim=2)
-                            else:
-                                k_pool, v_pool, s_pool = k_ev, v_ev, s_ev
-                            k_keep = min(m_sal, k_pool.shape[2])
-                            idx = torch.topk(s_pool, k_keep, dim=2).indices.sort(dim=2).values
-                            idx_exp = idx.unsqueeze(-1).expand(-1, -1, -1, k_pool.shape[-1])
-                            ks = torch.gather(k_pool, 2, idx_exp)
-                            vs = torch.gather(v_pool, 2, idx_exp)
-                            ss = torch.gather(s_pool, 2, idx)
-                            sal_bank[li] = (ks, vs, ss)
-                            past.key_cache[li] = torch.cat([k_sink, ks, k_win], dim=2)
-                            past.value_cache[li] = torch.cat([v_sink, vs, v_win], dim=2)
+                k, v = _get_kv(past, li)
+                if k is None or v is None:
+                    continue
+                L = int(k.shape[-2])
+                mem_len = int(sal_bank[li][0].shape[-2]) if (use_salience and li in sal_bank) else 0
+                local_len = L - sink - mem_len
+                if local_len > window:
+                    did_fold = True
+                    evict_n = local_len - window
+                    k_sink, v_sink = k[:, :, :sink, :], v[:, :, :sink, :]
+                    ev_s = sink + mem_len
+                    ev_e = ev_s + evict_n
+                    k_ev, v_ev = k[:, :, ev_s:ev_e, :], v[:, :, ev_s:ev_e, :]
+                    k_win, v_win = k[:, :, ev_e:, :], v[:, :, ev_e:, :]
+                    if use_salience:
+                        s_ev = _score_salience_tokens(k_ev, v_ev, sal_sd, li)
+                        if li in sal_bank:
+                            kp, vp, sp = sal_bank[li]
+                            k_pool = torch.cat([kp, k_ev], dim=-2)
+                            v_pool = torch.cat([vp, v_ev], dim=-2)
+                            s_pool = torch.cat([sp, s_ev], dim=-1)
                         else:
-                            past.key_cache[li] = torch.cat([k_sink, k_win], dim=2)
-                            past.value_cache[li] = torch.cat([v_sink, v_win], dim=2)
-                    kv_bytes += past.key_cache[li].numel() * past.key_cache[li].element_size() * 2
+                            k_pool, v_pool, s_pool = k_ev, v_ev, s_ev
+                        k_keep = min(m_sal, int(k_pool.shape[-2]))
+                        top_s, top_idx = torch.topk(s_pool.float(), k=k_keep, dim=-1, sorted=False)
+                        top_idx_s, perm = torch.sort(top_idx, dim=-1)
+                        ss = top_s.gather(-1, perm)
+                        g_idx = top_idx_s.unsqueeze(-1).expand(-1, -1, -1, int(k_pool.shape[-1]))
+                        ks = k_pool.gather(-2, g_idx)
+                        vs = v_pool.gather(-2, g_idx)
+                        sal_bank[li] = (ks, vs, ss)
+                        _set_kv(past, li, torch.cat([k_sink, ks, k_win], dim=-2), torch.cat([v_sink, vs, v_win], dim=-2))
+                    else:
+                        _set_kv(past, li, torch.cat([k_sink, k_win], dim=-2), torch.cat([v_sink, v_win], dim=-2))
+                k_now, v_now = _get_kv(past, li)
+                if k_now is not None and v_now is not None:
+                    kv_bytes += k_now.numel() * k_now.element_size() + v_now.numel() * v_now.element_size()
 
+            if did_fold:
+                folds += 1
             if use_salience and (seen % 2048 == 0 or seen >= len(prompt_ids)):
                 trace_tok.append(seen)
-                trace_kv.append(kv_bytes / (1024 ** 2))
+                trace_kv.append(max(kv_bytes / (1024 ** 2), 0.1))
                 trace_vram.append(torch.cuda.memory_allocated(0) / (1024 ** 2))
 
         # Decode answer
@@ -311,34 +362,34 @@ def run_streaming_niah(
         next_tok = out.logits[:, -1, :].argmax(dim=-1, keepdim=True)
         gen = [int(next_tok.item())]
         cur_pos = seen + q_t.shape[1]
-        for _ in range(24):
+        for _ in range(20):
             out = model(input_ids=next_tok, position_ids=torch.tensor([[cur_pos]], device="cuda"), past_key_values=past, use_cache=True)
             past = out.past_key_values
             next_tok = out.logits[:, -1, :].argmax(dim=-1, keepdim=True)
             tid = int(next_tok.item())
-            if tid == tok.eos_token_id:
+            if tid in eos_ids:
                 break
             gen.append(tid)
             cur_pos += 1
 
         elapsed = time.perf_counter() - t0
-        ans = tok.decode(gen, skip_special_tokens=True).strip()
+        ans = tok.decode(gen, skip_special_tokens=True).strip().splitlines()[0] if gen else ""
         kv_final = trace_kv[-1] if trace_kv else (sink + (m_sal if use_salience else 0) + window) * 32.0 / 1024.0
         del past, sal_bank
         gc.collect()
         torch.cuda.empty_cache()
-        return ans, elapsed, kv_final
+        return ans, elapsed, kv_final, folds
 
-    roll_ans, roll_s, _ = _run_mode(use_salience=False)
-    sal_ans, sal_s, sal_kv = _run_mode(use_salience=True)
+    roll_ans, roll_s, _, roll_folds = _run_mode(use_salience=False)
+    sal_ans, sal_s, sal_kv, sal_folds = _run_mode(use_salience=True)
 
     roll_ok = "PASS" if needle_code in roll_ans else "FAIL"
     sal_ok = "PASS" if needle_code in sal_ans else "FAIL"
     t = get_hardware_telemetry(kv_mib=sal_kv, spill_mib=0.0)
-    fig = make_vram_plot(trace_tok, trace_kv, trace_vram, f"Live O(1) KV Trace ({context_len:,} tokens, M_sal={m_sal})")
+    fig = make_vram_plot(trace_tok, trace_kv, trace_vram, f"Live O(1) KV Trace ({context_len:,} tokens, M_sal={m_sal}, {sal_folds} folds)")
 
-    roll_md = f"**Verdict: `{roll_ok}`** ({roll_s:.1f}s, `{context_len/max(roll_s,0.1):.0f} tok/s`)\n\nOutput: `{roll_ans}`"
-    sal_md = f"**Verdict: `{sal_ok}`** ({sal_s:.1f}s, `{context_len/max(sal_s,0.1):.0f} tok/s`, KV: `{sal_kv:.2f} MiB`)\n\nOutput: `{sal_ans}`"
+    roll_md = f"**Verdict: `{roll_ok}`** ({roll_s:.1f}s, `{context_len/max(roll_s,0.1):.0f} tok/s`, `{roll_folds}` folds)\n\nOutput: `{roll_ans}`"
+    sal_md = f"**Verdict: `{sal_ok}`** ({sal_s:.1f}s, `{context_len/max(sal_s,0.1):.0f} tok/s`, `{sal_folds}` folds, KV: **`{sal_kv:.2f} MiB`**)\n\nOutput: `{sal_ans}`"
     return status, format_telemetry_markdown(t, context_len), roll_md, sal_md, fig
 
 
