@@ -135,7 +135,9 @@ def make_vram_plot(
     trace_kv_mib: list[float],
     trace_vram_mib: list[float],
     title: str = "Live Bounded-VRAM O(1) Telemetry Dashboard",
+    full_tok_trace: list[int] | None = None,
     full_vram_trace: list[float] | None = None,
+    full_oom: bool = False,
     trace_ram_gib: list[float] | None = None,
     trace_cpu_pct: list[float] | None = None,
     trace_gpu_pct: list[float] | None = None,
@@ -179,8 +181,12 @@ def make_vram_plot(
 
     # Panel 2: Live GPU VRAM (MiB)
     ax2 = axes[0, 1]
-    if full_vram_trace and len(full_vram_trace) == len(xs):
-        ax2.plot(xs, full_vram_trace, color="#f85149", lw=2.4, ls="--", marker="o", ms=4, label=f"Full KV VRAM (peak {max(full_vram_trace):.0f} MiB)")
+    if full_vram_trace and full_tok_trace and len(full_vram_trace) == len(full_tok_trace):
+        fxs = np.array(full_tok_trace, dtype=float) / 1000.0
+        lbl = f"Full KV VRAM (OOM @ {fxs[-1]:.1f}k!)" if full_oom else f"Full KV VRAM (peak {max(full_vram_trace):.0f} MiB)"
+        ax2.plot(fxs, full_vram_trace, color="#f85149", lw=2.4, ls="--", marker="o", ms=4, label=lbl)
+        if full_oom:
+            ax2.scatter([fxs[-1]], [full_vram_trace[-1]], color="#ff4444", marker="X", s=110, zorder=6)
     ax2.plot(xs, trace_vram_mib, color="#58a6ff", lw=2.8, marker="s", ms=4.5, label=f"Ours O(1) VRAM (flat {max(trace_vram_mib):.0f} MiB)")
     ax2.axhline(8188, color="#d29922", lw=1.4, ls=":", label="8 GiB Consumer GPU Ceiling")
     ax2.set_title("2. Live GPU VRAM Usage (MiB)", color="#ffffff", fontsize=10, fontweight="bold")
@@ -566,11 +572,15 @@ def run_streaming_niah(
     roll_ok = "PASS" if (exp and exp in r_roll["answer"].lower()) else "FAIL"
     sal_ok = "PASS" if (exp and exp in r_sal["answer"].lower()) else "FAIL"
     t = get_hardware_telemetry(kv_mib=r_sal["kv_mib"], disk_write_delta_mib=r_sal["disk_write_mib"])
-    full_vram_trace = r_full["trace_vram"] if (include_full_kv and not r_full["oom"]) else None
+    full_tok_trace = r_full["trace_tok"] if include_full_kv else None
+    full_vram_trace = r_full["trace_vram"] if include_full_kv else None
+    full_oom = bool(r_full["oom"]) if include_full_kv else False
     fig = make_vram_plot(
         r_sal["trace_tok"], r_sal["trace_kv"], r_sal["trace_vram"],
         f"Live Hardware Telemetry Dashboard ({len(prompt_ids):,} tokens, M_sal={int(m_sal)}, {r_sal['folds']} folds)",
+        full_tok_trace=full_tok_trace,
         full_vram_trace=full_vram_trace,
+        full_oom=full_oom,
         trace_ram_gib=r_sal["trace_ram"],
         trace_cpu_pct=r_sal["trace_cpu"],
         trace_gpu_pct=r_sal["trace_gpu"],
