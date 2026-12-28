@@ -56,20 +56,22 @@ Never break these function signatures:
 
 ---
 
-## 3. Exact WSL Run Commands
+## 3. Exact Run Commands (From Windows Side -> WSL2 GPU!)
 
-Always preflight-compile first, then run the immutable gatekeeper:
+**CRITICAL:** The DeepSeek harness executes shell commands on **Windows** (`c:\Users\Iphone\logidense-fr`), while the RTX 4070 CUDA / Marlin / Triton Python venv lives inside **WSL2 Debian** (`/home/rdcdt/vllm-venv/bin/python`). Always wrap GPU runs via `wsl -d Debian -e bash -lc "..."`!
 
-```bash
-# 0. Preflight syntax check (< 1s)
-cd /mnt/c/Users/Iphone/logidense-fr && /home/rdcdt/vllm-venv/bin/python -m py_compile compression_lab/candidate_codec.py
+```powershell
+# 0. Preflight syntax check (< 1s, runs directly on Windows or via WSL)
+wsl -d Debian -e bash -lc "cd /mnt/c/Users/Iphone/logidense-fr && /home/rdcdt/vllm-venv/bin/python -m py_compile compression_lab/candidate_codec.py"
 
-# 1. Full official gatekeeper iteration (~60-90s on RTX 4070; updates leaderboard & Pareto snapshots)
-cd /mnt/c/Users/Iphone/logidense-fr && HF_HUB_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/rdcdt/vllm-venv/bin/python -u bench_compression_arena.py --tag <short_experiment_name>
+# 1. Full official gatekeeper iteration (~3.4 min on RTX 4070; updates leaderboard & Pareto snapshots)
+wsl -d Debian -e bash -lc "cd /mnt/c/Users/Iphone/logidense-fr && HF_HUB_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/rdcdt/vllm-venv/bin/python -u bench_compression_arena.py --tag <short_experiment_name>"
 
-# 2. Fast ~30s inner-loop prototype (marked mode=quick; never pollutes mode=full Pareto records)
-cd /mnt/c/Users/Iphone/logidense-fr && HF_HUB_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/rdcdt/vllm-venv/bin/python -u bench_compression_arena.py --tag <short_proto_name> --quick
+# 2. Fast ~60-90s inner-loop prototype (marked mode=quick; never pollutes mode=full Pareto records)
+wsl -d Debian -e bash -lc "cd /mnt/c/Users/Iphone/logidense-fr && HF_HUB_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 /home/rdcdt/vllm-venv/bin/python -u bench_compression_arena.py --tag <short_proto_name> --quick"
 ```
+
+*(Never run two GPU processes at once; check `nvidia-smi` on Windows if unsure.)*
 
 Inspect results after every run:
 - `results/compression_arena/leaderboard.tsv` (one row per run, PASS or FAIL with exact `fail_reason`)
