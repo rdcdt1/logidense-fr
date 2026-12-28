@@ -1245,6 +1245,20 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
   - **3-Way Routing Ablation (`n = 12`):** `raw_nope = 3/12 (25.0%)`, `centered_nope = 3/12 (25.0%)`, **`hybrid_centered_plus_anchors` (`676–888 B` anchor bag, zero embedding model) = `8/12 (66.7%)`** (`5/6 = 83.3%` mutable, `3/4 = 75.0%` static — **`2.67×`** routing gain!).
   - Merged QA remained `0/12` (including `stale_v2` on `Top4=[1,3,7,11]`), pinpointing cross-session version collision during `merge_neural_archives` (`dedup_cross_doc=False`, `gdn_blend=normalized_sum`) as the exact remaining bottleneck for multi-session neural archive merging.
 
+## 79. Stage N-7 (Track B-4c) — Hard `</think>` Budget-Forcing & Tight-KL Concise-`<think>` Distillation on `Qwen3.5-4B` (`n = 100` Sealed Lockbox V2)
+
+- **Files:** [eval_track_b4c_budget_forced_think.py](file:///c:/Users/Iphone/logidense-fr/eval_track_b4c_budget_forced_think.py), [test_track_b4c_budget_forced_think.py](file:///c:/Users/Iphone/logidense-fr/tests/test_track_b4c_budget_forced_think.py) (`9/9` CPU PASS), [qwen35_track_b4c_budget_forced_think.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_track_b4c_budget_forced_think.json) (`2h35m25s`, `Peak VRAM = 4,408 MB`, `48/48` left-padded `B=2` parity PASS).
+- **Part 1 — Zero-Shot Hard `\n</think>\n` Budget-Forcing Sweep (`n = 20` Disjoint v7/v8, `answer_budget = 512`, CUDAGraph `114–136 tok/s`):**
+  - `TB = 768`: `1/20 (5.0%)`, `nat_close = 0.0%`, `trunc = 95.0%`, `1,282.8t`; `TB = 1,280`: `0/20 (0.0%)`, `trunc = 100.0%`; `TB = 1,792`: `1/20 (5.0%)`, `trunc = 90.0%` (`best_think_budget = 1,792`).
+- **Part 2 — Upper-LoRA SFT+DPO+Tight-KL Training (`adapters/qwen35_budget_forced_think_b4c.pt`, `7.828 MB`, `layers 20..31, rank=8`):**
+  - Mined `K=2 × 48` rollouts (`3/48` wave 1) → `6` SFT traces + `4` DPO pairs (`pair_reward_acc = 1.0`), `verified_mean_kl = 0.000376 <= 0.005` (`prose = 0.000379, math = 0.000372`, `0` post-train scales).
+- **Part 3 — Strict Paired Sealed Lockbox V2 Evaluation (`n = 100` Total: `math_l5 n=50`, `aime_24_25 n=20`, `olympiad_physics n=30`):**
+  - **Arm 1 — Stock Direct CoT (`enable_thinking=False @ 2,048t`):** `math_l5 = 32/50 (64.0%, 1,289.6t)`, `aime_24_25 = 5/20 (25.0%, 1,904.1t)`, `olympiad_physics = 3/30 (10.0%, 1,965.3t)` → **Total `40/100 (40.0%)`**.
+  - **Arm 2 — Zero-Shot Hard `</think>` Budget-Forcing (`TB=1,792, AB=512`):** `math_l5 = 5/50 (10.0%, +0/-27, p < 1e-7)`, `aime = 0/20 (0.0%, p = 0.0625)`, `olympiad_physics = 2/30 (6.7%, p = 1.0)` → **Total `7/100 (7.0%)`**.
+  - **Arm 3 — Trained Concise-`<think>` LoRA (`KL = 0.000376`) + Budget-Forcing:** `math_l5 = 4/50 (8.0%)`, `aime = 1/20 (5.0%)`, `olympiad_physics = 0/30 (0.0%)` → **Total `5/100 (5.0%)`**.
+  - *Decisive Finding:* Even with exact hard `\n</think>\n` injection + `512t` answer runway, `Qwen3.5-4B`'s `<think>` mode restarts reasoning inside the answer span and truncates (`90–100%`), scoring **`5.7×` lower than Direct CoT (`7/100` vs `40/100`)** while using `1.4×` more tokens — establishing Direct CoT (`enable_thinking=False`) as the clear optimal operating mode under consumer `< 4k` budgets!
+
+
 
 
 
