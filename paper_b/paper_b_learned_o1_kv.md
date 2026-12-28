@@ -72,6 +72,7 @@ Across strictly offline evaluations with **`0.00 MiB` external CPU spill**:
 | `span64_no_overwrite` (`2×32t`) | `20.0 MiB` | `0/24 (0.0%)` | `0/24` | `0/12` | `0/12` | `11/24 (45.8%)` | `10/12` |
 | `span64_key_overwrite` (`2×32t`) | `20.0 MiB` | `6/24 (25.0%)` | `9/24 (37.5%)` | `4/12` | `2/12` | `1/24 (4.2%)` | `10/12` |
 | `span128_no_overwrite` (`4×32t`) | `22.0 MiB` | `0/24 (0.0%)` | `0/24` | `0/12` | `0/12` | `18/24 (75.0%)` | `10/12` |
-| **`span128_key_overwrite` (`4×32t`)** | **`22.0 MiB`** | **`11/24 (45.8%)`** | **`17/24 (70.8%)`** | **`5/12 (7/12 val)`** | **`6/12 (10/12 val)`** | **`1/24 (4.2%, -94.4%)`** | `10/12` |
+| `span128_key_overwrite` (`4×32t`) | `22.0 MiB` | `11/24 (45.8%)` | `17/24 (70.8%)` | `5/12 (7/12 val)` | `6/12 (10/12 val)` | `1/24 (4.2%, -94.4%)` | `10/12` |
+| **`span128_centered_overwrite` (vec., `2.9–3.1k tok/s`)** | **`22.0 MiB`** | **`16/24 (66.7%)`** | **`19/24 (79.2%)`** | **`9/12 (10/12 val)`** | **`7/12 (9/12 val)`** | **`0/24 (0.0%)`** | `10/12` |
 
 - **Continual `100k`–`256k` Horizon (`8` facts in `4` span slots, equalized `22.0 MiB` KV):** `naive_rolling` and `token_level_salience_nms` both score `0/16 (0.0%)`; `span_overwrite_bank` is the sole survivor (`2/8 = 25.0%` at `100k`, `1/8 = 12.5%` at `256k`, `0%` stale), bounded by 4-slot capacity saturation (`4×32t = 128` for 8 facts), false-overwrite churn (`349`/`887` triggers), and unvectorized Python fold loops (`507 tok/s`).

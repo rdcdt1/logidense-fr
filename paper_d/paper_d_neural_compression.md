@@ -47,7 +47,11 @@ We present an end-to-end systems audit of two strictly separated neural compress
 | `B=8, K=4` SSAC (+31%) | JSON | 305.88 | 308.1 | 15.2× | 9.89× | 3,549 | Exact |
 | `B=32, K=1` Triton GDN | JSON | 697.84 | 709.0 | 34.8× | 7.57× | 4,706 | Exact |
 | `B=64, K=1` Triton (Full 4B) | Prose | 861.17 | 882.1 | 43.1× | 8.58× | 6,310 | Exact |
-| **`B=64, K=1` Triton (`keep=0.50`)** | **Prose** | **903.63** | **926.0** | **45.2×** | 6.19× | **5,730** | **Exact** |
+| `B=64, K=1` Triton (`keep=0.50`) | Prose | 903.63 | 926.0 | 45.2× | 6.19× | 5,730 | Exact |
+| **`B=64, K=1` Triton (Self-Healed `keep=0.35`)** | **Real** | **1,012.5** | — | **50.6×** | 6.72× | **5,402** | **Exact** |
+
+- **100 MB (41.46M-token) Zero-Drift Batched Scaling (`B=8`, `C=2048`):** Full 4B hits **0.7648 bpb (10.46×, 1.53× < continuous `lzma -9`)** at `2,434 tok/s`, flat `3,907 MiB` VRAM (`0.0 MiB` drift); `keep=0.50` hits **0.9553 bpb (8.37×)** at `2,927 tok/s`, flat `3,327 MiB` VRAM (`3/3` live AC `SHA-256=True`).
+- **Zero-Overhead Teacher-KL Self-Healing (`keep=0.50 & 0.35`, merged into Marlin INT4):** `keep=0.50` (`781.2 MB` packed) jumps `8.06× → 9.32×` on 10 MB, reaches **sub-1.0 bpb on `enwik8 1 MB` (`0.9811 bpb`, `8.15×`, `2.34 GiB` VRAM)**, and holds **10.48× (`0.7634 bpb`) across 50 MB of 100% real corpora** at `2,854 tok/s` (`0.0 MiB` drift); `keep=0.35` (`670.9 MB` packed) jumps `6.86× → 8.50×`, hits `9.72× @ 3,005.8 tok/s` on 10 MB real corpora, sets a **4.166 GB** self-contained `enwik8` break-even, and breaks **1,012.5 tok/s (`50.6×`)** bit-exact decode.
 
 ---
 
