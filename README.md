@@ -6,6 +6,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rdcdt1/logidense-fr/blob/main/paper_b/demo/Paper_B_Interactive_Demo.ipynb)
 [![Paper A DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25626620.svg)](https://doi.org/10.5281/zenodo.25626620)
+[![Paper B DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25720186.svg)](https://doi.org/10.5281/zenodo.25720186)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Hardware: 1x RTX 4070 8GB](https://img.shields.io/badge/Hardware-1x_RTX_4070_8GB-76b900.svg)](#)
 [![Offline Reproducible](https://img.shields.io/badge/Reproducibility-100%25_Offline_JSONs-0ea5e9.svg)](#quick-verification)
@@ -53,10 +54,10 @@ Just one 8 GB consumer laptop GPU (RTX 4070), open-weight `Qwen3.5-4B`, raw JSON
 
 ---
 
-### 2. [Paper B — Zero-Spill `O(1)` KV Consolidation in 21 Seconds](paper_b/paper_b_learned_o1_kv.pdf) · *Camera-Ready Preprint*
-> **The short version:** *A `2.02 MiB` per-KV-head salience predictor inside `Qwen3.5-4B`'s 8 attention layers eliminates CPU spill completely — hitting `100%` on `64k` multi-hop QA where fine-grained `DeltaS` and true `H2O` score `0%`, beating dense `Qwen3-4B` by `3×`, and matching Full-KV on `4k` STEM (`73/100` vs. `72/100`).*
+### 2. [Paper B — Zero-Spill `O(1)` KV Consolidation in 21 Seconds](paper_b/paper_b_learned_o1_kv.pdf) · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25720186.svg)](https://doi.org/10.5281/zenodo.25720186) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rdcdt1/logidense-fr/blob/main/paper_b/demo/Paper_B_Interactive_Demo.ipynb)
+> **The short version:** *A `2.02 MiB` per-KV-head salience predictor inside `Qwen3.5-4B`'s 8 attention layers eliminates CPU spill completely — hitting `100%` on `64k` multi-hop QA where fine-grained `DeltaS` and true `H2O` score `0%`, beating dense `Qwen3-4B` by `3×`, matching Full-KV on `4k` STEM (`73/100` vs. `72/100`), and recovering `16/24` strict / `19/24` value-exact (`0/24` stale leaks, `3,062 tok/s`) on 5× conflicting mutable-fact overwrites.*
 
-- **Read:** [`paper_b/paper_b_learned_o1_kv.pdf`](paper_b/paper_b_learned_o1_kv.pdf) · [`paper_b/`](paper_b/)
+- **Read & Try Live:** [`paper_b/paper_b_learned_o1_kv.pdf`](paper_b/paper_b_learned_o1_kv.pdf) · [Zenodo `10.5281/zenodo.25720186`](https://doi.org/10.5281/zenodo.25720186) · [`paper_b/demo/`](paper_b/demo/) (free Colab T4 Gradio demo)
 - **Key Mechanisms:**
   - **75% NoPE Subspace (`d_NoPE = 192/256`):** Explains why raw monotonic RoPE survives to `10.49M` synthetic tokens (`26 MiB` KV; `20 MiB` with zero-retrain NoPE Dedup-NMS, `2.90×` tagged multi-fact gain) at `3,074 tok/s` (fused Triton `causal_conv1d_fn`).
   - **Supervision-Distribution Law:** A zero-needle pure-prose OOD control achieves the best unseen `8k` PPL (`2.9531` vs. `3.0728` rolling) yet scores `0/12` NIAH — proving retrieval-aligned supervision is causally necessary for exact fact lookup.
@@ -104,7 +105,7 @@ python tests/test_track_c2_compression.py            # Paper D: Bit-exact range 
 | Path | Contents |
 |---|---|
 | [`paper_a/`](paper_a/) | **Paper A (Zenodo `10.5281/zenodo.25626620`)** — PDF, LaTeX, BibTeX, self-contained `code/`, offline `tests/`, 10 verified JSONs, hero graphic |
-| [`paper_b/`](paper_b/) | **Paper B (Camera-Ready)** — PDF, LaTeX, BibTeX, Markdown twin, hero graphic |
+| [`paper_b/`](paper_b/) | **Paper B (Zenodo `10.5281/zenodo.25720186`)** — PDF, LaTeX, BibTeX, interactive Colab T4 Gradio `demo/`, X charts |
 | [`paper_c/`](paper_c/) | **Paper C (Camera-Ready)** — PDF, LaTeX, BibTeX, Markdown twin |
 | [`results/intelligence/`](results/intelligence/) | All raw verified JSON logs backing Papers A, B, C, and D |
 | [`tests/`](tests/) | Offline CPU unit tests across all tracks |
