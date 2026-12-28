@@ -340,7 +340,42 @@ To test whether hybrid linear attention is strictly necessary for high evicted r
 \end{table}
 
 \paragraph{Why Raw Monotonic RoPE Survives to $10.49\text{M}$ Tokens (75\% NoPE Subspace).}
-Across $1\text{k}$--$135.6\text{k}$ tokens ($4$ depths $\times 8$ lengths $= 32$ probes), our consolidator achieves \textbf{$32/32$ ($100.0\%$)} exact retrieval ($28/28$ strictly evicted) at $20.03$--$21.09$\,MiB fixed KV. Replacing PyTorch's reference conv1d with a fused Triton \texttt{causal\_conv1d\_fn} kernel + chunk size $C=2{,}048$ accelerates streaming prefill $2.52\times$ ($1{,}223.3 \to 3{,}076.7$\,tok/s at $32\text{k}$, $9.91\%$ fold overhead). \Cref{tab:scaling542k,fig:scaling} show exact zero-spill retrieval on synthetic repetitive-filler NIAH through $542.9\text{k}$, $1.05\text{M}$, $2.10\text{M}$ ($20.00$\,MiB KV, $3{,}074$\,tok/s), and $10{,}485{,}760$ tokens ($10.49\text{M}$, $5{,}120$ folds, $40\times$ beyond native $262\text{k}$). Physically, raw monotonic RoPE does not collapse at $10.49\text{M}$ because \texttt{Qwen3.5-4B} uses partial RoPE ($d_{\text{rot}}{=}64, d_{\text{NoPE}}{=}192$): \textbf{75\% of every full-attention head's key--query inner product resides in a position-invariant NoPE subspace} completely immune to extreme relative-position phase rotation. Consequently, instrumented replay (\cref{tab:phase10m}) confirms that failure at $M_{\text{sal}}=64$ (\texttt{123456}, $298/768$ needle copies retained across $8\text{L}\times 4\text{H}\times 24\text{t}$) is \textbf{Top-$M_{\text{sal}}$ extreme-value saturation}: raising $M_{\text{sal}}$ to $128$ recovers the prefix (\texttt{OMEGA}), and $M_{\text{sal}} \in \{256, 512, 1{,}024\}$ achieves exact retrieval (\texttt{OMEGA-9182-AX}, $458/768$ retained at $M_{\text{sal}}=256$, $26.0$\,MiB KV; $75.5$\,MiB total GPU state including $49.5$\,MiB GDN).
+Across $1\text{k}$--$135.6\text{k}$ tokens ($4$ depths $\times 8$ lengths $= 32$ probes), our consolidator achieves \textbf{$32/32$ ($100.0\%$)} exact retrieval ($28/28$ strictly evicted) at $20.03$--$21.09$\,MiB fixed KV. Replacing PyTorch's reference conv1d with a fused Triton \texttt{causal\_conv1d\_fn} kernel + chunk size $C=2{,}048$ accelerates streaming prefill $2.52\times$ ($1{,}223.3 \to 3{,}076.7$\,tok/s at $32\text{k}$, $9.91\%$ fold overhead). \Cref{tab:scaling542k,fig:scaling,fig:recall_vs_context} show exact zero-spill retrieval on synthetic repetitive-filler NIAH through $542.9\text{k}$, $1.05\text{M}$, $2.10\text{M}$ ($20.00$\,MiB KV, $3{,}074$\,tok/s), and $10{,}485{,}760$ tokens ($10.49\text{M}$, $5{,}120$ folds, $40\times$ beyond native $262\text{k}$). Physically, raw monotonic RoPE does not collapse at $10.49\text{M}$ because \texttt{Qwen3.5-4B} uses partial RoPE ($d_{\text{rot}}{=}64, d_{\text{NoPE}}{=}192$): \textbf{75\% of every full-attention head's key--query inner product resides in a position-invariant NoPE subspace} completely immune to extreme relative-position phase rotation. Consequently, instrumented replay (\cref{tab:phase10m}) confirms that failure at $M_{\text{sal}}=64$ (\texttt{123456}, $298/768$ needle copies retained across $8\text{L}\times 4\text{H}\times 24\text{t}$) is \textbf{Top-$M_{\text{sal}}$ extreme-value saturation}: raising $M_{\text{sal}}$ to $128$ recovers the prefix (\texttt{OMEGA}), and $M_{\text{sal}} \in \{256, 512, 1{,}024\}$ achieves exact retrieval (\texttt{OMEGA-9182-AX}, $458/768$ retained at $M_{\text{sal}}=256$, $26.0$\,MiB KV; $75.5$\,MiB total GPU state including $49.5$\,MiB GDN).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\columnwidth,
+    height=4.2cm,
+    xmode=log,
+    log basis x=2,
+    xlabel={Streamed Context Length $L$ (tokens)},
+    ylabel={Exact Recall (\%)},
+    xmin=750, xmax=16000000,
+    ymin=-6, ymax=112,
+    xtick={1024,4096,16384,65536,542900,10485760},
+    xticklabels={1k,4k,16k,64k,543k,10.5M},
+    ytick={0,25,50,75,100},
+    xlabel style={font=\footnotesize},
+    ylabel style={font=\footnotesize},
+    tick label style={font=\footnotesize},
+    legend style={at={(0.99,0.22)},anchor=south east,font=\tiny,fill=white,fill opacity=0.92,draw=gray!40},
+    grid=major,
+    grid style={dashed,gray!30}
+]
+\addplot[color=cteal, very thick, mark=*, mark size=1.8pt] coordinates {(1024,100) (4096,100) (8192,100) (16384,100) (32768,100) (65536,100) (135630,100)};
+\addplot[color=cteal, thick, dashed, mark=o, mark size=1.8pt] coordinates {(135630,100) (542900,100) (1048552,100) (2097122,100) (10485760,100)};
+\addplot[color=cblue, only marks, mark=diamond*, mark size=2.8pt] coordinates {(16384,100) (32768,100) (65536,100)};
+\addplot[color=cred, thick, dashdotted, mark=square*, mark size=1.5pt] coordinates {(1024,97) (4096,97) (16384,97) (32768,97) (60928,0)};
+\addplot[color=camber, thick, mark=triangle*, mark size=2pt] coordinates {(4096,100) (8192,0) (16384,0)};
+\addplot[color=gray, thick, dashed, mark=none] coordinates {(1024,0) (10485760,0)};
+\legend{Ours NIAH ($32/32$), Ours $n{=}1$ synth., Ours QA ($9/9$), Full KV (OOM@61k), Dense Q3 ($3/9$), Roll/H2O/$\Delta$S-64}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Exact Recall vs.\ Context Length $L$ ($1\text{k} \to 10.49\text{M}$ tokens).} \texttt{learned\_salience\_only} ($2.02$\,MiB) stays at $100\%$ across $32/32$ NIAH ($1\text{k}$--$135\text{k}$), $9/9$ real multi-hop QA ($16\text{k}$--$64\text{k}$), and $n{=}1$ synthetic scaling to $10.49\text{M}$, while Dense \texttt{Qwen3-4B} drops to $0\%$ at $8\text{k}$--$16\text{k}$, Full $O(L)$ KV OOMs at $\sim 60.9\text{k}$ on a $15$\,GiB T4, and \texttt{Roll}/\texttt{H2O}/\texttt{DeltaS}-64 stay at $0\%$.}
+\label{fig:recall_vs_context}
+\end{figure}
 
 \begin{figure}[t]
 \centering
