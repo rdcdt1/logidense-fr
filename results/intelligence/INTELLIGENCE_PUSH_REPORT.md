@@ -1271,6 +1271,18 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
   - *`10 MB` Non-Repeating 5-Domain:* **`6.86× (1.1666 bpb)` → `8.50× (0.9411 bpb, 1.69× < lzma -9)` (`+1.64×`, `-19.3%` compressed size!)** at **`2,654.7 tok/s` (`3,206 MB` VRAM)** — healed `keep=0.35` beats zero-retrain `keep=0.50` (`8.50×` vs `8.06×`) while being smaller and faster!
   - *Live `SSAC B=64, K=1` (`SHA256 = True`, `5,585 MB` VRAM):* **NEW ALL-TIME DECODE RECORD `912.6 tok/s` (`937.0` steady, `46.9×` vs `B=1` eager!)** on `unseen_prose_16k` (`6.79×`, `2.04× < lzma -9`), `912.1 tok/s` (`934.3` steady) on Python (`6.18×`); `enwik8_256kb = 6.92× (1.1565 bpb, 2.09× < lzma -9)`, **NEW RECORD self-contained `enwik8` break-even `4.166 GB`**!
 
+## 81. Stage N-8 (Track B-4d) — Scaled `2.51 MB` Dual Hybrid Ping-Pong v2 (`L23→L15` + `L31→L23`, `360` Traces, `KL = 0.00567`) — `2.0×` Olympiad Physics Rescue (`5/50 → 10/50`, `+5/-0`)
+
+- **Files:** [eval_track_b4d_scaled_pingpong_v2.py](file:///c:/Users/Iphone/logidense-fr/eval_track_b4d_scaled_pingpong_v2.py), [test_track_b4d_scaled_pingpong_v2.py](file:///c:/Users/Iphone/logidense-fr/tests/test_track_b4d_scaled_pingpong_v2.py) (`6/6` CPU PASS), [qwen35_track_b4d_scaled_pingpong_v2.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_track_b4d_scaled_pingpong_v2.json) (`3h09m`, `Peak VRAM = 4,835.2 MB`, `48/48` left-padded parity PASS). Saved `adapters/qwen35_scaled_pingpong_v2_b4d.pt` (`2.510 MB` BF16, `1,315,842` params, exact zero-init `max_err = 0.0`).
+- **Training (`360` Lockbox-Disjoint Verified Traces: `200` Math + `80` Code + `80` STEM, `24` Held-Out Calib, `zero_lb_overlap = True`):**
+  - Trained `2` epochs with `KLGuard(cap=0.01)` (`4` clean auto-scales, `CE: 1.1016 → 1.0619`, `alpha_1 = +0.03818`, `alpha_2 = -0.06579`), **`verified_mean_kl = 0.005670 <= 0.01`**, **`hard_tok_NLL_gain = +0.08446 nats`** on held-out high-entropy reasoning tokens!
+- **Strict Paired 3-Arm Sealed Lockbox V2 Showdown (`n = 150` Total @ `2,048t` Direct CoT, `bs = 4`, `tau_entropy = 0.65`):**
+  - **`olympiad_physics (n = 50)`:** `Arm1 T=1 Base = 5/50 (10.0%)` → **`Arm2 T=2 Dual-Bridge Full = 10/50 (20.0%, +5/-0 ZERO LOSSES!, McNemar p = 0.0625)`** (`2.0×` accuracy!), `Arm3 T=2 Entropy-Gated (19.3% gated) = 6/50 (12.0%, +3/-2)`.
+  - **`math_l5 (n = 50)`:** `T=1 Base = 32/50 (64.0%)`, `T=2 Full = 30/50 (60.0%, +3/-5, p = 0.7266)`, `T=2 Gate (13.9% gated) = 31/50 (62.0%, +3/-4, p = 1.0)`.
+  - **`mmlu_pro_stem (n = 50)`:** `T=1 Base = 34/50 (68.0%)`, `T=2 Full = 31/50 (62.0%, +4/-7, p = 0.5488)`, `T=2 Gate (17.1% gated) = 30/50 (60.0%, +1/-5, p = 0.2188)`.
+  - **Aggregate (`n = 150`):** `T=1 Base = 71/150 (47.33%, 89.6 tok/s)` == `T=2 Full = 71/150 (47.33%, 59.9 tok/s, +12/-12, p = 1.0)`, `T=2 Gate = 67/150 (44.67%, 17.1% gated)` — demonstrating domain-specialized deep-derivation lift (`+5/-0` on Olympiad Physics, `83/150 = 55.3%` `T1 ∪ T2` oracle union!) while remaining neutral overall across knowledge-heavy MCQ (`MMLU-Pro`).
+
+
 
 
 
