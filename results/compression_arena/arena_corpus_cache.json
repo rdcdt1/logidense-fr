@@ -1,0 +1,159 @@
+{
+  "schema": "arena_corpus_v1",
+  "created_utc": "2026-12-28T18:52:14Z",
+  "lzma9_dict_bytes": 67108864,
+  "domain_target_bytes": 262144,
+  "total_bytes": 1048576,
+  "total_sha256": "bec6e65225708f14a40c6e21951da12d5d21286b7160d232d948eb8df48c1d1d",
+  "bitexact_target_bytes": 16384,
+  "domains": {
+    "enwik8_256kb": {
+      "bin_file": "arena_enwik8_256kb.bin",
+      "bytes": 262144,
+      "sha256": "0cdfd008d5327addbf5b118b4a8d616a8cc2971627727b10bfb20e97920881e7",
+      "provenance": {
+        "source": "data/enwik8_256kb.bin",
+        "exact_bytes": 262144
+      },
+      "classical": {
+        "raw_bytes": 262144,
+        "lzma9_bytes": 79120,
+        "lzma9_bpb": 2.41455,
+        "lzma9_ratio": 3.3132,
+        "gzip9_bytes": 90519,
+        "gzip9_bpb": 2.76242,
+        "gzip9_ratio": 2.896
+      }
+    },
+    "real_python_256kb": {
+      "bin_file": "arena_real_python_256kb.bin",
+      "bytes": 262144,
+      "sha256": "3322db5711fe223ae7cd3bcd85c5fed8c1d98890e2265b939a2423f3a017ef08",
+      "provenance": {
+        "num_files_used": 17,
+        "first_files": [
+          "build_code_reveng_mod_tasks.py",
+          "build_rlvr_v5_mega_dataset.py",
+          "build_v5_code_algo_tasks.py",
+          "eval/__init__.py",
+          "eval/analyze_symbolic.py"
+        ],
+        "exact_bytes": 262144
+      },
+      "classical": {
+        "raw_bytes": 262144,
+        "lzma9_bytes": 51212,
+        "lzma9_bpb": 1.56287,
+        "lzma9_ratio": 5.1188,
+        "gzip9_bytes": 59500,
+        "gzip9_bpb": 1.8158,
+        "gzip9_ratio": 4.4058
+      }
+    },
+    "real_json_256kb": {
+      "bin_file": "arena_real_json_256kb.bin",
+      "bytes": 262144,
+      "sha256": "895b4267ae6bf45510184b6dc1f563c583948972280c75cdbedb1140d0de47ef",
+      "provenance": {
+        "num_sources_used": 24,
+        "first_sources": [
+          "results/intelligence/autonomous_self_growth_g2.json",
+          "results/intelligence/base_t1_kv_quant_a1.json",
+          "results/intelligence/cas_showdown_r4.json",
+          "results/intelligence/code_compiled_neurogenesis_g8.json",
+          "results/intelligence/cognitive_engine_c1.json"
+        ],
+        "exact_bytes": 262144
+      },
+      "classical": {
+        "raw_bytes": 262144,
+        "lzma9_bytes": 35648,
+        "lzma9_bpb": 1.08789,
+        "lzma9_ratio": 7.3537,
+        "gzip9_bytes": 43296,
+        "gzip9_bpb": 1.32129,
+        "gzip9_ratio": 6.0547
+      }
+    },
+    "real_prose_256kb": {
+      "bin_file": "arena_real_prose_256kb.bin",
+      "bytes": 262144,
+      "sha256": "b7975587a802f74a12f0ca4a4e7144fbf4acb5a7ef653e039009ab4e1c199496",
+      "provenance": {
+        "sources": [
+          "data/authentic_mix.jsonl"
+        ],
+        "records_used": 96,
+        "exact_bytes": 262144
+      },
+      "classical": {
+        "raw_bytes": 262144,
+        "lzma9_bytes": 70396,
+        "lzma9_bpb": 2.14832,
+        "lzma9_ratio": 3.7238,
+        "gzip9_bytes": 81692,
+        "gzip9_bpb": 2.49304,
+        "gzip9_ratio": 3.2089
+      }
+    }
+  },
+  "overall_classical": {
+    "raw_bytes": 1048576,
+    "lzma9_bytes": 231792,
+    "lzma9_bpb": 1.76843,
+    "lzma9_ratio": 4.5238,
+    "gzip9_bytes": 274827,
+    "gzip9_bpb": 2.09676,
+    "gzip9_ratio": 3.8154,
+    "sum_per_domain_lzma9_bytes": 236376,
+    "sum_per_domain_lzma9_bpb": 1.80341,
+    "sum_per_domain_lzma9_ratio": 4.4361,
+    "sum_per_domain_gzip9_bytes": 275007,
+    "sum_per_domain_gzip9_bpb": 2.09814,
+    "sum_per_domain_gzip9_ratio": 3.8129
+  },
+  "bitexact_payloads": {
+    "enwik8_16kb": {
+      "parent_domain": "enwik8_256kb",
+      "bytes": 16384,
+      "sha256": "f72f174851ed11ae77711d9c7d2df9e3c34666e09adadb61a1081ff54df0196f",
+      "classical": {
+        "raw_bytes": 16384,
+        "lzma9_bytes": 6056,
+        "lzma9_bpb": 2.95703,
+        "lzma9_ratio": 2.7054,
+        "gzip9_bytes": 6247,
+        "gzip9_bpb": 3.05029,
+        "gzip9_ratio": 2.6227
+      }
+    },
+    "real_python_16kb": {
+      "parent_domain": "real_python_256kb",
+      "bytes": 16384,
+      "sha256": "8a92c2210f2c73a7805c67da2080d7b43920855c4ba238b937796c5fc86a5970",
+      "classical": {
+        "raw_bytes": 16384,
+        "lzma9_bytes": 4872,
+        "lzma9_bpb": 2.37891,
+        "lzma9_ratio": 3.3629,
+        "gzip9_bytes": 4968,
+        "gzip9_bpb": 2.42578,
+        "gzip9_ratio": 3.2979
+      }
+    },
+    "real_json_16kb": {
+      "parent_domain": "real_json_256kb",
+      "bytes": 16384,
+      "sha256": "8066fb9e02506e820d66cc4711167b3e71a342bd3f09bb75ed1aac49d976960c",
+      "classical": {
+        "raw_bytes": 16384,
+        "lzma9_bytes": 3372,
+        "lzma9_bpb": 1.64648,
+        "lzma9_ratio": 4.8588,
+        "gzip9_bytes": 3606,
+        "gzip9_bpb": 1.76074,
+        "gzip9_ratio": 4.5435
+      }
+    }
+  }
+}

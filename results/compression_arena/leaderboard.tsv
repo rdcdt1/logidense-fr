@@ -1,0 +1,2 @@
+iter	timestamp_utc	mode	tag	status	variant	composite_score	overall_bpb	overall_ratio	vs_lzma9_x	enwik8_bpb	python_bpb	json_bpb	prose_bpb	enc_tok_s	dec_tok_s	enc_ac_tok_s	bitexact_pass	peak_vram_mb	peak_vram_alloc_mb	peak_vram_res_mb	wall_s	records_set	snapshot_file	fail_reason
+0	2026-12-28T19:02:03Z	full	iter0_baseline	PASS	self_healed_keep050	12.6586	0.73692	10.8561	2.4472	1.01263	0.55234	0.64734	0.73535	2619.69	885.86	821.97	3/3	6028.0	5437.2	6028.0	207.25	best_composite,best_bpb,best_dec_tok_s,best_enc_tok_s	snapshots/iter_000_iter0_baseline_candidate_codec.py	-
