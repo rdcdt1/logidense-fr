@@ -1236,7 +1236,10 @@ def generate_o1_capped_unified_arm5_single(
       2. Active `UpperLoRA` on upper layers (`20..31`)
       3. `DualHybridPingPongBridge` Entropy-Gated `T=2` Read-Only Shadow Pass + Hard `</think>` Budget-Forcing!
     """
-    from transformers.models.qwen3_5.modeling_qwen3_5 import Qwen3_5DynamicCache
+    try:
+        from transformers.models.qwen3_5.modeling_qwen3_5 import Qwen3_5DynamicCache
+    except ImportError:
+        from transformers.cache_utils import DynamicCache as Qwen3_5DynamicCache
 
     model = pp.base_model
     inner = model.model
@@ -1407,7 +1410,20 @@ def generate_o1_capped_unified_arm5_single(
         hs = inner.embed_tokens(step_t.to(emb_w.device)).to(dev)
         pe_dec = inner.rotary_emb(hs, cur_pos.unsqueeze(0).expand(3, -1, -1)) if hasattr(inner, "rotary_emb") else None
 
-        pre_state = _snapshot_dynamic_pre_step(pkv, dst1, nl)
+        is_v5_layers_cache = (not hasattr(pkv, "conv_states")) and hasattr(pkv, "layers")
+        if not is_v5_layers_cache:
+            pre_state = _snapshot_dynamic_pre_step(pkv, dst1, nl)
+        else:
+            pre_v5: dict[int, tuple[Any, Any, Any, Any]] = {}
+            for lid in range(dst1, nl):
+                lyr = pkv.layers[lid]
+                cs = getattr(lyr, "conv_states", None)
+                rs = getattr(lyr, "recurrent_states", None)
+                cs0 = cs[0].clone() if (isinstance(cs, dict) and cs.get(0) is not None) else None
+                rs0 = rs[0].clone() if (isinstance(rs, dict) and rs.get(0) is not None) else None
+                ks0 = getattr(lyr, "keys", None)
+                vs0 = getattr(lyr, "values", None)
+                pre_v5[lid] = (cs0, rs0, ks0, vs0)
         for lid in range(0, dst1):
             hs = _run_qwen35_layer_cached(dec_layers[lid], layer_types[lid], hs, pe_dec, fm_dec, None, cur_pos, pkv, None)
         hs_dst1_in = hs
@@ -1427,20 +1443,61 @@ def generate_o1_capped_unified_arm5_single(
             n_active += 1
             if bool((ent > float(tau_entropy)).item()):
                 n_gated += 1
-                z2 = run_readonly_shadow_pass2(
-                    pp,
-                    hs_dst1_in,
-                    hs_mid_1,
-                    hs_src2_1,
-                    pos_emb=pe_dec,
-                    full_mask=fm_dec,
-                    cur_pos=cur_pos,
-                    pkv_1=pkv,
-                    is_static=False,
-                    cpos=kv_len_now - 1,
-                    pre_state=pre_state,
-                    row_indices=None,
-                )
+                if not is_v5_layers_cache:
+                    z2 = run_readonly_shadow_pass2(
+                        pp,
+                        hs_dst1_in,
+                        hs_mid_1,
+                        hs_src2_1,
+                        pos_emb=pe_dec,
+                        full_mask=fm_dec,
+                        cur_pos=cur_pos,
+                        pkv_1=pkv,
+                        is_static=False,
+                        cpos=kv_len_now - 1,
+                        pre_state=pre_state,
+                        row_indices=None,
+                    )
+                else:
+                    # Save Pass-1 post-step states, swap in pre-step states, run Pass-2 read-only, then restore Pass-1!
+                    post_v5: dict[int, tuple[Any, Any, Any, Any]] = {}
+                    for lid in range(dst1, nl):
+                        lyr = pkv.layers[lid]
+                        cs = getattr(lyr, "conv_states", None)
+                        rs = getattr(lyr, "recurrent_states", None)
+                        post_v5[lid] = (
+                            cs[0].clone() if (isinstance(cs, dict) and cs.get(0) is not None) else None,
+                            rs[0].clone() if (isinstance(rs, dict) and rs.get(0) is not None) else None,
+                            getattr(lyr, "keys", None),
+                            getattr(lyr, "values", None),
+                        )
+                        cs0, rs0, ks0, vs0 = pre_v5[lid]
+                        if cs0 is not None and isinstance(cs, dict):
+                            cs[0] = cs0
+                        if rs0 is not None and isinstance(rs, dict):
+                            rs[0] = rs0
+                        if ks0 is not None:
+                            lyr.keys = ks0
+                            lyr.values = vs0
+                    h2 = pp.bridge1(hs_dst1_in, hs_mid_1)
+                    for lid in range(dst1, mid + 1):
+                        h2 = _run_qwen35_layer_cached(dec_layers[lid], layer_types[lid], h2, pe_dec, fm_dec, None, cur_pos, pkv, None)
+                    h2 = pp.bridge2(h2, hs_src2_1)
+                    for lid in range(mid + 1, nl):
+                        h2 = _run_qwen35_layer_cached(dec_layers[lid], layer_types[lid], h2, pe_dec, fm_dec, None, cur_pos, pkv, None)
+                    z2 = model.lm_head(inner.norm(h2)[:, -1:, :])[:, -1, :]
+                    for lid in range(dst1, nl):
+                        lyr = pkv.layers[lid]
+                        cs = getattr(lyr, "conv_states", None)
+                        rs = getattr(lyr, "recurrent_states", None)
+                        cs1, rs1, ks1, vs1 = post_v5[lid]
+                        if cs1 is not None and isinstance(cs, dict):
+                            cs[0] = cs1
+                        if rs1 is not None and isinstance(rs, dict):
+                            rs[0] = rs1
+                        if ks1 is not None:
+                            lyr.keys = ks1
+                            lyr.values = vs1
                 next_logits = z2.to(z1.dtype)
             else:
                 next_logits = z1

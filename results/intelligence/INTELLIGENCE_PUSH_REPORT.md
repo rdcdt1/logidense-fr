@@ -1299,6 +1299,19 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
   - `MB_10 → MB_50`: **`0.7634 bpb (10.48×, 1.88× < lzma-9)`**, **`2,854.1 tok/s`** steady, strictly flat **`3,346–3,347 MB` VRAM (`0.0 MB` drift!)**.
   - **NEW ALL-TIME BIT-EXACT DECODE RECORD (`16,384 B` `SSAC B=64, K=1`):** **`SHA256 = True`**, **`1,012.5 tok/s` (`50.6×` faster than `B=1` eager!)**, `5.74×` (`1.22× < lzma-9`), **`5,402 MB` VRAM**!
 
+## 83. Stage N-9 (Track B-4e) — 5-Arm Unified `Qwen3.5-4B` Frontier Showdown (`n = 140` Sealed Lockbox V2 = `700` Evals + `4,096t` $O(1)$ Unified Stress)
+
+- **Files:** [eval_track_b4e_unified_showdown.py](file:///c:/Users/Iphone/logidense-fr/eval_track_b4e_unified_showdown.py), [test_track_b4e_unified_showdown.py](file:///c:/Users/Iphone/logidense-fr/tests/test_track_b4e_unified_showdown.py) (`7/7` CPU PASS), [qwen35_track_b4e_unified_showdown.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_track_b4e_unified_showdown.json) (`Peak VRAM = 4,566 MB`, `48/48` left-padded parity PASS).
+- **Strict Paired 5-Arm Showdown (`math_l5 n=50`, `aime_24_25 n=30`, `code_live n=30`, `olympiad_physics n=30`, `n = 140` Total):**
+  - `arm1_base_direct_2k` (`enable_thinking=False @ 2,048t`): **`45/140 (32.1% micro, 26.8% macro)`** (`32/50` math, `9/30` AIME, `2/30` code, `2/30` physics; `1,690t`, `90.0 tok/s`).
+  - `arm4_pingpong_v2_entropy_gated` (`17.6%` tokens gated to `T=2` in Direct CoT): **`44/140 (31.4% micro, 26.3% macro)`** (`31/50`, `9/30`, `2/30`, `2/30`; `+5/-6, McNemar p = 1.0000`, `1,688t`, trunc `65.0% → 63.6%`).
+  - `arm2_base_budget_forced_think` (`TB=1,792, AB=512`): `10/140 (7.1%)` (`5/50`, `0/30`, `3/30`, `2/30`; `p < 1e-8`).
+  - `arm3_concise_think_lora` (`7.83 MB`, `KL=0.00038`): `6/140 (4.3%)` (`4/50`, `1/30`, `1/30`, `0/30`; `p < 1e-8`).
+  - `arm5_unified_stack` (`UpperLoRA + DualPP T=2 (21.2% gated)` inside Budget-Forced `<think>`): **`11/140 (7.9%)`** (`9/50` math — **`2.25×`** `arm3`'s `4/50` and **`1.8×`** `arm2`'s `5/50` inside `<think>`! — `0/30` AIME, `2/30` code, `0/30` physics; `p < 1e-8` vs Direct CoT).
+- **Unified `O(1)` Memory Stress (`4,096t`, `n=4`, running `UpperLoRA + DualPP T=2 + CenteredSpanOverwriteBank` simultaneously):** Exact `22.0 MiB` (`704` slots = `6.12×` KV compression vs `134.6 MiB` uncapped, `OW = 13–17`, `T2-gate = 26–32%`); `Uncapped = 2/4` vs `O(1)-Capped = 0/4` under `<think>` truncation (`128t` think / `48t` answer cap).
+- **Grand Synthesis:** On `Qwen3.5-4B` under consumer `< 4k` budgets, **Direct CoT + Dual Hybrid Ping-Pong (`T=2 Full` for hard symbolic physics `2.0×`, `T=1` or `Entropy-Gated T=2` elsewhere)** dominates all `<think>` variants by `> 4×`, while **Centered-Span $O(1)$ Memory (`16/24` strict / `19/24` d4 `v5`, `0%` stale)** and **Self-Healed Logic-Only + SSAC Neural Compression (`1,012.5 tok/s` `SHA256=True`, `100 MB` `0.0 MB` drift, `4.166 GB` break-even)** deliver headline breakthroughs across Papers B and D.
+
+
 
 
 
