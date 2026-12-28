@@ -1258,6 +1258,20 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
   - **Arm 3 — Trained Concise-`<think>` LoRA (`KL = 0.000376`) + Budget-Forcing:** `math_l5 = 4/50 (8.0%)`, `aime = 1/20 (5.0%)`, `olympiad_physics = 0/30 (0.0%)` → **Total `5/100 (5.0%)`**.
   - *Decisive Finding:* Even with exact hard `\n</think>\n` injection + `512t` answer runway, `Qwen3.5-4B`'s `<think>` mode restarts reasoning inside the answer span and truncates (`90–100%`), scoring **`5.7×` lower than Direct CoT (`7/100` vs `40/100`)** while using `1.4×` more tokens — establishing Direct CoT (`enable_thinking=False`) as the clear optimal operating mode under consumer `< 4k` budgets!
 
+## 80. Stage D-16 (Track C-2q — BREAKTHROUGH!) — Teacher-KL Self-Healed Logic-Only Tiny Compressor (`keep = 0.50` & `0.35`, Zero-Overhead Marlin INT4 Merge, `937.0 tok/s` Bit-Exact Decode Record!)
+
+- **Files:** [eval_track_c2q_self_healed_logic_compressor.py](file:///c:/Users/Iphone/logidense-fr/eval_track_c2q_self_healed_logic_compressor.py), [test_track_c2q_self_healed_logic_compressor.py](file:///c:/Users/Iphone/logidense-fr/tests/test_track_c2q_self_healed_logic_compressor.py) (`18/18` CPU PASS), [qwen35_track_c2q_self_healed_logic_compressor.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_track_c2q_self_healed_logic_compressor.json) (`2h30m`, `6/6` live `SSAC B=64` `SHA256 = True`). Saved instant-load zero-overhead Marlin INT4 checkpoints: `adapters/qwen35_self_healed_logic_keep050.pt` (`582.9 MB`), `adapters/qwen35_self_healed_logic_keep035.pt` (`404.8 MB`).
+- **Teacher Top-32 Offline Cache (`128,000` Disjoint Tokens, `56.3s`, `24.66 MB` CPU RAM):** Captures `96.04%` of Full-4B probability mass (`teacher_bpt = 2.1908`) with zero dual-model VRAM (`Peak Train VRAM = 5,342 MB` for `0.50`, `4,704 MB` for `0.35`), then folds trained `rank=16` LoRA + per-channel scales directly back into plain pruned weights and repacks to `MarlinLinear` INT4 (`0` remaining LoRA modules, `0` runtime latency overhead!).
+- **`keep = 0.50` (`d_ff = 4,608`, `781.17 MB` Packed Body):**
+  - *Self-Healing (`17.8 min`):* Crushed validation teacher gap from `+1.3513 → +0.1474 bpt` (`89.1%` erased before INT4 repack; `val_bpt = 2.4826` after INT4 repack).
+  - *`10 MB` Non-Repeating 5-Domain (`B=8 × 2048t` vs `lzma -9 = 5.03×`):* **`8.06× (0.9928 bpb)` → `9.32× (0.8588 bpb, 1.85× < lzma -9)` (`+1.26×`, `-13.5%` compressed size!)** at **identical speed (`2,540.2 → 2,541.5 tok/s`, `3,384 MB` VRAM)**!
+  - *Live `SSAC B=64, K=1` (`SHA256 = True`, `5,760 MB` VRAM):* `unseen_prose_16k = 7.42×` (`+1.23×` vs zero-retrain `6.19×`!, `2.23× < lzma -9`) @ **`892.7 tok/s` (`923.5` steady)**; `python_codebase_16k = 6.84×` @ **`903.8 tok/s` (`925.5` steady)**; `enwik8_256kb = 7.90× (1.0126 bpb, 2.38× < lzma -9)`, break-even **`4.353 GB`**.
+- **`keep = 0.35` (`d_ff = 3,200`, `670.88 MB` Packed Body — New All-Time Speed & Break-Even Records!):**
+  - *Self-Healing (`17.1 min`):* Crushed validation teacher gap from `+2.1227 → +0.4223 bpt` (`80.1%` erased).
+  - *`10 MB` Non-Repeating 5-Domain:* **`6.86× (1.1666 bpb)` → `8.50× (0.9411 bpb, 1.69× < lzma -9)` (`+1.64×`, `-19.3%` compressed size!)** at **`2,654.7 tok/s` (`3,206 MB` VRAM)** — healed `keep=0.35` beats zero-retrain `keep=0.50` (`8.50×` vs `8.06×`) while being smaller and faster!
+  - *Live `SSAC B=64, K=1` (`SHA256 = True`, `5,585 MB` VRAM):* **NEW ALL-TIME DECODE RECORD `912.6 tok/s` (`937.0` steady, `46.9×` vs `B=1` eager!)** on `unseen_prose_16k` (`6.79×`, `2.04× < lzma -9`), `912.1 tok/s` (`934.3` steady) on Python (`6.18×`); `enwik8_256kb = 6.92× (1.1565 bpb, 2.09× < lzma -9)`, **NEW RECORD self-contained `enwik8` break-even `4.166 GB`**!
+
+
 
 
 

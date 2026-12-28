@@ -1,0 +1,4065 @@
+{
+  "run_config": {
+    "stage": "Stage D-16 (Track C-2q: Self-Healed Logic-Only Tiny Compressor)",
+    "model_dir": "/home/rdcdt/models/Qwen3.5-4B",
+    "lm_head_mode": "w8",
+    "keeps": [
+      0.5,
+      0.35
+    ],
+    "d_ff_aligned_by_keep": {
+      "keep050": 4608,
+      "keep035": 3200
+    },
+    "heal_chunks": 250,
+    "heal_chunk_len": 512,
+    "teacher_topk": 32,
+    "lora_rank": 16,
+    "lora_alpha": 32.0,
+    "use_channel_scale": true,
+    "lambda_kd": 1.0,
+    "lr": 0.0003,
+    "epochs": 5,
+    "max_train_minutes_per_keep": 22.0,
+    "eval_bytes": 10000000,
+    "eval_seed": 20261299,
+    "ssac_streams": 64,
+    "ssac_spec_k": 1,
+    "base_model_vram_mb": 2766.2
+  },
+  "last_updated": "2026-12-28 05:09:08",
+  "part_a_classical_10mb": {
+    "raw_bytes": 10000000,
+    "corpus_sha256": "108a33ea37aaaca37d26646c6bcadf79b0bf069e877487eaef877ee8d12d61d9",
+    "lzma_9": {
+      "dict_size_bytes": 67108864,
+      "dict_size_mb": 64,
+      "compressed_bytes": 1986816,
+      "compression_ratio": 5.0332,
+      "bits_per_byte": 1.5895,
+      "encode_s": 3.982,
+      "decode_s": 0.075,
+      "encode_mb_s": 2.512,
+      "sha256_exact": true,
+      "ratio_realistic_non_repeating": true
+    },
+    "gzip_9": {
+      "compressed_bytes": 2693128,
+      "compression_ratio": 3.7132,
+      "bits_per_byte": 2.1545,
+      "encode_s": 0.469,
+      "decode_s": 0.035,
+      "encode_mb_s": 21.34,
+      "sha256_exact": true
+    },
+    "zstd_19": {
+      "available": false,
+      "note": "zstandard package not installed"
+    },
+    "per_milestone": {
+      "MB_10": {
+        "milestone_index": 1,
+        "milestone_key": "MB_10",
+        "bytes_marginal": 10000000,
+        "bytes_cumulative": 10000000,
+        "sha256": "108a33ea37aaaca37d26646c6bcadf79b0bf069e877487eaef877ee8d12d61d9",
+        "lzma9_marginal_bytes": 1986816,
+        "lzma9_marginal_ratio": 5.0332,
+        "lzma9_marginal_bpb": 1.5895,
+        "lzma9_cumulative_blockwise_bytes": 1986816,
+        "lzma9_cumulative_blockwise_ratio": 5.0332,
+        "lzma9_marginal_encode_s": 4.183,
+        "gzip9_marginal_bytes": 2693116,
+        "gzip9_marginal_ratio": 3.7132,
+        "gzip9_cumulative_blockwise_bytes": 2693116,
+        "gzip9_cumulative_blockwise_ratio": 3.7132,
+        "gzip9_marginal_encode_s": 0.423
+      }
+    },
+    "total_elapsed_s": 12.54
+  },
+  "logic_pruner_calibration": {
+    "provenance": {
+      "n_tokens": 4096,
+      "quadrant_tokens": {
+        "symbolic_logic": 1024,
+        "json_schema": 1024,
+        "python_syntax": 1024,
+        "crossref_copy": 1024
+      },
+      "calib_json_services": [
+        "calib-parser",
+        "calib-planner",
+        "calib-ast-worker",
+        "calib-schema-check",
+        "calib-graph-eval",
+        "calib-router"
+      ],
+      "calib_python_files": [
+        "research_archive/scripts/_check_gold_lens.py",
+        "research_archive/scripts/_run_bign.py",
+        "research_archive/scripts/_vram_torture.py"
+      ],
+      "sha256": "4efd06421acb9ac1",
+      "verified_disjoint_from_eval": true
+    },
+    "stats": {
+      "num_layers": 32,
+      "calib_tokens": 4096,
+      "ridge_samples_per_layer": 1536,
+      "calib_buffer_ram_mb": 864.0,
+      "mean_top50_output_energy_share": 0.8066,
+      "mean_neuron_energy_gini": 0.5255,
+      "elapsed_s": 11.541
+    }
+  },
+  "teacher_topk_cache": {
+    "provenance": {
+      "n_chunks": 250,
+      "chunk_len": 512,
+      "total_tokens": 128000,
+      "seed": 20261216,
+      "domain_chunks": {
+        "prose_science": 63,
+        "python_code": 63,
+        "json_telemetry": 62,
+        "math_logic": 62
+      },
+      "source_files": {
+        "prose_science": [
+          "allenai__sciq__default__train.json"
+        ],
+        "python_code": [
+          "authentic_code.jsonl"
+        ],
+        "json_telemetry": [
+          "synthetic_heal_2024_jsonl"
+        ],
+        "math_logic": [
+          "authentic_math.jsonl"
+        ]
+      },
+      "enwik8_disjoint_verified": true,
+      "eval_10mb_disjoint_verified": true,
+      "sample_sha256": "f09e79500e8cf99b"
+    },
+    "stats": {
+      "num_chunks": 250,
+      "chunk_len": 512,
+      "total_tokens": 128000,
+      "top_k": 32,
+      "vocab_size": 248320,
+      "cache_ram_mb": 24.66,
+      "teacher_mean_nll": 1.51854,
+      "teacher_mean_bpt": 2.19079,
+      "teacher_topk_mass_mean": 0.96044,
+      "elapsed_s": 56.28,
+      "peak_vram_mb": 2758.6
+    }
+  },
+  "keeps": {
+    "keep050": {
+      "requested_keep_ratio": 0.5,
+      "effective_keep_ratio": 0.5,
+      "d_ff_aligned": 4608,
+      "adapter_path": "/mnt/c/Users/Iphone/logidense-fr/adapters/qwen35_self_healed_logic_keep050.pt",
+      "swap_before_info": {
+        "keep_ratio": 0.5,
+        "repair_mode": "ridge_repaired",
+        "selection_mode": "logic_wanda",
+        "weight_format": "marlin_int4",
+        "d_ff_orig": 9216,
+        "d_ff_kept": 4608,
+        "num_layers": 32,
+        "marlin_int4_layers": 32,
+        "bf16_layers": 0,
+        "sliced_mlp_vram_mb": 582.19,
+        "elapsed_s": 25.22
+      },
+      "part_a_before_10mb": {
+        "arm": "keep050_zero_retrain",
+        "raw_bytes": 10000000,
+        "corpus_sha256": "108a33ea37aaaca37d26646c6bcadf79b0bf069e877487eaef877ee8d12d61d9",
+        "eval_seed": 20261299,
+        "n_tokens": 4057562,
+        "bytes_per_token": 2.4645,
+        "batch_size": 8,
+        "chunk_tokens": 2048,
+        "tile_tokens": 512,
+        "shannon_bpb": 0.9796,
+        "est_compressed_bytes": 1240949,
+        "bpb": 0.9928,
+        "ratio": 8.0583,
+        "lzma9_bytes": 1986816,
+        "lzma9_ratio": 5.0332,
+        "vs_lzma9_factor": 1.601,
+        "forward_s": 1597.33,
+        "e2e_s": 1621.39,
+        "forward_tok_per_s": 2540.2,
+        "e2e_tok_per_s": 2502.5,
+        "peak_vram_mb": 3351.5,
+        "all_finite": true,
+        "all_bpe_exact": true
+      },
+      "install_info": {
+        "requested_keep_ratio": 0.5,
+        "effective_keep_ratio": 0.5,
+        "d_ff_orig": 9216,
+        "d_ff_kept": 4608,
+        "marlin_128_aligned": true,
+        "num_layers": 32,
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "use_channel_scale": true,
+        "trainable_params": 11386880,
+        "trainable_fp32_mb": 43.44,
+        "pruned_base_mlp_mb": 2160.0,
+        "elapsed_s": 9.609
+      },
+      "healing_train": {
+        "lambda_kd": 1.0,
+        "lr": 0.0003,
+        "epochs_completed": 5,
+        "opt_steps": 150,
+        "tokens_trained": 614400,
+        "batch_size": 2,
+        "grad_accum": 4,
+        "lm_head_chunk_size": 64,
+        "stopped_by_time_budget": false,
+        "val_before": {
+          "val_ce": 2.38448,
+          "val_kl": 0.97928,
+          "val_bpt": 3.44008,
+          "teacher_val_bpt": 2.08877,
+          "gap_to_teacher_bpt": 1.35131
+        },
+        "val_after_bf16": {
+          "val_ce": 1.58296,
+          "val_kl": 0.50045,
+          "val_bpt": 2.28373,
+          "teacher_val_bpt": 2.08877,
+          "gap_to_teacher_bpt": 0.19496
+        },
+        "val_bpt_gain": 1.15635,
+        "pruning_gap_closed_pct": 85.57,
+        "elapsed_s": 1074.65,
+        "train_tok_per_s": 571.7,
+        "peak_vram_mb": 5341.51,
+        "vram_under_5800mb": true,
+        "epochs": [
+          {
+            "epoch": 1,
+            "opt_steps": 30,
+            "train_ce": 1.84969,
+            "train_kl": 0.56418,
+            "train_bpt": 2.66853,
+            "val_ce": 1.61402,
+            "val_kl": 0.48145,
+            "val_bpt": 2.32854,
+            "teacher_val_bpt": 2.08877,
+            "gap_to_teacher_bpt": 0.23977,
+            "lr_end": 0.0002857,
+            "epoch_s": 214.76,
+            "peak_vram_mb": 5341.51
+          },
+          {
+            "epoch": 2,
+            "opt_steps": 60,
+            "train_ce": 1.43791,
+            "train_kl": 0.36792,
+            "train_bpt": 2.07447,
+            "val_ce": 1.55586,
+            "val_kl": 0.4529,
+            "val_bpt": 2.24463,
+            "teacher_val_bpt": 2.08877,
+            "gap_to_teacher_bpt": 0.15585,
+            "lr_end": 0.0002228,
+            "epoch_s": 213.06,
+            "peak_vram_mb": 5341.51
+          },
+          {
+            "epoch": 3,
+            "opt_steps": 90,
+            "train_ce": 1.24096,
+            "train_kl": 0.30188,
+            "train_bpt": 1.79033,
+            "val_ce": 1.55002,
+            "val_kl": 0.46328,
+            "val_bpt": 2.23621,
+            "teacher_val_bpt": 2.08877,
+            "gap_to_teacher_bpt": 0.14744,
+            "lr_end": 0.0001354,
+            "epoch_s": 213.25,
+            "peak_vram_mb": 5341.51
+          },
+          {
+            "epoch": 4,
+            "opt_steps": 120,
+            "train_ce": 1.09971,
+            "train_kl": 0.27866,
+            "train_bpt": 1.58654,
+            "val_ce": 1.5692,
+            "val_kl": 0.48495,
+            "val_bpt": 2.26388,
+            "teacher_val_bpt": 2.08877,
+            "gap_to_teacher_bpt": 0.17511,
+            "lr_end": 6.05e-05,
+            "epoch_s": 213.38,
+            "peak_vram_mb": 5341.51
+          },
+          {
+            "epoch": 5,
+            "opt_steps": 150,
+            "train_ce": 1.01167,
+            "train_kl": 0.26921,
+            "train_bpt": 1.45953,
+            "val_ce": 1.58296,
+            "val_kl": 0.50045,
+            "val_bpt": 2.28373,
+            "teacher_val_bpt": 2.08877,
+            "gap_to_teacher_bpt": 0.19496,
+            "lr_end": 3e-05,
+            "epoch_s": 213.72,
+            "peak_vram_mb": 5341.51
+          }
+        ]
+      },
+      "merge_and_repack": {
+        "weight_format": "marlin_int4",
+        "num_layers": 32,
+        "hidden_size": 2560,
+        "d_ff_kept": 4608,
+        "marlin_int4_layers": 32,
+        "dense_layers": 0,
+        "repacked_mlp_vram_mb": 582.19,
+        "remaining_lora_modules": 0,
+        "remaining_trainable_params": 0,
+        "checkpoint_path": "/mnt/c/Users/Iphone/logidense-fr/adapters/qwen35_self_healed_logic_keep050.pt",
+        "checkpoint_mb": 582.85,
+        "elapsed_s": 10.281,
+        "val_after_marlin_int4": {
+          "val_ce": 1.72082,
+          "val_kl": 0.49849,
+          "val_bpt": 2.48262,
+          "teacher_val_bpt": 2.08877,
+          "gap_to_teacher_bpt": 0.39385
+        },
+        "marlin_repack_delta_bpt": 0.19889
+      },
+      "part_a_after_10mb": {
+        "arm": "keep050_self_healed",
+        "raw_bytes": 10000000,
+        "corpus_sha256": "108a33ea37aaaca37d26646c6bcadf79b0bf069e877487eaef877ee8d12d61d9",
+        "eval_seed": 20261299,
+        "n_tokens": 4057562,
+        "bytes_per_token": 2.4645,
+        "batch_size": 8,
+        "chunk_tokens": 2048,
+        "tile_tokens": 512,
+        "shannon_bpb": 0.8456,
+        "est_compressed_bytes": 1073499,
+        "bpb": 0.8588,
+        "ratio": 9.3153,
+        "lzma9_bytes": 1986816,
+        "lzma9_ratio": 5.0332,
+        "vs_lzma9_factor": 1.8508,
+        "forward_s": 1596.54,
+        "e2e_s": 1611.04,
+        "forward_tok_per_s": 2541.5,
+        "e2e_tok_per_s": 2518.6,
+        "peak_vram_mb": 3383.6,
+        "all_finite": true,
+        "all_bpe_exact": true,
+        "delta_bpb_vs_before": -0.134,
+        "delta_ratio_vs_before": 1.257,
+        "speed_ratio_vs_before": 1.001
+      },
+      "part_b_ssac_b64_k1": {
+        "unseen_prose_16k": {
+          "arm": "keep050_ssac_b64_k1_unseen_prose_16k",
+          "status": "ok",
+          "requested_streams": 64,
+          "n_streams": 64,
+          "spec_k": 1,
+          "top_k": 1024,
+          "use_cudagraph": true,
+          "fallback_from_b64": false,
+          "cg_fallback_used": false,
+          "n_tokens": 16384,
+          "raw_bytes": 45700,
+          "compressed_bytes": 6160,
+          "compression_ratio": 7.4188,
+          "bits_per_byte": 1.0783,
+          "bits_per_token": 3.0078,
+          "vs_gzip9_ratio": 2.3851,
+          "vs_lzma9_ratio": 2.2299,
+          "lzma9_ratio": 3.327,
+          "escape_rate_pct": 1.3367,
+          "sha256_orig": "a5eb7d29273eedaa5bb17a281c5121084a734d2525edac4eb2881c0aad76ffb0",
+          "sha256_dec": "a5eb7d29273eedaa5bb17a281c5121084a734d2525edac4eb2881c0aad76ffb0",
+          "token_exact": true,
+          "sha256_match": true,
+          "encode_tok_s": 764.98,
+          "encode_steady_tok_s": 809.35,
+          "decode_tok_s": 892.73,
+          "decode_steady_tok_s": 923.5,
+          "decode_kb_s": 2.43,
+          "decode_steady_kb_s": 2.52,
+          "peak_vram_mb": 5759.7,
+          "vram_under_6gb": true
+        },
+        "python_codebase_16k": {
+          "arm": "keep050_ssac_b64_k1_python_codebase_16k",
+          "status": "ok",
+          "requested_streams": 64,
+          "n_streams": 64,
+          "spec_k": 1,
+          "top_k": 1024,
+          "use_cudagraph": true,
+          "fallback_from_b64": false,
+          "cg_fallback_used": false,
+          "n_tokens": 16384,
+          "raw_bytes": 54457,
+          "compressed_bytes": 7967,
+          "compression_ratio": 6.8353,
+          "bits_per_byte": 1.1704,
+          "bits_per_token": 3.8901,
+          "vs_gzip9_ratio": 1.817,
+          "vs_lzma9_ratio": 1.7131,
+          "lzma9_ratio": 3.9901,
+          "escape_rate_pct": 3.0762,
+          "sha256_orig": "b1cbc5701ca23d5bd85669eead8ab3862f465fd3ce310ce411f7199314115770",
+          "sha256_dec": "b1cbc5701ca23d5bd85669eead8ab3862f465fd3ce310ce411f7199314115770",
+          "token_exact": true,
+          "sha256_match": true,
+          "encode_tok_s": 903.79,
+          "encode_steady_tok_s": 924.54,
+          "decode_tok_s": 903.81,
+          "decode_steady_tok_s": 925.47,
+          "decode_kb_s": 2.93,
+          "decode_steady_kb_s": 3.0,
+          "peak_vram_mb": 5759.7,
+          "vram_under_6gb": true
+        },
+        "structured_json_16k": {
+          "arm": "keep050_ssac_b64_k1_structured_json_16k",
+          "status": "ok",
+          "requested_streams": 64,
+          "n_streams": 64,
+          "spec_k": 1,
+          "top_k": 1024,
+          "use_cudagraph": true,
+          "fallback_from_b64": false,
+          "cg_fallback_used": false,
+          "n_tokens": 16384,
+          "raw_bytes": 38692,
+          "compressed_bytes": 8032,
+          "compression_ratio": 4.8172,
+          "bits_per_byte": 1.6607,
+          "bits_per_token": 3.9219,
+          "vs_gzip9_ratio": 0.6713,
+          "vs_lzma9_ratio": 0.5637,
+          "lzma9_ratio": 8.5451,
+          "escape_rate_pct": 0.7568,
+          "sha256_orig": "b62aeb9b70540fa23f46fe6ae53fb0e37c5c04a5f45d3d3ef62fa16dd6fe593f",
+          "sha256_dec": "b62aeb9b70540fa23f46fe6ae53fb0e37c5c04a5f45d3d3ef62fa16dd6fe593f",
+          "token_exact": true,
+          "sha256_match": true,
+          "encode_tok_s": 892.68,
+          "encode_steady_tok_s": 918.86,
+          "decode_tok_s": 888.89,
+          "decode_steady_tok_s": 920.46,
+          "decode_kb_s": 2.05,
+          "decode_steady_kb_s": 2.12,
+          "peak_vram_mb": 5759.7,
+          "vram_under_6gb": true
+        }
+      },
+      "enwik8_live_slice": {
+        "source": "enwik8_256kb.bin",
+        "raw_bytes": 262144,
+        "n_tokens": 71841,
+        "est_compressed_bytes": 33182,
+        "bpb": 1.0126,
+        "ratio": 7.9002,
+        "lzma9_bytes": 79120,
+        "lzma9_ratio": 3.3132,
+        "vs_lzma9_factor": 2.3844,
+        "forward_tok_per_s": 2484.59
+      },
+      "part_c_packed_size_and_breakeven": {
+        "packed_footprint": {
+          "requested_keep_ratio": 0.5,
+          "effective_keep_ratio": 0.5,
+          "d_ff_orig": 9216,
+          "d_ff_aligned": 4608,
+          "marlin_128_aligned": true,
+          "params": {
+            "embed_tokens_tied": 635699200,
+            "lm_head_extra_untied": 0,
+            "gdn_24_layers": 1011356160,
+            "full_attn_8_layers": 293605376,
+            "norms_and_misc": 166400,
+            "logic_backbone_total": 1305127936,
+            "mlp_32_layers": 1132462080,
+            "mlp_per_layer": 35389440,
+            "non_embed_body": 2437590016,
+            "total_tied": 3073289216,
+            "mlp_share_of_body_pct": 46.46,
+            "logic_share_of_body_pct": 53.54,
+            "total_params_reduction_pct": 26.93,
+            "body_params_reduction_pct": 31.72
+          },
+          "uncompressed_mb": {
+            "logic_backbone_int4_mb": 677.77,
+            "mlp_int4_mb": 582.19,
+            "body_int4_mb": 1259.96,
+            "total_w4_all_mb": 1586.77,
+            "total_w4_body_w8_head_mb": 1875.68
+          },
+          "canonical_shuf4_lzma9": {
+            "pack_factor": 0.62,
+            "body_int4_packed_bytes": 819120906,
+            "body_int4_packed_mb": 781.17,
+            "body_int4_packed_gb": 0.7629,
+            "total_w4_all_packed_bytes": 1031583498,
+            "total_w4_all_packed_mb": 983.79,
+            "total_w4_all_packed_gb": 0.9607,
+            "total_w4_w8_packed_bytes": 1219412746,
+            "total_w4_w8_packed_mb": 1162.92
+          },
+          "empirical_shuf4_lzma9": {
+            "sampled_mlp_layers": [
+              0,
+              31
+            ],
+            "sampled_logic_layers": [
+              0,
+              31
+            ],
+            "mlp_sample": {
+              "raw_bytes": 16000000,
+              "packed_bytes": 14929276,
+              "pack_factor": 0.93308,
+              "compression_ratio": 1.0717,
+              "encode_s": 5.731,
+              "roundtrip_exact": true
+            },
+            "logic_sample": {
+              "raw_bytes": 16000000,
+              "packed_bytes": 15106356,
+              "pack_factor": 0.94415,
+              "compression_ratio": 1.0592,
+              "encode_s": 5.685,
+              "roundtrip_exact": true
+            },
+            "effective_body_pack_factor": 0.93904,
+            "body_int4_packed_bytes": 1240618910,
+            "body_int4_packed_mb": 1183.15,
+            "body_int4_packed_gb": 1.1554,
+            "total_w4_all_packed_bytes": 1562412453,
+            "total_w4_all_packed_mb": 1490.03,
+            "total_w4_all_packed_gb": 1.4551,
+            "total_w4_w8_packed_bytes": 1846887753,
+            "total_w4_w8_packed_mb": 1761.33
+          }
+        },
+        "domains": {
+          "enwik8": {
+            "r_neural": 7.9002,
+            "r_lzma9": 3.3132,
+            "provenance": "live_enwik8_256kb.bin",
+            "by_model_packing": {
+              "body_int4_canonical_shuf4_lzma9": {
+                "model_bytes": 819120906,
+                "model_mb": 781.17,
+                "model_gb": 0.7629,
+                "r_neural": 7.9002,
+                "r_lzma9": 3.3132,
+                "asymptotic_vs_lzma9_x": 2.3845,
+                "bytes_saved_per_raw_mb": 183756.59,
+                "beats_lzma9": true,
+                "breakeven_bytes": 4674175437,
+                "breakeven_mb": 4457.64,
+                "breakeven_gb": 4.3532,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.126,
+                    "self_contained_bpb": 63.5066,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.038,
+                    "net_savings_mb": -763.65,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.5921,
+                    "self_contained_bpb": 13.5114,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.1787,
+                    "net_savings_mb": -693.55,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 1.1243,
+                    "self_contained_bpb": 7.1156,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.3393,
+                    "net_savings_mb": -601.72,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 3.5823,
+                    "self_contained_bpb": 2.2332,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 1.0812,
+                    "net_savings_mb": 116.07,
+                    "beats_lzma9": true
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 4.9294,
+                    "self_contained_bpb": 1.6229,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 1.4878,
+                    "net_savings_mb": 1013.32,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 7.4511,
+                    "self_contained_bpb": 1.0737,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 2.2489,
+                    "net_savings_mb": 17163.8,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "body_int4_empirical_shuf4_lzma9": {
+                "model_bytes": 1240618910,
+                "model_mb": 1183.15,
+                "model_gb": 1.1554,
+                "r_neural": 7.9002,
+                "r_lzma9": 3.3132,
+                "asymptotic_vs_lzma9_x": 2.3845,
+                "bytes_saved_per_raw_mb": 183756.59,
+                "beats_lzma9": true,
+                "breakeven_bytes": 7079382779,
+                "breakeven_mb": 6751.43,
+                "breakeven_gb": 6.5932,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.0836,
+                    "self_contained_bpb": 95.6643,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.0252,
+                    "net_savings_mb": -1165.62,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.4011,
+                    "self_contained_bpb": 19.943,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.1211,
+                    "net_savings_mb": -1095.52,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.78,
+                    "self_contained_bpb": 10.256,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.2354,
+                    "net_savings_mb": -1003.7,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.7959,
+                    "self_contained_bpb": 2.8613,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.8439,
+                    "net_savings_mb": -285.9,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 4.1302,
+                    "self_contained_bpb": 1.937,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 1.2466,
+                    "net_savings_mb": 611.35,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 7.2394,
+                    "self_contained_bpb": 1.1051,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 2.185,
+                    "net_savings_mb": 16761.83,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "total_w4_all_canonical_shuf4_lzma9": {
+                "model_bytes": 1031583498,
+                "model_mb": 983.79,
+                "model_gb": 0.9607,
+                "r_neural": 7.9002,
+                "r_lzma9": 3.3132,
+                "asymptotic_vs_lzma9_x": 2.3845,
+                "bytes_saved_per_raw_mb": 183756.59,
+                "beats_lzma9": true,
+                "breakeven_bytes": 5886557421,
+                "breakeven_mb": 5613.86,
+                "breakeven_gb": 5.4823,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.1004,
+                    "self_contained_bpb": 79.7162,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.0303,
+                    "net_savings_mb": -966.27,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.4775,
+                    "self_contained_bpb": 16.7533,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.1441,
+                    "net_savings_mb": -896.17,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.9197,
+                    "self_contained_bpb": 8.6985,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.2776,
+                    "net_savings_mb": -804.34,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 3.1375,
+                    "self_contained_bpb": 2.5498,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.947,
+                    "net_savings_mb": -86.55,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 4.4913,
+                    "self_contained_bpb": 1.7812,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 1.3556,
+                    "net_savings_mb": 810.7,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 7.3429,
+                    "self_contained_bpb": 1.0895,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 2.2162,
+                    "net_savings_mb": 16961.18,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "total_w4_all_empirical_shuf4_lzma9": {
+                "model_bytes": 1562412453,
+                "model_mb": 1490.03,
+                "model_gb": 1.4551,
+                "r_neural": 7.9002,
+                "r_lzma9": 3.3132,
+                "asymptotic_vs_lzma9_x": 2.3845,
+                "bytes_saved_per_raw_mb": 183756.59,
+                "beats_lzma9": true,
+                "breakeven_bytes": 8915643413,
+                "breakeven_mb": 8502.62,
+                "breakeven_gb": 8.3033,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.0665,
+                    "self_contained_bpb": 120.2152,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.0201,
+                    "net_savings_mb": -1472.51,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.3219,
+                    "self_contained_bpb": 24.8532,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.0972,
+                    "net_savings_mb": -1402.41,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.6322,
+                    "self_contained_bpb": 12.6535,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.1908,
+                    "net_savings_mb": -1310.58,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.3946,
+                    "self_contained_bpb": 3.3408,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.7228,
+                    "net_savings_mb": -592.78,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 3.6753,
+                    "self_contained_bpb": 2.1767,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 1.1093,
+                    "net_savings_mb": 304.47,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 7.0857,
+                    "self_contained_bpb": 1.129,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 2.1386,
+                    "net_savings_mb": 16454.95,
+                    "beats_lzma9": true
+                  }
+                }
+              }
+            }
+          },
+          "prose": {
+            "r_neural": 7.4188,
+            "r_lzma9": 3.327,
+            "provenance": "live_ssac_b64_k1",
+            "by_model_packing": {
+              "body_int4_canonical_shuf4_lzma9": {
+                "model_bytes": 819120906,
+                "model_mb": 781.17,
+                "model_gb": 0.7629,
+                "r_neural": 7.4188,
+                "r_lzma9": 3.327,
+                "asymptotic_vs_lzma9_x": 2.2299,
+                "bytes_saved_per_raw_mb": 173831.25,
+                "beats_lzma9": true,
+                "breakeven_bytes": 4941059418,
+                "breakeven_mb": 4712.16,
+                "breakeven_gb": 4.6017,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.1258,
+                    "self_contained_bpb": 63.5723,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.0378,
+                    "net_savings_mb": -764.6,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.5892,
+                    "self_contained_bpb": 13.5771,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.1771,
+                    "net_savings_mb": -698.29,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 1.114,
+                    "self_contained_bpb": 7.1813,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.3348,
+                    "net_savings_mb": -611.42,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 3.4799,
+                    "self_contained_bpb": 2.2989,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 1.046,
+                    "net_savings_mb": 67.61,
+                    "beats_lzma9": true
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 4.7376,
+                    "self_contained_bpb": 1.6886,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 1.424,
+                    "net_savings_mb": 916.4,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 7.0214,
+                    "self_contained_bpb": 1.1394,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 2.1104,
+                    "net_savings_mb": 16194.53,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "body_int4_empirical_shuf4_lzma9": {
+                "model_bytes": 1240618910,
+                "model_mb": 1183.15,
+                "model_gb": 1.1554,
+                "r_neural": 7.4188,
+                "r_lzma9": 3.327,
+                "asymptotic_vs_lzma9_x": 2.2299,
+                "bytes_saved_per_raw_mb": 173831.25,
+                "beats_lzma9": true,
+                "breakeven_bytes": 7483598215,
+                "breakeven_mb": 7136.92,
+                "breakeven_gb": 6.9696,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.0836,
+                    "self_contained_bpb": 95.7301,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.0251,
+                    "net_savings_mb": -1166.57,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.3998,
+                    "self_contained_bpb": 20.0087,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.1202,
+                    "net_savings_mb": -1100.26,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.7751,
+                    "self_contained_bpb": 10.3217,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.233,
+                    "net_savings_mb": -1013.39,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.7332,
+                    "self_contained_bpb": 2.927,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.8215,
+                    "net_savings_mb": -334.36,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 3.9947,
+                    "self_contained_bpb": 2.0027,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 1.2007,
+                    "net_savings_mb": 514.42,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 6.8331,
+                    "self_contained_bpb": 1.1708,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 2.0538,
+                    "net_savings_mb": 15792.56,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "total_w4_all_canonical_shuf4_lzma9": {
+                "model_bytes": 1031583498,
+                "model_mb": 983.79,
+                "model_gb": 0.9607,
+                "r_neural": 7.4188,
+                "r_lzma9": 3.327,
+                "asymptotic_vs_lzma9_x": 2.2299,
+                "bytes_saved_per_raw_mb": 173831.25,
+                "beats_lzma9": true,
+                "breakeven_bytes": 6222665447,
+                "breakeven_mb": 5934.4,
+                "breakeven_gb": 5.7953,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.1003,
+                    "self_contained_bpb": 79.7819,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.0301,
+                    "net_savings_mb": -967.22,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.4757,
+                    "self_contained_bpb": 16.8191,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.143,
+                    "net_savings_mb": -900.91,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.9128,
+                    "self_contained_bpb": 8.7642,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.2744,
+                    "net_savings_mb": -814.04,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 3.0587,
+                    "self_contained_bpb": 2.6155,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.9193,
+                    "net_savings_mb": -135.01,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 4.3315,
+                    "self_contained_bpb": 1.8469,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 1.3019,
+                    "net_savings_mb": 713.78,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 6.9252,
+                    "self_contained_bpb": 1.1552,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 2.0815,
+                    "net_savings_mb": 15991.91,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "total_w4_all_empirical_shuf4_lzma9": {
+                "model_bytes": 1562412453,
+                "model_mb": 1490.03,
+                "model_gb": 1.4551,
+                "r_neural": 7.4188,
+                "r_lzma9": 3.327,
+                "asymptotic_vs_lzma9_x": 2.2299,
+                "bytes_saved_per_raw_mb": 173831.25,
+                "beats_lzma9": true,
+                "breakeven_bytes": 9424704839,
+                "breakeven_mb": 8988.1,
+                "breakeven_gb": 8.7774,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.0665,
+                    "self_contained_bpb": 120.281,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.02,
+                    "net_savings_mb": -1473.45,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.321,
+                    "self_contained_bpb": 24.9189,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.0965,
+                    "net_savings_mb": -1407.14,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.629,
+                    "self_contained_bpb": 12.7192,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.189,
+                    "net_savings_mb": -1320.28,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.3484,
+                    "self_contained_bpb": 3.4065,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.7059,
+                    "net_savings_mb": -641.25,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 3.5676,
+                    "self_contained_bpb": 2.2424,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 1.0723,
+                    "net_savings_mb": 207.54,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 6.696,
+                    "self_contained_bpb": 1.1948,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 2.0126,
+                    "net_savings_mb": 15485.68,
+                    "beats_lzma9": true
+                  }
+                }
+              }
+            }
+          },
+          "python": {
+            "r_neural": 6.8353,
+            "r_lzma9": 3.9901,
+            "provenance": "live_ssac_b64_k1",
+            "by_model_packing": {
+              "body_int4_canonical_shuf4_lzma9": {
+                "model_bytes": 819120906,
+                "model_mb": 781.17,
+                "model_gb": 0.7629,
+                "r_neural": 6.8353,
+                "r_lzma9": 3.9901,
+                "asymptotic_vs_lzma9_x": 1.7131,
+                "bytes_saved_per_raw_mb": 109388.42,
+                "beats_lzma9": true,
+                "breakeven_bytes": 7851932742,
+                "breakeven_mb": 7488.19,
+                "breakeven_gb": 7.3127,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.1257,
+                    "self_contained_bpb": 63.6644,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.0315,
+                    "net_savings_mb": -770.74,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.5853,
+                    "self_contained_bpb": 13.6692,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.1467,
+                    "net_savings_mb": -729.01,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 1.0999,
+                    "self_contained_bpb": 7.2733,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.2757,
+                    "net_savings_mb": -674.35,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 3.3459,
+                    "self_contained_bpb": 2.391,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.8386,
+                    "net_savings_mb": -247.05,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 4.4926,
+                    "self_contained_bpb": 1.7807,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 1.1259,
+                    "net_savings_mb": 287.07,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 6.4965,
+                    "self_contained_bpb": 1.2314,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 1.6282,
+                    "net_savings_mb": 9901.29,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "body_int4_empirical_shuf4_lzma9": {
+                "model_bytes": 1240618910,
+                "model_mb": 1183.15,
+                "model_gb": 1.1554,
+                "r_neural": 6.8353,
+                "r_lzma9": 3.9901,
+                "asymptotic_vs_lzma9_x": 1.7131,
+                "bytes_saved_per_raw_mb": 109388.42,
+                "beats_lzma9": true,
+                "breakeven_bytes": 11892330141,
+                "breakeven_mb": 11341.41,
+                "breakeven_gb": 11.0756,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.0835,
+                    "self_contained_bpb": 95.8221,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.0209,
+                    "net_savings_mb": -1172.71,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.398,
+                    "self_contained_bpb": 20.1007,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.0997,
+                    "net_savings_mb": -1130.99,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.7682,
+                    "self_contained_bpb": 10.4137,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.1925,
+                    "net_savings_mb": -1076.32,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.6498,
+                    "self_contained_bpb": 3.0191,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.6641,
+                    "net_savings_mb": -649.02,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 3.8191,
+                    "self_contained_bpb": 2.0947,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.9571,
+                    "net_savings_mb": -114.9,
+                    "beats_lzma9": false
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 6.335,
+                    "self_contained_bpb": 1.2628,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 1.5877,
+                    "net_savings_mb": 9499.32,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "total_w4_all_canonical_shuf4_lzma9": {
+                "model_bytes": 1031583498,
+                "model_mb": 983.79,
+                "model_gb": 0.9607,
+                "r_neural": 6.8353,
+                "r_lzma9": 3.9901,
+                "asymptotic_vs_lzma9_x": 1.7131,
+                "bytes_saved_per_raw_mb": 109388.42,
+                "beats_lzma9": true,
+                "breakeven_bytes": 9888557580,
+                "breakeven_mb": 9430.46,
+                "breakeven_gb": 9.2094,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.1002,
+                    "self_contained_bpb": 79.874,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.0251,
+                    "net_savings_mb": -973.36,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.4731,
+                    "self_contained_bpb": 16.9111,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.1186,
+                    "net_savings_mb": -931.63,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.9033,
+                    "self_contained_bpb": 8.8563,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.2264,
+                    "net_savings_mb": -876.97,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.9547,
+                    "self_contained_bpb": 2.7076,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.7405,
+                    "net_savings_mb": -449.67,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 4.1259,
+                    "self_contained_bpb": 1.939,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 1.034,
+                    "net_savings_mb": 84.45,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 6.4141,
+                    "self_contained_bpb": 1.2473,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 1.6075,
+                    "net_savings_mb": 9698.67,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "total_w4_all_empirical_shuf4_lzma9": {
+                "model_bytes": 1562412453,
+                "model_mb": 1490.03,
+                "model_gb": 1.4551,
+                "r_neural": 6.8353,
+                "r_lzma9": 3.9901,
+                "asymptotic_vs_lzma9_x": 1.7131,
+                "bytes_saved_per_raw_mb": 109388.42,
+                "beats_lzma9": true,
+                "breakeven_bytes": 14976980085,
+                "breakeven_mb": 14283.16,
+                "breakeven_gb": 13.9484,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.0665,
+                    "self_contained_bpb": 120.373,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.0167,
+                    "net_savings_mb": -1479.6,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.3199,
+                    "self_contained_bpb": 25.0109,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.0802,
+                    "net_savings_mb": -1437.87,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.6244,
+                    "self_contained_bpb": 12.8113,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.1565,
+                    "net_savings_mb": -1383.21,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.2866,
+                    "self_contained_bpb": 3.4986,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.5731,
+                    "net_savings_mb": -955.91,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 3.4269,
+                    "self_contained_bpb": 2.3345,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.8588,
+                    "net_savings_mb": -421.79,
+                    "beats_lzma9": false
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 6.217,
+                    "self_contained_bpb": 1.2868,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 1.5581,
+                    "net_savings_mb": 9192.43,
+                    "beats_lzma9": true
+                  }
+                }
+              }
+            }
+          },
+          "json": {
+            "r_neural": 4.8172,
+            "r_lzma9": 8.5451,
+            "provenance": "live_ssac_b64_k1",
+            "by_model_packing": {
+              "body_int4_canonical_shuf4_lzma9": {
+                "model_bytes": 819120906,
+                "model_mb": 781.17,
+                "model_gb": 0.7629,
+                "r_neural": 4.8172,
+                "r_lzma9": 8.5451,
+                "asymptotic_vs_lzma9_x": 0.5637,
+                "bytes_saved_per_raw_mb": -94962.54,
+                "beats_lzma9": false,
+                "breakeven_bytes": null,
+                "breakeven_mb": null,
+                "breakeven_gb": null,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.1247,
+                    "self_contained_bpb": 64.1547,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.0146,
+                    "net_savings_mb": -790.23,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.565,
+                    "self_contained_bpb": 14.1595,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.0661,
+                    "net_savings_mb": -826.46,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 1.0304,
+                    "self_contained_bpb": 7.7636,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.1206,
+                    "net_savings_mb": -873.91,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.7765,
+                    "self_contained_bpb": 2.8813,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.3249,
+                    "net_savings_mb": -1244.86,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 3.5227,
+                    "self_contained_bpb": 2.271,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.4122,
+                    "net_savings_mb": -1708.54,
+                    "beats_lzma9": false
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 4.6464,
+                    "self_contained_bpb": 1.7217,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.5438,
+                    "net_savings_mb": -10054.86,
+                    "beats_lzma9": false
+                  }
+                }
+              },
+              "body_int4_empirical_shuf4_lzma9": {
+                "model_bytes": 1240618910,
+                "model_mb": 1183.15,
+                "model_gb": 1.1554,
+                "r_neural": 4.8172,
+                "r_lzma9": 8.5451,
+                "asymptotic_vs_lzma9_x": 0.5637,
+                "bytes_saved_per_raw_mb": -94962.54,
+                "beats_lzma9": false,
+                "breakeven_bytes": null,
+                "breakeven_mb": null,
+                "breakeven_gb": null,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.0831,
+                    "self_contained_bpb": 96.3124,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.0097,
+                    "net_savings_mb": -1192.2,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.3885,
+                    "self_contained_bpb": 20.5911,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.0455,
+                    "net_savings_mb": -1228.43,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.7337,
+                    "self_contained_bpb": 10.904,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.0859,
+                    "net_savings_mb": -1275.88,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.2796,
+                    "self_contained_bpb": 3.5094,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.2668,
+                    "net_savings_mb": -1646.83,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 3.0947,
+                    "self_contained_bpb": 2.585,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.3622,
+                    "net_savings_mb": -2110.51,
+                    "beats_lzma9": false
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 4.5632,
+                    "self_contained_bpb": 1.7531,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.534,
+                    "net_savings_mb": -10456.83,
+                    "beats_lzma9": false
+                  }
+                }
+              },
+              "total_w4_all_canonical_shuf4_lzma9": {
+                "model_bytes": 1031583498,
+                "model_mb": 983.79,
+                "model_gb": 0.9607,
+                "r_neural": 4.8172,
+                "r_lzma9": 8.5451,
+                "asymptotic_vs_lzma9_x": 0.5637,
+                "bytes_saved_per_raw_mb": -94962.54,
+                "beats_lzma9": false,
+                "breakeven_bytes": null,
+                "breakeven_mb": null,
+                "breakeven_gb": null,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.0995,
+                    "self_contained_bpb": 80.3643,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.0116,
+                    "net_savings_mb": -992.85,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.4597,
+                    "self_contained_bpb": 17.4014,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.0538,
+                    "net_savings_mb": -1029.08,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.8559,
+                    "self_contained_bpb": 9.3466,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.1002,
+                    "net_savings_mb": -1076.53,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.5016,
+                    "self_contained_bpb": 3.1979,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.2928,
+                    "net_savings_mb": -1447.48,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 3.2931,
+                    "self_contained_bpb": 2.4293,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.3854,
+                    "net_savings_mb": -1911.16,
+                    "beats_lzma9": false
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 4.6041,
+                    "self_contained_bpb": 1.7376,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.5388,
+                    "net_savings_mb": -10257.48,
+                    "beats_lzma9": false
+                  }
+                }
+              },
+              "total_w4_all_empirical_shuf4_lzma9": {
+                "model_bytes": 1562412453,
+                "model_mb": 1490.03,
+                "model_gb": 1.4551,
+                "r_neural": 4.8172,
+                "r_lzma9": 8.5451,
+                "asymptotic_vs_lzma9_x": 0.5637,
+                "bytes_saved_per_raw_mb": -94962.54,
+                "beats_lzma9": false,
+                "breakeven_bytes": null,
+                "breakeven_mb": null,
+                "breakeven_gb": null,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.0662,
+                    "self_contained_bpb": 120.8633,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.0077,
+                    "net_savings_mb": -1499.09,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.3137,
+                    "self_contained_bpb": 25.5012,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.0367,
+                    "net_savings_mb": -1535.31,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.6014,
+                    "self_contained_bpb": 13.3016,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.0704,
+                    "net_savings_mb": -1582.77,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.0056,
+                    "self_contained_bpb": 3.9889,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.2347,
+                    "net_savings_mb": -1953.72,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 2.8321,
+                    "self_contained_bpb": 2.8248,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.3314,
+                    "net_savings_mb": -2417.4,
+                    "beats_lzma9": false
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 4.5017,
+                    "self_contained_bpb": 1.7771,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.5268,
+                    "net_savings_mb": -10763.72,
+                    "beats_lzma9": false
+                  }
+                }
+              }
+            }
+          },
+          "stream_10mb_5domain": {
+            "r_neural": 9.3153,
+            "r_lzma9": 5.0332,
+            "provenance": "live_10mb_5domain_stream",
+            "by_model_packing": {
+              "body_int4_canonical_shuf4_lzma9": {
+                "model_bytes": 819120906,
+                "model_mb": 781.17,
+                "model_gb": 0.7629,
+                "r_neural": 9.3153,
+                "r_lzma9": 5.0332,
+                "asymptotic_vs_lzma9_x": 1.8508,
+                "bytes_saved_per_raw_mb": 95766.96,
+                "beats_lzma9": true,
+                "breakeven_bytes": 8968756622,
+                "breakeven_mb": 8553.27,
+                "breakeven_gb": 8.3528,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.1263,
+                    "self_contained_bpb": 63.3528,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.0251,
+                    "net_savings_mb": -772.04,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.5989,
+                    "self_contained_bpb": 13.3576,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.119,
+                    "net_savings_mb": -735.51,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 1.1491,
+                    "self_contained_bpb": 6.9617,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.2283,
+                    "net_savings_mb": -687.65,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 3.8473,
+                    "self_contained_bpb": 2.0794,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.7644,
+                    "net_savings_mb": -313.56,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 5.4455,
+                    "self_contained_bpb": 1.4691,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 1.0819,
+                    "net_savings_mb": 154.05,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 8.6972,
+                    "self_contained_bpb": 0.9198,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 1.728,
+                    "net_savings_mb": 8571.07,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "body_int4_empirical_shuf4_lzma9": {
+                "model_bytes": 1240618910,
+                "model_mb": 1183.15,
+                "model_gb": 1.1554,
+                "r_neural": 9.3153,
+                "r_lzma9": 5.0332,
+                "asymptotic_vs_lzma9_x": 1.8508,
+                "bytes_saved_per_raw_mb": 95766.96,
+                "beats_lzma9": true,
+                "breakeven_bytes": 13583842120,
+                "breakeven_mb": 12954.56,
+                "breakeven_gb": 12.6509,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.0838,
+                    "self_contained_bpb": 95.5105,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.0166,
+                    "net_savings_mb": -1174.01,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.4043,
+                    "self_contained_bpb": 19.7891,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.0803,
+                    "net_savings_mb": -1137.48,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.7919,
+                    "self_contained_bpb": 10.1021,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.1573,
+                    "net_savings_mb": -1089.62,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.9548,
+                    "self_contained_bpb": 2.7075,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.5871,
+                    "net_savings_mb": -715.53,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 4.4865,
+                    "self_contained_bpb": 1.7831,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.8914,
+                    "net_savings_mb": -247.92,
+                    "beats_lzma9": false
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 8.4101,
+                    "self_contained_bpb": 0.9512,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 1.6709,
+                    "net_savings_mb": 8169.1,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "total_w4_all_canonical_shuf4_lzma9": {
+                "model_bytes": 1031583498,
+                "model_mb": 983.79,
+                "model_gb": 0.9607,
+                "r_neural": 9.3153,
+                "r_lzma9": 5.0332,
+                "asymptotic_vs_lzma9_x": 1.8508,
+                "bytes_saved_per_raw_mb": 95766.96,
+                "beats_lzma9": true,
+                "breakeven_bytes": 11295061890,
+                "breakeven_mb": 10771.81,
+                "breakeven_gb": 10.5193,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.1006,
+                    "self_contained_bpb": 79.5624,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.02,
+                    "net_savings_mb": -974.66,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.4819,
+                    "self_contained_bpb": 16.5995,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.0958,
+                    "net_savings_mb": -938.13,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.9363,
+                    "self_contained_bpb": 8.5447,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.186,
+                    "net_savings_mb": -890.27,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 3.3389,
+                    "self_contained_bpb": 2.396,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.6634,
+                    "net_savings_mb": -516.18,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 4.9158,
+                    "self_contained_bpb": 1.6274,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.9767,
+                    "net_savings_mb": -48.57,
+                    "beats_lzma9": false
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 8.5501,
+                    "self_contained_bpb": 0.9357,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 1.6987,
+                    "net_savings_mb": 8368.45,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "total_w4_all_empirical_shuf4_lzma9": {
+                "model_bytes": 1562412453,
+                "model_mb": 1490.03,
+                "model_gb": 1.4551,
+                "r_neural": 9.3153,
+                "r_lzma9": 5.0332,
+                "asymptotic_vs_lzma9_x": 1.8508,
+                "bytes_saved_per_raw_mb": 95766.96,
+                "beats_lzma9": true,
+                "breakeven_bytes": 17107238908,
+                "breakeven_mb": 16314.73,
+                "breakeven_gb": 15.9324,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.0666,
+                    "self_contained_bpb": 120.0614,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.0132,
+                    "net_savings_mb": -1480.9,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.3239,
+                    "self_contained_bpb": 24.6993,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.0644,
+                    "net_savings_mb": -1444.37,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.64,
+                    "self_contained_bpb": 12.4997,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.1272,
+                    "net_savings_mb": -1396.51,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.5102,
+                    "self_contained_bpb": 3.187,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.4987,
+                    "net_savings_mb": -1022.42,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 3.9547,
+                    "self_contained_bpb": 2.0229,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.7857,
+                    "net_savings_mb": -554.81,
+                    "beats_lzma9": false
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 8.2034,
+                    "self_contained_bpb": 0.9752,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 1.6298,
+                    "net_savings_mb": 7862.21,
+                    "beats_lzma9": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "keep035": {
+      "requested_keep_ratio": 0.35,
+      "effective_keep_ratio": 0.347222,
+      "d_ff_aligned": 3200,
+      "adapter_path": "/mnt/c/Users/Iphone/logidense-fr/adapters/qwen35_self_healed_logic_keep035.pt",
+      "swap_before_info": {
+        "keep_ratio": 0.3472,
+        "repair_mode": "ridge_repaired",
+        "selection_mode": "logic_wanda",
+        "weight_format": "marlin_int4",
+        "d_ff_orig": 9216,
+        "d_ff_kept": 3200,
+        "num_layers": 32,
+        "marlin_int4_layers": 32,
+        "bf16_layers": 0,
+        "sliced_mlp_vram_mb": 404.3,
+        "elapsed_s": 10.61
+      },
+      "part_a_before_10mb": {
+        "arm": "keep035_zero_retrain",
+        "raw_bytes": 10000000,
+        "corpus_sha256": "108a33ea37aaaca37d26646c6bcadf79b0bf069e877487eaef877ee8d12d61d9",
+        "eval_seed": 20261299,
+        "n_tokens": 4057562,
+        "bytes_per_token": 2.4645,
+        "batch_size": 8,
+        "chunk_tokens": 2048,
+        "tile_tokens": 512,
+        "shannon_bpb": 1.1534,
+        "est_compressed_bytes": 1458213,
+        "bpb": 1.1666,
+        "ratio": 6.8577,
+        "lzma9_bytes": 1986816,
+        "lzma9_ratio": 5.0332,
+        "vs_lzma9_factor": 1.3625,
+        "forward_s": 1531.66,
+        "e2e_s": 1544.9,
+        "forward_tok_per_s": 2649.1,
+        "e2e_tok_per_s": 2626.4,
+        "peak_vram_mb": 3204.5,
+        "all_finite": true,
+        "all_bpe_exact": true
+      },
+      "install_info": {
+        "requested_keep_ratio": 0.35,
+        "effective_keep_ratio": 0.347222,
+        "d_ff_orig": 9216,
+        "d_ff_kept": 3200,
+        "marlin_128_aligned": true,
+        "num_layers": 32,
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "use_channel_scale": true,
+        "trainable_params": 9134080,
+        "trainable_fp32_mb": 34.84,
+        "pruned_base_mlp_mb": 1500.0,
+        "elapsed_s": 7.818
+      },
+      "healing_train": {
+        "lambda_kd": 1.0,
+        "lr": 0.0003,
+        "epochs_completed": 5,
+        "opt_steps": 150,
+        "tokens_trained": 614400,
+        "batch_size": 2,
+        "grad_accum": 4,
+        "lm_head_chunk_size": 64,
+        "stopped_by_time_budget": false,
+        "val_before": {
+          "val_ce": 2.91914,
+          "val_kl": 1.49533,
+          "val_bpt": 4.21143,
+          "teacher_val_bpt": 2.08877,
+          "gap_to_teacher_bpt": 2.12266
+        },
+        "val_after_bf16": {
+          "val_ce": 1.76698,
+          "val_kl": 0.67278,
+          "val_bpt": 2.54922,
+          "teacher_val_bpt": 2.08877,
+          "gap_to_teacher_bpt": 0.46045
+        },
+        "val_bpt_gain": 1.66221,
+        "pruning_gap_closed_pct": 78.31,
+        "elapsed_s": 1034.27,
+        "train_tok_per_s": 594.0,
+        "peak_vram_mb": 4703.54,
+        "vram_under_5800mb": true,
+        "epochs": [
+          {
+            "epoch": 1,
+            "opt_steps": 30,
+            "train_ce": 2.17918,
+            "train_kl": 0.86267,
+            "train_bpt": 3.14389,
+            "val_ce": 1.85522,
+            "val_kl": 0.71516,
+            "val_bpt": 2.67651,
+            "teacher_val_bpt": 2.08877,
+            "gap_to_teacher_bpt": 0.58774,
+            "lr_end": 0.0002857,
+            "epoch_s": 205.8,
+            "peak_vram_mb": 4703.54
+          },
+          {
+            "epoch": 2,
+            "opt_steps": 60,
+            "train_ce": 1.66649,
+            "train_kl": 0.55722,
+            "train_bpt": 2.40424,
+            "val_ce": 1.76026,
+            "val_kl": 0.65229,
+            "val_bpt": 2.53951,
+            "teacher_val_bpt": 2.08877,
+            "gap_to_teacher_bpt": 0.45074,
+            "lr_end": 0.0002228,
+            "epoch_s": 205.41,
+            "peak_vram_mb": 4703.54
+          },
+          {
+            "epoch": 3,
+            "opt_steps": 90,
+            "train_ce": 1.46245,
+            "train_kl": 0.45075,
+            "train_bpt": 2.10987,
+            "val_ce": 1.74052,
+            "val_kl": 0.64584,
+            "val_bpt": 2.51104,
+            "teacher_val_bpt": 2.08877,
+            "gap_to_teacher_bpt": 0.42227,
+            "lr_end": 0.0001354,
+            "epoch_s": 205.56,
+            "peak_vram_mb": 4703.54
+          },
+          {
+            "epoch": 4,
+            "opt_steps": 120,
+            "train_ce": 1.31932,
+            "train_kl": 0.39571,
+            "train_bpt": 1.90338,
+            "val_ce": 1.75404,
+            "val_kl": 0.65613,
+            "val_bpt": 2.53055,
+            "teacher_val_bpt": 2.08877,
+            "gap_to_teacher_bpt": 0.44178,
+            "lr_end": 6.05e-05,
+            "epoch_s": 205.73,
+            "peak_vram_mb": 4703.54
+          },
+          {
+            "epoch": 5,
+            "opt_steps": 150,
+            "train_ce": 1.23009,
+            "train_kl": 0.371,
+            "train_bpt": 1.77464,
+            "val_ce": 1.76698,
+            "val_kl": 0.67278,
+            "val_bpt": 2.54922,
+            "teacher_val_bpt": 2.08877,
+            "gap_to_teacher_bpt": 0.46045,
+            "lr_end": 3e-05,
+            "epoch_s": 205.62,
+            "peak_vram_mb": 4703.54
+          }
+        ]
+      },
+      "merge_and_repack": {
+        "weight_format": "marlin_int4",
+        "num_layers": 32,
+        "hidden_size": 2560,
+        "d_ff_kept": 3200,
+        "marlin_int4_layers": 32,
+        "dense_layers": 0,
+        "repacked_mlp_vram_mb": 404.3,
+        "remaining_lora_modules": 0,
+        "remaining_trainable_params": 0,
+        "checkpoint_path": "/mnt/c/Users/Iphone/logidense-fr/adapters/qwen35_self_healed_logic_keep035.pt",
+        "checkpoint_mb": 404.78,
+        "elapsed_s": 6.021,
+        "val_after_marlin_int4": {
+          "val_ce": 1.90734,
+          "val_kl": 0.7036,
+          "val_bpt": 2.75171,
+          "teacher_val_bpt": 2.08877,
+          "gap_to_teacher_bpt": 0.66294
+        },
+        "marlin_repack_delta_bpt": 0.20249
+      },
+      "part_a_after_10mb": {
+        "arm": "keep035_self_healed",
+        "raw_bytes": 10000000,
+        "corpus_sha256": "108a33ea37aaaca37d26646c6bcadf79b0bf069e877487eaef877ee8d12d61d9",
+        "eval_seed": 20261299,
+        "n_tokens": 4057562,
+        "bytes_per_token": 2.4645,
+        "batch_size": 8,
+        "chunk_tokens": 2048,
+        "tile_tokens": 512,
+        "shannon_bpb": 0.9279,
+        "est_compressed_bytes": 1176337,
+        "bpb": 0.9411,
+        "ratio": 8.501,
+        "lzma9_bytes": 1986816,
+        "lzma9_ratio": 5.0332,
+        "vs_lzma9_factor": 1.689,
+        "forward_s": 1528.44,
+        "e2e_s": 1541.89,
+        "forward_tok_per_s": 2654.7,
+        "e2e_tok_per_s": 2631.6,
+        "peak_vram_mb": 3205.8,
+        "all_finite": true,
+        "all_bpe_exact": true,
+        "delta_bpb_vs_before": -0.2255,
+        "delta_ratio_vs_before": 1.6433,
+        "speed_ratio_vs_before": 1.002
+      },
+      "part_b_ssac_b64_k1": {
+        "unseen_prose_16k": {
+          "arm": "keep035_ssac_b64_k1_unseen_prose_16k",
+          "status": "ok",
+          "requested_streams": 64,
+          "n_streams": 64,
+          "spec_k": 1,
+          "top_k": 1024,
+          "use_cudagraph": true,
+          "fallback_from_b64": false,
+          "cg_fallback_used": false,
+          "n_tokens": 16384,
+          "raw_bytes": 45700,
+          "compressed_bytes": 6734,
+          "compression_ratio": 6.7865,
+          "bits_per_byte": 1.1788,
+          "bits_per_token": 3.2881,
+          "vs_gzip9_ratio": 2.1818,
+          "vs_lzma9_ratio": 2.0398,
+          "lzma9_ratio": 3.327,
+          "escape_rate_pct": 1.4343,
+          "sha256_orig": "a5eb7d29273eedaa5bb17a281c5121084a734d2525edac4eb2881c0aad76ffb0",
+          "sha256_dec": "a5eb7d29273eedaa5bb17a281c5121084a734d2525edac4eb2881c0aad76ffb0",
+          "token_exact": true,
+          "sha256_match": true,
+          "encode_tok_s": 899.89,
+          "encode_steady_tok_s": 932.43,
+          "decode_tok_s": 912.65,
+          "decode_steady_tok_s": 937.0,
+          "decode_kb_s": 2.49,
+          "decode_steady_kb_s": 2.55,
+          "peak_vram_mb": 5585.1,
+          "vram_under_6gb": true
+        },
+        "python_codebase_16k": {
+          "arm": "keep035_ssac_b64_k1_python_codebase_16k",
+          "status": "ok",
+          "requested_streams": 64,
+          "n_streams": 64,
+          "spec_k": 1,
+          "top_k": 1024,
+          "use_cudagraph": true,
+          "fallback_from_b64": false,
+          "cg_fallback_used": false,
+          "n_tokens": 16384,
+          "raw_bytes": 54457,
+          "compressed_bytes": 8815,
+          "compression_ratio": 6.1778,
+          "bits_per_byte": 1.295,
+          "bits_per_token": 4.3042,
+          "vs_gzip9_ratio": 1.6422,
+          "vs_lzma9_ratio": 1.5483,
+          "lzma9_ratio": 3.9901,
+          "escape_rate_pct": 3.5156,
+          "sha256_orig": "b1cbc5701ca23d5bd85669eead8ab3862f465fd3ce310ce411f7199314115770",
+          "sha256_dec": "b1cbc5701ca23d5bd85669eead8ab3862f465fd3ce310ce411f7199314115770",
+          "token_exact": true,
+          "sha256_match": true,
+          "encode_tok_s": 906.66,
+          "encode_steady_tok_s": 933.83,
+          "decode_tok_s": 912.06,
+          "decode_steady_tok_s": 934.3,
+          "decode_kb_s": 2.96,
+          "decode_steady_kb_s": 3.03,
+          "peak_vram_mb": 5585.1,
+          "vram_under_6gb": true
+        },
+        "structured_json_16k": {
+          "arm": "keep035_ssac_b64_k1_structured_json_16k",
+          "status": "ok",
+          "requested_streams": 64,
+          "n_streams": 64,
+          "spec_k": 1,
+          "top_k": 1024,
+          "use_cudagraph": true,
+          "fallback_from_b64": false,
+          "cg_fallback_used": false,
+          "n_tokens": 16384,
+          "raw_bytes": 38692,
+          "compressed_bytes": 8284,
+          "compression_ratio": 4.6707,
+          "bits_per_byte": 1.7128,
+          "bits_per_token": 4.0449,
+          "vs_gzip9_ratio": 0.6509,
+          "vs_lzma9_ratio": 0.5466,
+          "lzma9_ratio": 8.5451,
+          "escape_rate_pct": 0.9766,
+          "sha256_orig": "b62aeb9b70540fa23f46fe6ae53fb0e37c5c04a5f45d3d3ef62fa16dd6fe593f",
+          "sha256_dec": "b62aeb9b70540fa23f46fe6ae53fb0e37c5c04a5f45d3d3ef62fa16dd6fe593f",
+          "token_exact": true,
+          "sha256_match": true,
+          "encode_tok_s": 908.71,
+          "encode_steady_tok_s": 932.34,
+          "decode_tok_s": 907.74,
+          "decode_steady_tok_s": 931.3,
+          "decode_kb_s": 2.09,
+          "decode_steady_kb_s": 2.15,
+          "peak_vram_mb": 5585.1,
+          "vram_under_6gb": true
+        }
+      },
+      "enwik8_live_slice": {
+        "source": "enwik8_256kb.bin",
+        "raw_bytes": 262144,
+        "n_tokens": 71841,
+        "est_compressed_bytes": 37895,
+        "bpb": 1.1565,
+        "ratio": 6.9176,
+        "lzma9_bytes": 79120,
+        "lzma9_ratio": 3.3132,
+        "vs_lzma9_factor": 2.0879,
+        "forward_tok_per_s": 2596.62
+      },
+      "part_c_packed_size_and_breakeven": {
+        "packed_footprint": {
+          "requested_keep_ratio": 0.35,
+          "effective_keep_ratio": 0.347222,
+          "d_ff_orig": 9216,
+          "d_ff_aligned": 3200,
+          "marlin_128_aligned": true,
+          "params": {
+            "embed_tokens_tied": 635699200,
+            "lm_head_extra_untied": 0,
+            "gdn_24_layers": 1011356160,
+            "full_attn_8_layers": 293605376,
+            "norms_and_misc": 166400,
+            "logic_backbone_total": 1305127936,
+            "mlp_32_layers": 786432000,
+            "mlp_per_layer": 24576000,
+            "non_embed_body": 2091559936,
+            "total_tied": 2727259136,
+            "mlp_share_of_body_pct": 37.6,
+            "logic_share_of_body_pct": 62.4,
+            "total_params_reduction_pct": 35.15,
+            "body_params_reduction_pct": 41.41
+          },
+          "uncompressed_mb": {
+            "logic_backbone_int4_mb": 677.77,
+            "mlp_int4_mb": 404.3,
+            "body_int4_mb": 1082.07,
+            "total_w4_all_mb": 1408.88,
+            "total_w4_body_w8_head_mb": 1697.79
+          },
+          "canonical_shuf4_lzma9": {
+            "pack_factor": 0.62,
+            "body_int4_packed_bytes": 703471165,
+            "body_int4_packed_mb": 670.88,
+            "body_int4_packed_gb": 0.6552,
+            "total_w4_all_packed_bytes": 915933757,
+            "total_w4_all_packed_mb": 873.5,
+            "total_w4_all_packed_gb": 0.853,
+            "total_w4_w8_packed_bytes": 1103763005,
+            "total_w4_w8_packed_mb": 1052.63
+          },
+          "empirical_shuf4_lzma9": {
+            "sampled_mlp_layers": [
+              0,
+              31
+            ],
+            "sampled_logic_layers": [
+              0,
+              31
+            ],
+            "mlp_sample": {
+              "raw_bytes": 16000000,
+              "packed_bytes": 15074196,
+              "pack_factor": 0.94214,
+              "compression_ratio": 1.0614,
+              "encode_s": 5.772,
+              "roundtrip_exact": true
+            },
+            "logic_sample": {
+              "raw_bytes": 16000000,
+              "packed_bytes": 15106356,
+              "pack_factor": 0.94415,
+              "compression_ratio": 1.0592,
+              "encode_s": 5.759,
+              "roundtrip_exact": true
+            },
+            "effective_body_pack_factor": 0.9434,
+            "body_int4_packed_bytes": 1070411282,
+            "body_int4_packed_mb": 1020.82,
+            "body_int4_packed_gb": 0.9969,
+            "total_w4_all_packed_bytes": 1393700571,
+            "total_w4_all_packed_mb": 1329.14,
+            "total_w4_all_packed_gb": 1.298,
+            "total_w4_w8_packed_bytes": 1679498156,
+            "total_w4_w8_packed_mb": 1601.69
+          }
+        },
+        "domains": {
+          "enwik8": {
+            "r_neural": 6.9176,
+            "r_lzma9": 3.3132,
+            "provenance": "live_enwik8_256kb.bin",
+            "by_model_packing": {
+              "body_int4_canonical_shuf4_lzma9": {
+                "model_bytes": 703471165,
+                "model_mb": 670.88,
+                "model_gb": 0.6552,
+                "r_neural": 6.9176,
+                "r_lzma9": 3.3132,
+                "asymptotic_vs_lzma9_x": 2.0879,
+                "bytes_saved_per_raw_mb": 164903.47,
+                "beats_lzma9": true,
+                "breakeven_bytes": 4473180451,
+                "breakeven_mb": 4265.96,
+                "breakeven_gb": 4.166,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.1459,
+                    "self_contained_bpb": 54.8271,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.044,
+                    "net_savings_mb": -655.16,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.6728,
+                    "self_contained_bpb": 11.8906,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.2031,
+                    "net_savings_mb": -592.25,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 1.2504,
+                    "self_contained_bpb": 6.3977,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.3774,
+                    "net_savings_mb": -509.84,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 3.6286,
+                    "self_contained_bpb": 2.2047,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 1.0952,
+                    "net_savings_mb": 134.31,
+                    "beats_lzma9": true
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 4.7602,
+                    "self_contained_bpb": 1.6806,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 1.4367,
+                    "net_savings_mb": 939.5,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 6.6177,
+                    "self_contained_bpb": 1.2089,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 1.9974,
+                    "net_savings_mb": 15432.97,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "body_int4_empirical_shuf4_lzma9": {
+                "model_bytes": 1070411282,
+                "model_mb": 1020.82,
+                "model_gb": 0.9969,
+                "r_neural": 6.9176,
+                "r_lzma9": 3.3132,
+                "asymptotic_vs_lzma9_x": 2.0879,
+                "bytes_saved_per_raw_mb": 164903.47,
+                "beats_lzma9": true,
+                "breakeven_bytes": 6806452146,
+                "breakeven_mb": 6491.14,
+                "breakeven_gb": 6.339,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.0966,
+                    "self_contained_bpb": 82.8224,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.0292,
+                    "net_savings_mb": -1005.1,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.4574,
+                    "self_contained_bpb": 17.4897,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.1381,
+                    "net_savings_mb": -942.19,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.8761,
+                    "self_contained_bpb": 9.1317,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.2644,
+                    "net_savings_mb": -859.79,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.9075,
+                    "self_contained_bpb": 2.7515,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.8775,
+                    "net_savings_mb": -215.63,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 4.0942,
+                    "self_contained_bpb": 1.954,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 1.2357,
+                    "net_savings_mb": 589.56,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 6.4713,
+                    "self_contained_bpb": 1.2362,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 1.9532,
+                    "net_savings_mb": 15083.03,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "total_w4_all_canonical_shuf4_lzma9": {
+                "model_bytes": 915933757,
+                "model_mb": 873.5,
+                "model_gb": 0.853,
+                "r_neural": 6.9176,
+                "r_lzma9": 3.3132,
+                "asymptotic_vs_lzma9_x": 2.0879,
+                "bytes_saved_per_raw_mb": 164903.47,
+                "beats_lzma9": true,
+                "breakeven_bytes": 5824171878,
+                "breakeven_mb": 5554.36,
+                "breakeven_gb": 5.4242,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.1126,
+                    "self_contained_bpb": 71.0367,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.034,
+                    "net_savings_mb": -857.78,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.5287,
+                    "self_contained_bpb": 15.1325,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.1596,
+                    "net_savings_mb": -794.87,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 1.0024,
+                    "self_contained_bpb": 7.9807,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.3026,
+                    "net_savings_mb": -712.46,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 3.1729,
+                    "self_contained_bpb": 2.5213,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.9577,
+                    "net_savings_mb": -68.31,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 4.3504,
+                    "self_contained_bpb": 1.8389,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 1.3131,
+                    "net_savings_mb": 736.88,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 6.5321,
+                    "self_contained_bpb": 1.2247,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 1.9716,
+                    "net_savings_mb": 15230.35,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "total_w4_all_empirical_shuf4_lzma9": {
+                "model_bytes": 1393700571,
+                "model_mb": 1329.14,
+                "model_gb": 1.298,
+                "r_neural": 6.9176,
+                "r_lzma9": 3.3132,
+                "asymptotic_vs_lzma9_x": 2.0879,
+                "bytes_saved_per_raw_mb": 164903.47,
+                "beats_lzma9": true,
+                "breakeven_bytes": 8862160183,
+                "breakeven_mb": 8451.61,
+                "breakeven_gb": 8.2535,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.0744,
+                    "self_contained_bpb": 107.4874,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.0225,
+                    "net_savings_mb": -1313.41,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.3568,
+                    "self_contained_bpb": 22.4227,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.1077,
+                    "net_savings_mb": -1250.5,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.6932,
+                    "self_contained_bpb": 11.5403,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.2092,
+                    "net_savings_mb": -1168.1,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.4743,
+                    "self_contained_bpb": 3.2332,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 0.7468,
+                    "net_savings_mb": -523.94,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 3.6449,
+                    "self_contained_bpb": 2.1949,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 1.1001,
+                    "net_savings_mb": 281.25,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 6.3476,
+                    "self_contained_bpb": 1.2603,
+                    "lzma9_ratio": 3.3132,
+                    "vs_lzma9_self_contained_x": 1.9159,
+                    "net_savings_mb": 14774.72,
+                    "beats_lzma9": true
+                  }
+                }
+              }
+            }
+          },
+          "prose": {
+            "r_neural": 6.7865,
+            "r_lzma9": 3.327,
+            "provenance": "live_ssac_b64_k1",
+            "by_model_packing": {
+              "body_int4_canonical_shuf4_lzma9": {
+                "model_bytes": 703471165,
+                "model_mb": 670.88,
+                "model_gb": 0.6552,
+                "r_neural": 6.7865,
+                "r_lzma9": 3.327,
+                "asymptotic_vs_lzma9_x": 2.0398,
+                "bytes_saved_per_raw_mb": 160662.53,
+                "beats_lzma9": true,
+                "breakeven_bytes": 4591257174,
+                "breakeven_mb": 4378.56,
+                "breakeven_gb": 4.2759,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.1459,
+                    "self_contained_bpb": 54.8494,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.0438,
+                    "net_savings_mb": -655.56,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.6715,
+                    "self_contained_bpb": 11.9129,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.2018,
+                    "net_savings_mb": -594.27,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 1.2461,
+                    "self_contained_bpb": 6.4201,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.3745,
+                    "net_savings_mb": -513.99,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 3.5922,
+                    "self_contained_bpb": 2.2271,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 1.0797,
+                    "net_savings_mb": 113.6,
+                    "beats_lzma9": true
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 4.6978,
+                    "self_contained_bpb": 1.7029,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 1.412,
+                    "net_savings_mb": 898.09,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 6.4976,
+                    "self_contained_bpb": 1.2312,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 1.953,
+                    "net_savings_mb": 15018.82,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "body_int4_empirical_shuf4_lzma9": {
+                "model_bytes": 1070411282,
+                "model_mb": 1020.82,
+                "model_gb": 0.9969,
+                "r_neural": 6.7865,
+                "r_lzma9": 3.327,
+                "asymptotic_vs_lzma9_x": 2.0398,
+                "bytes_saved_per_raw_mb": 160662.53,
+                "beats_lzma9": true,
+                "breakeven_bytes": 6986119292,
+                "breakeven_mb": 6662.48,
+                "breakeven_gb": 6.5063,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.0966,
+                    "self_contained_bpb": 82.8447,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.029,
+                    "net_savings_mb": -1005.5,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.4568,
+                    "self_contained_bpb": 17.512,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.1373,
+                    "net_savings_mb": -944.21,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.8739,
+                    "self_contained_bpb": 9.154,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.2627,
+                    "net_savings_mb": -863.93,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.8841,
+                    "self_contained_bpb": 2.7738,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.8669,
+                    "net_savings_mb": -236.34,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 4.0479,
+                    "self_contained_bpb": 1.9763,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 1.2167,
+                    "net_savings_mb": 548.15,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 6.3565,
+                    "self_contained_bpb": 1.2586,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 1.9106,
+                    "net_savings_mb": 14668.88,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "total_w4_all_canonical_shuf4_lzma9": {
+                "model_bytes": 915933757,
+                "model_mb": 873.5,
+                "model_gb": 0.853,
+                "r_neural": 6.7865,
+                "r_lzma9": 3.327,
+                "asymptotic_vs_lzma9_x": 2.0398,
+                "bytes_saved_per_raw_mb": 160662.53,
+                "beats_lzma9": true,
+                "breakeven_bytes": 5977910171,
+                "breakeven_mb": 5700.98,
+                "breakeven_gb": 5.5674,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.1126,
+                    "self_contained_bpb": 71.059,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.0338,
+                    "net_savings_mb": -858.18,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.5279,
+                    "self_contained_bpb": 15.1549,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.1587,
+                    "net_savings_mb": -796.89,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.9996,
+                    "self_contained_bpb": 8.003,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.3005,
+                    "net_savings_mb": -716.61,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 3.1451,
+                    "self_contained_bpb": 2.5437,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.9453,
+                    "net_savings_mb": -89.02,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 4.2982,
+                    "self_contained_bpb": 1.8612,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 1.2919,
+                    "net_savings_mb": 695.47,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 6.4151,
+                    "self_contained_bpb": 1.2471,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 1.9282,
+                    "net_savings_mb": 14816.2,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "total_w4_all_empirical_shuf4_lzma9": {
+                "model_bytes": 1393700571,
+                "model_mb": 1329.14,
+                "model_gb": 1.298,
+                "r_neural": 6.7865,
+                "r_lzma9": 3.327,
+                "asymptotic_vs_lzma9_x": 2.0398,
+                "bytes_saved_per_raw_mb": 160662.53,
+                "beats_lzma9": true,
+                "breakeven_bytes": 9096091017,
+                "breakeven_mb": 8674.71,
+                "breakeven_gb": 8.4714,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.0744,
+                    "self_contained_bpb": 107.5097,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.0224,
+                    "net_savings_mb": -1313.81,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.3564,
+                    "self_contained_bpb": 22.445,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.1071,
+                    "net_savings_mb": -1252.53,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.6919,
+                    "self_contained_bpb": 11.5627,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.208,
+                    "net_savings_mb": -1172.24,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.4573,
+                    "self_contained_bpb": 3.2556,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 0.7386,
+                    "net_savings_mb": -544.65,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 3.6082,
+                    "self_contained_bpb": 2.2172,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 1.0845,
+                    "net_savings_mb": 239.83,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 6.2371,
+                    "self_contained_bpb": 1.2826,
+                    "lzma9_ratio": 3.327,
+                    "vs_lzma9_self_contained_x": 1.8747,
+                    "net_savings_mb": 14360.56,
+                    "beats_lzma9": true
+                  }
+                }
+              }
+            }
+          },
+          "python": {
+            "r_neural": 6.1778,
+            "r_lzma9": 3.9901,
+            "provenance": "live_ssac_b64_k1",
+            "by_model_packing": {
+              "body_int4_canonical_shuf4_lzma9": {
+                "model_bytes": 703471165,
+                "model_mb": 670.88,
+                "model_gb": 0.6552,
+                "r_neural": 6.1778,
+                "r_lzma9": 3.9901,
+                "asymptotic_vs_lzma9_x": 1.5483,
+                "bytes_saved_per_raw_mb": 93061.5,
+                "beats_lzma9": true,
+                "breakeven_bytes": 7926403164,
+                "breakeven_mb": 7559.21,
+                "breakeven_gb": 7.382,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.1455,
+                    "self_contained_bpb": 54.9655,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.0365,
+                    "net_savings_mb": -662.01,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.6651,
+                    "self_contained_bpb": 12.0291,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.1667,
+                    "net_savings_mb": -626.51,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 1.2239,
+                    "self_contained_bpb": 6.5362,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.3067,
+                    "net_savings_mb": -580.0,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 3.4141,
+                    "self_contained_bpb": 2.3432,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.8556,
+                    "net_savings_mb": -216.48,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 4.3978,
+                    "self_contained_bpb": 1.8191,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 1.1022,
+                    "net_savings_mb": 237.92,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 5.9375,
+                    "self_contained_bpb": 1.3474,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 1.4881,
+                    "net_savings_mb": 8417.15,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "body_int4_empirical_shuf4_lzma9": {
+                "model_bytes": 1070411282,
+                "model_mb": 1020.82,
+                "model_gb": 0.9969,
+                "r_neural": 6.1778,
+                "r_lzma9": 3.9901,
+                "asymptotic_vs_lzma9_x": 1.5483,
+                "bytes_saved_per_raw_mb": 93061.5,
+                "beats_lzma9": true,
+                "breakeven_bytes": 12060922742,
+                "breakeven_mb": 11502.19,
+                "breakeven_gb": 11.2326,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.0964,
+                    "self_contained_bpb": 82.9609,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.0242,
+                    "net_savings_mb": -1011.95,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.4538,
+                    "self_contained_bpb": 17.6281,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.1137,
+                    "net_savings_mb": -976.45,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.863,
+                    "self_contained_bpb": 9.2701,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.2163,
+                    "net_savings_mb": -929.94,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.7682,
+                    "self_contained_bpb": 2.89,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.6938,
+                    "net_savings_mb": -566.42,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 3.8232,
+                    "self_contained_bpb": 2.0925,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.9582,
+                    "net_savings_mb": -112.02,
+                    "beats_lzma9": false
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 5.8194,
+                    "self_contained_bpb": 1.3747,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 1.4585,
+                    "net_savings_mb": 8067.21,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "total_w4_all_canonical_shuf4_lzma9": {
+                "model_bytes": 915933757,
+                "model_mb": 873.5,
+                "model_gb": 0.853,
+                "r_neural": 6.1778,
+                "r_lzma9": 3.9901,
+                "asymptotic_vs_lzma9_x": 1.5483,
+                "bytes_saved_per_raw_mb": 93061.5,
+                "beats_lzma9": true,
+                "breakeven_bytes": 10320338047,
+                "breakeven_mb": 9842.24,
+                "breakeven_gb": 9.6116,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.1124,
+                    "self_contained_bpb": 71.1752,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.0282,
+                    "net_savings_mb": -864.63,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.5239,
+                    "self_contained_bpb": 15.271,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.1313,
+                    "net_savings_mb": -829.13,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.9853,
+                    "self_contained_bpb": 8.1192,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.2469,
+                    "net_savings_mb": -782.62,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 3.0077,
+                    "self_contained_bpb": 2.6598,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.7538,
+                    "net_savings_mb": -419.1,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 4.0458,
+                    "self_contained_bpb": 1.9774,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 1.0139,
+                    "net_savings_mb": 35.3,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 5.8685,
+                    "self_contained_bpb": 1.3632,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 1.4708,
+                    "net_savings_mb": 8214.53,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "total_w4_all_empirical_shuf4_lzma9": {
+                "model_bytes": 1393700571,
+                "model_mb": 1329.14,
+                "model_gb": 1.298,
+                "r_neural": 6.1778,
+                "r_lzma9": 3.9901,
+                "asymptotic_vs_lzma9_x": 1.5483,
+                "bytes_saved_per_raw_mb": 93061.5,
+                "beats_lzma9": true,
+                "breakeven_bytes": 15703604021,
+                "breakeven_mb": 14976.12,
+                "breakeven_gb": 14.6251,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.0743,
+                    "self_contained_bpb": 107.6259,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.0186,
+                    "net_savings_mb": -1320.26,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.3546,
+                    "self_contained_bpb": 22.5611,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.0889,
+                    "net_savings_mb": -1284.76,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.685,
+                    "self_contained_bpb": 11.6788,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.1717,
+                    "net_savings_mb": -1238.26,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.3727,
+                    "self_contained_bpb": 3.3717,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.5946,
+                    "net_savings_mb": -874.73,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 3.4286,
+                    "self_contained_bpb": 2.3333,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 0.8593,
+                    "net_savings_mb": -420.33,
+                    "beats_lzma9": false
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 5.7192,
+                    "self_contained_bpb": 1.3988,
+                    "lzma9_ratio": 3.9901,
+                    "vs_lzma9_self_contained_x": 1.4333,
+                    "net_savings_mb": 7758.9,
+                    "beats_lzma9": true
+                  }
+                }
+              }
+            }
+          },
+          "json": {
+            "r_neural": 4.6707,
+            "r_lzma9": 8.5451,
+            "provenance": "live_ssac_b64_k1",
+            "by_model_packing": {
+              "body_int4_canonical_shuf4_lzma9": {
+                "model_bytes": 703471165,
+                "model_mb": 670.88,
+                "model_gb": 0.6552,
+                "r_neural": 4.6707,
+                "r_lzma9": 8.5451,
+                "asymptotic_vs_lzma9_x": 0.5466,
+                "bytes_saved_per_raw_mb": -101790.03,
+                "beats_lzma9": false,
+                "breakeven_bytes": null,
+                "breakeven_mb": null,
+                "breakeven_gb": null,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.1444,
+                    "self_contained_bpb": 55.3834,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.0169,
+                    "net_savings_mb": -680.59,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.6427,
+                    "self_contained_bpb": 12.4469,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.0752,
+                    "net_savings_mb": -719.42,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 1.1504,
+                    "self_contained_bpb": 6.9541,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.1346,
+                    "net_savings_mb": -770.29,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.8974,
+                    "self_contained_bpb": 2.7611,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.3391,
+                    "net_savings_mb": -1167.9,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 3.5763,
+                    "self_contained_bpb": 2.2369,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.4185,
+                    "net_savings_mb": -1664.93,
+                    "beats_lzma9": false
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 4.532,
+                    "self_contained_bpb": 1.7652,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.5304,
+                    "net_savings_mb": -10611.32,
+                    "beats_lzma9": false
+                  }
+                }
+              },
+              "body_int4_empirical_shuf4_lzma9": {
+                "model_bytes": 1070411282,
+                "model_mb": 1020.82,
+                "model_gb": 0.9969,
+                "r_neural": 4.6707,
+                "r_lzma9": 8.5451,
+                "asymptotic_vs_lzma9_x": 0.5466,
+                "bytes_saved_per_raw_mb": -101790.03,
+                "beats_lzma9": false,
+                "breakeven_bytes": null,
+                "breakeven_mb": null,
+                "breakeven_gb": null,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.0959,
+                    "self_contained_bpb": 83.3787,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.0112,
+                    "net_savings_mb": -1030.53,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.4433,
+                    "self_contained_bpb": 18.046,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.0519,
+                    "net_savings_mb": -1069.36,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.8258,
+                    "self_contained_bpb": 9.688,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.0966,
+                    "net_savings_mb": -1120.23,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.4185,
+                    "self_contained_bpb": 3.3078,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.283,
+                    "net_savings_mb": -1517.85,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 3.1868,
+                    "self_contained_bpb": 2.5103,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.3729,
+                    "net_savings_mb": -2014.87,
+                    "beats_lzma9": false
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 4.4629,
+                    "self_contained_bpb": 1.7926,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.5223,
+                    "net_savings_mb": -10961.26,
+                    "beats_lzma9": false
+                  }
+                }
+              },
+              "total_w4_all_canonical_shuf4_lzma9": {
+                "model_bytes": 915933757,
+                "model_mb": 873.5,
+                "model_gb": 0.853,
+                "r_neural": 4.6707,
+                "r_lzma9": 8.5451,
+                "asymptotic_vs_lzma9_x": 0.5466,
+                "bytes_saved_per_raw_mb": -101790.03,
+                "beats_lzma9": false,
+                "breakeven_bytes": null,
+                "breakeven_mb": null,
+                "breakeven_gb": null,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.1117,
+                    "self_contained_bpb": 71.593,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.0131,
+                    "net_savings_mb": -883.21,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.5099,
+                    "self_contained_bpb": 15.6888,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.0597,
+                    "net_savings_mb": -922.04,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.9371,
+                    "self_contained_bpb": 8.537,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.1097,
+                    "net_savings_mb": -972.91,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.5994,
+                    "self_contained_bpb": 3.0777,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.3042,
+                    "net_savings_mb": -1370.52,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 3.34,
+                    "self_contained_bpb": 2.3952,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.3909,
+                    "net_savings_mb": -1867.55,
+                    "beats_lzma9": false
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 4.4917,
+                    "self_contained_bpb": 1.781,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.5257,
+                    "net_savings_mb": -10813.94,
+                    "beats_lzma9": false
+                  }
+                }
+              },
+              "total_w4_all_empirical_shuf4_lzma9": {
+                "model_bytes": 1393700571,
+                "model_mb": 1329.14,
+                "model_gb": 1.298,
+                "r_neural": 4.6707,
+                "r_lzma9": 8.5451,
+                "asymptotic_vs_lzma9_x": 0.5466,
+                "bytes_saved_per_raw_mb": -101790.03,
+                "beats_lzma9": false,
+                "breakeven_bytes": null,
+                "breakeven_mb": null,
+                "breakeven_gb": null,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.074,
+                    "self_contained_bpb": 108.0437,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.0087,
+                    "net_savings_mb": -1338.84,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.3481,
+                    "self_contained_bpb": 22.979,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.0407,
+                    "net_savings_mb": -1377.67,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.6613,
+                    "self_contained_bpb": 12.0967,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.0774,
+                    "net_savings_mb": -1428.54,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.1111,
+                    "self_contained_bpb": 3.7896,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.247,
+                    "net_savings_mb": -1826.16,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 2.9078,
+                    "self_contained_bpb": 2.7512,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.3403,
+                    "net_savings_mb": -2323.18,
+                    "beats_lzma9": false
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 4.4037,
+                    "self_contained_bpb": 1.8166,
+                    "lzma9_ratio": 8.5451,
+                    "vs_lzma9_self_contained_x": 0.5154,
+                    "net_savings_mb": -11269.57,
+                    "beats_lzma9": false
+                  }
+                }
+              }
+            }
+          },
+          "stream_10mb_5domain": {
+            "r_neural": 8.501,
+            "r_lzma9": 5.0332,
+            "provenance": "live_10mb_5domain_stream",
+            "by_model_packing": {
+              "body_int4_canonical_shuf4_lzma9": {
+                "model_bytes": 703471165,
+                "model_mb": 670.88,
+                "model_gb": 0.6552,
+                "r_neural": 8.501,
+                "r_lzma9": 5.0332,
+                "asymptotic_vs_lzma9_x": 1.689,
+                "bytes_saved_per_raw_mb": 84984.51,
+                "beats_lzma9": true,
+                "breakeven_bytes": 8679734929,
+                "breakeven_mb": 8277.64,
+                "breakeven_gb": 8.0836,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.1465,
+                    "self_contained_bpb": 54.6117,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.0291,
+                    "net_savings_mb": -662.78,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.6852,
+                    "self_contained_bpb": 11.6752,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.1361,
+                    "net_savings_mb": -630.36,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 1.294,
+                    "self_contained_bpb": 6.1823,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.2571,
+                    "net_savings_mb": -587.89,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 4.0215,
+                    "self_contained_bpb": 1.9893,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.799,
+                    "net_savings_mb": -255.92,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 5.46,
+                    "self_contained_bpb": 1.4652,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 1.0848,
+                    "net_savings_mb": 159.04,
+                    "beats_lzma9": true
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 8.0525,
+                    "self_contained_bpb": 0.9935,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 1.5999,
+                    "net_savings_mb": 7628.39,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "body_int4_empirical_shuf4_lzma9": {
+                "model_bytes": 1070411282,
+                "model_mb": 1020.82,
+                "model_gb": 0.9969,
+                "r_neural": 8.501,
+                "r_lzma9": 5.0332,
+                "asymptotic_vs_lzma9_x": 1.689,
+                "bytes_saved_per_raw_mb": 84984.51,
+                "beats_lzma9": true,
+                "breakeven_bytes": 13207202590,
+                "breakeven_mb": 12595.37,
+                "breakeven_gb": 12.3002,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.0968,
+                    "self_contained_bpb": 82.607,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.0192,
+                    "net_savings_mb": -1012.72,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.4631,
+                    "self_contained_bpb": 17.2742,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.092,
+                    "net_savings_mb": -980.3,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.8972,
+                    "self_contained_bpb": 8.9163,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.1783,
+                    "net_savings_mb": -937.83,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 3.1544,
+                    "self_contained_bpb": 2.5361,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.6267,
+                    "net_savings_mb": -605.86,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 4.6014,
+                    "self_contained_bpb": 1.7386,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.9142,
+                    "net_savings_mb": -190.9,
+                    "beats_lzma9": false
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 7.8369,
+                    "self_contained_bpb": 1.0208,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 1.557,
+                    "net_savings_mb": 7278.44,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "total_w4_all_canonical_shuf4_lzma9": {
+                "model_bytes": 915933757,
+                "model_mb": 873.5,
+                "model_gb": 0.853,
+                "r_neural": 8.501,
+                "r_lzma9": 5.0332,
+                "asymptotic_vs_lzma9_x": 1.689,
+                "bytes_saved_per_raw_mb": 84984.51,
+                "beats_lzma9": true,
+                "breakeven_bytes": 11301191319,
+                "breakeven_mb": 10777.66,
+                "breakeven_gb": 10.5251,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.113,
+                    "self_contained_bpb": 70.8213,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.0224,
+                    "net_savings_mb": -865.4,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.5363,
+                    "self_contained_bpb": 14.9171,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.1066,
+                    "net_savings_mb": -832.98,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 1.0302,
+                    "self_contained_bpb": 7.7653,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.2047,
+                    "net_savings_mb": -790.51,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 3.4693,
+                    "self_contained_bpb": 2.3059,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.6893,
+                    "net_savings_mb": -458.54,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 4.9277,
+                    "self_contained_bpb": 1.6235,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.979,
+                    "net_savings_mb": -43.58,
+                    "beats_lzma9": false
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 7.9262,
+                    "self_contained_bpb": 1.0093,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 1.5748,
+                    "net_savings_mb": 7425.77,
+                    "beats_lzma9": true
+                  }
+                }
+              },
+              "total_w4_all_empirical_shuf4_lzma9": {
+                "model_bytes": 1393700571,
+                "model_mb": 1329.14,
+                "model_gb": 1.298,
+                "r_neural": 8.501,
+                "r_lzma9": 5.0332,
+                "asymptotic_vs_lzma9_x": 1.689,
+                "bytes_saved_per_raw_mb": 84984.51,
+                "beats_lzma9": true,
+                "breakeven_bytes": 17196087243,
+                "breakeven_mb": 16399.47,
+                "breakeven_gb": 16.0151,
+                "curve_by_corpus_size": {
+                  "100MB": {
+                    "corpus_raw_mb": 100.0,
+                    "corpus_raw_gb": 0.0977,
+                    "self_contained_ratio": 0.0746,
+                    "self_contained_bpb": 107.272,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.0148,
+                    "net_savings_mb": -1321.03,
+                    "beats_lzma9": false
+                  },
+                  "500MB": {
+                    "corpus_raw_mb": 500.0,
+                    "corpus_raw_gb": 0.4883,
+                    "self_contained_ratio": 0.3602,
+                    "self_contained_bpb": 22.2072,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.0716,
+                    "net_savings_mb": -1288.61,
+                    "beats_lzma9": false
+                  },
+                  "1GB": {
+                    "corpus_raw_mb": 1024.0,
+                    "corpus_raw_gb": 1.0,
+                    "self_contained_ratio": 0.7064,
+                    "self_contained_bpb": 11.3249,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.1403,
+                    "net_savings_mb": -1246.14,
+                    "beats_lzma9": false
+                  },
+                  "5GB": {
+                    "corpus_raw_mb": 5120.0,
+                    "corpus_raw_gb": 5.0,
+                    "self_contained_ratio": 2.6509,
+                    "self_contained_bpb": 3.0178,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.5267,
+                    "net_savings_mb": -914.17,
+                    "beats_lzma9": false
+                  },
+                  "10GB": {
+                    "corpus_raw_mb": 10240.0,
+                    "corpus_raw_gb": 10.0,
+                    "self_contained_ratio": 4.0415,
+                    "self_contained_bpb": 1.9795,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 0.803,
+                    "net_savings_mb": -499.21,
+                    "beats_lzma9": false
+                  },
+                  "100GB": {
+                    "corpus_raw_mb": 102400.0,
+                    "corpus_raw_gb": 100.0,
+                    "self_contained_ratio": 7.6562,
+                    "self_contained_bpb": 1.0449,
+                    "lzma9_ratio": 5.0332,
+                    "vs_lzma9_self_contained_x": 1.5211,
+                    "net_savings_mb": 6970.13,
+                    "beats_lzma9": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "stage": "Stage D-16 (Track C-2q)",
+    "keeps_completed": [
+      "keep050",
+      "keep035"
+    ],
+    "adapters_saved": [
+      "/mnt/c/Users/Iphone/logidense-fr/adapters/qwen35_self_healed_logic_keep050.pt",
+      "/mnt/c/Users/Iphone/logidense-fr/adapters/qwen35_self_healed_logic_keep035.pt"
+    ],
+    "total_elapsed_s": 8997.15,
+    "total_elapsed_hr": 2.499
+  }
+}
