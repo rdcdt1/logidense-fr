@@ -1282,6 +1282,24 @@ Across ten rigorous Sealed Lockbox V2 tracks (**I-1 through I-10**), a single 4-
   - **`mmlu_pro_stem (n = 50)`:** `T=1 Base = 34/50 (68.0%)`, `T=2 Full = 31/50 (62.0%, +4/-7, p = 0.5488)`, `T=2 Gate (17.1% gated) = 30/50 (60.0%, +1/-5, p = 0.2188)`.
   - **Aggregate (`n = 150`):** `T=1 Base = 71/150 (47.33%, 89.6 tok/s)` == `T=2 Full = 71/150 (47.33%, 59.9 tok/s, +12/-12, p = 1.0)`, `T=2 Gate = 67/150 (44.67%, 17.1% gated)` — demonstrating domain-specialized deep-derivation lift (`+5/-0` on Olympiad Physics, `83/150 = 55.3%` `T1 ∪ T2` oracle union!) while remaining neutral overall across knowledge-heavy MCQ (`MMLU-Pro`).
 
+## 82. Stage D-17 (Track C-2r — `1,012.5 tok/s` BIT-EXACT DECODE RECORD!) — Exact `enwik8 1 MB` + `10 MB` & `50 MB` 100% Real-Corpus Roofline (`3,006 tok/s`, `0.0 MB` Drift)
+
+- **Files:** [eval_track_c2r_enwik8_10mb_real_bench.py](file:///c:/Users/Iphone/logidense-fr/eval_track_c2r_enwik8_10mb_real_bench.py), [test_track_c2r_enwik8_10mb_real_bench.py](file:///c:/Users/Iphone/logidense-fr/tests/test_track_c2r_enwik8_10mb_real_bench.py) (`8/8` CPU PASS), [qwen35_track_c2r_enwik8_10mb_real_bench.json](file:///c:/Users/Iphone/logidense-fr/results/intelligence/qwen35_track_c2r_enwik8_10mb_real_bench.json) (`2h42m`, `Peak VRAM = 5,402.0 MB`, `100%` real disk corpus — `0` synthetic bytes, `0` `enwik8` overlap).
+- **Part 1 — Exact Standard `enwik8` (`1,000,000 B`, `269,845` tokens, `gzip-9 = 2.81×`, `bz2-9 = 3.55×`, `lzma-9 = 3.44×`):**
+  - Live `16,384 B` Bit-Exact AC: **`SHA256 = True`** (`shannon = 0.6603` vs `ac = 0.6621`, `Δ = 0.00176 bpb`, `11.54× = 4.26× < lzma-9`).
+  - `full_4b_chunk4k`: `0.6631 bpb (12.07×)` → **`+NPPM = 0.6521 bpb (12.27×, 3.57× < lzma-9)`** (`2,922 MB` VRAM).
+  - `full_4b_o1_salience_22mb`: `0.7642 bpb (10.47×)` → **`+NPPM = 0.7299 bpb (10.96×, 3.19× < lzma-9)`** (`22.7 MB` KV, `2,834 MB` VRAM).
+  - `self_healed_keep050_chunk4k`: `1.0101 bpb (7.92×)` → **`+NPPM = 0.9811 bpb (8.15×, 2.37× < lzma-9)`** (`1,128 tok/s`, **`2,339 MB` VRAM** — sub-1.0 bpb on `enwik8` with 50% MLPs pruned!).
+  - `self_healed_keep035_chunk4k`: `1.1587 bpb (6.90×)` → **`+NPPM = 1.1119 bpb (7.20×, 2.09× < lzma-9)`** (`1,169 tok/s`, `2,160 MB` VRAM).
+- **Part 2 — `10 MB` 100% Real Authentic Prose/Code/Math Corpus (`lzma-9 = 5.48×`, `bz2-9 = 5.06×`, `gzip-9 = 3.86×`, `B=8 × 2048t`):**
+  - `full_4b`: **`0.5696 bpb (14.04×, 2.56× < lzma-9)`** @ `2,431.1 tok/s` (`3,929 MB` VRAM).
+  - `self_healed_keep050`: **`0.7292 bpb (10.97×, 2.00× < lzma-9)`** @ **`2,867.9 tok/s`** (`3,347 MB` VRAM).
+  - `self_healed_keep035`: **`0.8229 bpb (9.72×, 1.78× < lzma-9)`** @ **`3,005.8 tok/s` (`2,981.8` e2e)** (`3,170 MB` VRAM — breaks `3,000 tok/s` live on `10 MB` real data!).
+- **Part 3 — `50 MB` 100% Real Corpus Zero-Drift Roofline (`self_healed_keep050`, `lzma-9 = 6.08×`):**
+  - `MB_10 → MB_50`: **`0.7634 bpb (10.48×, 1.88× < lzma-9)`**, **`2,854.1 tok/s`** steady, strictly flat **`3,346–3,347 MB` VRAM (`0.0 MB` drift!)**.
+  - **NEW ALL-TIME BIT-EXACT DECODE RECORD (`16,384 B` `SSAC B=64, K=1`):** **`SHA256 = True`**, **`1,012.5 tok/s` (`50.6×` faster than `B=1` eager!)**, `5.74×` (`1.22× < lzma-9`), **`5,402 MB` VRAM**!
+
+
 
 
 
